@@ -483,7 +483,96 @@
 @media(max-width:600px){
   .ini--vitrine .ini-heroi .palco .quarto-turma:not(.vertical) .ator{bottom:9%;width:30%}
   /* O cenário vertical inteiro aparece ao ampliar. Na faixa curta ficam os três controles ilustrados. */
-  .ini--vitrine .palco .quarto-turma:not(.vertical) :is(.ambiente.animado,.observatorio,.viagem){visibility:hidden}
+  .ini--vitrine .palco .quarto-turma:not(.vertical) :is(.ambiente.animado,.observatorio,.viagem,.cena-viva-palco){visibility:hidden}
   .ini--vitrine .ini-heroi .palco:has(.vertical){aspect-ratio:9/16;width:100%}
   .ini--vitrine .palco .quarto-turma .controle-quarto .ampliar{width:44px;height:44px}
+}
+
+/* Ficha de anestesia */
+.ini-metodo .ini-jornada{grid-template-columns:1fr;gap:0;background:var(--ped-cartao);border-block:1px solid var(--ped-traco)}
+.ini-metodo .ini-jornada::before{display:none}
+.ini-metodo .ini-jornada li{grid-template-columns:2rem minmax(0,1fr);text-align:left;justify-items:start;align-items:center;gap:4px 12px;padding:16px}
+.ini-metodo .ini-jornada li+li{border-top:1px solid var(--ped-traco)}
+.ini-metodo .ini-jornada__marco{width:2rem;height:auto;grid-row:1/3;border:0;background:none}
+.ini-metodo .ini-jornada__marco b{position:static;width:auto;height:auto;background:none;color:var(--ped-marca);font:700 1.5rem var(--fonte-titulo)}
+.ini-metodo .ini-jornada p{max-width:62ch}
+.ini-fecho{background:var(--ped-cartao);border-radius:var(--mao);padding:clamp(18px,3vw,32px)}
+.ini-fecho .ini-aberta__papel{padding:0}
+.ini-fecho .ini-sobre li a,.ini-fecho .link-casa{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:820px){
+ .ini-metodo .ini-jornada li{grid-template-columns:2rem minmax(12rem,1fr) 2fr}
+ .ini-metodo .ini-jornada__marco{grid-row:auto}
+ .ini-fecho{display:grid;grid-template-columns:1fr 1.4fr;gap:32px}
+ .ini-fecho .ini-sobre{border:0;border-left:1px solid var(--ped-traco);padding:0 0 0 28px;margin:0}
+}
+
+/* Ficha de anestesia */
+/* Uma folha lisa, com as mesmas margens para o título e para a escolha. */
+:root:root main:has(.ini) {background:var(--ped-cartao)}
+:root:root main .ini{background:var(--ped-cartao);max-width:1160px;width:100%;margin:0 auto;padding-bottom:32px;min-width:0}
+:root:root main .ini>.ini-nivel,:root:root main .ini>.ini-heroi{width:100%;max-width:none;margin-inline:0;min-width:0}
+:root:root main .ini--vitrine>.ini-heroi{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:20px;padding:28px 0;border-bottom:1px solid var(--ped-traco)}
+:root:root main .ini--vitrine .ini-heroi .boas-vindas{width:100%;padding:0;text-align:left;background:var(--ped-cartao);color:var(--ped-texto)}
+:root:root main .ini--vitrine .boas-vindas h1{margin:10px 0 14px;font-size:clamp(32px,4.2vw,60px);line-height:1.04;overflow-wrap:anywhere;text-wrap:balance}
+:root:root main .ini--vitrine .boas-vindas .lide{max-width:44ch;line-height:1.5}
+:root:root main .ini--vitrine .boas-vindas .acoes{margin-top:18px;position:static}
+:root:root main .ini--vitrine .ini-gratis span{margin-left:8px;color:var(--ped-texto-2)}
+:root:root main .ini--vitrine .ini-heroi .palco{grid-area:1/2;width:100%;height:auto;aspect-ratio:1.55;min-height:0;align-self:center;overflow:hidden}
+:root:root main .ini .ini-escolha{margin-top:28px}
+:root:root main .ini .ini-escolha h2{text-align:left;line-height:1.15}
+.ini-escolha .ini-ficha[data-catalogo=false]{display:block}
+.ini-escolha [data-catalogo=false] ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:0}
+.ini-escolha [data-catalogo=false] li a{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:start;gap:6px 8px;padding:16px;border:1px solid var(--ped-traco);border-radius:var(--r2);background:var(--ped-cartao);height:100%;min-height:100px}
+.ini-escolha [data-catalogo=false] li a:is(:hover,:focus-visible){background:var(--ped-cartao-2);border-color:var(--ped-marca)}
+.ini-escolha [data-catalogo=false] li a h3{grid-area:1/1;font:700 1.35rem/1.2 var(--fonte-titulo);color:var(--ped-texto)}
+.ini-escolha [data-catalogo=false] .ini-ficha__texto{grid-area:2/1/3/-1;font-size:.94rem;line-height:1.4;color:var(--ped-texto-2)}
+.ini-escolha [data-catalogo=false] .ini-ir{grid-area:1/2;align-self:center;font-size:.875rem}
+.ini-escolha [data-catalogo=false] .ini-ficha__anos{display:none}
+@media(max-width:960px){.ini-escolha [data-catalogo=false] ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){
+ :root:root main .ini--vitrine>.ini-heroi{grid-template-columns:minmax(0,1fr);gap:0;padding:18px 0 8px}
+ :root:root main .ini--vitrine .ini-heroi .palco{grid-area:2/1;aspect-ratio:2.25;max-width:400px;justify-self:center}
+ :root:root main .ini--vitrine .ini-heroi .palco:has(.vertical){aspect-ratio:9/16}
+ :root:root main .ini--vitrine .boas-vindas h1{font-size:clamp(30px,8vw,41px)}
+ :root:root main .ini--vitrine .boas-vindas .lide{font-size:16px}
+ :root:root main .ini--vitrine .boas-vindas .botao.principal{width:100%;justify-content:center}
+ .ini-escolha [data-catalogo=false] ul{grid-template-columns:1fr;gap:0}
+ .ini-escolha [data-catalogo=false] li a{padding:12px 0;min-height:64px;gap:3px 6px;border:0;border-bottom:1px solid var(--ped-traco);border-radius:0}
+ .ini-escolha [data-catalogo=false] li a .ini-ficha__texto{font-size:.875rem}
+}
+
+:root:root main .ini--vitrine .ini-ficha{grid-template-columns:minmax(0,1fr)}
+:root:root main .ini--vitrine .botao.principal{background:var(--ped-marca);color:var(--ped-sobre-marca);border-color:var(--ped-marca)}
+:root:root main .ini--vitrine .ini-gratis small{display:block}
+:root:root main .ini--vitrine .ini-cartoes--seis{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root:root main .ini--vitrine .ini-reserva{min-height:44px}
+:root:root main .ini--vitrine .palco .quarto-turma .ator .animado{filter:none}
+@media(max-width:600px){:root:root main .ini--vitrine .ini-cartoes--seis{grid-template-columns:1fr}}
+
+.ini--vitrine .ini-sem-acervo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 0;border-block:1px solid var(--ped-traco);margin-top:24px}
+.ini-sem-acervo>.botao{margin:0;min-height:44px}
+
+:root:root main:has(.ini--vitrine),:root:root main .ini--vitrine,:root:root main .ini--vitrine .ini-heroi .boas-vindas{background:var(--ped-fundo)}
+:root:root main .ini--vitrine .ini-heroi button.palco{
+  display:block;border:0;cursor:pointer;padding:4%;border-radius:var(--r2);
+  background-image:linear-gradient(var(--quadricula) 1px,transparent 1px),linear-gradient(90deg,var(--quadricula) 1px,transparent 1px);
+  background-size:22px 22px;background-color:transparent
+}
+.ini-ilustracao,.ini-ilustracao img{display:block;width:100%;height:100%;object-fit:contain;min-width:0}
+.ini-podio>.ini-ilustracao{align-self:center;height:auto;padding:12px}
+.ini-podio>.ini-ilustracao img{height:auto}
+:root:root main .ini--vitrine .ini-cena img{object-fit:contain;object-position:center;width:100%;height:100%;transform:none}
+:root:root main .ini--vitrine .ini-ficha li a{padding-block:14px}
+.ini--vitrine .ini-jornada li{align-items:baseline}
+.ini--vitrine .ini-jornada li :is(h3,p){margin:0}
+.ini-ferramentas{list-style:none;margin:0;padding:0}
+.ini-ferramentas li{display:grid;align-items:center;grid-template-columns:minmax(13rem,1fr) 2fr auto;column-gap:16px;padding:6px 0;border-bottom:1px solid var(--ped-traco)}
+.ini-links-novos{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px}
+.ini-ferramentas a,.ini-links-novos a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ped-marca);font-weight:600}
+:root:root main .ini--vitrine>.ini-nivel{margin-block:24px;padding-block:12px}
+:root:root main .ini--vitrine>.ini-escolha{margin-top:28px;padding-top:0}
+main .ini--vitrine~.ox-sala{display:none}
+@media(max-width:760px){
+ .ini-ferramentas li{grid-template-columns:1fr;padding-bottom:12px}
+ :root:root main .ini--vitrine .ini-heroi button.palco{margin-top:14px;padding:8px}
 }

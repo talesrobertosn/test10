@@ -1,3 +1,4 @@
+import {Servicos} from "../../orto/ranking/Servico";
 import {useEffect,useState} from "react";
 import {BotoesConta} from "../../componentes/ConviteConta";
 import {useTurma} from "../../componentes/Turma";
@@ -45,7 +46,7 @@ export default function PaginaRanking(){
   // Sem a lista aberta no servidor, o visitante fica só com o convite.
   const semLista=visitante&&!!leitura&&!r;
 
-  return <div className="rk">
+  return <Servicos ranking={ativa?r:null} periodo={periodo}><div className="rk">
     <header className="rk-topo">
       <h1>Ranking</h1>
       {!semLista&&leitura?.estado!=="fechado"&&<div className="rk-periodo" role="group" aria-label="Período do ranking">
@@ -80,5 +81,5 @@ export default function PaginaRanking(){
         <div><dt>Quem aparece</dt><dd>Participantes, incluindo contas de teste{r?", a partir de "+questoes(r.minimo)+" respondidas":""}. A turma vê o apelido e o total{r?.movimento?", e os emblemas e os dias seguidos de quem quiser mostrar":""}. E-mail e acertos não aparecem. <a href="#/minha-pagina/ranking">Alterar nome ou sair do ranking</a>.</dd></div>
       </dl>
     </section>
-  </div>;
+  </div></Servicos>;
 }

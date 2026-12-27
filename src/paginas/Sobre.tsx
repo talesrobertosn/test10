@@ -7,7 +7,7 @@ import { secoes } from "../secoes";
 export function Sobre() {
   const pagina = useRef<HTMLDivElement>(null);
     return (
-    <div ref={pagina} className="pagina estreita pagina-com-indice">
+    <div ref={pagina} className="pagina estreita pagina-com-indice sobre-ficha">
       <h1>Sobre o {MARCA.nome}</h1>
       <p className="lide">{MARCA.slogan}. {MARCA.promessa}</p>
       <p>{MARCA.titulos} Consulte o edital da sua prova para conferir as regras de inscrição.</p>
@@ -18,7 +18,7 @@ export function Sobre() {
         <ConhecaATurma />
       </section>
       <section className="bloco">
-        <h2>O que já funciona</h2>
+        <h2>Como usar o banco</h2>
         <ul>
           <li><a href="#/treinar">Treino por prova</a> para ME1, ME2, ME3, TEA, TSA e concursos.</li>
           <li>Parte das provas não tem gabarito publicado e não entra na nota.</li>
@@ -26,14 +26,14 @@ export function Sobre() {
           <li>Modo dia e modo noite, no celular e no computador.</li>
         </ul>
       </section>
-      <section className="bloco">
-        <h2>O que ainda falta</h2>
+      {secoes.some(s=>!s.pronto)&&<section className="bloco">
+        <h2>Em desenvolvimento</h2>
         <ul>
           {secoes.filter((s) => !s.pronto).map((s) => (
             <li key={s.id}><strong>{s.nome}:</strong> {s.falta}</li>
           ))}
         </ul>
-      </section>
+      </section>}
       <section className="bloco">
         <h2>Aviso de uso clínico</h2>
         <p>

@@ -1,5 +1,6 @@
 import {MARCA} from "../marca";
 import {texto} from "./indicadores";
+import {modulosOrto} from "../orto/admin/rotas";
 
 /** As partes do painel. O id é o que aparece no endereço: "#/admin/<id>". A primeira abre em "#/admin". */
 export const partes=[
@@ -20,7 +21,8 @@ export const partes=[
   {id:"ajustes",area:"ajustes",nome:"Acesso e pagamentos",pergunta:"O que está aberto, o que é pago e quanto custa?",busca:"configuração preços limite gratuito"},
   {id:"aviso",area:"ajustes",nome:"Aviso no topo",pergunta:"Qual recado aparece no alto do site?",busca:"comunicação mensagem faixa novidade"},
   {id:"exportar",area:"ajustes",nome:"Exportar dados",pergunta:"Que dados você quer levar para uma planilha?",busca:"CSV baixar arquivo"},
-  {id:"supabase",area:"ajustes",nome:"Uso do Supabase",pergunta:"Quanto espaço o banco e os arquivos ocupam?",busca:"servidor armazenamento tabelas limite"}
+  {id:"supabase",area:"ajustes",nome:"Uso do Supabase",pergunta:"Quanto espaço o banco e os arquivos ocupam?",busca:"servidor armazenamento tabelas limite"},
+  ...modulosOrto
 ] as const;
 export type Parte=(typeof partes)[number];
 export type IdParte=Parte["id"];

@@ -1,11 +1,11 @@
 import {rotaDoEndereco} from "../rota";
 import { useEffect, useRef, useState } from "react";
-import { TrendingUp, Trophy } from "lucide-react";
+import { ChevronDown, Search, TrendingUp, Trophy } from "lucide-react";
 import rostoBanco from "../arte/turma/retrato-verde.webp";
 import {lazy,Suspense} from "react";
 import {registrarVisita} from "./portal/recentes";
 import {RecuperarPagina} from "./RecuperarPagina";
-import { LINKS, LINKS_CELULAR, TRILHO, estaEm, href } from "./portal/rotas";
+import { LINKS, LINKS_CELULAR, TRILHO, TRILHO_MAIS, estaEm, href } from "./portal/rotas";
 import { Personagem } from "./Personagem";
 import { useTurma } from "./Turma";
 import "./navegacao.css";
@@ -52,9 +52,18 @@ function IconeBarra({destino}:{destino:string}){
 
 const lerCaminho = () => "/" + rotaDoEndereco().replace(/^#\/?/, "").replace(/\?.*$/, "").replace(/\/+$/, "");
 
+const CHAVE_MAIS = "anestesio:trilho-mais";
+/** "Mais" começa aberto quando a janela tem altura para tudo; depois vale a escolha da pessoa. */
+function lerMais() {
+  if (typeof window === "undefined") return false;
+  try { const v = localStorage.getItem(CHAVE_MAIS); if (v) return v === "sim"; } catch { /* Segue pela altura. */ }
+  return window.innerHeight >= 860;
+}
+
 export function Navegacao({ celular = false }: { atual?: string; celular?: boolean }) {
   const nav = useRef<HTMLElement>(null);
   const [menu, abrir] = useState<"busca" | "menu" | null>(null);
+  const [mais, abrirMais] = useState(lerMais);
   const { guia, pausa } = useTurma();
   const caminho = lerCaminho();
   useEffect(() => {
@@ -74,6 +83,8 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
     return () => window.removeEventListener("keydown", atalho);
   }, []);
   const atual = (destino: string) => (estaEm(caminho, destino) ? "page" as const : undefined);
+  const maisAberto = mais || TRILHO_MAIS.some(([destino]) => !!atual(destino));
+  const alternarMais = (valor: boolean) => { abrirMais(valor); try { localStorage.setItem(CHAVE_MAIS, valor ? "sim" : "nao"); } catch { /* Sem armazenamento vale só nesta visita. */ } };
   const janela = menu && <RecuperarPagina alternativa={<MenuIndisponivel fechar={()=>abrir(null)}/>}><Suspense fallback={<span role="status">Abrindo menu…</span>}><MenuModal buscar={menu === "busca"} encerrar={() => abrir(null)} caminho={caminho} /></Suspense></RecuperarPagina>;
 
   if (celular) return <>
@@ -108,16 +119,14 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
         </a>;
       })}
       <div className="trilho">
-        {TRILHO.map(grupo => <div key={grupo.titulo} role="group" aria-label={grupo.titulo}><p aria-hidden="true">{grupo.titulo}</p>
-          {grupo.itens.map(([destino, rotulo]) => {
-            const aqui = atual(destino);
-            return <a key={destino} className="nav-link" href={href(destino)} aria-current={aqui}>{rotulo}
-              {aqui && <span className="nav-link__guia" data-rosto={guia} aria-hidden="true"><Personagem quem={guia} tamanho={28} quieto={pausa} movimento="retrato" /></span>}</a>;
-          })}
-        </div>)}
+        {TRILHO.map(([destino, rotulo]) => <a key={destino} className="nav-link" href={href(destino)} aria-current={atual(destino)}>{rotulo}</a>)}
+        <button type="button" className="nav-link trilho__mais" aria-expanded={maisAberto} aria-controls="trilho-mais" onClick={() => alternarMais(!maisAberto)}>Mais<ChevronDown size={17} aria-hidden="true"/></button>
+        {maisAberto && <div id="trilho-mais" className="trilho__resto">
+          {TRILHO_MAIS.map(([destino, rotulo]) => <a key={destino} className="nav-link" href={href(destino)} aria-current={atual(destino)}>{rotulo}</a>)}
+        </div>}
       </div>
       <button type="button" className="nav-link nav-link--menu" onClick={() => abrir("menu")} aria-haspopup="dialog" aria-expanded={!!menu} aria-keyshortcuts="Control+K" title="Menu (Ctrl + K)">
-        <span className="nav-link--menu__disco" aria-hidden="true" style={{ backgroundImage: "url(" + rostoBanco + ")" }} /><span>Menu</span><kbd aria-hidden="true">Ctrl K</kbd>
+        <span className="nav-link--menu__disco" aria-hidden="true" style={{ backgroundImage: "url(" + rostoBanco + ")" }} /><Search className="nav-link--menu__lupa" size={17} aria-hidden="true"/><span className="nav-link--menu__curto">Menu</span><span className="nav-link--menu__longo">Buscar no menu</span><kbd aria-hidden="true">Ctrl K</kbd>
       </button>
     </nav>
     {janela}

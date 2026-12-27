@@ -43,6 +43,9 @@ const Inicio=lazy(carregadores.inicio);
 const Menu=lazy(()=>import("./paginas/Menu").then(m=>({default:m.Menu})));
 const NaoEncontrada=lazy(()=>import("./paginas/NaoEncontrada").then(m=>({default:m.NaoEncontrada})));
 const Sobre=lazy(()=>import("./paginas/Sobre").then(m=>({default:m.Sobre})));
+import {AvisosConta,paginaConta} from "./orto/conta/integracao";
+import {ProvedorConta,type ServidorConta} from "./orto/conta/contexto";
+import {paginaFerramenta} from "./orto/ferramentas/classificacoes/rotas";
 import { chaveDaPagina, lerConsulta, useRota } from "./rota";
 import { secaoPorId } from "./secoes";
 
@@ -50,6 +53,13 @@ import { secaoPorId } from "./secoes";
 const comConsulta = () => { const c = lerConsulta().toString(); return c ? "?" + c : ""; };
 
 const Ranking=lazy(carregadores.ranking);
+const Ligas=lazy(carregadores.ligas);
+const Banquinhos=lazy(carregadores.banquinhos);
+const SalaBanquinhos=lazy(()=>import("./orto/bichos").then(m=>({default:m.SalaBanquinhos})));
+const AvisosExtras=lazy(()=>import("./orto/ranking/AvisosConquistas").then(m=>({default:m.AvisosExtras})));
+const EmailsAntigos=lazy(()=>import("./orto/admin/Emails"));
+// O servidor de conta e cobrança ainda não existe: sem ele, as telas de assinatura abrem com o pagamento bloqueado.
+const servidorConta:ServidorConta|null=null;
 const CondicoesAssinatura=lazy(()=>import("./paginas/CondicoesAssinatura"));
 const MeuAcervo=lazy(()=>import("./paginas/MeuAcervo"));
 const Emails=lazy(()=>import("./paginas/Emails"));
@@ -61,6 +71,8 @@ function ContaAntiga(){
 
 const pagina = (rota: string[]) => {
   const [primeiro, segundo] = rota;
+  const ferramenta=paginaFerramenta(rota);
+  if(ferramenta)return ferramenta;
   if(primeiro==="exantemas")return <AguardaConta><Exantemas id={segundo}/></AguardaConta>;
   if(primeiro==="investiga")return <AguardaConta><Investiga/></AguardaConta>;
   if(primeiro==="simulado-nacional")return <AguardaConta><Nacional edicao={segundo??lerConsulta().get("edicao")}/></AguardaConta>;
@@ -69,11 +81,16 @@ const pagina = (rota: string[]) => {
   if(primeiro==="cripta")return <AguardaConta><Cripta rota={rota}/></AguardaConta>;
   if(primeiro==="flashcards")return <Flashcards rota={rota}/>;
   if(primeiro==="planos")return <Planos/>;
-  if(primeiro==="ranking"&&!segundo)return <Ranking/>;
+  if(primeiro==="ranking"&&(!segundo||["cripta","torre","flashcards"].includes(segundo)))return <AguardaConta><Ranking rota={rota}/></AguardaConta>;
+  if(primeiro==="ligas")return <AguardaConta><Ligas rota={rota}/></AguardaConta>;
+  if(primeiro==="banquinhos")return <AguardaConta><Banquinhos rota={rota}/></AguardaConta>;
   if(primeiro==="minha-conta")return <ContaAntiga/>;
   if(primeiro==="termos"||primeiro==="privacidade"||primeiro==="contato")return <Institucional pagina={primeiro}/>;
   if(primeiro==="acervo"&&!segundo)return <MeuAcervo/>;
-  if(primeiro==="emails")return <Emails/>;
+  if(primeiro==="emails"){
+    const q=lerConsulta();
+    return !q.has("c")&&(q.has("u")||q.has("t"))?<EmailsAntigos key={q.toString()}/>:<Emails/>;
+  }
   if(primeiro==="condicoes-assinatura")return <CondicoesAssinatura/>;
   if(primeiro==="conta")return <Login/>;
   if(Animacoes && primeiro==="animacoes") return <Animacoes/>;
@@ -86,7 +103,7 @@ const pagina = (rota: string[]) => {
     const sobre = primeiro==="minha-pagina" && segundo ? "pagina" : soComConta[primeiro as keyof typeof soComConta];
     return sobre ? <ExigeConta sobre={sobre} caminho={"/"+rota.join("/")+comConsulta()}>{area}</ExigeConta> : <AguardaConta>{area}</AguardaConta>;
   }
-  if (!primeiro) return <Inicio />;
+  if (!primeiro) return <><Inicio /><Suspense fallback={null}><SalaBanquinhos/></Suspense></>;
   if (primeiro === "calculadoras") return segundo ? <Calculadora id={segundo} /> : <Calculadoras />;
   if (primeiro === "menu") return <Menu />;
   if (primeiro === "sobre") return <Sobre />;
@@ -109,18 +126,20 @@ export const App = () => {
       {import.meta.env.PROD && <Aplicativo pagina={rota[0]} />}
       {import.meta.env.VITE_AVISOS_SITE==="1"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       {import.meta.env.VITE_LIMITES_HABILITADOS==="true"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoLimite/></Suspense>}
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","planos","ranking","condicoes-assinatura","emails","acervo","conta","calculadoras","treinar","provas","menu","cronograma","resumos","shorts","videos","cripta","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+      <ProvedorConta servidor={servidorConta}><AvisosConta rota={rota}/></ProvedorConta>
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","planos","ranking","ligas","banquinhos","indicar","convite","presente","assinatura","detalhes-assinatura","painel-conta","apoio","condicoes-assinatura","emails","acervo","conta","calculadoras","treinar","provas","menu","cronograma","resumos","shorts","videos","cripta","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
         <div className="folha" key={["videos","cripta","shorts"].includes(rota[0])?rota[0]:chaveDaPagina(rota)}>
           <RecuperarPagina>
-            <Suspense fallback={<EsperaDaRota rota={rota}/>}>{pagina(rota)}</Suspense>
+            <Suspense fallback={<EsperaDaRota rota={rota}/>}><ProvedorConta servidor={servidorConta}>{paginaConta(rota)??pagina(rota)}</ProvedorConta></Suspense>
           </RecuperarPagina>
         </div>
         {/* Depois da página: a conta responde mais tarde, e o convite no alto empurrava o que já estava sendo lido. */}
         {!!rota.length && rotaDePerfil(rota) && <Suspense fallback={null}><CompletarPerfil/></Suspense>}
         {["calculadoras","emergencia"].includes(rota[0]) && <NotaCalculadoras/>}
       </main>
+      {["flashcards","resumos"].includes(rota[0])&&<Suspense fallback={null}><AguardaConta><AvisosExtras/></AguardaConta></Suspense>}
       {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}
-      <Rodape />
+      {!["sessao","questao"].includes(rota[0])&&<Rodape />}
       <Balao />
       <BarraCelular atual={rota[0]==="sessao"?"treinar":rota[0] ?? ""} />
     </>

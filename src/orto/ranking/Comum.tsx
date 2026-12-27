@@ -1,3 +1,4 @@
+import {CenaViva} from "../../componentes/CenaViva"
 import {useState} from "react"
 import {lerDados} from "../../treino/historico"
 import {contaPed} from "../../treino/imagens"
@@ -14,12 +15,12 @@ export function Periodo({semana,mudar}:{semana:boolean;mudar:(s:boolean)=>void})
     <button key={nome} aria-pressed={semana===!!i} onClick={()=>mudar(!!i)}>{nome}</button>)}</div>
 }
 export function SemConta(){
-  return <p role="status">Só o seu resultado neste aparelho está disponível. {contaPed()?
-    <a href="#/conta" onClick={()=>guardarVoltar({rota:rotaAtual()})}>Entrar na conta</a>:"O serviço de contas não está configurado."}</p>
+  return <p role="status">Aqui aparece só o seu resultado. {contaPed()?
+    <a href="#/conta" onClick={()=>guardarVoltar({rota:rotaAtual()})}>Entrar na conta</a>:"Por enquanto, a contagem fica só neste aparelho."}</p>
 }
 export function Local(){
   const [semana,mudar]=useState(false)
-  return <section><h2>Seu resultado local</h2><Periodo semana={semana} mudar={mudar}/>
+  return <section className="ox-local"><span className="ox-local__arte"><CenaViva lugar="ranking"/></span><h2>Seu resultado neste aparelho</h2><Periodo semana={semana} mudar={mudar}/>
     <p>Questões diferentes com correção <strong>{diferentes(lerDados().historico,semana)}</strong></p>
-    <SemConta/><a href="#/treinar">Continuar estudando</a></section>
+    <SemConta/><a className="botao principal" href="#/treinar">Treinar questões</a></section>
 }

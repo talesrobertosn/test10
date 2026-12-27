@@ -1,3 +1,4 @@
+import {filtrosAdmin} from "../../orto/admin/rotas";
 import {useMemo,useState,type ReactNode} from "react";
 import {ArrowRight,Download} from "lucide-react";
 import {numero} from "../indicadores";
@@ -114,7 +115,7 @@ const divisoes:Record<Divisao,{nome:string;cor:Cor;serve:(x:Entrada)=>boolean}[]
 };
 function Entrou({e,agora,meses}:{e:Entrada[];agora:number;meses:number}){
   const [escala,escalar]=useState<Escala>("dia"),[divisao,dividir]=useState<Divisao>("meio"),series=divisoes[divisao];
-  const lista=useMemo(()=>porPeriodo(e,escala,escala==="dia"?30:escala==="semana"?12:Math.max(3,Math.min(24,meses)),agora),[e,escala,agora,meses]);
+  const lista=useMemo(()=>porPeriodo(e,escala,escala==="dia"?(Number(filtrosAdmin().periodo)||30):escala==="semana"?12:Math.max(3,Math.min(24,meses)),agora),[e,escala,agora,meses]);
   const inteiros=lista.filter(p=>!p.parcial),total=somar(lista.map(p=>p.total)),melhor=lista.reduce((m,p)=>p.total>m.total?p:m),nome=escala==="dia"?"dia":escala==="semana"?"semana":"mês";
   return <Parte id="entrou" sobre="Recebimentos" titulo="Quando o dinheiro entrou" nota="O número em cima é o total. O último período ainda está em andamento." acoes={<><Escolha rotulo="Período" valor={escala} mudar={escalar} opcoes={[["dia","Dia"],["semana","Semana"],["mes","Mês"]]}/><Escolha rotulo="Dividir por" valor={divisao} mudar={dividir} opcoes={[["meio","Pix ou cartão"],["tipo","Nova ou renovação"],["plano","Plano"]]}/></>}>
     <div className="pn-quadro gx-painel"><dl className="gx-mini"><div><dt>Média por {nome}</dt><dd>{reais(inteiros.length?somar(inteiros.map(p=>p.total))/inteiros.length:0)}</dd></div><div><dt>{escala==="semana"?"Melhor semana":"Melhor "+nome}</dt><dd>{reais(melhor.total)}</dd>{melhor.total>0&&<dd>{melhor.longo}</dd>}</div><div><dt>Total no gráfico</dt><dd>{reais(total)}</dd><dd>{plural(lista.reduce((t,p)=>t+p.itens.length,0),"pagamento","pagamentos")}</dd></div></dl>

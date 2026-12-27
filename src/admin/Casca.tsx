@@ -95,7 +95,7 @@ function Moldura({rota,dados,versao,situacao,atualizar}:{rota:string[];dados:Ind
         <a className="pn-icone so-movel" href="#/" aria-label="Voltar ao site"><ArrowLeft size={20}/></a>
       </header>
       {!unica&&<nav className="pn-trilho" ref={trilho} aria-label={"Partes de "+area.nome}>{irmas.map(p=><a key={p.id} href={enderecoDe(p.id)} aria-current={p===parte?"page":undefined}>{p.nome}{conta(p.id)}</a>)}</nav>}
-      <main id="conteudo" tabIndex={-1}><RecuperarPagina key={parte.id}><Tela parte={parte} detalhe={detalhe} dados={dados} versao={versao}/></RecuperarPagina></main>
+      <main id="conteudo" tabIndex={-1}><RecuperarPagina key={parte.id}><Tela key={location.hash.split("?")[1]??""} parte={parte} detalhe={detalhe} dados={dados} versao={versao}/></RecuperarPagina></main>
     </div>
     <nav className="pn-barra" ref={barra} aria-label="Áreas">{areas.map(a=>{
       const Icone=icones[a.id];

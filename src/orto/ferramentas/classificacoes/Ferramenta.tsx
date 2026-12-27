@@ -141,7 +141,7 @@ function Glossario({lista}:{lista:Ficha[]}){
 
 function Miniatura({ficha}:{ficha:Ficha}){
   const v=ficha.imagens?.[0];
-  return v?<img className="ft-mini" src={v.src} alt={v.alt}/>:null;
+  return v?<img width={800} height={600} decoding="async" loading="lazy" className="ft-mini" src={v.src} alt={v.alt}/>:null;
 }
 
 function Campos({ficha}:{ficha:Ficha}){

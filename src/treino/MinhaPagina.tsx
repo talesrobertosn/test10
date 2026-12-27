@@ -1,3 +1,4 @@
+import {OpcaoMetas} from "../orto/ranking/AvisosConquistas";
 import {MARCA} from "../marca";
 import {Medal} from "lucide-react";
 import {usarCompra} from "../vendas/usarCompra";
@@ -217,7 +218,8 @@ function Preferencias({album}:{album:Album}){
     </section>
     <section id="cad-avisos" tabIndex={-1} className="cad-cartao">
       <Cabeca icone={Award} titulo="Avisos" texto="Um cartão pequeno no canto da tela quando você ganha um emblema."/>
-      <Interruptor ligado={album.avisos} aoMudar={album.ligarAvisos} detalhe="Nunca aparece com uma questão aberta. Desligado, os emblemas continuam entrando no armário.">Avisar quando eu conquistar um emblema</Interruptor>
+      <Interruptor ligado={album.avisos} aoMudar={album.ligarAvisos} detalhe="Durante o treino, o aviso espera a correção. Desligado, os emblemas continuam entrando no armário.">Avisar quando eu conquistar um emblema</Interruptor>
+      <OpcaoMetas avisos={album.avisos}/>
     </section>
   </div>;
 }
@@ -326,7 +328,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
               </div>
             </div>
             <dl className="cad-registros">
-              <div><dt>Plano</dt><dd><a href="#/minha-pagina/assinatura">Dados da assinatura <ChevronRight size={14}/></a></dd></div>
+              <div><dt>Plano</dt><dd><a href="#/minha-pagina/assinatura">Dados da assinatura <ChevronRight size={14}/></a> <a href="#/painel-conta">Conta e indicações</a> <a href="#/detalhes-assinatura">Detalhes e recibos</a></dd></div>
               <div><dt>Etapa</dt><dd>{perfil.etapa||<a href="#/minha-pagina/perfil">Definir minha etapa</a>}</dd></div>
               <div><dt>Prova alvo</dt><dd>{perfil.prova||<a href="#/minha-pagina/perfil">Escolher a prova</a>}</dd></div>
               <div><dt>Data</dt><dd>{dataProva?<>{dataLonga(dataProva)}{plano.ate!==null&&plano.ate>=0&&<small> · {plano.ate===0?"hoje":plano.ate===1?"amanhã":"em "+n(plano.ate)+" dias"}</small>}</>:<a href="#/minha-pagina/perfil">Definir a data da prova</a>}</dd></div>

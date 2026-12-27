@@ -51,6 +51,7 @@ export function lerEstado(v:unknown):EstadoPix{
 export function lerEndereco(v:unknown):string{
   try{
     const u=new URL(String(objeto(v).url));
+    if(import.meta.env.DEV&&import.meta.env.MODE==="servidor-local"&&u.origin==="http://127.0.0.1:54321"&&!u.username&&!u.password&&/^\/checkout\/[\w-]{43}$/.test(u.pathname)&&!u.search&&!u.hash) return u.href;
     if(u.origin==="https://www.mercadopago.com.br"&&u.pathname==="/subscriptions/checkout"&&!u.username&&!u.password) return u.href;
   }catch{ /* cai na falha abaixo */ }
   throw new FalhaCompra("resposta");

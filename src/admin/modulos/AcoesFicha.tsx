@@ -1,3 +1,4 @@
+import {DiasCortesia} from "../../orto/admin/Complementos";
 import {useMemo,useRef,useState,type FormEvent,type ReactNode} from "react";
 import {ChevronDown} from "lucide-react";
 import {conferirTexto} from "../../../supabase/functions/_shared/cartas";
@@ -33,6 +34,7 @@ function Cortesia({f,feito}:{f:FichaDaConta;feito:()=>void}){
     fazer={()=>acoes.naConta(f.conta.id,"cortesia",{motivo:motivo.trim(),...(sem?{sem_prazo:true}:{ate})})} feito={()=>{escrever("");feito()}} campos={<>
       <div className="pn-escolha" role="group" aria-label="Prazo">{prazos.map(([n,nome])=><button key={n} type="button" aria-pressed={!sem&&ate===andar(base,Number(n))} onClick={()=>{semPrazo(false);escolher(andar(base,Number(n)))}}>{tem?"mais ":""}{nome}</button>)}
         <button type="button" aria-pressed={sem} onClick={()=>semPrazo(!sem)}>Sem prazo</button></div>
+      {!sem&&<DiasCortesia base={base} escolher={escolher}/>}
       {!sem&&<label className="pn-campo">Vale até o fim do dia<input type="date" value={ate} min={andar(hoje,1)} max={andar(hoje,1830)} required onChange={e=>e.target.value&&escolher(e.target.value)}/></label>}
       <Motivo valor={motivo} mudar={escrever}/></>}/>;
 }

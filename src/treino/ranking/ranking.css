@@ -191,3 +191,14 @@
   .rk-cena[data-nova] .rk-cena__amigo--verde{left:8%;width:25%;bottom:21.6%}
   .rk-cena[data-nova] .rk-cena__amigo--ambar{left:67%;width:26%;bottom:17.6%}
 }
+
+/* Ficha de anestesia */
+.rk-palco .rk-placas{grid-template-columns:1fr;background:var(--ped-cartao)}
+.rk-placas li[data-lugar]{order:initial;grid-template-columns:4.5rem minmax(0,1fr) auto;justify-items:start;align-items:center;gap:4px 12px;text-align:left;padding:12px 16px;border-bottom:1px solid var(--ped-traco)}
+.rk-placas .rk-placas__pe{grid-column:2/-1;justify-content:flex-start}
+.rk-placas li[data-lugar] .rk-lugar{font:700 1.25rem var(--fonte-titulo)}
+.rk-placas .rk-lugar img{width:28px;height:28px}
+.rk-placas .rk-nome{overflow-wrap:anywhere;min-width:0}
+.rk-lista .rk-linhas{background:var(--ped-cartao);border-radius:var(--r2);font-variant-numeric:tabular-nums}
+.rk-palco .rk-cena{max-width:32rem;margin-inline:auto}
+@media(max-width:540px){.rk-placas li[data-lugar]{grid-template-columns:3.5rem minmax(0,1fr);gap:2px 6px;padding:10px}.rk-placas .rk-placas__total{grid-column:2}}

@@ -112,3 +112,12 @@
 
 .arm-item, .arm-escolha button { overflow-wrap: anywhere; }
 .arm-escolha button:focus-visible { outline-offset: -3px; }
+
+/* Ficha de anestesia */
+.arm .arm-grade{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0;background:var(--ped-cartao)}
+.arm-grade .arm-item{display:grid;grid-template-columns:4rem minmax(0,1fr);align-content:center;justify-items:start;text-align:left;gap:4px 14px;border:0;border-bottom:1px solid var(--ped-traco);border-radius:0;padding:16px;background:none;box-shadow:none}
+.arm-grade .arm-item>*{grid-column:2}
+.arm-grade .arm-item .arm-item__arte{grid-column:1;grid-row:1/5;align-self:center}
+.arm-grade .arm-item__arte,.arm-grade .arm-item__arte .medalha{width:64px;height:64px}
+.arm .arm-rotulo,.arm .arm-item__familia{letter-spacing:normal;text-transform:none}
+.arm-grade .arm-item--tem{border-left:3px solid var(--ped-marca)}

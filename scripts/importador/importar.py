@@ -507,7 +507,7 @@ def main():
                 area, tema, margem = "Fora da especialidade", q["secao"], 9
             else:
                 area, tema, margem = classificar(q["enunciado"], q["alternativas"] if q["formato"] != "julgamento" else [])
-            temas[f"{pid}:{q['numero']:03d}"] = dict(area=area, tema=tema, subtema=tema, origem="inferida", margem=margem)
+            temas[f"{pid}:{q['numero']:03d}"] = dict(area="Anestesiologia", tema=area, subtema=tema, origem="inferida", margem=margem)
         corrigidas = sum(1 for q in qs if q["gabarito"])
         exercicios = sum(len(q["itens"]) if "itens" in q else 1 for q in qs)
         esperado = contagem.get(x["Arquivo"])
@@ -577,7 +577,7 @@ def main():
     numeros = dict(documentos=len(acervo), cadernos=len(catalogo), sba=sum(p["modalidade"] != "concurso" for p in catalogo), concursos=sum(p["modalidade"] == "concurso" for p in catalogo),
         questoes=len(todas), exercicios=sum(p["exercicios"] for p in catalogo), comChave=sum(bool(q["gabarito"]) for q in todas), anuladas=sum(bool(q.get("anulada")) for q in todas),
         semChave=sum(not q["gabarito"] and not q.get("anulada") for q in todas), foraDaEspecialidade=sum(bool(q.get("fora")) for q in todas), comFigura=sum("imagem" in q for q in todas),
-        semClassificacao=sum(t["area"] == "Sem classificação" for t in temas.values()), formatos=dict(sorted(Counter(q["formato"] for q in todas).items())),
+        semClassificacao=sum(t["tema"] == "Sem classificação" for t in temas.values()), formatos=dict(sorted(Counter(q["formato"] for q in todas).items())),
         destinos=dict(sorted(Counter(d[0] for d in destino.values()).items())), pendencias=len(pendencias))
     gravar(S / "resumo.json", numeros)
     print(json.dumps(numeros, ensure_ascii=False, indent=1))

@@ -1,3 +1,4 @@
+import {atualizarLinkAdmin} from "./orto/admin/rotas";
 import { useEffect, useState } from "react";
 
 export const rotaDoEndereco=()=>location.hash || "#/"+location.pathname.slice(import.meta.env.BASE_URL.length).replace(/(index\.html|\/)$/,"");
@@ -37,7 +38,10 @@ const partes = (): [string, string] => {
 const decodificar = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 
 /** Rota atual, lida do endereço depois do "#". Ex.: "#/calculadoras/apgar" vira ["calculadoras", "apgar"]. */
-const ler = (): string[] => partes()[0].split("/").filter(Boolean).map(decodificar);
+const ler = (): string[] => {
+  atualizarLinkAdmin();
+  return partes()[0].split("/").filter(Boolean).map(decodificar);
+};
 /** A consulta do endereço (depois do "?"): filtros que chegam prontos por um link. */
 export const lerConsulta = () => new URLSearchParams(partes()[1]);
 /** Troca só a consulta, sem criar página nova no histórico nem mexer na rolagem. */

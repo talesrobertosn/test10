@@ -23,8 +23,9 @@ ${temaSalvo}${estilo}
 <meta property="og:type" content="${tipo==="BlogPosting"?"article":"website"}">
 <meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${MARCA.nome}">
 <meta property="og:title" content="${escapar(titulo)}"><meta property="og:description" content="${escapar(descricao)}">
-<meta property="og:url" content="${escapar(url)}"><meta property="og:image" content="${escapar(base)}icone-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="${escapar(url)}"><meta property="og:image" content="${escapar(base)}compartilhar.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${MARCA.nome}">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(dados).replaceAll("<","\\u003c")}</script>
 </head><body><header>${link(base,"",MARCA.nome)}${pai?link(base,...pai):'<a href="#conteudo">Pular para o conteúdo</a>'}</header>
 <main id="conteudo"><h1>${escapar(titulo)}</h1><p>${escapar(descricao)}</p>${corpo}</main>

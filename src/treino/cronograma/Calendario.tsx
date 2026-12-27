@@ -99,16 +99,17 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,marcas,opc
       <ol className="cg-mes__grade">
         {celulas.map(c=>{
           const lista=itens(c),topo=lista[0];
+          const estimativa=naSemana&&!c.passado&&c.plano&&n(c)>0&&c.estado!=="folga"?tempo(minutosDe(n(c),p.minutosQuestao)):"";
           return <li key={c.chave} className={c.outro?"cg-dia--outro":""}><button type="button" className={`cg-dia cg-dia--${c.estado}${c.hoje?" cg-dia--hoje":""}`}
             aria-pressed={sel.chave===c.chave} disabled={c.estado==="fora"} onClick={()=>escolher(c.chave)}
-            aria-label={`${longa(c.chave)}: ${texto(c)||"sem tarefa"}${topo&&c.estado!=="folga"?", "+topo.nome:""}${etiqueta(c)?", "+etiqueta(c):""}${c.mini?", dia de mini-simulado":""}${marco?.data===c.chave?", "+marco.nome:""}`}>
+            aria-label={`${longa(c.chave)}: ${texto(c)||"sem tarefa"}${estimativa?", duração estimada "+estimativa:""}${topo&&c.estado!=="folga"?", "+topo.nome:""}${etiqueta(c)?", "+etiqueta(c):""}${c.mini?", dia de mini-simulado":""}${marco?.data===c.chave?", "+marco.nome:""}`}>
             <span className="cg-dia__n"><span><b className="cg-dia__sem">{SEM3[diaDaSemana(c.chave)]} </b>{+c.chave.slice(8)}{c.hoje && <em> hoje</em>}</span>{c.mini && <img className="cg-selo-mini" src={selo} alt="" width={22} height={22} loading="lazy" decoding="async" draggable={false}/>}</span>
             {(etiqueta(c) || marco?.data===c.chave) && <span className="cg-dia__marca">{marco?.data===c.chave && <b>{marco.nome}</b>}{etiqueta(c) && c.estado!=="final" && <i>{etiqueta(c)}</i>}</span>}
             {lista.length>0 && c.estado!=="folga" && <span className="cg-dia__area">{lista.slice(0,naSemana?4:3).map(i=><span key={i.nome} style={tinta(i.nome)}>{naSemana && <b>{i.n} </b>}{i.nome}
               {naSemana && !c.passado && c.plano && <small>{assuntosDe([...c.plano.revisar,...c.plano.novas],porId,i.nome,2).join(" · ")}</small>}</span>)}
               {lista.length>(naSemana?4:3) && <small>+{lista.length-(naSemana?4:3)} {lista.length-(naSemana?4:3)===1?"tema":"temas"}</small>}
               {naSemana && c.passado && c.feito && c.feito.validas>0 && <small>{Math.round(100*c.feito.certas/c.feito.validas)}% de acerto</small>}</span>}
-            <span className="cg-dia__pe"><span className="cg-largo">{texto(c)}</span><span className="cg-estreito">{curto(c)}</span></span>
+            <span className="cg-dia__pe">{estimativa&&<strong className="cg-duracao">≈ {estimativa}</strong>}<span className="cg-largo">{texto(c)}</span><span className="cg-estreito">{curto(c)}</span></span>
             {lista.length>0 && c.estado!=="folga" && <span className="cg-dia__faixa" aria-hidden="true">{lista.map(i=><i key={i.nome} style={{flexGrow:i.n,background:corDoTema(i.nome)}}/>)}</span>}
           </button></li>;
         })}

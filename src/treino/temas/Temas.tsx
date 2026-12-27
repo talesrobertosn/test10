@@ -96,7 +96,8 @@ function AoLongoDasEdicoes({area,edicoes}:{area:Area;edicoes:{id:string;itens:Es
           onMouseEnter={()=>focar(i)} onFocus={()=>focar(i)} onBlur={()=>focar(null)} onClick={()=>focar(i)}>
           <span style={{height:Math.round(x.pct/maximo*100)+"%"}}/></button>)}
       </div>
-      <div className="tq-colunas__eixo" aria-hidden="true"><span>{pontos[0].ano}</span><span>{pontos[metade].ano}</span><span>{pontos[pontos.length-1].ano}</span></div>
+      <div className="tq-colunas__eixo" aria-hidden="true">{pontos[0].ano===pontos[pontos.length-1].ano?<><span>{pontos[0].nome}</span><span>{pontos[pontos.length-1].nome}</span></>:
+        <><span>{pontos[0].ano}</span>{![pontos[0].ano,pontos[pontos.length-1].ano].includes(pontos[metade].ano)&&<span>{pontos[metade].ano}</span>}<span>{pontos[pontos.length-1].ano}</span></>}</div>
       <p className="tq-serie__leitura" role="status">{p
         ?<><b>{p.nome}</b> · {nivel(p.pct)}</>
         :<>Na segunda metade das edições, a área {rumo}{rumo==="apareceu tanto quanto"?" na primeira":" do que na primeira"}. Toque numa coluna para ver a edição.</>}</p>
@@ -115,7 +116,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const ranking=useMemo(()=>montarRanking(recortar(edicoes,periodo)),[edicoes,periodo]);
   const {leituras,assuntos,controle,derruba}=usarDificuldade(ranking.assuntos);
   const [areaNome,definirArea]=useState("");
-  const [tabela,alternarTabela]=useState(false);
+  const [tabela,alternarTabela]=useState(true);
   const [verTodos,abrir]=useState<Record<string,boolean>>({});
   const [busca,digitar]=useState("");
   const detalheRef=useRef<HTMLDivElement>(null);
@@ -201,7 +202,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const maximos=area.assuntos.filter(a=>a.nivel===4);
   const maximosTreinados=maximos.filter(a=>marcas.get(a.chave)!.feitas>0).length;
   const nomeMin=area.nome.toLocaleLowerCase("pt-BR");
-  const fraseArea=!fezAlgo?"Os "+maximos.length+" assuntos de prioridade máxima são um bom ponto de partida em "+nomeMin+"."
+  const fraseArea=!fezAlgo?(maximos.length===1?"O assunto de prioridade máxima é":"Os "+maximos.length+" assuntos de prioridade máxima são")+" um bom ponto de partida em "+nomeMin+"."
     :!mArea.feitas?"Você ainda não respondeu questões de "+nomeMin+"."
     :"Você fez "+questoes(mArea.feitas)+" de "+nomeMin+(mArea.acerto===null?"":", com "+mArea.acerto+"% de acerto")+
       ". Dos "+maximos.length+" assuntos de prioridade máxima, já treinou "+maximosTreinados+".";
@@ -291,7 +292,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           <thead><tr><th scope="col">Lugar</th><th scope="col">Área</th><th scope="col">Assuntos</th></tr></thead>
           <tbody>{areas.map((a,i)=><tr key={a.nome} aria-current={a===area?"true":undefined}>
             <td>{i+1}º</td>
-            <th scope="row"><button type="button" className="tq-tabela__area" onClick={()=>escolher(a.nome)}><EmblemaArea area={a.nome}/>{a.nome}</button></th>
+            <th scope="row"><button type="button" className="tq-tabela__area" onClick={()=>escolher(a.nome)}><span className="tq-campo">{a.nome}<span className="tq-fio" aria-hidden="true"><span style={{width:(a.pct/maxPct*100)+"%"}}/></span></span></button></th>
             <td>{a.assuntos.length}</td>
           </tr>)}</tbody>
         </table>:<ol className="tq-barras">{areas.map((a,i)=>{

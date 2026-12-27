@@ -1,7 +1,6 @@
 import {MARCA} from "../marca";
 import marca from "../arte/marca-504.webp";
 import marcaNoite from "../arte/marca-noite-504.webp";
-import { CalendarDays } from "lucide-react";
 import { GUIAS_PUBLICOS, RODAPE } from "./portal/rotas";
 import { linkPublico } from "../rota";
 
@@ -21,8 +20,7 @@ export const Rodape = () => (
               {coluna.titulo==="Estudar"&&<><a href={import.meta.env.BASE_URL+"provas-anteriores/"}>Provas anteriores com gabarito</a><a href={import.meta.env.BASE_URL+"questoes/"}>Questões por tema</a></>}
               {coluna.titulo==="Projeto"&&<a href={import.meta.env.BASE_URL+"blog/"}>Blog do {MARCA.nome}</a>}
               {coluna.links.map(([destino, rotulo]) => {
-                const destaque = destino === "/cronograma";
-                return <a key={destino} href={linkPublico(destino.slice(1))} className={destaque ? "rodape-coluna__destaque" : undefined}>{destaque && <CalendarDays size={15} aria-hidden="true"/>}{rotulo}</a>;
+                return <a key={destino} href={linkPublico(destino.slice(1))}>{rotulo}</a>;
               })}
             </div>
           </nav>
@@ -34,8 +32,7 @@ export const Rodape = () => (
       </nav>
       <div className="rodape-base">
         <p className="rodape-base__aviso">Ferramentas de apoio ao estudo e ao plantão; não substituem o julgamento clínico.</p>
-        <p className="rodape-base__frase">Estude com constância. A prova agradece.</p>
-        <p className="rodape-base__nome">© {new Date().getFullYear()} {MARCA.nome} · {MARCA.dominio}</p>
+        <p className="rodape-base__nome">© {new Date().getFullYear()} {MARCA.nome}</p>
       </div>
     </div>
   </footer>

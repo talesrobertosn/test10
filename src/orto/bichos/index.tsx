@@ -27,7 +27,7 @@ function descobrir(id:Id){
 }
 const reduzido=()=>typeof window==="undefined"||!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
 function Foto({cor,pose}:{cor:Cor;pose:Pose}){
-  return <img width="100" height="100" alt={nomes[cor]+", "+poses[pose]} src={imagens["../../arte/banco/"+pose+"-"+cor+".webp"]}/>
+  return <img decoding="async" loading="lazy" width="100" height="100" alt={nomes[cor]+", "+poses[pose]} src={imagens["../../arte/banco/"+pose+"-"+cor+".webp"]}/>
 }
 
 export function SalaBanquinhos({convites=false}:{convites?:boolean}){
@@ -82,7 +82,7 @@ export function SalaBanquinhos({convites=false}:{convites?:boolean}){
   return <div className="ox-sala"><section ref={faixa}>
     <h2>{convites?"Área de convites":"Sala dos Banquinhos"}</h2>
     <div className="ox-linha">
-      <button aria-label="Medalha" onClick={()=>revelar(convites?"convite":"marca")}><img src={medalha} width="56" height="56" alt=""/></button>
+      <button aria-label="Medalha" onClick={()=>revelar(convites?"convite":"marca")}><img decoding="async" loading="lazy" src={medalha} width="56" height="56" alt=""/></button>
       {cores.map(c=><button key={c} aria-label={nomes[c]} onClick={()=>tocar(c)}>
         <Foto cor={c} pose={cena?.cor===c?cena.pose:"parado"}/></button>)}
     </div>

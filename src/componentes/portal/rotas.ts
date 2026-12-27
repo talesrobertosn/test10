@@ -1,4 +1,5 @@
 import {MARCA} from "../../marca";
+import {menuFerramentas} from "../../orto/ferramentas/classificacoes/rotas";
 /**
  * O catálogo do menu: todas as páginas do site num lugar só, com o nome, a frase curta, o desenho, o selo e as
  * palavras de quem procura (para a busca). O cabeçalho, a barra do celular, o menu, a busca e o rodapé leem daqui:
@@ -46,6 +47,10 @@ const paginas: Pagina[] = [
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/ranking", rotulo: "Ranking", texto: "Veja quem mais respondeu questões na turma.", icone: "menu-7", chaves: "classificacao posicao podio top turma colocacao apelido pontos" },
+  { destino: "/ligas", rotulo: "Ligas por serviço", texto: "Classificação privada do seu serviço.", icone: "menu-7", chaves: "residencia equipe convite" },
+  { destino: "/banquinhos", rotulo: "Banquinhos", texto: "As poses do Banco e o álbum de descobertas.", icone: "menu-7", chaves: "colecao raridades album" },
+  // Cada ferramenta entra no menu quando o catálogo dela tiver a primeira ficha revisada.
+  ...menuFerramentas.map(({ nome, href }): Pagina => ({ destino: href.slice(1), rotulo: nome, texto: "Consulte as fichas e treine.", icone: "livro" })),
   { destino: "/atlas", rotulo: "Atlas 3D", texto: "Explore a anatomia de um adulto.", icone: "menu-12", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
   { destino: "/calculadoras", rotulo: "Calculadoras", texto: "Escores, regras e contas do plantão.", icone: "calculadoras", chaves: "calculo escore conta dose regra plantao calculos" },
   { destino: "/minha-pagina", rotulo: "Minha página", texto: "Retome o estudo e veja a meta do dia.", icone: "livro", chaves: "minha conta senha backup excluir painel inicio pessoal meta hoje retomar continuar" },
@@ -80,6 +85,12 @@ export const GRUPOS: Grupo[] = [
       { destino: "/erros", rotulo: "Caderno de erros", texto: "Revisite as questões que você errou.", icone: "menu-5", chaves: "errei erradas erros" },
       { destino: "/favoritas", rotulo: "Favoritas e anotações", texto: "Suas questões marcadas e suas notas.", icone: "menu-6", chaves: "estrela salvas marcadas favoritas anotacoes notas coracao" },
       { destino: "/conquistas", rotulo: "Conquistas", texto: "Sua sequência e seus emblemas.", icone: "menu-7", chaves: "emblemas medalhas trofeus sequencia dias seguidos album" },
+      { destino: "/indicar", rotulo: "Indicar o banco", texto: "Compartilhe um convite para estudar.", icone: "menu-8", chaves: "conta indicar" },
+      { destino: "/presente", rotulo: "Presentes", texto: "Consulte as opções de presente.", icone: "menu-8", chaves: "conta presente" },
+      { destino: "/assinatura", rotulo: "Minha assinatura", texto: "Acompanhe a vigência do acesso.", icone: "menu-8", chaves: "conta assinatura" },
+      { destino: "/detalhes-assinatura", rotulo: "Detalhes do plano", texto: "Confira períodos e condições.", icone: "menu-8", chaves: "conta detalhes-assinatura" },
+      { destino: "/painel-conta", rotulo: "Painel da conta", texto: "Consulte as opções da conta.", icone: "menu-8", chaves: "conta painel-conta" },
+      { destino: "/apoio", rotulo: "Apoio", texto: "Veja as formas de apoio ao projeto.", icone: "menu-8", chaves: "conta apoio" },
       { destino: "/minha-pagina/perfil", rotulo: "Meus dados", texto: "Cadastre seu nome, formação e objetivo em Minha página.", icone: "menu-8", chaves: "perfil cadastro" },
       { destino: "/minha-pagina/assinatura", rotulo: "Dados da assinatura", texto: "Consulte sua assinatura, renovação e reembolso.", icone: "menu-8", chaves: "reembolso cancelamento pix cartao" },
       { destino: "/conta", rotulo: "Conta e backup", texto: "Acesse sua conta e salve seu progresso.", icone: "menu-8", chaves: "entrar login email cadastro nuvem sair minha conta backup exportar importar copia arquivo salvar progresso trocar de aparelho" },
@@ -108,10 +119,13 @@ export const SO_NA_BUSCA: Pagina[] = [
 ];
 
 /** Trilho lateral, em telas largas: o caminho do estudo, na ordem em que se usa. */
-export const TRILHO: { titulo: string; itens: [string, string][] }[] = [
-  { titulo: "Responder", itens: [["/treinar", "Treinar"], ["/provas", "Provas"], ["/simulado-nacional", "Simulado Nacional"], ["/shorts", "Shorts"]] },
-  { titulo: "Rever", itens: [["/revisao", "Revisão do dia"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/flashcards", "Flashcards"], ["/resumos", "Resumos"]] },
-  { titulo: "Acompanhar", itens: [["/temas", "Temas que mais caem"], ["/desempenho", "Desempenho"], ["/cronograma", "Cronograma"], ["/ranking", "Ranking"]] },
+export const TRILHO: [string, string][] = [
+  ["/treinar", "Treinar"], ["/provas", "Provas"], ["/revisao", "Revisão do dia"], ["/erros", "Caderno de erros"],
+  ["/resumos", "Resumos"], ["/cronograma", "Cronograma"], ["/desempenho", "Desempenho"], ["/ranking", "Ranking"],
+];
+/** O resto do trilho, dentro de "Mais". */
+export const TRILHO_MAIS: [string, string][] = [
+  ["/simulado-nacional", "Simulado Nacional"], ["/shorts", "Shorts"], ["/favoritas", "Favoritas"], ["/flashcards", "Flashcards"], ["/temas", "Temas que mais caem"],
 ];
 
 /** Barra de cima (computador). Os secundários somem quando a barra aperta e continuam no Menu. */
@@ -151,7 +165,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = [...(investigacao ? ["investiga"] : []), "", "treinar", "provas", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conta", "flashcards", "shorts", "videos", "cripta", "acervo", "conquistas", "ranking", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "condicoes-assinatura", "termos", "privacidade", "contato", "creditos", "menu"];
+  "minha-pagina", "conta", "flashcards", "shorts", "videos", "cripta", "acervo", "conquistas", "ranking", "ligas", "banquinhos", "indicar", "presente", "assinatura", "detalhes-assinatura", "painel-conta", "apoio", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "condicoes-assinatura", "termos", "privacidade", "contato", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {

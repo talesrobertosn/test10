@@ -1,3 +1,4 @@
+import {usarSelecaoCartas} from "../../orto/admin/Complementos";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Pause,Play,RotateCcw,Send,Shuffle} from "lucide-react";
 import {CATEGORIAS,CENARIOS,MOTIVOS,cenario,conferirTexto,ehTipo,escrever,montar,type Condicoes,type Pessoa,type Tipo} from "../../../supabase/functions/_shared/cartas";
@@ -73,7 +74,7 @@ function Dia({inicial}:{inicial:CartasPainel}){
   </>;
 }
 
-const CHAVE="anestesio-cartas-puladas";
+const CHAVE="anestesio:cartas-puladas";
 /** Quem foi pulado hoje, neste navegador. Amanhã a lista recomeça. */
 function lerPuladas(dia:string):string[]{
   try{const g=JSON.parse(localStorage.getItem(CHAVE)??"null");return g?.dia===dia&&Array.isArray(g.ids)?g.ids:[]}catch{return []}
@@ -83,6 +84,7 @@ function Candidatas({ligado,aoIniciar}:{ligado:boolean;aoIniciar:()=>void}){
   const [vista,mostrar]=useState<Preparo|{erro:string}|null>(null),[vez,repetir]=useState(0);
   const [puladas,pular]=useState(()=>lerPuladas(hoje)),[textos,editar]=useState<Record<string,Texto>>({}),[aberta,abrir]=useState<Pronta|null>(null);
   const [filtro,filtrar]=useState<Tipo|"todas"|"puladas">("todas"),[confirmar,pedir]=useState(false),[iniciando,iniciar]=useState(false),[recado,dizer]=useState<{texto:string;erro?:boolean}|null>(null);
+  const selecao=usarSelecaoCartas(()=>pedir(false),()=>repetir(v=>v+1));
   useEffect(()=>{
     let vivo=true;
     mostrar(null);
@@ -100,8 +102,8 @@ function Candidatas({ligado,aoIniciar}:{ligado:boolean;aoIniciar:()=>void}){
   if("erro" in vista)return <Quadro titulo="Quem pode receber hoje" acoes={<button type="button" className="pn-botao contorno" onClick={()=>repetir(vez+1)}>Tentar de novo</button>}>
     <Faixa tom={vista.erro==="ausente"?"aviso":"erro"} titulo={vista.erro==="ausente"?"Ainda não ligado":undefined}>{dito(vista.erro)}</Faixa></Quadro>;
   const valem=vista.prontas.filter(x=>!puladas.includes(x.pessoa.id)),fora=vista.prontas.filter(x=>puladas.includes(x.pessoa.id));
-  const vistos=filtro==="todas"?valem:filtro==="puladas"?fora:valem.filter(x=>x.tipo===filtro);
-  const tipos=CENARIOS.filter(c=>valem.some(x=>x.tipo===c.id)),motivos=Object.entries(vista.excluidas).sort((a,b)=>b[1]-a[1]);
+  const vistos=(filtro==="todas"?valem:filtro==="puladas"?fora:valem.filter(x=>x.tipo===filtro)).filter(x=>selecao.combina(x.pessoa));
+  const tipos=CENARIOS.filter(c=>selecao.todos||valem.some(x=>x.tipo===c.id)),motivos=Object.entries(vista.excluidas).sort((a,b)=>b[1]-a[1]);
   const impede=!ligado?"desligado":!vista.correio?"email_nao_configurado":!vista.relogio?"relogio_parado":null;
   async function enviar(){
     iniciar(true);dizer(null);
@@ -120,7 +122,7 @@ function Candidatas({ligado,aoIniciar}:{ligado:boolean;aoIniciar:()=>void}){
       :<button type="button" className="pn-botao" disabled={!!impede} onClick={()=>{dizer(null);pedir(true)}}><Send size={15} aria-hidden="true"/>Enviar {filtro==="todas"?"todas":"estas"} ({numero(vistos.length)})</button>)}>
     <div role="status">{recado&&<div className="pn-folga"><Faixa tom={recado.erro?"erro":"neutro"}>{recado.texto}</Faixa></div>}</div>
     {impede&&impede!=="desligado"&&<div className="pn-folga"><Faixa tom="aviso">{dito(impede)}</Faixa></div>}
-    {vista.prontas.length>0&&<Escolha rotulo="Cenário" valor={filtro} mudar={v=>{filtrar(v);pedir(false)}} opcoes={[["todas","Todas",valem.length] as const,...tipos.map(c=>[c.id,c.titulo,valem.filter(x=>x.tipo===c.id).length] as const),...(fora.length?[["puladas","Puladas",fora.length] as const]:[])]}/>}
+    {selecao.controles}{vista.prontas.length>0&&<Escolha rotulo="Cenário" valor={filtro} mudar={v=>{filtrar(v);pedir(false)}} opcoes={[["todas","Todas",valem.length] as const,...tipos.map(c=>[c.id,c.titulo,valem.filter(x=>x.tipo===c.id).length] as const),...(fora.length?[["puladas","Puladas",fora.length] as const]:[])]}/>}
     {filtro!=="todas"&&filtro!=="puladas"&&<p className="pn-mudo pn-folga">{cenario(filtro).descricao}</p>}
     {vista.prontas.length===0?<Vazio titulo="Ninguém para hoje.">Quando alguém entrar em um dos cenários, aparece aqui.</Vazio>:
     <Tabela key={filtro} rotulo="Candidatas" linhas={vistos} chave={x=>x.pessoa.id} vazio="Nenhuma carta nesta seleção." colunas={[

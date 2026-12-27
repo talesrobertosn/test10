@@ -1,3 +1,4 @@
+import {SeloServico} from "../../orto/ranking/Servico";
 import {Brisa} from "../../componentes/Brisa";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowDown,ArrowUp,ChevronDown,ChevronUp,Flame,LocateFixed,TrendingUp,Trophy} from "lucide-react";
@@ -38,7 +39,7 @@ export function Podio({lista,periodo,escuro,children}:{lista:Linha[];periodo:Per
     {lista.length>0?<ol className="rk-placas">{lista.slice(0,3).map(l=>{const medalha=pintura("medalha-"+l.posicao);
       return <li key={l.posicao} data-lugar={l.posicao} data-voce={l.voce||undefined}>
         <span className="rk-lugar">{medalha&&<img src={medalha} alt="" width={40} height={40} loading="lazy" decoding="async"/>}{l.posicao}º</span>
-        <Nome l={l}/><span className="rk-placas__total"><b>{mil(l.total)}</b> {l.total===1?"questão":"questões"}</span>
+        <Nome l={l}/><SeloServico apelido={l.apelido}/><span className="rk-placas__total"><b>{mil(l.total)}</b> {l.total===1?"questão":"questões"}</span>
         <span className="rk-placas__pe"><Selos l={l} tamanho={60}/><Seta l={l}/></span></li>})}</ol>:children}
   </section>;
 }
@@ -50,7 +51,7 @@ export function QuemSubiu({lista}:{lista:Linha[]}){
     <h2 id="rk-subiu-t">Quem mais subiu</h2>
     <ol>{quem.map(({linha:l,salto,quando,de})=><li key={l.posicao} data-voce={l.voce||undefined}>
       {arte?<img src={arte} alt="" width={40} height={40} loading="lazy" decoding="async"/>:<span className="rk-subiu__icone" aria-hidden="true"><TrendingUp size={20}/></span>}
-      <span><Nome l={l}/><small>do {de}º para o {l.posicao}º</small></span>
+      <span><Nome l={l}/><SeloServico apelido={l.apelido}/><small>do {de}º para o {l.posicao}º</small></span>
       <span className="rk-subiu__salto"><b>+{salto}</b><small>{(salto===1?"posição ":"posições ")+quando}</small></span></li>)}</ol>
   </section>;
 }
@@ -59,7 +60,7 @@ function Pessoa({l,maior}:{l:Linha;maior:number}){
   return <li id={l.voce?"rk-eu":undefined} tabIndex={l.voce?-1:undefined} data-voce={l.voce||undefined}>
     <span className="rk-linhas__lugar"><b>{l.posicao}º</b><Seta l={l}/></span>
     <span className="rk-iniciais" aria-hidden="true">{iniciais(l.apelido)}</span>
-    <span className="rk-linhas__quem"><Nome l={l}/><Selos l={l} tamanho={48}/></span>
+    <span className="rk-linhas__quem"><Nome l={l}/><SeloServico apelido={l.apelido}/><Selos l={l} tamanho={48}/></span>
     <span className="rk-linhas__total"><b>{mil(l.total)}<span className="so-leitor">{l.total===1?" questão":" questões"}</span></b>
       <i aria-hidden="true"><i style={{width:Math.max(3,l.total/maior*100)+"%"}}/></i></span></li>;
 }

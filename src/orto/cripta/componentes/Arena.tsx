@@ -1,3 +1,4 @@
+import {registrarTurno} from "../../ranking/turno";
 import {Sprite} from './Sprite'
 
 import { indicesVisuais } from '../motor/hipnose'
@@ -1070,6 +1071,7 @@ function ArenaJogo({ modo: modoJogo, abrirEstudo, vinda }: { modo: Modo; abrirEs
     if (resposta) {
       // resposta objetiva na Cripta: atualiza a revisão sem presumir confiança (registrarEstudo, aprendizagem.ts)
       registrarEstudo({ chave: `cripta:${r.estado.sementeBase}:${r.estado.modo}:${r.estado.rodada}:${resposta.id}`, id: resposta.id, modo: 'cripta', objetiva: resposta.certo, assistida: resposta.assistida })
+      void registrarTurno(r.estado, resposta.id)
       const rec = { ...RECORDES_VAZIOS, ...ler<Partial<Recordes>>(CHAVE_RECORDES, {}) }
       gravar(CHAVE_RECORDES, { ...rec, respostas:rec.respostas+1, ...recordeDoAndar(rec, r.estado), melhorSequencia: Math.max(rec.melhorSequencia, r.estado.melhorSequencia), atualizadoEm: Date.now() })
     }

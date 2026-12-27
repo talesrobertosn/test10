@@ -1,4 +1,3 @@
-import {Animado} from "../componentes/Animado";
 import {usarMeuAcesso} from "../treino/cota";
 import {ChamadaTitulo} from "../inicio/ChamadaTitulo";
 import {FaixaAtalhos} from "../inicio/FaixaAtalhos";
@@ -12,7 +11,9 @@ import {ArrowRight,CalendarCheck,CornerUpLeft,Zap} from "lucide-react";
 import {usarProximidade} from "../inicio/usarProximidade";
 import {Personagem} from "../componentes/Personagem";
 import {Quarto} from "../componentes/Quarto";
-import {nomes,Sossego,useTurma} from "../componentes/Turma";
+import {Ilustracao} from "../inicio/Ilustracao";
+import {tocarNaTurma} from "../componentes/conversa";
+import {nomes,useTurma} from "../componentes/Turma";
 import {duracao} from "../treino/ritmo";
 import {Amostra} from "../inicio/Amostra";
 import {destinoDaRodada,iniciarSessao,usarAcervo,usarEstudo,usarResumo} from "../inicio/dados";
@@ -31,10 +32,9 @@ const Painel=lazy(()=>import("../inicio/Painel"));
 
 /** Planos na inicial. Visitante e conta gratuita veem o convite; assinante vê a própria assinatura, sem convite de compra. */
 function FaixaPlanos({aluno=false}:{aluno?:boolean}){
-  const {guia}=useTurma(),acesso=usarMeuAcesso();
+  const acesso=usarMeuAcesso();
   const assinante=aluno&&!!acesso?.assinante,ate=assinante&&acesso?.ate?new Date(acesso.ate):null;
   return <aside className="ini-planos" aria-label="Planos">
-    <span className="ini-planos__pet" aria-hidden="true"><Animado compacto personagem={guia} acao="aceno" tamanho="100%"/></span>
     <div className="ini-planos__texto">
       <strong>{assinante?"Seu acesso completo está ativo":aluno?"Quer estudar sem limite?":"Planos para a prova de título"}</strong>
       <span>{assinante?(ate?"Vale até "+ate.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric",timeZone:"America/Sao_Paulo"})+". ":"")+"Bom estudo.":aluno?"Questões comentadas, resumos e flashcards à vontade. Escolha o plano que cabe no seu tempo até a prova.":"Veja como funcionam o treino, a revisão e o cronograma. Compare os períodos de acesso."}</span>
@@ -83,16 +83,13 @@ export function Inicio(){
     return <div className="ini ini--vitrine">
       <section className="heroi ini-heroi" aria-labelledby="ini-titulo">
         <ChamadaTitulo/>
-        <div className="palco"><Sossego ativo={amostra.emJogo}><Quarto inicio vitrine/></Sossego></div>
-        {!amostra.emJogo && <p className="legenda ini-toque">Toque na turma para conversar.</p>}
+        <button className="palco" type="button" aria-label="Conversar com o Banco azul" disabled={amostra.emJogo} onClick={e=>void tocarNaTurma("azul",e.currentTarget)}><Ilustracao cena="abertura"/></button>
       </section>
-      <FaixaPlanos/><Chamada/>
-      <Acervo/>
       <ProvasPorObjetivo/>
-      <FaixaRanking/>
+
 
       <span ref={alvo} aria-hidden="true" style={{display:"block"}}/>
-      {perto&&<Suspense fallback={reserva}><Vitrine amostra={quadroAmostra}/></Suspense>}
+      {perto&&<Suspense fallback={reserva}><Vitrine amostra={quadroAmostra} acompanhamento={<><Acervo/><Chamada/><FaixaRanking/></>}/></Suspense>}
     </div>;
   }
 

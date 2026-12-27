@@ -153,6 +153,8 @@ export function Entrada() {
             <button type="button" className="fc-extra" onClick={() => { tocar('selecao'); definirPainel('altar') }}><Sprite nome="estrela" className="fc-sprite--icone" /><span><strong>Altar do Saber</strong><small>{altar.cristais} cristais</small></span></button>
             <button type="button" className="fc-extra" onClick={() => { tocar('selecao'); definirPainel('bestiario') }}><Sprite nome="pergaminho" className="fc-sprite--icone" /><span><strong>Bestiário</strong><small>{bestiario.vistos.length} de {BESTIARIO.length} descobertos</small></span></button>
             <a className="fc-extra" href="#/cripta/inventario">Inventário e recordes</a>
+            <a className="fc-extra" href="#/ranking/cripta">Ranking da Cripta</a>
+            <a className="fc-extra" href="#/ranking/torre">Ranking da Torre</a>
           </div>
         </div>
 

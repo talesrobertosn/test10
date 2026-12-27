@@ -154,7 +154,7 @@ def montar(arquivo,w,h,alfa):
     sem=arquivo[:-5]; pasta,_,nome=sem.rpartition("/"); luz="noite" if "noite" in nome else "dia"
     base="-".join(p for p in nome.split("-") if p not in("dia","noite","cel","800") and not(p.isdigit() and len(p)>2)) or nome
     quem=next((q for q in QUEM if q in sem.replace("/","-").split("-")),None); cor=quem or "azul"
-    if nome.startswith("cena-"): return cena(nome.split("-")[1],luz,w,h)
+    if nome.startswith("cena-"): return cena({"caderno":"mesa"}.get(nome.split("-")[1],nome.split("-")[1]),luz,w,h)
     if nome.startswith("marca"): return marca(w,h,luz=="noite")
     if pasta=="carregar":
         p={"azul-livro":"livro","verde-ambulancia":"prancheta","ambar-pistas":"lupa"}.get(nome,"pilha"); ang=[0,2,3,2,0,-2,-3,-2]
@@ -206,10 +206,18 @@ def marca(w,h,claro=False):
     f.set_variation_by_axes([680 if "eight" in str(e["name"]) else 82 for e in f.get_variation_axes()])
     d.text((h*E*1.02,h*E*.47),"Anestesio",font=f,fill="#EEF3F5" if claro else "#18242E",anchor="ls"); d.text((h*E*1.02,h*E*.86),"Questões",font=f,fill="#8ADCCD" if claro else "#104456",anchor="ls"); return t.resize((w,h),Image.LANCZOS)
 
+def soltar(im):
+    """Tira o papel: sobra só a tinta, transparente, para o desenho cair em qualquer fundo sem caixa em volta."""
+    a=np.asarray(im.convert("RGB")).astype(float); papel=np.median(a[:,:max(1,a.shape[1]//5)].reshape(-1,3),0); d=a-papel
+    k=np.max(np.where(d>0,d/np.maximum(255-papel,1),-d/np.maximum(papel,1)),2); k=np.clip((k-.035)/.965,0,1)
+    cor=np.clip(papel+d/np.maximum(k,.02)[...,None],0,255)
+    return Image.fromarray(np.dstack([cor,k*255]).astype("uint8"),"RGBA")
 def salvar(item):
     c,w,h,a=item
     im=montar(c,w,h,bool(a))
     if im is None: return
+    # O tecido da capa dos livros precisa cobrir o que está atrás.
+    if im.mode=="RGB" and not c.startswith("estudo/"): im=soltar(im)
     d=ARTE/c; d.parent.mkdir(parents=True,exist_ok=True); im.save(d,"WEBP",quality=82,method=4,alpha_quality=90)
 
 def icones():

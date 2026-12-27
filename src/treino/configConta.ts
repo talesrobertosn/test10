@@ -1,5 +1,6 @@
 import {MARCA} from "../marca";
-export function configurarConta(url = "", chave = "") {
+export function configurarConta(url = "", chave = "", local = false) {
+  if (local) return {url: "http://127.0.0.1:54321", chave: "sb_publishable_desenvolvimento_local"};
   if (!url && !chave) return null;
   if (!/^https:\/\/[a-z0-9]{20}\.supabase\.co\/?$/.test(url) ||
       !/^sb_publishable_[\w-]{20,}$/.test(chave)) {

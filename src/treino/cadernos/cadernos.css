@@ -162,3 +162,19 @@ a.cd-item__corpo:hover .cd-item__enunciado { text-decoration: underline; text-un
   .cd-item { break-inside: avoid; }
   .cd-item__enunciado--curto, .cd-item .cd-respostas p > span { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
 }
+
+/* Ficha de anestesia */
+.cd-filtros{padding-block:12px;border-block:1px solid var(--ped-traco);column-gap:12px}
+.cd-filtros :is(button,select){min-height:44px;max-width:100%}
+.cd-lista{border-radius:var(--r2);box-shadow:none}
+.cd-lista .cd-item{border-left:3px solid var(--ped-marca);padding:16px;gap:12px}
+.cd-item .cd-item__meta{font-variant-numeric:tabular-nums}
+.cd-item .cd-item__selos{flex-wrap:wrap}
+.cd-item .cd-item__acoes :is(button,a){min-height:44px}
+@media(min-width:920px){.cd-item .cd-item__pe{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}}
+@media(max-width:540px){.cd-lista .cd-item{grid-template-columns:minmax(0,1fr)}.cd-item .cd-item__acoes{display:flex;flex-wrap:wrap;gap:8px}}
+
+.cd-topo .cd-topo__texto>.cd-selo{text-transform:none;letter-spacing:normal;font-weight:700}
+.cd-topo .cd-topo__cena img{object-position:83% center}
+.cd-lista .cd-item[data-situacao=errou]{border-left-color:var(--ped-erro)}
+@media(max-width:760px){.cd-topo .cd-topo__cena{height:116px}.cd-topo .cd-topo__cena img{width:100%;height:100%;object-fit:cover;object-position:right center}}

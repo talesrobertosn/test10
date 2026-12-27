@@ -489,3 +489,21 @@ main:has(.cg) { max-width: 1440px; }
   .cg-mes--semana .cg-dia__area small { display: none; }
   .cg-mes--semana .cg-dia { min-height: 44px; }
 }
+
+/* Ficha de anestesia */
+.cg-mes.cg-mes--semana .cg-mes__grade{gap:0;background:var(--ped-cartao);border-block:1px solid var(--ped-traco)}
+.cg-mes.cg-mes--semana .cg-dia{border-radius:0;border:0;box-shadow:none;font-variant-numeric:tabular-nums;height:100%}
+.cg-mes.cg-mes--semana .cg-dia[aria-pressed=true]{outline:2px solid var(--ped-marca);outline-offset:-2px}
+.cg-mes.cg-mes--semana .cg-dia:focus-visible{outline:3px double currentColor;outline-offset:-4px}
+.cg-mes--semana .cg-dia__pe .cg-duracao{display:block;color:var(--ped-marca);font:700 1rem/1.4 var(--fonte-titulo);margin-bottom:4px}
+.cg-mes--semana .cg-dia__area>span{overflow-wrap:anywhere;border-inline-start-width:2px}
+.cg-mes--semana .cg-dia__faixa{height:3px}
+@media(min-width:62rem){.cg-mes--semana .cg-mes__grade>li+li{border-left:1px solid var(--ped-traco)}}
+@media(max-width:61.99rem){.cg-mes--semana .cg-mes__grade>li+li{border-top:1px solid var(--ped-traco)}}
+@media(min-width:761px) and (max-width:61.99rem){
+ .cg-mes.cg-mes--semana .cg-mes__grade,.cg-mes.cg-mes--semana .cg-mes__semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+ .cg-mes.cg-mes--semana .cg-dia{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 5px}
+ .cg-mes.cg-mes--semana .cg-dia__pe{margin-top:auto}
+ .cg-mes.cg-mes--semana .cg-dia__sem{display:none}
+ .cg-mes--semana .cg-mes__grade>li+li{border-left:1px solid var(--ped-traco);border-top:0}
+}

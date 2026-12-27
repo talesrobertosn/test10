@@ -84,7 +84,7 @@ export function Bancada({vista,chave,titulo}:{vista:Vista;chave:string;titulo:st
     </div>
     <div className="ft-rolar">
       <div className="ft-vista" style={{width:zoom+"%"}}>
-        <img src={vista.src} alt={vista.alt} draggable={false} tabIndex={0} role="button"
+        <img width={960} height={720} decoding="async" loading="lazy" src={vista.src} alt={vista.alt} draggable={false} tabIndex={0} role="button"
           aria-label={vista.alt+". Use as setas e Enter para marcar."}
           style={{filter:"brightness("+ganho+"%)"}}
           onLoad={e=>{dimensionar({x:e.currentTarget.naturalWidth,y:e.currentTarget.naturalHeight});carregar("ok");}} onError={()=>carregar("erro")}
@@ -103,7 +103,7 @@ export function Bancada({vista,chave,titulo}:{vista:Vista;chave:string;titulo:st
             mover({x:Math.max(0,Math.min(w,p.x+passo*(Number(e.key==="ArrowRight")-Number(e.key==="ArrowLeft")))),
               y:Math.max(0,Math.min(h,p.y+passo*(Number(e.key==="ArrowDown")-Number(e.key==="ArrowUp"))))});
           }}/>
-        {vista.camadas?.map((c,i)=>(camadas[i]??0)>0 && <img key={i} className="ft-sobre" src={c.src} alt={c.nome}
+        {vista.camadas?.map((c,i)=>(camadas[i]??0)>0 && <img width={960} height={720} decoding="async" loading="lazy" key={i} className="ft-sobre" src={c.src} alt={c.nome}
           style={{opacity:camadas[i]/100}} onError={()=>avisar("Camada indisponível.")}/>)}
         {imagem==="ok" && <Marcas grupos={[...ativas.map(m=>m.pontos),pontos]} cursor={cursor} tamanho={tamanho}/>}
       </div>

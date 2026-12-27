@@ -30,7 +30,7 @@
 .ped-sessao .ped-cm .ped-convite p{margin:0;max-width:34rem;font-size:1rem;line-height:1.55;color:var(--ped-texto-2);white-space:normal;text-wrap:pretty}
 .ped-convite p strong{color:var(--ped-texto)}
 .ped-convite__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:.45rem}
-.ped-sessao .ped-cm a.ped-convite__botao{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:9px 20px;border:2px solid #18242e;border-radius:999px;background:var(--ped-marca);color:var(--ped-sobre-marca);box-shadow:0 3px #18242e;font:700 1rem var(--fonte-texto);text-decoration:none}
+.ped-sessao .ped-cm a.ped-convite__botao{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:9px 20px;border:1px solid #18242e;border-radius:999px;background:var(--ped-marca);color:var(--ped-sobre-marca);box-shadow:none;font:700 1rem var(--fonte-texto);text-decoration:none}
 .ped-sessao .ped-cm a.ped-convite__botao:active{transform:translateY(2px);box-shadow:0 1px #18242e}
 .ped-convite__botao svg{width:18px;height:18px}
 .ped-convite__acoes small{font-size:.84rem;color:var(--ped-texto-2)}

@@ -422,3 +422,19 @@ main:has(.dpg) > .folha > .dpg > .dp-topo { border-radius: 0 0 var(--r3) var(--r
 .dp-link { justify-self: start; text-align: left; min-height: 44px; margin-block: -6px; padding: 0; border: 0; background: none; color: var(--dp-verde); font-weight: 700; font-size: var(--meta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .dp-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); }
 @media print { .dp-semana :is(form, button), .dp-csv { display: none; } }
+
+/* Ficha de anestesia */
+.dpg .dp-topo>.dp-numeros{grid-template-columns:repeat(4,minmax(0,1fr));margin:1.3rem clamp(1rem,3vw,2rem) 0}
+.dpg .dp-numeros>.dp-numero{grid-column:auto;min-width:0;padding:1rem;border:0;border-inline-start:1px solid var(--ped-traco)}
+.dpg .dp-numero:first-child{border:0}
+.dpg .dp-numero dd b{font:700 clamp(1.4rem,2.6vw,2rem)/1.2 var(--fonte-titulo);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dpg .dp-numero dt,.dpg .dp-rotulo{text-transform:none;letter-spacing:normal}
+.dpg .ev__linha{stroke-width:1.5}
+.dpg #dp-evolucao .dp-par{grid-template-columns:minmax(0,1fr)}
+.dpg .dp-agora,.dpg .ds-cartao{box-shadow:none;background:var(--ped-cartao);border-radius:var(--r2)}
+@media(max-width:760px){
+ .dpg .dp-topo>.dp-numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dpg .dp-numeros>.dp-numero{padding:.7rem}
+ .dpg .dp-numero:nth-child(3){border-left:0}
+ .dpg .dp-numero:nth-child(n+3){border-top:1px solid var(--ped-traco)}
+}

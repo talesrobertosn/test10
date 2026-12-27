@@ -296,3 +296,15 @@
   .tq .tq-foco { grid-template-columns: 20px minmax(0,1fr); }
   .tq :is(.tq-top__item,.tq-foco) .tq-acoes { grid-column: 2; }
 }
+
+/* Ficha de anestesia */
+.tq-tabela .tq-tabela__area{width:100%;text-align:left;min-height:48px;white-space:normal}
+.tq-campo{display:grid;gap:6px;width:100%;min-width:0;overflow-wrap:anywhere}
+.tq-fio,.tq-fio span{height:3px;display:block;background:var(--ped-traco)}
+.tq-fio span{background:var(--ped-marca)}
+.tq-tabela tr[aria-current=true] .tq-campo{color:var(--ped-marca);font-weight:700}
+.tq-tabela thead th{text-transform:none;letter-spacing:normal}
+.tq-barras .tq-barra__trilho{height:3px;border-radius:0}
+.tq-tabela tbody tr{background:var(--ped-cartao)}
+.tq-tabela td{font-variant-numeric:tabular-nums}
+@media(max-width:520px){.tq-tabela :is(th,td){padding-inline:5px;font-size:.86rem}}

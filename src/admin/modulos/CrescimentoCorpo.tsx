@@ -1,3 +1,4 @@
+import {filtrosAdmin} from "../../orto/admin/rotas";
 import {MARCA} from "../../marca";
 import {useMemo,useState,type ReactNode} from "react";
 import {Download} from "lucide-react";
@@ -151,9 +152,9 @@ function Chegada({n}:{n:Negocio}){
 }
 
 function Estudo({n}:{n:Negocio}){
-  const [janela,mudar]=useState<"30"|"90">("30"),dias=n.jornada?.dias.slice(-Number(janela))??[];
+  const [janela,mudar]=useState<"0"|"7"|"30"|"90">(()=>filtrosAdmin().periodo??"30"),dias=n.jornada?.dias.slice(-Number(janela))??[];
   const torres=(f:(d:typeof dias[number])=>number):Torre[]=>dias.map((d,i)=>({...rotulos(d.dia,"dia"),partes:[f(d)],parcial:i===dias.length-1}));
-  return <Secao id="estudo" titulo="Estudo no dia a dia" texto="Pessoas diferentes que estudaram e questões respondidas em cada dia." acoes={n.jornada&&<Escolha rotulo="Janela do estudo" valor={janela} mudar={mudar} opcoes={[["30","30 dias"],["90","90 dias"]]}/>}>
+  return <Secao id="estudo" titulo="Estudo no dia a dia" texto="Pessoas diferentes que estudaram e questões respondidas em cada dia." acoes={n.jornada&&<Escolha rotulo="Janela do estudo" valor={janela} mudar={mudar} opcoes={[["0","Desde sempre"],["7","7 dias"],["30","30 dias"],["90","90 dias"]]}/>}>
     {n.jornada&&<div className="pn-duas"><Quadro titulo="Pessoas que estudaram"><Torres titulo="Pessoas que estudaram por dia" pontos={torres(d=>d.pessoas)} series={[{nome:"Pessoas",cor:"agua"}]}/></Quadro>
       <Quadro titulo="Questões respondidas"><Torres titulo="Questões respondidas por dia" pontos={torres(d=>d.respostas)} series={[{nome:"Questões",cor:"azul"}]}/></Quadro></div>}
     <ComFonte fonte="dias">{l=><Quadro titulo="Entradas na conta" descricao="Contas que fizeram login no dia, com a equipe. Entradas antigas podem faltar depois que a sessão termina.">

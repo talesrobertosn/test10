@@ -4,7 +4,11 @@ import {Cabeca} from "./Comuns";
 import {novidades,novo} from "./novidades";
 
 /** As últimas novidades, em texto: as pinturas ficam com as ferramentas. */
-export function FaixaNovidades(){
+export function FaixaNovidades({compacto=false}:{compacto?:boolean}){
+  if(compacto)return <nav className="ini-nivel ini-links-novos" aria-label="Novidades">
+    <strong>Novidades</strong>
+    {novidades.slice(0,4).map(n=><a key={n.titulo} href={href(n.destino)}>{n.titulo}</a>)}
+  </nav>;
   return <section className="ini-nivel" aria-labelledby="titulo-novidades">
     <Cabeca id="titulo-novidades" titulo="Novidades"/>
     <ul className="ini-novas">

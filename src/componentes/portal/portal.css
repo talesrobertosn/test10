@@ -226,3 +226,13 @@ a:is(:hover, :focus-visible) .pt-medalha { transform: translateY(-3px) rotate(-6
   .pt a:hover, .pt a:focus-visible { transform: none; }
 }
 [data-pausa="true"] .pt :is(a, .objeto, .pt-medalha, button) { transition: none; }
+
+/* Ficha de anestesia */
+.pt.pt--pagina .pt-atalhos{gap:0;border-block:1px solid var(--ped-traco);background:var(--ped-cartao)}
+.pt.pt--pagina .pt-atalho{border:0;border-bottom:1px solid var(--ped-traco);border-radius:0;box-shadow:none;transform:none;min-height:64px}
+.pt.pt--pagina .pt-atalho :is(strong,small){overflow-wrap:anywhere}
+.pt.pt--pagina .pt-atalho__icone,.pt.pt--pagina .pt-atalho__icone>*{width:38px;height:38px;filter:none}
+.pt.pt--pagina .pt-atalho:is(:hover,:focus-visible){background:var(--ped-cartao-2)}
+.pt.pt--pagina .pt-atalho:focus-visible{outline:2px solid var(--ped-marca);outline-offset:-3px}
+@media(min-width:900px){.pt.pt--pagina .pt-atalhos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){.pt.pt--pagina .pt-atalhos .pt-atalho{padding:10px 4px;gap:4px}}

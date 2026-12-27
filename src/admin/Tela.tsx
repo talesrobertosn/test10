@@ -1,3 +1,5 @@
+import {TelaOrto} from "../orto/admin/TelaOrto";
+import {Exclusividade} from "../orto/admin/Complementos";
 import {ArrowLeft} from "lucide-react";
 import type {ReactNode} from "react";
 import type {Indicadores} from "./indicadores";
@@ -40,9 +42,10 @@ export function Tela({parte,detalhe,dados,versao}:{parte:Parte;detalhe:string;da
     case "emails":return <EmailsHoje parte={parte}/>;
     case "historico":return <EmailsHistorico parte={parte}/>;
     case "modelos":return <Modelos parte={parte}/>;
-    case "ajustes":return <AcessoPagamentos parte={parte}/>;
+    case "ajustes":return <><AcessoPagamentos parte={parte}/><Exclusividade key={versao}/></>;
     case "aviso":return <Mantida parte={parte}><Avisos/></Mantida>;
     case "exportar":return <Exportar parte={parte}/>;
     case "supabase":return <UsoSupabase parte={parte}/>;
+    default:return <TelaOrto parte={parte} versao={versao}/>;
   }
 }

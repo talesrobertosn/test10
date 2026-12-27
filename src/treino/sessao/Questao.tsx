@@ -74,7 +74,7 @@ export function Cartao(props:Props) {
     try{await navigator.clipboard.writeText(location.origin+location.pathname+"#/questao/"+q.id);avisarCopia("Link da questão copiado.")}
     catch{avisarCopia("Não deu para copiar o link neste navegador.")}
   }
-  const temas=[...new Set([q.area,q.tema,q.subtema].filter(Boolean))];
+  const temas=[...new Set([q.area,q.tema,q.subtema].filter(t=>t&&t!=="Anestesiologia"))];
   const mostrarTemas=(etiquetas||corrigir)&&temas.length>0;
   const lendo=leitura&&corrigir&&comentario&&!livro;
   const marcada=item.valor?.trim();

@@ -1,3 +1,4 @@
+import {filtrosAdmin} from "../../orto/admin/rotas";
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from "react";
 import {recente} from "../dados/visitas";
 import {Download} from "lucide-react";
@@ -29,7 +30,7 @@ export function Pessoas({parte,id}:{parte:Parte;id:string}){
   </>;
 }
 function Lista({lista,visitas}:{lista:Pessoa[];visitas:ReturnType<typeof usarVisitas>}){
-  const [planos,filtrarPlanos]=useState(false);
+  const [planos,filtrarPlanos]=useState(()=>filtrosAdmin().planos);
   const presentes=usarPresentes(),{acesso,sinais,ligado}=usarAcessos();
   const [busca,buscar]=useState(""),[filtro,filtrar]=useState<FiltroPessoa>(()=>lerFiltro(lerConsulta().get("filtro"))),[ordem,ordenar]=useState(ordens[0]);
   const c:Contexto=useMemo(()=>({acesso,sinais,online:new Set(presentes?.map(p=>p.id))}),[acesso,sinais,presentes]);

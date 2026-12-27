@@ -529,3 +529,20 @@ main:has(.vd){max-width:1200px}
   .vd .vd-heroi .vd-cena{inset:auto 0 0;height:12rem;mask-image:linear-gradient(transparent,#000 28%)}
   .vd .vd-heroi__lado{height:10rem;width:min(16rem,100%);justify-self:center}
 }
+
+/* Ficha de anestesia */
+.vd .vd-secao{padding-block:clamp(18px,3vw,34px);border-top:1px solid var(--ped-traco)}
+.vd .vd-cabeca{margin-bottom:1.25rem;text-align:left}
+.vd .vd-sobre{letter-spacing:normal;text-transform:none}
+.vd .vd-recursos{grid-template-columns:1fr;gap:0;background:var(--ped-cartao)}
+.vd .vd-recurso{grid-template-areas:"titulo" "texto" "ver";grid-template-rows:auto;grid-template-columns:1fr;padding:16px;border:0;border-bottom:1px solid var(--ped-traco);border-radius:0;box-shadow:none;transform:none}
+.vd .vd-recurso>img{display:none}
+.vd .vd-recurso:is(:hover,:focus-visible){background:var(--ped-cartao-2)}
+.vd .vd-heroi,.vd .vd-final,.vd .vd-periodos{box-shadow:none;border-radius:var(--mao)}
+.vd .vd-heroi .vd-cena{mask-image:none}
+.vd .vd-final .vd-cena{display:none}
+@media(min-width:900px){.vd .vd-recurso{grid-template-areas:"titulo texto ver";grid-template-columns:1fr 2fr auto;align-items:center;gap:18px}}
+
+.vd .vd-heroi .vd-cena{display:none}
+.vd .vd-heroi .vd-heroi__lado .vd-ator--ambar{display:none}
+.vd .vd-heroi .vd-heroi__lado .vd-ator--azul{left:24%}

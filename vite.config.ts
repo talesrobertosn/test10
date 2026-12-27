@@ -240,7 +240,7 @@ export default defineConfig(({mode,command}) => {
   const livros=ler("biblioteca").map(({id,titulo,area,texto})=>({id,titulo,area,minutos:Math.ceil(texto.split(/\s+/).length/200)}));
   const site=process.env.ANESTESIO_URL_PUBLICA??(conteudo.modo==="privado"?"http://localhost/":MARCA.dominio);
   const env = loadEnv(mode, process.cwd(), "VITE_SUPABASE_");
-  const conta = configurarConta(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY);
+  const conta = configurarConta(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, command === "serve" && mode === "servidor-local");
   return {
   define: {
     __CONTEUDO_PRIVADO__:JSON.stringify(conteudo.modo==="privado"),

@@ -98,7 +98,7 @@ export function AvisosConquistas({dados,questoes}:{dados:Dados;questoes:Questao[
   return createPortal(<div role="status" aria-live="polite" aria-atomic="true">
     {aviso&&<aside className="ox-aviso" data-saindo={saindo} data-ganha={aviso.ganha}>
       <button aria-label="Dispensar aviso de conquista" onClick={()=>dispensar.current()}>×</button>
-      {aviso.ganha?<Medalha id={aviso.item.id} tamanho={72}/>:<img src={expectativa} alt="" width="72" height="72"/>}
+      {aviso.ganha?<Medalha id={aviso.item.id} tamanho={72}/>:<img decoding="async" loading="lazy" src={expectativa} alt="" width="72" height="72"/>}
       <small>{aviso.ganha?"Conquista desbloqueada":"Próxima conquista"} · {NIVEIS[aviso.item.nivel]}</small>
       <p><strong>{aviso.item.nome}</strong></p><p>{aviso.texto}</p>
       {!aviso.ganha&&<><span>{aviso.item.valor} de {aviso.item.meta}</span><progress aria-label={aviso.item.nome} value={aviso.item.valor} max={aviso.item.meta}/></>}

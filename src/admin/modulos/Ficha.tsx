@@ -1,3 +1,4 @@
+import {ExcluirConta,ReprocessarAviso} from "../../orto/admin/Complementos";
 import {useEffect,useMemo,useRef,useState,type ReactNode} from "react";
 import {BarChart3,CalendarDays,Clock,Flame,Star,TriangleAlert} from "lucide-react";
 import {indicadores} from "../../treino/acervo";
@@ -58,7 +59,7 @@ export function Ficha({p,abrir,visita}:{p:Pessoa;abrir?:string;visita?:import(".
       <Parte id="atividade" titulo="Atividade" nota="Os últimos 30 dias, o horário em que estuda e tudo o que fez."><Atividade f={f}/></Parte>
       <Parte id="assinatura" titulo="Assinatura" nota="Plano, pagamentos, compras que não terminaram e avisos do Mercado Pago."><Assinatura f={f} feito={reler}/></Parte>
       <Parte id="carta" titulo="Carta" nota="Um e-mail escrito para esta pessoa, com a prévia antes de enviar."><Carta f={f} feito={reler}/></Parte>
-      <Parte id="acoes" titulo="Ações" nota="Cada uma vale na hora e fica registrada abaixo."><Acoes f={f} feito={reler}/><h4>O que a equipe já fez aqui</h4><Registros f={f}/></Parte>
+      <Parte id="acoes" titulo="Ações" nota="Cada uma vale na hora e fica registrada abaixo."><Acoes f={f} feito={reler}/><ExcluirConta key={f.conta.id} id={f.conta.id} email={f.conta.email}/><h4>O que a equipe já fez aqui</h4><Registros f={f}/></Parte>
     </>}
   </article>;
 }
@@ -133,7 +134,7 @@ function Assinatura({f,feito}:{f:FichaDaConta;feito:()=>void}){
       <span><b>{reais(p.centavos)}</b><Selo tom={tom}>{nome}</Selo><small>{nomesPlanos[p.plano]}, {meioDe(p.meio)}, {dataHora(p.aprovado??p.atualizado)}</small>{p.inicio&&p.fim&&<small>Vale de {data(p.inicio)} a {data(p.fim)}</small>}<small>Número {p.id}{/^\d+$/.test(p.id)&&<> <a href={"https://www.mercadopago.com.br/activities?q="+p.id} target="_blank" rel="noopener noreferrer">abrir no Mercado Pago</a></>}</small></span>
       {p.estado==="approved"&&<button type="button" className="pn-botao contorno" onClick={()=>abrir({conta:f.conta.id,nome:f.conta.nome,pagamento:p.id,centavos:p.centavos,plano:p.plano,meio:p.meio,pago:p.aprovado})}>Reembolsar</button>}</li>})}</ul></>}
     {soltos.length>0&&<><h4>Compras que não terminaram</h4><Pares itens={soltos.map(p=>[nomesPlanos[p.plano]+", "+meioDe(p.meio)+", "+dataHora(p.criado),<Selo key={p.id} tom={estadoPagamento(p.estado)[1]}>{estadoPagamento(p.estado)[0]}</Selo>] as [string,ReactNode])}/></>}
-    {f.avisos.length>0&&<details className="pn-dados"><summary>Avisos do Mercado Pago ({f.avisos.length})</summary><Pares itens={f.avisos.map(x=>[x.tipo+", "+dataHora(x.recebido),x.erro??x.situacao] as [string,ReactNode])}/></details>}
+    {f.avisos.length>0&&<details className="pn-dados"><summary>Avisos do Mercado Pago ({f.avisos.length})</summary><Pares itens={f.avisos.map(x=>[x.tipo+", "+dataHora(x.recebido),<>{x.erro??x.situacao}{(x.erro||x.situacao==="erro")&&<ReprocessarAviso id={x.id} feito={feito}/>}</>] as [string,ReactNode])}/></details>}
     {devolver&&<Reembolso p={devolver} fechar={()=>abrir(null)} feito={feito}/>}
   </>;
 }

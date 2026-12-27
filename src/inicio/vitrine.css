@@ -6,3 +6,15 @@ body .navegacao-mobile>:is(a,button){min-width:44px}
   .pt .pt-atalhos .pt-atalho{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:8px 4px}
   .pt .pt-atalho strong{justify-content:center;overflow-wrap:anywhere}
 }
+
+/* Ficha de anestesia */
+.entrada-ped .ep-cena{background-color:var(--ped-cartao);background-position:left bottom;background-size:0;border-radius:var(--mao);border:1px solid var(--ped-traco);align-items:center}
+.entrada-ped .ep-cena::before{background:none}
+.entrada-ped .ep-texto,.entrada-ped .ep-texto h1{color:var(--ped-texto)}
+.entrada-ped .ep-texto :is(a,strong){color:var(--ped-marca-forte)}
+.entrada-ped .ep-texto h1{font-size:clamp(1.9rem,3.4vw,3rem)}
+.entrada-ped .ep-cena .ped-acesso{border:1px solid var(--ped-traco);box-shadow:none;border-radius:var(--r2);min-width:0}
+.sobre-ficha{background:var(--ped-cartao);padding:clamp(16px,4vw,42px);border-radius:var(--r3);border:1px solid var(--ped-traco)}
+.sobre-ficha .bloco{padding:20px 0;border:0;border-top:1px solid var(--ped-traco);border-radius:0;box-shadow:none;background:none}
+.sobre-ficha p{line-height:1.65;max-width:68ch}
+.sobre-ficha .bloco>h2{text-align:left;margin-bottom:14px}

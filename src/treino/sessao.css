@@ -3,7 +3,7 @@
 .ped-sessao button:disabled,.ped-janela button:disabled{cursor:default;opacity:.5}
 .ped-sessao button:hover:not(:disabled),.ped-janela button:hover:not(:disabled){border-color:var(--ped-marca-forte)}
 .ped-sessao button[aria-pressed=true],.ped-sessao button[aria-expanded=true],.ped-sessao button[data-nota=true]{background:var(--ped-marca-veu);color:var(--ped-marca-forte)}
-.ped-sessao button.ped-principal,.ped-janela button.ped-principal{background:var(--ped-marca);color:var(--ped-sobre-marca);border:2px solid #18242e;box-shadow:0 3px #18242e;padding:10px 17px}
+.ped-sessao button.ped-principal,.ped-janela button.ped-principal{background:var(--ped-marca);color:var(--ped-sobre-marca);border:1px solid #18242e;box-shadow:none;padding:10px 17px}
 .ped-sessao svg,.ped-janela svg{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
 .ped-sessao .ped-linha,.ped-janela .ped-linha{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ped-sessao .ped-barra h1{font-size:clamp(17px,2vw,23px);margin:0;white-space:nowrap;outline:none}
@@ -30,7 +30,7 @@
 .ped-sessao .ped-figura-falha{display:grid;place-content:center;gap:6px;text-align:center;padding:6px}
 .ped-sessao .ped-aviso{font-size:.95em;padding:14px 18px;border-radius:var(--r3);background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
 .ped-sessao .ped-opcoes{display:grid;gap:10px}
-.ped-sessao .ped-opcao{display:flex;align-items:stretch;background:var(--ped-cartao);border:2px solid var(--ped-traco);border-radius:var(--r3)}
+.ped-sessao .ped-opcao{display:flex;align-items:stretch;background:var(--ped-cartao);border:1px solid var(--ped-traco);border-radius:var(--r3)}
 .ped-sessao .ped-opcao button{background:none;color:inherit;border:none;opacity:1}
 .ped-sessao .ped-opcao button:first-child{flex:1;min-width:0;text-align:left;font:inherit;line-height:1.5;justify-content:flex-start;gap:12px;padding:14px}
 .ped-sessao .ped-opcao button:first-child span:first-of-type{flex:1;min-width:0;white-space:pre-line}
@@ -114,7 +114,7 @@
 .ped-sessao .ped-turma small{font-size:.7rem;white-space:nowrap}
 .ped-sessao .ped-marca-opcao{flex:none;max-width:8rem;font:700 .76rem/1.25 var(--fonte-texto);text-align:right}
 .ped-sessao .ped-devolutiva{display:grid;gap:10px;scroll-margin-top:12px}
-.ped-sessao .ped-resultado{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border:2px solid var(--ped-traco);border-radius:var(--r3);background:var(--ped-cartao-2);--tom:var(--ped-texto-2)}
+.ped-sessao .ped-resultado{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border:1px solid var(--ped-traco);border-radius:var(--r3);background:var(--ped-cartao-2);--tom:var(--ped-texto-2)}
 .ped-sessao .ped-resultado[data-tipo=acerto]{--tom:var(--ped-sim);border-color:var(--ped-marca);background:var(--ped-marca-veu)}
 .ped-sessao .ped-resultado[data-tipo=erro]{--tom:var(--ped-nao);border-color:color-mix(in srgb,var(--ped-nao) 55%,var(--ped-traco));background:color-mix(in srgb,var(--ped-nao) 7%,var(--ped-cartao))}
 .ped-sessao .ped-resultado>div{display:grid;gap:4px;min-width:0}
@@ -146,7 +146,7 @@
 .ped-sessao .ped-topo{position:sticky;top:var(--ped-cab,0px);z-index:4;margin:0 -10px 16px;padding:8px 10px 6px;background:var(--ped-fundo);border-bottom:1px solid var(--ped-traco)}
 .ped-sessao .ped-barra{flex-wrap:nowrap}
 .ped-sessao .ped-barra button{flex:none;padding:8px 11px}
-.ped-sessao .ped-barra button.ped-principal{padding:7px 14px;box-shadow:0 2px #18242e}
+.ped-sessao .ped-barra button.ped-principal{padding:7px 14px;box-shadow:none}
 .ped-sessao .ped-viva{flex:1;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.88rem;color:var(--ped-texto-2)}
 .ped-sessao .ped-viva[data-destaque=true]{color:var(--ped-marca-forte);font-weight:700}
 .ped-sessao .ped-tempo{margin-left:auto;white-space:nowrap}

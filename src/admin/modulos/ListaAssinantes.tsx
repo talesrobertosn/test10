@@ -1,3 +1,4 @@
+import {filtrosAdmin} from "../../orto/admin/rotas";
 import {useMemo,useState} from "react";
 import {Download,Mail,Settings2} from "lucide-react";
 import {numero,texto} from "../indicadores";
@@ -23,7 +24,7 @@ const ordens={recentes:"Mais recentes",vencem:"Vencem primeiro",nome:"Nome",valo
 
 /** Assinantes do Orto: o placar, quem vence, o risco de abandono e a lista com todos os filtros. */
 export default function ListaAssinantes({lista}:{lista:Assinante[]}){
-  const [grupo,abrir]=useState<keyof typeof grupos>("vigentes"),[busca,buscar]=useState(""),[plano,planejar]=useState<IdPlano|"">(""),[meio,pagar]=useState(""),[dias,recortar]=useState(0),[ordem,ordenar]=useState<keyof typeof ordens>("recentes");
+  const [grupo,abrir]=useState<keyof typeof grupos>(()=>filtrosAdmin().grupo),[busca,buscar]=useState(""),[plano,planejar]=useState<IdPlano|"">(""),[meio,pagar]=useState(""),[dias,recortar]=useState(0),[ordem,ordenar]=useState<keyof typeof ordens>("recentes");
   const {acesso}=usarAcessos(),agora=useMemo(()=>Date.now(),[lista]),c=useMemo(()=>carteira(lista,agora),[lista,agora]);
   // A segunda assinatura paga da mesma pessoa em diante é renovação.
   const renovacoes=useMemo(()=>{const pagos=new Set<string>(),ids=new Set<string>();

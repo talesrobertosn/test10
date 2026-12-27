@@ -1,3 +1,4 @@
+import {filtrosAdmin} from "../../orto/admin/rotas";
 import {useMemo,useState,type ReactNode} from "react";
 import {ChevronRight,Download} from "lucide-react";
 import {useTurma} from "../../componentes/Turma";
@@ -147,10 +148,10 @@ function Horas({d}:{d:EstudoDoDia}){
     <Torres titulo="Respostas por hora" altura={210} series={[{nome:"Hoje",cor:"agua"}]} marca={contra==="ontem"?"Ontem, na mesma hora":"Média dos 7 dias anteriores"} pontos={d.horas.map(h=>({curto:h.hora+"h",longo:h.hora+"h às "+(h.hora+1)+"h",partes:[h.hoje],marca:Math.round(antes(h)),parcial:h.hora===atual}))}/></Quadro>;
 }
 export function Movimento({dias}:{dias:Dia[]}){
-  const [n,escolher]=useState<"7"|"14"|"30">("14");
+  const [n,escolher]=useState<"7"|"14"|"30"|"90">(()=>{const p=filtrosAdmin().periodo;return p&&p!=="0"?p:"14"});
   const lista=dias.slice(-Number(n)),rotulos=lista.map(d=>curto(d.dia));
   return <>
-    <div className="pn-linha"><h2>Dia a dia</h2><Escolha rotulo="Período" valor={n} opcoes={[["7","7 dias"],["14","14 dias"],["30","30 dias"]]} mudar={escolher}/>
+    <div className="pn-linha"><h2>Dia a dia</h2><Escolha rotulo="Período" valor={n} opcoes={[["7","7 dias"],["14","14 dias"],["30","30 dias"],["90","90 dias"]]} mudar={escolher}/>
       <button type="button" className="pn-botao contorno" onClick={()=>baixar("movimento",[["Dia","Cadastros","Acessos"],...lista.map(d=>[d.dia,d.cadastros,d.acessos])])}><Download size={16} aria-hidden="true"/>Exportar CSV</button></div>
     <div className="pn-duas">
       <Quadro titulo="Cadastros por dia" descricao="Contas criadas, com a equipe."><Colunas titulo="Cadastros por dia" rotulos={rotulos} parcial series={[{nome:"Cadastros",valores:lista.map(d=>d.cadastros)}]}/></Quadro>

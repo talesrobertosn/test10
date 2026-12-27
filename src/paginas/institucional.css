@@ -20,3 +20,11 @@
 .institucional .excluir { border-color:currentColor; color:var(--ped-erro) }
 .institucional [role=alert] { color:var(--ped-erro) }
 .institucional [role]:empty { display:none }
+
+/* Ficha de anestesia */
+.pagina.institucional.condicoes{background:var(--ped-cartao);padding:clamp(16px,4vw,42px);border:1px solid var(--ped-traco);border-radius:var(--r3);line-height:1.7}
+.institucional.condicoes>section{border:0;border-top:1px solid var(--ped-traco);border-radius:0;background:none;padding:1.3rem 0;box-shadow:none}
+.institucional.condicoes>.institucional-bloco{padding:1.1rem;border-left:3px solid var(--ped-marca);background:var(--ped-cartao-2)}
+.institucional.condicoes h2{text-align:left;scroll-margin-top:6rem}
+.institucional.condicoes p{max-width:68ch}
+.institucional.condicoes :is(button,summary){min-height:44px}

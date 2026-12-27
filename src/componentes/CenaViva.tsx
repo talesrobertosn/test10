@@ -6,7 +6,8 @@ import "./CenaViva.css";
 
 const artes=import.meta.glob("../arte/cenarios/cena-*.webp",{eager:true,import:"default"}) as Record<string,string>;
 /** Os cenários da abertura, um por lugar, para não repetir o banco que já está em cena. */
-const desenho={quarto:"estacao",observatorio:"monitor",aquario:"bancada",rio:"bloqueio"} as const;
+const desenho={quarto:"estacao",observatorio:"monitor",aquario:"bancada",rio:"bloqueio",
+  treinar:"bancada",cronograma:"caderno",desempenho:"monitor",resumos:"caderno",biblioteca:"caderno",revisao:"caderno",calculadoras:"carro",varanda:"estacao",quintal:"bloqueio",ranking:"podio",provas:"provas"} as const;
 
 function montar(src:string,noite:boolean){
   let img:HTMLImageElement|null=null,tela:HTMLCanvasElement|null=null,caixa:HTMLSpanElement|null=null;

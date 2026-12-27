@@ -41,7 +41,7 @@ export function atualizarLinkAdmin(){
   if(novo!==location.hash)history.replaceState(history.state,"",novo);
 }
 
-export function filtrosAdmin(q=new URLSearchParams(location.hash.split("?")[1])){
+export function filtrosAdmin(q=new URLSearchParams(typeof location==="undefined"?"":location.hash.split("?")[1])){
   const g=q.get("grupo"),v=q.get("vista"),p=q.get("periodo");
   const grupo=g==="pendente"||g==="pendentes"?"pendentes":g==="falha_pagamento"||g==="falhas"?"falhas":
     g==="encerradas"||g==="todas"?g:"vigentes";

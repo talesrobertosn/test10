@@ -73,3 +73,13 @@ main:has(.sp){max-width:1040px}
 .sp-faq p+a{margin-top:auto}
 @media (max-width:820px){.sp-faq>div,.sp-escrever{grid-template-columns:minmax(0,1fr)}.sp-dicas{margin-top:0}}
 @media (max-width:560px){.sp-heroi{align-items:flex-end;gap:8px}.sp-acoes .botao,.sp-reserva .botao{width:100%}.sp-soltar{width:100%;min-height:104px}.sp-anexos figure{width:calc((100% - 24px)/3);height:auto;aspect-ratio:1}}
+
+/* Ficha de anestesia */
+.sp .sp-heroi{background:var(--ped-cartao);color:var(--ped-texto);border:1px solid var(--ped-traco);border-radius:var(--mao)}
+.sp .sp-heroi p{color:var(--ped-texto-2)}
+.sp .sp-heroi .sp-selo{text-transform:none;letter-spacing:normal;color:var(--ped-marca)}
+.sp .sp-form{gap:0;padding:clamp(14px,3vw,32px);border:1px solid var(--ped-traco);border-radius:var(--r3);background:var(--ped-cartao)}
+.sp-form .sp-cartao{box-shadow:none;border:0;border-bottom:1px solid var(--ped-traco);padding:18px 0;border-radius:0}
+.sp .sp-motivos{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:0}
+.sp .sp-motivo{border:0;border-top:1px solid var(--ped-traco);border-radius:0}
+.sp .sp-motivo[aria-pressed=true]{box-shadow:inset 3px 0 var(--ped-marca);background:var(--ped-cartao-2);color:var(--ped-texto)}

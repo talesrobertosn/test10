@@ -15,7 +15,9 @@ export const carregadores={
   exantemas:()=>import("../exantemas/Pagina"),
   investiga:()=>import("../investiga/Pagina"),
   nacional:()=>import("../treino/nacional/Nacional"),
-  ranking:()=>import("../treino/ranking/Pagina"),
+  ranking:()=>import("../orto/ranking"),
+  ligas:()=>import("../orto/ligas"),
+  banquinhos:()=>import("../orto/bichos"),
   calculadora:()=>import("../paginas/Calculadora").then(m=>({default:m.Calculadora})),
   calculadoras:()=>import("../paginas/Calculadoras").then(m=>({default:m.Calculadoras})),
 };

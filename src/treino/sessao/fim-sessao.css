@@ -1,9 +1,9 @@
 /* O cartão do fim da sessão (estrutura do Orto, estilos/componentes/FimSessao.css; cores do Ped). */
-.ped-fim{width:min(94vw,30rem);max-height:calc(100dvh - 2rem);padding:0 0 22px;border:2px solid #18242e;border-radius:var(--r3);background:var(--ped-cartao);color:var(--ped-texto);text-align:center;overflow:auto}
+.ped-fim{width:min(94vw,30rem);max-height:calc(100dvh - 2rem);padding:0 0 22px;border:1px solid #18242e;border-radius:var(--r3);background:var(--ped-cartao);color:var(--ped-texto);text-align:center;overflow:auto}
 .ped-fim::backdrop{background:#191329ac}
 .ped-fim[open]{animation:ped-fim-entra .28s cubic-bezier(.2,.9,.3,1.1)}
 .ped-fim button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid var(--ped-marca-forte);border-radius:var(--r3);background:var(--ped-cartao);color:var(--ped-marca-forte);font:600 .97rem var(--fonte-texto);cursor:pointer}
-.ped-fim button.ped-principal{min-height:54px;border:2px solid #18242e;background:var(--ped-marca);color:var(--ped-sobre-marca);box-shadow:0 3px #18242e}
+.ped-fim button.ped-principal{min-height:54px;border:1px solid #18242e;background:var(--ped-marca);color:var(--ped-sobre-marca);box-shadow:none}
 .ped-fim button:focus-visible{outline:3px solid var(--ped-sol);outline-offset:3px}
 .ped-fim svg{width:18px;height:18px}
 .ped-fim .ped-fim__fechar{position:absolute;top:12px;right:12px;width:44px;min-height:44px;padding:0;border-color:var(--ped-traco);color:var(--ped-texto-2)}

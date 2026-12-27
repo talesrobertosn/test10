@@ -1,0 +1,5 @@
+.sair-conta button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--ped-traco);border-radius:var(--r1);background:var(--ped-cartao);color:var(--ped-texto);font:650 .93rem var(--fonte-texto);cursor:pointer}
+.sair-conta button:hover{border-color:var(--ped-marca)}
+.sair-conta button:disabled{cursor:wait;opacity:.7}
+.sair-conta button :is(b,span){color:inherit;font:inherit}
+.sair-conta p{max-width:22rem;margin-top:6px;font-size:.88rem;color:var(--ped-texto)}

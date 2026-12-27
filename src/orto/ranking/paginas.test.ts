@@ -5,6 +5,9 @@ import {Ranking} from "./index"
 import {Ligas} from "../ligas"
 import {Banquinhos} from "../bichos"
 
+// O desenho depende do tema da página inteira; aqui só interessa o texto.
+vi.mock("../../componentes/CenaViva",()=>({CenaViva:()=>null}))
+
 beforeEach(()=>{
   vi.stubGlobal("location",{hash:"#/ranking"})
   vi.stubGlobal("localStorage",{getItem:()=>null})
@@ -14,7 +17,7 @@ afterEach(()=>vi.unstubAllGlobals())
 test("sem configuração, só resultados próprios e nenhum convite público",()=>{
   for(const rota of [["ranking"],["ranking","cripta"],["ranking","torre"],["ligas"]]){
     const html=renderToStaticMarkup(createElement(rota[0]==="ligas"?Ligas:Ranking,{rota}))
-    expect(html).toContain("O serviço de contas não está configurado")
+    expect(html).toContain("a contagem fica só neste aparelho")
     expect(html).not.toMatch(/wa\.me|Criar liga|Pódio|NaN/)
   }
 })

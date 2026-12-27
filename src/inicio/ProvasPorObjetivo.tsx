@@ -1,14 +1,10 @@
-import {Brisa} from "../componentes/Brisa";
+import {useState} from "react";
 import {ArrowRight} from "lucide-react";
 import {categoria,categorias,listaCategorias} from "../treino/categorias";
 import {linkTreinar} from "../treino/filtros/consulta";
 import type {Prova} from "../treino/tipos";
 import {Cabeca} from "./Comuns";
 import {usarCatalogo} from "./dados";
-import {cartao} from "../componentes/pinturas";
-
-/** Arte de cada prova, se houver: src/arte/objetivos/<id>.webp. Sem ela, o cartão fica só com o texto. */
-const artes=import.meta.glob<string>("../arte/objetivos/*.webp",{eager:true,import:"default"});
 const periodo=(provas:Prova[])=>{
   if(!provas.length) return "";
   const anos=provas.map(p=>p.ano), de=Math.min(...anos), ate=Math.max(...anos);
@@ -29,20 +25,32 @@ export function ProvasPorObjetivo(){
   const provas=usarCatalogo();
   const cartoes=listaCategorias.map(c=>{
       const lista=provas?.filter(p=>categoria(p)===c)??[];
-      return {id:c,nome:categorias[c].nome,publico:categorias[c].publico,lista,nomes:c==="concurso"?instituicoes(lista):[...new Set(lista.map(p=>p.colecao??""))],
+      return {id:c,nome:categorias[c].nome,publico:categorias[c].descricao,lista,nomes:c==="concurso"?instituicoes(lista):[...new Set(lista.map(p=>p.colecao??""))].filter(n=>n!==categorias[c].nome),
         destino:linkTreinar({tipo:c==="concurso"?"externa":"objetiva",categoria:c})};
-    }).filter(c=>!provas||c.lista.length);
-  return <section className="ini-nivel" aria-labelledby="ini-objetivo-titulo">
-    <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto="Questões de anestesiologia separadas por etapa. Quando não há gabarito publicado, a questão fica sem correção e não entra na sua nota."/>
-    <ul className="ini-cartoes ini-objetivos" aria-busy={!provas}>
-      {cartoes.map(c=>{const arte=cartao(artes,`../arte/objetivos/${c.id}.webp`,900);return <li key={c.id} data-prova={c.id}><a className="ini-cartao" href={c.destino}>
-        {arte.src&&<img {...arte} alt="" width="900" height="600" loading="lazy" decoding="async"/>}{arte.src&&<Brisa tipo="ceu"/>}
-        <h3>{c.nome}</h3>
-        <span className="ini-objetivos__anos">{periodo(c.lista)||"\u00a0"}</span>
-        <p>{c.publico}</p>
-        <span className="ini-objetivos__casas">{c.nomes.join(" · ")||"\u00a0"}</span>
-        <b className="ini-ir">Treinar <ArrowRight size={16} aria-hidden="true"/></b>
-      </a></li>})}
-    </ul>
+    });
+  const [foco,focar]=useState<string>("tea");
+  const mostrada=cartoes.find(c=>c.id===foco)??cartoes[0];
+  const anos=(provas??[]).map(p=>p.ano), de=Math.min(...anos), ate=Math.max(...anos);
+  const escala=anos.length?Array.from({length:ate-de+1},(_,i)=>de+i):[];
+  return <section className="ini-nivel ini-escolha" aria-labelledby="ini-objetivo-titulo">
+    <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto={provas?.length?"Escolha a etapa para filtrar as questões. Só entram na nota as que têm gabarito.":"Escolha uma prova para abrir o treino. Para responder, carregue o acervo."}/>
+    <div className="ini-ficha" data-catalogo={!!escala.length}>
+      <div className="ini-ficha__grade">
+        {escala.length>0&&<div className="ini-ficha__eixo" aria-hidden="true" style={{gridTemplateColumns:`repeat(${escala.length},1fr)`}}>
+          {escala.map((a,i)=><span key={a}>{(escala.length-1-i)%4===0?a:""}</span>)}</div>}
+        <ul aria-busy={!provas}>
+          {cartoes.map(c=>{
+            const com=new Map<number,number>();
+            for(const p of c.lista)com.set(p.ano,(com.get(p.ano)??0)+1);
+            return <li key={c.id} data-prova={c.id} data-foco={mostrada?.id===c.id}><a href={c.destino} onPointerEnter={()=>focar(c.id)} onFocus={()=>focar(c.id)}>
+              <h3>{c.id==="concurso"?"Concursos":c.nome}</h3>
+              <span className="ini-ficha__texto"><b>{c.publico.split(":")[0].replace(/\.$/,"")}</b>{c.lista.length>0&&<small>{periodo(c.lista)}{c.nomes.filter(Boolean).length>0&&" · "+c.nomes.filter(Boolean).join(" · ")}</small>}</span>
+              <span className="ini-ficha__anos" aria-hidden="true" style={{gridTemplateColumns:`repeat(${escala.length||1},1fr)`}}>{escala.map(a=><i key={a} data-n={Math.min(3,com.get(a)??0)}/>)}</span>
+              <span className="ini-ir">Treinar <ArrowRight size={16} aria-hidden="true"/></span>
+            </a></li>;
+          })}
+        </ul>
+      </div>
+    </div>
   </section>;
 }

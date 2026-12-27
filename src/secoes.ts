@@ -17,6 +17,8 @@ export const secoes: Secao[] = [
   ...laboratorio,
   { id: "minha-pagina", nome: "Minha página", grupo: "Acompanhar", resumo: "Retome seus treinos e acompanhe a meta do dia.", pronto: true },
   { id: "conquistas", nome: "Conquistas", grupo: "Acompanhar", resumo: "Sua sequência e os emblemas conquistados.", pronto: true },
+  { id: "ligas", nome: "Ligas por serviço", grupo: "Acompanhar", resumo: "Classificação privada geral e semanal.", pronto: true },
+  { id: "banquinhos", nome: "Banquinhos", grupo: "Acompanhar", resumo: "Poses do Banco e álbum de descobertas.", pronto: true },
   { id: "ranking", nome: "Ranking", grupo: "Acompanhar", resumo: "Quem mais respondeu questões na turma, no geral e na semana.", pronto: true },
   { id: "treinar", nome: "Treinar", grupo: "Estudar", resumo: "Treine para o TEA ou o TSA. Escolha também ME1, ME2, ME3 ou concursos.", pronto: true },
   { id: "simulado-nacional", nome: "Simulado Nacional", grupo: "Estudar", resumo: "Prova com tempo marcado e comparação com a turma do acervo.", pronto: true },

@@ -6,7 +6,7 @@ const escapar=(s:string)=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").repla
 
 export function cabecalho(html:string,p:ReturnType<typeof paginasPublicas>[number],base:string){
   const info=dados(p,base);
-  info.image=base+"icone-512.png";
+  info.image=base+"compartilhar.jpg";
   return html.replace(/<!-- inicio-ped -->[\s\S]*?<!-- fim-ped -->/,()=>`<!-- inicio-ped -->
     <title>${escapar(p.titulo)}</title>
     <style>.abertura-site{color:#18242E}.abertura-site a{display:inline-flex;align-items:center;min-height:44px;color:#09685F}[data-tema=escuro] .abertura-site{color:#E8F0F1}[data-tema=escuro] .abertura-site a{color:#80E2CE}</style>
@@ -17,7 +17,9 @@ export function cabecalho(html:string,p:ReturnType<typeof paginasPublicas>[numbe
     <meta property="og:description" content="${escapar(p.descricao)}">
     <meta property="og:url" content="${info.url}">
     <meta property="og:image" content="${info.image}">
-    <meta property="og:image:alt" content="Ícone do ${MARCA.nome}">
+    <meta property="og:image:alt" content="${MARCA.nome}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${MARCA.nome}">
     <meta property="og:locale" content="pt_BR">

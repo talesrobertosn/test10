@@ -1,3 +1,4 @@
+import {CenaViva} from "../componentes/CenaViva";
 import {MARCA} from "../marca";
 import {lerConsulta} from "../rota";
 import {colecoesDe,colecoes,ehColecao,documentoDaProva,urlColecao,listaColecoes} from "../treino/colecoes";
@@ -6,27 +7,6 @@ import {registros,ler,gravar,chaveSessao,versaoConta} from "../treino/historico"
 import {semEnunciado,type PainelProps,type Prova,type Questao} from "../treino/tipos";
 import {categoria,categorias,comColecao,ehCategoria,listaCategorias} from "../treino/categorias";
 import {formatos} from "../treino/filtros/motor";
-import {usePalco} from "../arte/animada/relogio";
-import {useTurma} from "../componentes/Turma";
-import manha from "../arte/estudo/sala-dia.webp";
-import noite from "../arte/estudo/sala-noite.webp";
-
-function SalaDeProva(){
-  const {escuro,pausa}=useTurma();
-  const luz=useRef<HTMLSpanElement>(null);
-  const mover=useMemo(()=>{
-    let tempo=0;
-    return (dt:number)=>{
-      tempo+=dt;
-      if(luz.current) luz.current.style.transform=`translateX(${8*Math.sin(tempo*.24)}%)`;
-    };
-  },[]);
-  const {ref,visivel}=usePalco(pausa,mover);
-  return <span ref={ref} className="provas-sala" aria-hidden="true">
-    {visivel&&<img src={escuro?noite:manha} alt="" width={1120} height={184} loading="lazy" decoding="async"/>}
-    <span ref={luz}/>
-  </span>;
-}
 
 function banca(p:Prova){
   if(p.tipo==="simulado") return MARCA.simulados;
@@ -112,7 +92,8 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
     mudarTipo(t);gravar(chaveTipo,t);filtrar("");especificar("");escolher("");mostrar(porPagina);
   }
   return <section className="mesa-pagina">
-    <SalaDeProva/>
+    <style>{estiloProvas}</style>
+    <div className="provas-sala"><CenaViva lugar="provas"/></div>
     <header className="mesa-cabeca">
       <h1>Provas</h1>
       <p>Escolha um caderno para começar ou continuar de onde parou. Você também pode refazer só as questões que errou.</p>
@@ -149,12 +130,12 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
     {ehCategoria(tipo)&&comColecao(tipo)&&<p className="mesa-nota"><a className="mesa-link" href={urlColecao(tipo,listaColecoes.find(id=>colecoes[id]===area))}>Treinar {categorias[tipo].nome}{area?", "+area.toLowerCase():""}, com todos os anos juntos</a></p>}
     {!tipo&&<a className="mesa-link" href="#/treinar?prova=todas">Treinar todas as provas juntas</a>}
     <p role="status" className="mesa-nota">{!visiveis.length?"Nenhuma prova encontrada. Tente outro nome ou limpe os filtros.":resultado.length===1?"Uma prova encontrada.":visiveis.length+" de "+resultado.length+" cadernos em exibição."}</p>
-    <ul className="mesa-grade">{visiveis.map(({p,ids,estados,erros})=>{
+    <ul className="mesa-grade provas-ficha">{visiveis.map(({p,ids,estados,erros})=>{
       const salva=ler<{pos:number;fim:boolean;assinatura:string}|null>(chaveSessao("prova-"+p.id),null);
       const andamento=salva?.assinatura==="treino:"+ids.join("|")?salva:null;
       return <li key={p.id}><article className="provas-edicao">
         <h2>{p.nome}{!p.nome.includes(String(p.ano))&&" · "+p.ano}{p.tipo==="discursiva"?" · Discursiva":""}</h2>
-        <p><strong>{p.total} {p.total===1?"questão":"questões"}</strong>{!!p.formatos?.length&&" · "+p.formatos.map(f=>formatos[f]).join(" e ").toLowerCase()}
+        <p><strong>{p.total} {p.total===1?"questão":"questões"}</strong>{!!p.formatos?.length&&" · "+p.formatos.map(f=>formatos[f]).join(" e ").toLowerCase().replace("v ou f","V ou F")}
           {documentoDaProva(p)&&<><br/><a className="mesa-link" href={documentoDaProva(p)!} target="_blank" rel="noreferrer">Fonte da banca</a></>}</p>
         <p>{estados.filter(e=>e!=="Discursiva").join(" · ")}</p>
         <div>
@@ -169,3 +150,13 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
     <p className="mesa-nota">Provas históricas para estudo. As recomendações podem ter mudado.</p>
   </section>;
 }
+
+const estiloProvas=`
+.mesa-pagina .provas-ficha{grid-template-columns:1fr;gap:0;background:var(--ped-cartao);border-block:1px solid var(--ped-traco)}
+.provas-ficha li+li{border-top:1px solid var(--ped-traco)}
+.provas-ficha li .provas-edicao{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 18px;padding:16px;align-items:center;box-shadow:none;border:0;border-radius:0;font-variant-numeric:tabular-nums}
+.provas-ficha .provas-edicao>*{margin:0;min-width:0;overflow-wrap:anywhere}
+.provas-ficha .provas-edicao>div{display:flex;flex-wrap:wrap;gap:8px}
+.provas-ficha .provas-edicao :is(a,button){min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:900px){.provas-ficha li .provas-edicao{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+`;

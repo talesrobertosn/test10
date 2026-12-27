@@ -185,6 +185,8 @@ function Topo({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:V
       <h1 id="vd-titulo">{nome?nome+", treine":"Treine"} para a prova de título em anestesiologia</h1>
       <p className="vd-heroi__lide">Escolha o TEA ou o TSA e treine com {maisDeQuestoes} por tema ou edição. O banco também inclui ME1, ME2, ME3 e concursos.</p>
       <p className="vd-heroi__lide">{MARCA.independencia}</p>
+      <p className="vd-heroi__acoes"><button type="button" className="botao principal" onClick={()=>irPara("planos")}>Ver os 3 planos</button>
+        <button type="button" className="vd-link-botao" onClick={()=>irPara("experimentar")}>Experimentar uma questão</button></p>
     </div>
     <div className="vd-heroi__lado" aria-hidden="true">
       <Retrato cena="leitura" className="vd-ator--azul" src={azul} alt="" width={560} height={560} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>

@@ -153,14 +153,14 @@ function Salao({livros}:{livros:Livro[]}){
         <div className="bb-placa">
           <p className="bb-placa__selo">Biblioteca de anestesiologia</p>
           <h1>Biblioteca de <em>resumos</em></h1>
-          <div className="bb-trofeu" aria-label={`${livros.length} resumos em ${nAreas} grandes áreas, cerca de ${Math.round(minutos/60)} horas de leitura`}>
+          {livros.length>0&&<div className="bb-trofeu" aria-label={`${livros.length} resumos em ${nAreas} grandes áreas, cerca de ${Math.round(minutos/60)} horas de leitura`}>
             <p className="bb-trofeu__grande"><b><ContaSobe ate={livros.length}/></b><span>resumos<small>para estudar</small></span></p>
             <ul className="bb-trofeu__mais" aria-hidden="true">
               <li><b>{nAreas}</b> grandes áreas</li>
               <li><b>~{Math.round(minutos/60)} h</b> de leitura</li>
             </ul>
             {lidos>0&&<p className="bb-trofeu__seus">{lidos} {lidos===1?"lido":"lidos"} por você</p>}
-          </div>
+          </div>}
         </div>
         <ConviteGuia id="biblioteca" abrir={()=>definirGuia(true)}/>
         <BuscaPrincipal livros={pesquisaveis} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
@@ -202,6 +202,10 @@ function Salao({livros}:{livros:Livro[]}){
         <strong>Os filtros escondem {soBusca} {soBusca===1?"resumo":"resumos"} para “{busca.trim()}”.</strong>
         <p>A busca acha, mas a área ou o progresso escolhidos tiram {soBusca===1?"ele":"eles"} da tela.</p>
         <button type="button" className="bb-botao-ler" onClick={()=>{escolher("");filtrar("Todos")}}>Manter só a busca</button>
+      </>:!livros.length?<>
+        <strong>Os resumos estão em preparo.</strong>
+        <p>Cada resumo sai com livro, capítulo e página. Enquanto isso, treine as questões do assunto.</p>
+        <a className="bb-botao-ler" href="#/temas">Ver os temas que mais caem</a>
       </>:<>
         <strong>{busca.trim()?`Nada para “${busca.trim()}”.`:grupo==="Favoritos"?"Nenhum favorito ainda.":grupo==="Com grifos"?"Nenhum resumo grifado ainda.":"Nenhum resumo com esses filtros."}</strong>
         <p>{busca.trim()?"Tente o nome da doença, do sinal ou da área.":grupo==="Favoritos"?"Abra a ficha de um resumo, ou o fim da leitura, e toque na estrela.":grupo==="Com grifos"?"No leitor, selecione um trecho e escolha uma cor.":"Tente outra área ou outro progresso."}</p>

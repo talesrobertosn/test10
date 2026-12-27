@@ -1,0 +1,28 @@
+/* Nota estimada e diagnóstico. Traço fino e campos em linha, como em docs/identidade.md. */
+.est { display: grid; gap: 1.25rem; min-width: 0; }
+.est :is(h3, h4, p, dl, ol) { margin: 0; }
+.est > div, .est > section { display: grid; gap: .9rem; min-width: 0; }
+.est-prova { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-family: var(--fonte-titulo); }
+.est-prova select { min-height: 44px; padding: 0 .8rem; border: 1px solid var(--ped-traco); border-radius: var(--r2); background: var(--ped-cartao); color: var(--ped-texto); font: inherit; }
+.est-falta { display: grid; gap: .75rem; justify-items: start; }
+.est progress { width: min(100%, 24rem); height: 8px; accent-color: var(--ped-marca); }
+.est-nota { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; font-variant-numeric: tabular-nums; }
+.est-nota b { font-size: 2.6rem; line-height: 1; }
+.est-escala { position: relative; height: 22px; margin-inline: 7px; border-bottom: 1.5px solid var(--ped-texto); }
+.est-escala i { position: absolute; bottom: 0; height: 9px; background: var(--ped-marca-veu); border-inline: 1.5px solid var(--ped-marca); }
+.est-escala b { position: absolute; bottom: -6px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--ped-marca); }
+.est-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.est-tabela caption { padding-bottom: .4rem; text-align: left; font-weight: 600; }
+.est-tabela :is(th, td) { padding: .5rem .4rem; border-top: 1px solid var(--ped-traco); text-align: left; }
+.est-sinais { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .9rem; }
+.est-sinais > div { padding-top: .5rem; border-top: 1px solid var(--ped-traco); }
+.est-sinais dd { margin: 0; }
+.est-sinais dd b { font-family: var(--fonte-titulo); font-size: 1.3rem; }
+.est-sinais dd span { font-size: .85rem; }
+.est-sinais [data-nivel="prioridade"] dd span { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.est-sinais small { display: block; }
+.est-passos { padding: 0; list-style: none; }
+.est-passos li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem 0; border-top: 1px solid var(--ped-traco); }
+.est-passos span { flex: 1 1 16rem; }
+.est .botao { min-height: 44px; }
+.est-aviso { color: var(--ped-texto-2); font-size: .9rem; }

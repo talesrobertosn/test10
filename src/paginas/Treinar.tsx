@@ -1,7 +1,7 @@
 import {EsperaDaRota} from "../componentes/EsperaTurma";
 import {ConferirAvulsa} from "../treino/nacional/Chamada";
 const Conquistas=lazy(()=>import("../treino/Conquistas").then(m=>({default:m.Conquistas})));
-import {AvisosConquistas} from "../treino/conquistas/AvisosConquistas";
+import {AvisosConquistas} from "../orto/ranking/AvisosConquistas";
 const MinhaPagina=lazy(()=>import("../treino/MinhaPagina").then(m=>({default:m.MinhaPagina})));
 const Cronograma=lazy(()=>import("../treino/Cronograma").then(m=>({default:m.Cronograma})));
 const CronogramaFechado=lazy(()=>import("../treino/cronograma/SoAssinante"));
