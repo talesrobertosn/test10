@@ -61,6 +61,6 @@
 .ox-classificacao .cd-topo [role=group] button { min-height:44px; padding:8px 14px; color:inherit; background:var(--ped-cartao); border:1px solid var(--ped-traco); border-radius:var(--mao-2); cursor:pointer; }
 .ox-classificacao .cd-topo [role=group] [aria-pressed=true] { background:var(--ped-marca); color:var(--ped-sobre-marca); }
 
-:root:root .ox-total{display:flex;align-items:baseline;gap:12px;margin:10px 0 4px;color:var(--ped-texto-2)}
-:root:root .ox-total strong{font:740 clamp(3.4rem,6vw,5rem)/.95 var(--fonte-titulo);color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
+:root:root .ox-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:10px 0 4px;color:var(--ped-texto-2)}
+:root:root .ox-total strong{white-space:nowrap;overflow-wrap:normal;flex:none;font:740 clamp(3.4rem,6vw,5rem)/.95 var(--fonte-titulo);color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
 :root:root .ox-sala .cd-topo__texto>.botao.principal,:root:root #conteudo .cd-topo__texto>.botao.principal{justify-self:start;width:auto}

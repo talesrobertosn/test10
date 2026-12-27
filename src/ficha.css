@@ -438,19 +438,15 @@ main { max-width: 1180px; }
 
 :root[data-tema="escuro"]:root { --ped-marca-veu: #17373d; --ped-texto-2: #b3c3cb; }
 
-/* O portal de conquistas é irmão da aplicação. No resultado ele ocupa uma linha própria. */
-@media screen {
-  body:has(.rs-topo):has(> [role=status] > .ox-aviso) {
-    display: flex;
-    flex-direction: column;
-    > [role=status]:has(> .ox-aviso) { order: -1; padding: 12px 12px 0; }
-    .ox-aviso { position: static; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; column-gap: 12px; width: min(100%, 720px); max-height: none; margin: auto; }
-    .ox-aviso > button { grid-area: 1 / 3 / 3; }
-    .ox-aviso > :nth-child(2) { grid-area: 1 / 1 / 3; margin: 0; }
-    .ox-aviso > :is(small, p, a) { grid-column: 2; white-space: normal; }
-    .ox-aviso > a { position: static; min-height: 44px; padding: 0; justify-self: start; }
-  }
+/* Conquista: faixa de 72 px por cima do canto de baixo. Não entra no fluxo, então nada se move na hora do clique. */
+:root:root .ox-aviso { position: fixed; top: auto; bottom: 20px; right: 24px; display: grid; grid-template: "arte nome fechar" auto "arte link fechar" auto / 44px minmax(0, 1fr) 44px; align-items: center; column-gap: 12px; height: 72px; max-height: 72px; box-sizing: border-box; padding: 6px 8px 6px 14px; overflow: hidden;
+  > button { grid-area: fechar; float: none; margin: 0; }
+  > :nth-child(2) { grid-area: arte; float: none; margin: 0; }
+  > small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  > small + p { grid-area: nome; align-self: end; font-size: .96rem; line-height: 1.25; }
+  > a { grid-area: link; position: static; align-self: start; justify-self: start; min-height: 28px; padding: 0; line-height: 28px; font-size: .88rem; background: none; }
 }
+@media (max-width: 832px) { :root:root .ox-aviso { right: 12px; left: 12px; width: auto; bottom: calc(var(--altura-nav-mobile, 64px) + env(safe-area-inset-bottom) + 12px); } }
 
 /* Questão em duas folhas: o caso de um lado, as respostas do outro. */
 .ped-mesa, .ped-mesa__caso, .ped-mesa__resposta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; align-content: start; }
@@ -514,3 +510,6 @@ main { max-width: 1180px; }
 }
 
 :root:root main .provas-atalhos a.mesa-botao{display:inline-flex;align-items:center;min-height:44px}
+
+/* Abas do estudo: o esmaecido avisa que a fileira continua. */
+@media (max-width: 1400px) { :root:root .cd-secoes { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); padding-right: 44px; } }

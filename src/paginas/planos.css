@@ -565,3 +565,9 @@ main:has(.vd){max-width:1200px}
 :root:root .vd .vd-periodos a { color: var(--ped-marca-forte); }
 :root:root .vd .vd-periodos :is(.vd-abertura--faixa strong, .vd-experimentar, .vd-abertura--faixa svg, .vd-confianca svg) { color: var(--ped-marca-forte) !important; }
 :root:root .vd .vd-periodos :is(a, button):not(.botao):not(.vd-planos *) { color: var(--ped-marca-forte) !important; }
+
+/* Três preços do mesmo tamanho, desenho inteiro, barra no meio do conteúdo e botão com cara de desligado. */
+@media (min-width: 881px) { :root:root .vd .vd-planos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { :root:root .vd .vd-barra { left: calc(50% + var(--trilho) / 2); width: min(46rem, calc(100% - var(--trilho) - 6rem)); } }
+:root:root .vd :is(.vd-flash__capa, .vd-engenharia__arte img) { object-fit: contain; object-position: 50% 50%; }
+:root:root .vd .botao.vd-plano__cta:disabled { background: var(--ped-cartao-2); border: 1px dashed var(--ped-traco); color: var(--ped-texto-2); cursor: default; filter: none; }

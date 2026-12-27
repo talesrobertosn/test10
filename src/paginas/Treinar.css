@@ -138,3 +138,30 @@
 .provas-ficha .provas-edicao > div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin: 0; }
 @media (max-width: 64rem) { :root:root .provas-ficha .provas-edicao { grid-template-columns: minmax(0, 1fr) auto; } .provas-ficha .provas-edicao > div { grid-column: 2; grid-row: 1 / span 4; align-self: center; } .provas-ficha .provas-edicao > :not(div) { grid-column: 1; } }
 @media (max-width: 42rem) { .provas-caixa, .provas-ano { padding: 16px; } .provas-ficha .provas-progresso { grid-column: 1; } }
+
+/* Celular: a primeira prova sem rolar uma tela e meia. */
+@media (max-width: 42rem) {
+  :root:root .provas-acervo .cd-topo { display: grid; grid-template-columns: minmax(0, 1fr); }
+  :root:root .provas-acervo .cd-topo__texto { padding: 12px 16px 8px; gap: 4px; }
+  :root:root .provas-acervo .cd-topo { position: relative; }
+  :root:root .provas-acervo .cd-topo > .cd-pintura { position: absolute !important; right: 14px; bottom: 88px; width: 126px !important; height: 84px !important; min-height: 0; margin: 0; pointer-events: none; }
+  :root:root .provas-acervo .cd-topo > .cd-pintura img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: none; }
+  :root:root .provas-acervo .cd-topo h1 { font-size: 1.5rem; }
+  .provas-acervo .provas-detalhe { display: none; }
+  :root:root .provas-acervo .cd-placas { grid-column: 1 / -1; }
+  :root:root .provas-acervo .cd-placas small { display: none; }
+  :root:root .provas-acervo .cd-placas > div { padding: 8px 12px; }
+  :root:root .provas-acervo .cd-placas strong { font-size: 1.15rem; }
+  :root:root .provas-caixa { padding: 12px; gap: 10px; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: start; }
+  :root:root .provas-caixa > .provas-grupos { display: none; }
+  :root:root .provas-caixa .provas-filtros { margin: 0; gap: 4px; }
+  :root:root .provas-caixa .provas-filtros[data-mais=true] { grid-column: 1 / -1; }
+  :root:root .provas-acervo .provas-caixa .provas-filtros .provas-mais { min-height: 44px; border: 0; background: none; text-decoration: underline; }
+  :root:root .provas-acervo .provas-atalhos { gap: 0 16px; margin-top: 4px; }
+  :root:root .provas-caixa .provas-categoria, :root:root .provas-caixa label:has(input) { font-size: .9rem; }
+  :root:root .provas-acervo > .mesa-nota[role=status] { margin: 0; }
+}
+@media (min-width: 64.01rem) {
+  :root:root .provas-ficha .provas-edicao { grid-template-columns: 15rem 11rem minmax(0, 1fr) 8rem 11rem; }
+  :root:root .provas-grupos button { padding-inline: 12px; }
+}

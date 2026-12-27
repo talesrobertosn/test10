@@ -7,18 +7,19 @@
   .cabecalho .cabecalho__acoes > *, .cabecalho .cabecalho__acoes .cabecalho__planos, .cabecalho__nav-principal .nav-link--menu { border-radius: 999px; }
   .cabecalho :focus-visible { outline-color: #FFD27A; } .trilho .nav-link svg { flex: none; opacity: .8; }
   .trilho .nav-link[aria-current="page"] { background: #F0B94A; color: #14252C; } .trilho .nav-link[aria-current="page"] svg { opacity: 1; }
-  .trilho__grupo { display: block; padding: 8px 10px 3px; color: var(--ped-texto-2); font: 600 .75rem/16px var(--fonte-texto); letter-spacing: .06em; text-transform: uppercase; }
+  .cabecalho .cabecalho__acoes [aria-current="page"], .cabecalho .cabecalho__acoes [aria-current="page"]:hover { background: #F0B94A; color: #14252C; }
+  .trilho__grupo { display: block; padding: 14px 10px 4px; color: var(--ped-texto-2); font: 600 .75rem/16px var(--fonte-texto); letter-spacing: .06em; text-transform: uppercase; }
   .trilho .nav-link, .cabecalho__nav-principal .nav-link--menu { min-height: 44px; }
   @media (max-height: 1009px) {
     .cabecalho .cabecalho__interno { padding-block: 10px 6px; }
-    .cabecalho .cabecalho__marca, .cabecalho__nav-principal .nav-link--menu { margin-bottom: 4px; }
+    .cabecalho .cabecalho__marca { margin-bottom: 10px; } .cabecalho__nav-principal .nav-link--menu { margin-bottom: 4px; min-height: 40px; }
     .cabecalho .cabecalho__marca img { width: 138px; }
     .cabecalho .cabecalho__acoes { grid-template-columns: auto 1fr 44px; margin-top: 4px; padding-top: 4px; }
     .cabecalho .cabecalho__acoes > *, .cabecalho .cabecalho__acoes .cabecalho__planos { grid-column: auto; min-height: 44px; padding-inline: 6px; justify-content: center; font-size: .9rem; }
     .cabecalho .cabecalho__acoes .cabecalho__planos::after { display: none; }
     .cabecalho .ped-link-conta svg { display: none; }
     .cabecalho .ped-link-conta span { display: inline; }
-    .trilho__grupo { padding-block: 4px 0; }
+    .trilho__grupo { padding-block: 12px 4px; } .trilho .nav-link { min-height: 40px; }
     .trilho .trilho__mais { margin-top: 0; }
     @media (min-height: 860px) and (max-height: 899px) and (pointer: fine) {
       .trilho .nav-link { min-height: 40px; }

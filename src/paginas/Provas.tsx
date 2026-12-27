@@ -118,7 +118,7 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
       <Placa icone={FileText} nome="Cadernos" valor={milhar(provas.length)} apoio={!provas.length?"sem edições":primeiro===ultimo?"de "+ultimo:"de "+primeiro+" a "+ultimo}/>
       <Placa icone={ListChecks} nome="Iniciados" valor={milhar(provas.filter(p=>p.respondidas>0).length)} apoio="com alguma resposta"/>
       <Placa icone={BookOpenCheck} nome="Respondidas" valor={milhar(provas.reduce((n,p)=>n+p.respondidas,0))} apoio="neste aparelho"/></>}>
-      <p>Elas costumam voltar. As trimestrais da SBA têm 5 questões e as quadrimestrais de 2026 têm 15; dá para juntar o ano inteiro.</p>
+      <p>Elas costumam voltar. <span className="provas-detalhe">As trimestrais da SBA têm 5 questões e as quadrimestrais de 2026 têm 15; dá para juntar o ano inteiro.</span></p>
       <p className="provas-atalhos">{!tipo&&<a className="mesa-botao" href="#/treinar?prova=todas">Treinar todas juntas</a>}<a className="mesa-link" href="#/treinar/historico">Histórico de sessões</a></p>
     </Topo>
     <div className="provas-caixa">
