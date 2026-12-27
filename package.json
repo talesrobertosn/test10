@@ -1,0 +1,37 @@
+{
+  "name": "anestesioquestoes",
+  "private": true,
+  "type": "module",
+  "description": "Banco de questões de anestesiologia: ME, TEA, TSA e concursos.",
+  "scripts": {
+    "test": "vitest run && npm run test:contas",
+    "test:contas": "vitest run --config scripts/calculadoras/vitest.config.ts",
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build && node scripts/pacote.mjs",
+    "preview": "vite preview",
+    "build:privado": "node scripts/com-ambiente.mjs ANESTESIO_CONTEUDO=privado -- vite build && node scripts/com-ambiente.mjs ANESTESIO_CONTEUDO=privado -- node scripts/pacote.mjs",
+    "acervo:privado": "npm run build:privado && node scripts/acervo-privado.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.0",
+    "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3",
+    "vitest": "^4.0.16"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-serif-4": "^5.0.0",
+    "@fontsource/inter": "^5.3.2",
+    "@supabase/supabase-js": "2.121.0",
+    "lucide-react": "^1.94.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
+  }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Um convite para o AnestesioQuestões</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .fundo { background-color:#101B22 !important;color:#F7F8F8 !important }
+      .carta { background-color:#18242E !important;border-color:#45606B !important }
+      .link { color:#85e6d8 !important }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff" class="fundo">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">Veja como aceitar o convite para o AnestesioQuestões.</div>
+  <table class="fundo" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;color:#18242E;font-family:Arial,Helvetica,sans-serif">
+    <tr><td align="center" style="padding:24px 12px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;max-width:560px;color:inherit">
+        <tr><td class="carta" style="border:1px solid #C8D9DB;border-radius:18px;background-color:#ffffff">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td width="18%" style="border-radius:18px 0 0 0;background-color:#C98A1B;height:8px;line-height:8px;font-size:1px">&nbsp;</td>
+              <td width="46%" style="background-color:#09685F;height:8px"></td>
+              <td width="18%" style="background-color:#104456;height:8px"></td>
+              <td width="18%" style="border-radius:0 18px 0 0;background-color:#C8D9DB;height:8px"></td>
+            </tr>
+          </table>
+          <div style="padding:26px 22px 22px;font-size:16px;line-height:25px">
+            <h1 style="margin:0 0 14px;font-size:25px;line-height:31px">Um convite para estudar</h1>
+            <p style="margin:0">Você recebeu um convite para fazer parte do AnestesioQuestões. Aceite o convite para começar a estudar anestesiologia.</p>
+            <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:22px auto">
+              <tr><td align="center" bgcolor="#09685F" style="border-radius:12px">
+                <a href="{{ .ConfirmationURL }}" style="display:inline-block;background-color:#09685F;color:#ffffff;font-weight:bold;text-decoration:none;padding:13px 20px;border-radius:12px">Aceitar convite</a>
+              </td></tr>
+            </table>
+            <p style="margin:0 0 6px;clear:both;font-size:14px;line-height:21px">Se o botão não funcionar, copie e cole este endereço no navegador.</p>
+            <p style="margin:0;font-size:13px;line-height:20px;word-break:break-all;overflow-wrap:anywhere">
+              <a class="link" href="{{ .ConfirmationURL }}" style="color:#09685F;text-decoration:underline;word-break:break-all">{{ .ConfirmationURL }}</a>
+            </p>
+            <p style="margin:22px 0 12px;border-top:1px solid #C8D9DB;padding-top:18px;text-align:center;font-size:15px;line-height:22px">Questões de anestesiologia para o ME, o TEA, o TSA e concursos</p>
+            <p style="font-size:15px;line-height:22px;margin:18px 0 10px"><strong>Equipe AnestesioQuestões</strong></p>
+            <div align="center"><img src="https://anestesioquestoes.example/icone-192.png" width="64" height="64" alt="AnestesioQuestões" style="display:block;max-width:100%;height:auto;background-color:#F7F8F8;border-radius:14px;color:#18242E"></div>
+          </div>
+        </td></tr>
+        <tr><td style="padding:16px 14px;font-size:13px;line-height:20px;overflow-wrap:anywhere;word-break:break-word">Você recebeu esta mensagem em {{ .Email }} porque este endereço foi indicado para um convite no AnestesioQuestões. Se não reconhece o pedido, pode ignorar esta mensagem.</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

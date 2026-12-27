@@ -1,0 +1,21 @@
+import {Retrato} from "./Retrato";
+import {cenaDaPose} from "./repertorio";
+import { useTurma } from "./Turma";
+const arquivos = import.meta.glob("../arte/turma/{retrato,soneca,esconde,pensando,aceno,festa}-*.webp", { eager: true, import: "default" }) as Record<string, string>;
+const poses = {aceno:"Inclinar", festa:"Girar", pensando:"Oscilar", esconde:"Recuar", soneca:"Estacionar", retrato:"Parado"};
+const descricoes = { verde: "O Banco, de estofado verde", azul: "O Banco, de estofado petróleo", ambar: "O Banco, de estofado âmbar" } as const;
+
+export type Quem = keyof typeof descricoes;
+export const movimentosDe = (quem: Quem) => Object.entries(poses).map(([id,nome]) => ({
+  id,nome,url: arquivos[`../arte/turma/${id}-${quem}.webp`]
+}));
+
+export function Personagem({quem, movimento="retrato", tamanho=160, descrever=false, quieto=false}: {
+  quem: Quem; movimento?: string; tamanho?: number; descrever?: boolean; quieto?: boolean
+}) {
+  const pausa = useTurma().pausa || quieto;
+  const gestos = movimentosDe(quem);
+  const atual = gestos.find(g => g.id === movimento) ?? gestos[0];
+  return <Retrato cena={cenaDaPose(atual.id, quem)} quieto={quieto} className="personagem" data-amigo={pausa?undefined:quem} data-gesto={atual.id} src={atual.url} width={tamanho} height={tamanho}
+    alt={descrever ? descricoes[quem] : ""} draggable={false} decoding="async" loading="lazy"/>;
+}

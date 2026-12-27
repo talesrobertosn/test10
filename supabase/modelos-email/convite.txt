@@ -1,0 +1,14 @@
+AnestesioQuestões
+
+Um convite para estudar
+
+Equipe AnestesioQuestões
+
+Você recebeu um convite para fazer parte do AnestesioQuestões. Aceite o convite para começar a estudar anestesiologia.
+
+Aceitar convite
+{{ .ConfirmationURL }}
+
+Questões de anestesiologia para o ME, o TEA, o TSA e concursos
+
+Você recebeu esta mensagem em {{ .Email }} porque este endereço foi indicado para um convite no AnestesioQuestões. Se não reconhece o pedido, pode ignorar esta mensagem.

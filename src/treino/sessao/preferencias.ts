@@ -1,0 +1,132 @@
+import { useCallback, useEffect, useState } from 'react'
+import { atualizar, correndo, estadoInicial, iniciar, pausar, reiniciar, trocarRitmo, validar, type EstadoPomodoro, type FasePomodoro } from './pomodoro'
+
+const CHAVE_PREFERENCIAS = 'anestesio:sessao:preferencias:v2'
+const CHAVE_POMODORO = 'anestesio:sessao:pomodoro:v1'
+
+function lerJson(chave: string): unknown {
+  try { return JSON.parse(localStorage.getItem(chave) ?? 'null') } catch { return null }
+}
+function gravarJson(chave: string, valor: unknown) {
+  try { localStorage.setItem(chave, JSON.stringify(valor)) } catch { /* sem armazenamento: vale só nesta visita */ }
+}
+
+/** Título e explicação de cada opção, na ordem em que aparecem em Preferências (do Orto, src/paginas/Sessao.tsx). */
+export const opcoes = {
+  placar: ["Placar da sessão","Acertos até aqui e as sequências de acertos, na barra do alto."],
+  mapa: ["Mapa ao lado","Todas as questões da sessão ao lado da questão, no computador."],
+  atalhos: ["Atalhos ao lado","A lista de teclas ao lado da questão, no computador."],
+  dicasTeclado: ["Dica de teclas embaixo das alternativas","A linha “Teclas 1 a 5 selecionam…”, no computador."],
+  embaralhar: ["Revisão em ordem nova","Ao repetir uma questão, as alternativas mudam de lugar: vale o raciocínio, e não a letra."],
+  pomodoro: ["Pomodoro","Blocos de foco com pausa, que continuam ao trocar de questão."],
+  somPomodoro: ["Som do Pomodoro","Duas notas suaves ao fim de cada fase."],
+  etiquetas: ["Temas no treino","Área e assunto no alto da questão."],
+  etiquetasSimulado: ["Temas no simulado","Na prova de verdade o tema não aparece."]
+} as const;
+type Opcao = keyof typeof opcoes;
+/** Quanto espaço a questão ocupa. A compacta é a de quem nunca mexeu: enunciado, alternativas e botão na mesma tela. */
+export const espacos = {compacto:"Compacto",confortavel:"Espaçoso"} as const;
+export type Espaco = keyof typeof espacos;
+export const FONTE = {min:80,max:150,passo:5} as const;
+export const padrao:Record<Opcao,boolean> = {embaralhar:true,mapa:false,placar:false,atalhos:false,dicasTeclado:false,
+  pomodoro:false,somPomodoro:true,etiquetas:true,etiquetasSimulado:false};
+
+export function usarPreferenciasSessao(){
+  const [prefs,definir]=useState(()=>{
+    const salvo=lerJson(CHAVE_PREFERENCIAS) as Partial<typeof padrao & {fonte:number;espaco:Espaco}> | null;
+    const inicio={...padrao,fonte:100,espaco:"compacto" as Espaco};
+    for (const k of Object.keys(padrao) as Opcao[]) {
+      const v=salvo?.[k];
+      if (typeof v==="boolean") inicio[k]=v;
+    }
+    if (typeof salvo?.fonte==="number" && salvo.fonte>=FONTE.min && salvo.fonte<=FONTE.max) inicio.fonte=salvo.fonte;
+    if (salvo?.espaco && Object.hasOwn(espacos,salvo.espaco)) inicio.espaco=salvo.espaco;
+    return inicio;
+  });
+  function alterar(mudanca:Partial<typeof prefs>){
+    const novo={...prefs,...mudanca};
+    definir(novo);
+    gravarJson(CHAVE_PREFERENCIAS,novo);
+  }
+  return {prefs, alternar:(k:Opcao)=>alterar({[k]:!prefs[k]}), ajustar:(fonte:number)=>alterar({fonte:Math.min(FONTE.max,Math.max(FONTE.min,fonte))}), espacar:(espaco:Espaco)=>alterar({espaco})};
+}
+/** Som curto de fim de fase: duas notas suaves. Sem áudio no aparelho, só o aviso escrito. */
+function tocarAviso(fase: FasePomodoro) {
+  try {
+    const Contexto = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!Contexto) return
+    const audio = new Contexto()
+    const notas = fase === 'foco' ? [660, 880] : [880, 660]
+    notas.forEach((frequencia, i) => {
+      const osc = audio.createOscillator()
+      const volume = audio.createGain()
+      const inicio = audio.currentTime + i * 0.22
+      osc.type = 'sine'
+      osc.frequency.value = frequencia
+      volume.gain.setValueAtTime(0.0001, inicio)
+      volume.gain.exponentialRampToValueAtTime(0.18, inicio + 0.02)
+      volume.gain.exponentialRampToValueAtTime(0.0001, inicio + 0.2)
+      osc.connect(volume).connect(audio.destination)
+      osc.start(inicio)
+      osc.stop(inicio + 0.22)
+    })
+    window.setTimeout(() => void audio.close().catch(() => {}), 800)
+  } catch { /* sem áudio */ }
+}
+
+/** O relógio do Pomodoro da sessão. Um só por página (Sessao), passado às duas vistas. */
+export function usarPomodoro(ligado: boolean, som: boolean) {
+  const [estado, definirEstado] = useState<EstadoPomodoro>(() => validar(lerJson(CHAVE_POMODORO)) ?? estadoInicial())
+  const [agora, definirAgora] = useState(() => Date.now())
+  const [aviso, definirAviso] = useState<string | null>(null)
+
+  const mudar = useCallback((fazer: (e: EstadoPomodoro, agora: number) => EstadoPomodoro) => {
+    definirEstado((atual) => {
+      const novo = fazer(atual, Date.now())
+      gravarJson(CHAVE_POMODORO, novo)
+      return novo
+    })
+    definirAgora(Date.now())
+  }, [])
+
+  // Esconder o Pomodoro também o pausa: escondido, ninguém veria o fim da fase nem ouviria o aviso.
+  useEffect(() => {
+    if (!ligado && correndo(estado)) mudar(pausar)
+  }, [ligado, estado, mudar])
+
+  useEffect(() => {
+    if (!ligado || !correndo(estado)) return
+    const passo = () => {
+      const instante = Date.now()
+      definirAgora(instante)
+      const { estado: novo, terminou } = atualizar(estado, instante)
+      if (terminou) {
+        gravarJson(CHAVE_POMODORO, novo)
+        definirEstado(novo)
+        definirAviso(terminou === 'foco' ? 'Foco concluído. Hora da pausa.' : 'Pausa encerrada. Quando quiser, comece o próximo foco.')
+        if (som) tocarAviso(terminou)
+      }
+    }
+    passo()
+    const id = window.setInterval(passo, 1000)
+    return () => window.clearInterval(id)
+  }, [ligado, som, estado])
+
+  useEffect(() => {
+    if (!aviso) return
+    const id = window.setTimeout(() => definirAviso(null), 8000)
+    return () => window.clearTimeout(id)
+  }, [aviso])
+
+  return {
+    estado,
+    agora,
+    aviso,
+    iniciar: () => { definirAviso(null); mudar(iniciar) },
+    pausar: () => mudar(pausar),
+    reiniciar: () => { definirAviso(null); mudar((e) => reiniciar(e)) },
+    trocarRitmo: (foco: number, pausa: number) => mudar((e) => trocarRitmo(e, foco, pausa)),
+  }
+}
+
+export type ControlePomodoro = ReturnType<typeof usarPomodoro>

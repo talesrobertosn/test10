@@ -1,0 +1,71 @@
+.ped-acesso{max-width:32rem;margin:18px auto;padding:clamp(14px,3vw,28px);border:1px solid var(--ped-traco);background:var(--ped-cartao);color:var(--ped-texto);border-radius:22px;box-shadow:var(--sombra-1);overflow-wrap:anywhere}
+.ped-acesso h2{margin:0 0 12px}
+.ped-acesso .pa-modos{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.ped-acesso button:not(.botao){cursor:pointer;background:transparent;border:0;font:inherit;color:var(--ped-marca-forte);min-height:44px;font-size:.92rem;font-weight:700}
+.ped-acesso .pa-modos button{border-radius:12px;padding:6px 9px;flex:auto}
+.ped-acesso .pa-modos [aria-pressed=true]{background:var(--ped-marca-veu);box-shadow:inset 0 0 0 2px currentColor}
+.ped-acesso button:disabled{cursor:wait;opacity:.65}
+.ped-acesso form{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.ped-acesso label{font-weight:600;margin-top:5px}
+.ped-acesso input{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--ped-traco);border-radius:12px;background:var(--ped-fundo);font:inherit;font-size:1rem;color:inherit;padding:10px 12px}
+.ped-acesso .pa-senha{position:relative}
+.ped-acesso .pa-senha input{padding-right:48px}
+.ped-acesso .pa-senha button{position:absolute;right:1px;top:1px;width:44px;display:grid;place-items:center}
+.ped-acesso .pa-ajuda{justify-self:end;text-decoration:underline}
+.ped-acesso .botao{justify-content:center;width:100%;margin-top:8px;min-height:46px}
+.ped-acesso :is(button,input):focus-visible{outline:3px solid var(--ped-marca-forte);outline-offset:2px}
+.ped-acesso p{margin:10px 0;font-size:.94rem}
+.ped-acesso p:empty{margin:0}
+.ped-acesso p[role]:not(:empty){padding:12px;border-left:4px solid var(--ped-marca);background:var(--ped-marca-veu)}
+.ped-acesso p[role=alert]:not(:empty){border-color:var(--ped-quente);font-weight:600}
+.cad-backup .mp-conta{margin-block:20px;overflow-wrap:anywhere;scroll-margin-top:100px}
+.cad-backup .mp-conta .pa-google{margin:0 0 16px;background:var(--ped-marca-forte);color:var(--ped-fundo)}
+.cad-backup .mp-conta .botao{white-space:normal;max-width:100%}
+.cad-backup .mp-conta fieldset{min-width:0}
+.entrada-ped{padding-block:18px 44px}
+.ep-cena{isolation:isolate;position:relative;background-size:cover;background-position:center bottom;display:grid;grid-template-columns:1fr minmax(365px,43%);align-items:start;gap:24px;padding:clamp(22px,4vw,54px);border-radius:28px;overflow:hidden;background-color:#352331}
+.ep-cena:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#241926f5 1%,#221629bd 31%,transparent 70%)}
+.ep-texto{color:#f7f8f8;max-width:480px;overflow-wrap:anywhere}
+.ep-texto h1{font:700 clamp(38px,4.5vw,66px)/1.05 var(--fonte-titulo);color:inherit;margin:18px 0;text-wrap:balance}
+.ep-texto p{font-size:1.08rem;line-height:1.6;max-width:39ch;color:inherit}
+.ep-texto strong,.ep-texto a{color:#ffdf85;font-weight:700}
+.ep-texto>.animado{display:block;width:min(68%,290px);margin:16px auto 0}
+.ep-cena .ped-acesso{width:100%;align-self:center;min-width:0;margin:0 auto;box-sizing:border-box}
+.ep-cena .pa-google{margin-block:4px;border:1px solid var(--ped-traco);background:var(--ped-fundo);color:var(--ped-texto)}
+.pa-ou{text-align:center;color:var(--ped-texto-2)}
+@media(max-width:800px){
+ .entrada-ped{padding-top:0}
+ .ep-cena .pa-modos,.ep-cena .ped-acesso h2{margin-bottom:6px}
+ .ep-cena .ped-acesso .pa-ou{margin:4px 0}
+ .ep-cena .ped-acesso form .botao{margin-top:0}
+ .ep-cena{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 12px;background-size:auto 420px;background-position:top center;background-repeat:no-repeat}
+ .ep-cena:before{background:linear-gradient(#231621ed,#241b28cf 240px,#241b2855 390px)}
+ .ep-texto{padding:0 6px;display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:6px;max-width:none}
+ .ep-texto p,.ep-texto a{grid-column:1/-1;max-width:none}
+ .ep-texto p{margin:6px 0}
+ .ep-texto a{justify-self:start;padding-block:4px}
+ .ep-texto h1{grid-column:1;grid-row:2;font-size:clamp(24px,6.6vw,36px);margin:4px 0}
+ .ep-texto p{font-size:.96rem;line-height:1.4}
+ .ep-texto>.animado{margin:0;grid-column:2;grid-row:1/3;align-self:center;justify-self:center;width:min(100%,124px);z-index:auto}
+}
+
+.pa-visitante {padding:1rem;background:var(--ped-marca-veu);border-radius:var(--raio-2);overflow-wrap:anywhere}
+.pa-visitante summary {cursor:pointer;font-weight:700}
+.pa-visitante label {display:block;margin-block:1rem}
+.pa-visitante input {width:1.15rem;height:1.15rem;vertical-align:middle;accent-color:var(--ped-marca-forte)}
+.ped-acesso .pa-carta{box-sizing:border-box;width:min(31rem,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:clamp(16px,4vw,26px) clamp(16px,4vw,26px) 8px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--ped-traco);border-radius:24px;background:var(--ped-cartao);color:var(--ped-texto);box-shadow:0 12px 50px #23162038;text-align:center}
+.pa-carta::backdrop{background:#281925a8;backdrop-filter:blur(3px)}
+.ped-acesso .pa-carta .pa-fechar{position:absolute;right:5px;top:5px;width:44px;display:grid;place-items:center;border-radius:50%}
+.pa-recado{display:flex;gap:12px;align-items:center;text-align:left;padding-right:24px}
+.pa-recado>.animado{width:clamp(78px,24vw,124px);height:auto;flex:none}
+.pa-recado strong{display:block;color:var(--ped-marca-forte);font-size:.875rem}
+.ped-acesso .pa-recado h2{font:700 clamp(1.35rem,5vw,1.8rem)/1.1 var(--fonte-titulo);margin:4px 0 0;text-wrap:balance}
+.ped-acesso .pa-carta p{line-height:1.5}
+.pa-destino{display:block;color:var(--ped-marca-forte);overflow-wrap:anywhere}
+.ped-acesso .pa-carta .pa-dica{font-size:.875rem;color:var(--ped-texto-2);margin:16px 0 4px}
+.pa-opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.ped-acesso .pa-carta .botao{box-sizing:border-box;padding-inline:8px;white-space:normal;font-size:.95rem}
+.pa-carta .pa-corrigir{text-decoration:underline;margin-top:8px}
+
+.pa-boas-vindas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-8px 0 8px}
+.ped-acesso .pa-boas-vindas h2{margin:0;line-height:1.12;text-wrap:balance}

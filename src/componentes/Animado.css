@@ -1,0 +1,13 @@
+.animado{position:relative;width:var(--largura);max-width:100%;aspect-ratio:1;pointer-events:none;vertical-align:middle}
+.plano-turma,.animado [data-peca]{position:absolute;display:block;inset:0;transform-origin:50% 96%;background-repeat:no-repeat}
+.personagem.animado [data-peca^=folha],.animado [data-peca=olhos]{opacity:0}
+.ambiente.animado{position:absolute;max-width:none;overflow:hidden}
+.ator>.animado{filter:drop-shadow(1px 3px 1px #18242e2e)}
+[data-noite=true] .ator>.animado{filter:drop-shadow(1px 3px 2px #0b151b80)}
+[data-noite=true] .ator-azul>.animado{filter:none}
+.ator:has(>.animado)::before{bottom:-4%;left:0;width:105%;height:14%}
+.banco-desenho{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 95%}
+.ambiente [data-peca]{pointer-events:none}
+.ambiente-luz{background:linear-gradient(112deg,transparent 8%,#ffffff 26%,transparent 52%)}
+.ambiente-luz[data-noite=true]{background:linear-gradient(112deg,transparent 10%,#9fc4e6 28%,transparent 50%)}
+.ambiente-monitor{background:radial-gradient(circle at 74% 38%,#48c6a8,transparent 14%)}

@@ -1,0 +1,14 @@
+AnestesioQuestões
+
+Um convite para estudar
+
+Equipe AnestesioQuestões
+
+Você recebeu um convite para fazer parte do AnestesioQuestões. Aceite o convite para acessar as questões de anestesiologia.
+
+Aceitar convite
+{{ .ConfirmationURL }}
+
+Você pode selecionar questões por prova ou por tema.
+
+Você recebeu esta mensagem em {{ .Email }} porque este endereço foi indicado para um convite no AnestesioQuestões. Se não reconhece o pedido, pode ignorar esta mensagem.

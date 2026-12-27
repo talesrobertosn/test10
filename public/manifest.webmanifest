@@ -1,0 +1,24 @@
+{
+  "name": "AnestesioQuestões",
+  "short_name": "Anestesio",
+  "description": "Banco de questões de anestesiologia para a prova de título. Treine para o TEA ou o TSA por prova ou tema e revise seus erros. Inclui ME1, ME2, ME3 e concursos.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F8F8",
+  "theme_color": "#104456",
+  "icons": [
+    {"src": "icone-48.png", "sizes": "48x48", "type": "image/png"},
+    {"src": "icone-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icone-mascaravel-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Treinar", "url": "./#/treinar"},
+    {"name": "Revisão", "url": "./#/revisao"},
+    {"name": "Flashcards", "url": "./#/flashcards"}
+  ]
+}

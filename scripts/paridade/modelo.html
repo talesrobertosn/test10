@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventário de paridade</title>
+<style>
+:root{color-scheme:light dark;--fundo:#F7F8F8;--texto:#18242E;--titulo:#104456;--acao:#09685F;--borda:#b3c7c8;--papel:white;--aviso:#854700}
+@media(prefers-color-scheme:dark){:root{--fundo:#101a20;--texto:#edf5f4;--titulo:#abdce9;--acao:#80e4d0;--borda:#52707b;--papel:#18242E;--aviso:#ffca80}}
+body{background:var(--fundo);color:var(--texto);font:1rem/1.5 system-ui;margin:clamp(12px,3vw,48px)}
+h1{color:var(--titulo);line-height:1.2}a,button{color:var(--acao)}
+form,nav{display:flex;gap:1rem;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:4px;flex:auto;min-width:0}
+input,select,button,a{font:inherit;box-sizing:border-box;min-height:44px;padding:8px 12px;min-width:0}
+input,select,button{background:var(--papel);border:1px solid var(--borda);border-radius:6px}
+button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+section{overflow:auto;max-height:62vh;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left}
+th,td{vertical-align:top;padding:12px;border-bottom:1px solid var(--borda);overflow-wrap:anywhere;min-width:10rem}
+th{position:sticky;top:0;background:var(--titulo);color:var(--fundo)}
+small,code{display:block}strong{color:var(--aviso)}
+:focus-visible{outline:3px solid var(--acao);outline-offset:2px}
+</style>
+<main>
+<h1>Inventário de paridade</h1>
+<p>A comparação de código não comprova o comportamento da tela. Os números após o arquivo indicam linha e coluna.</p>
+<form id="filtros">
+<label>Buscar<input type="search" placeholder="Arquivo, ID ou detalhe"></label>
+<label>Origem<select></select></label>
+<label>Tipo<select></select></label>
+<label>Classificação<select></select></label>
+<button type="reset">Limpar</button>
+</form>
+<nav aria-label="Resultados">
+<button id="antes">Anterior</button><button id="depois">Próxima</button>
+<output aria-live="polite"></output><a href="inventario.csv" download>Baixar CSV completo</a>
+</nav>
+<section tabindex="0" aria-label="Eventos">
+<table><thead><tr><th>Origem e ID</th><th>Evento</th><th>Arquivo de origem</th><th>Classificação</th><th>Destino e ID</th></tr></thead><tbody></tbody></table>
+</section>
+</main>
+<script>
+const dados=/*DADOS*/
+const obter=s=>document.querySelector(s)
+const campos=[...document.querySelectorAll('select')]
+const indices=[1,2,7]
+campos.forEach((campo,i)=>{
+  campo.add(new Option('Todos',''))
+  for(const v of [...new Set(dados.map(l=>l[indices[i]]))].sort()) campo.add(new Option(v,v))
+})
+const limpar=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const textos=dados.map(l=>limpar(l.join(' ')))
+let pagina=0
+function mostrar(p=0){
+  pagina=p
+  const busca=limpar(obter('input').value.trim())
+  const lista=dados.filter((l,i)=>campos.every((c,j)=>!c.value||l[indices[j]]===c.value)&&textos[i].includes(busca))
+  const inicio=p*100
+  obter('output').textContent=lista.length?(inicio+1)+' a '+Math.min(inicio+100,lista.length)+' de '+lista.length:'Nenhum evento'
+  obter('#antes').disabled=!p
+  obter('#depois').disabled=inicio+100>=lista.length
+  const corpo=obter('tbody')
+  corpo.replaceChildren()
+  for(const l of lista.slice(inicio,inicio+100)){
+    const linha=corpo.insertRow()
+    function celula(valor,extra,alerta=false){
+      const td=linha.insertCell()
+      const titulo=document.createElement(alerta?'strong':'span')
+      titulo.textContent=valor
+      td.append(titulo)
+      if(extra){const nota=document.createElement('small');nota.textContent=extra;td.append(nota)}
+    }
+    celula(l[1],l[0])
+    celula(l[2],l[3])
+    celula(l.slice(4,7).join(':'))
+    celula(l[7],l[12],l[7].startsWith('faltando'))
+    celula(l[8]?l.slice(8,11).join(':'):'Sem vínculo',l[11])
+  }
+  obter('section').scrollTop=0
+}
+obter('form').oninput=()=>mostrar()
+obter('form').onsubmit=e=>e.preventDefault()
+obter('form').onreset=()=>queueMicrotask(()=>mostrar())
+obter('#antes').onclick=()=>mostrar(pagina-1)
+obter('#depois').onclick=()=>mostrar(pagina+1)
+mostrar()
+</script>
+</html>

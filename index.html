@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      // O tema escolhido vale já na primeira pintura, sem piscar claro no escuro (do Orto).
+      try {
+        const tema = localStorage.getItem("anestesio:tema");
+        document.documentElement.dataset.tema = tema === "escuro" ? "escuro" : "claro";
+        document.documentElement.dataset.pausa = String(localStorage.getItem("anestesio-pausa") === "sim" || matchMedia("(prefers-reduced-motion: reduce)").matches);
+      } catch {}
+    </script>
+    <script>
+      // A entrada do Vite pode faltar durante a troca de versão. Só recuperar antes de montar o app.
+      (() => {
+        const chave = "anestesio:recuperacao-inicial";
+        let terminou = false;
+        const falhou = () => {
+          if (terminou || !document.getElementById("ped-abrindo")) return;
+          terminou = true;
+          try {
+            const ultima = Number(sessionStorage.getItem(chave));
+            if (navigator.onLine && Date.now() - ultima > 60000 && !/access_token=|[?&]code=/.test(location.href)) {
+              sessionStorage.setItem(chave, String(Date.now()));
+              location.reload();
+              return;
+            }
+          } catch {}
+          document.getElementById("ped-abrindo").hidden = true;
+          document.getElementById("ped-retomar").hidden = false;
+        };
+        window.addEventListener("error", e => {
+          if (e.target instanceof HTMLScriptElement && e.target.type === "module" && e.target.src) falhou();
+        }, true);
+        window.addEventListener("load", () => {
+          if (document.getElementById("ped-abrindo")) setTimeout(falhou, 2000);
+        }, {once:true});
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- inicio-ped --><title>Questões de anestesiologia para TEA e TSA | AnestesioQuestões</title><meta name="description" content="Banco de questões de anestesiologia para a prova de título. Treine para o TEA ou o TSA por prova ou tema e revise seus erros. Inclui ME1, ME2, ME3 e concursos."><!-- fim-ped -->
+    <meta name="theme-color" content="#104456" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%icone-192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%icone-48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%icone-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%icone-16.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icone-180.png" />
+    <link rel="stylesheet" href="/src/inicio/vitrine.css" />
+  </head>
+  <body>
+    <div id="raiz">
+      <style>
+        body { margin: 0; background: #F7F8F8; }
+        [data-tema="escuro"] body { background: #0F1C24; }
+        .ped-entrada { box-sizing: border-box; min-height: 100vh; padding: 30vh 20px 0; text-align: center; font: 700 1.15rem/1.4 Inter, system-ui, sans-serif; color: #18242E; }
+        [data-tema="escuro"] .ped-entrada { color: #E8F0F1; }
+        .ped-entrada img { display: block; margin: 0 auto 14px; border-radius: 22px; }
+        .ped-entrada p { margin: 0 0 14px; }
+        .ped-entrada button { min-height: 44px; padding: 10px 20px; font: inherit; }
+        .ped-entrada span { position: relative; display: block; overflow: hidden; width: 168px; height: 4px; margin: auto; border-radius: 4px; background: #DCE7E8; }
+        [data-tema="escuro"] .ped-entrada span { background: #1D3742; }
+        .ped-entrada #ped-abrindo[hidden] + span { display: none; }
+        .ped-entrada i { position: absolute; inset: 0; border-radius: inherit; background: #09685F; transform: translateX(-100%) scaleX(.4); transform-origin: 0 50%; animation: ped-corre 1.7s cubic-bezier(.45,.05,.4,1) infinite; }
+        [data-pausa="true"] .ped-entrada i { animation: none; transform: scaleX(.45); }
+        @keyframes ped-corre { to { transform: translateX(100%) scaleX(.4); } }
+      </style>
+      <div class="ped-entrada">
+        <img src="%BASE_URL%icone-192.png" width="88" height="88" alt=""/>
+        <p id="ped-abrindo" role="status">Abrindo o AnestesioQuestões…</p>
+        <span aria-hidden="true"><i></i></span>
+        <div id="ped-retomar" hidden role="alert">
+          <p>Não foi possível abrir o site. Confira sua conexão.</p>
+          <button type="button" onclick="location.reload()">Tentar novamente</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

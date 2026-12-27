@@ -1,0 +1,30 @@
+/* Bloco de verdadeiro ou falso: uma questão, várias linhas, V e F sempre no mesmo lugar. */
+.ped-bloco{display:grid;gap:10px}
+.ped-bloco__guia{margin:0;color:var(--ped-texto-2);font-size:.92rem}
+.ped-bloco__guia b{color:var(--ped-texto);font-weight:700;margin-left:4px}
+.ped-bloco__linhas{list-style:none;margin:0;padding:0;border-top:1px solid var(--ped-traco)}
+.ped-linha-vf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--ped-traco);scroll-margin-bottom:13rem}
+.ped-linha-vf[data-atual=true]{box-shadow:inset 3px 0 var(--ped-marca)}
+.ped-linha-vf>p{display:flex;gap:12px;margin:0;line-height:1.5;min-width:0}
+.ped-linha-vf>p b{flex:none;width:1.4em;text-align:center;color:var(--ped-texto-2);font:700 1.05rem/1.5 var(--fonte-titulo)}
+.ped-linha-vf>p span{min-width:0;overflow-wrap:anywhere}
+.ped-linha-vf__acoes{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ped-sessao .ped-vf{width:48px;min-height:44px;padding:0;justify-content:center;font:700 1.1rem var(--fonte-titulo);border:2px solid var(--ped-traco);border-radius:12px;background:var(--ped-cartao);color:var(--ped-texto);opacity:1}
+.ped-sessao .ped-vf:enabled:hover{border-color:var(--ped-marca)}
+.ped-sessao .ped-vf[aria-pressed=true]{background:var(--ped-marca);border-color:var(--ped-marca);color:var(--ped-sobre-marca)}
+.ped-sessao .ped-vf[data-chave=true]{outline:2px solid var(--ped-sim);outline-offset:2px}
+.ped-linha-vf[data-situacao=certa] .ped-vf[aria-pressed=true]{background:var(--ped-sim);border-color:var(--ped-sim);color:var(--ped-cartao)}
+.ped-linha-vf[data-situacao=errada] .ped-vf[aria-pressed=true]{background:var(--ped-nao);border-color:var(--ped-nao);color:var(--ped-cartao)}
+.ped-sessao .ped-vf-certeza{min-height:44px;min-width:78px;justify-content:center;padding:0 10px;font-size:.82rem;border:1px solid var(--ped-traco);border-radius:12px;background:none;color:var(--ped-texto-2)}
+.ped-sessao .ped-vf-certeza:not([data-confianca=seguro]){color:var(--ped-aviso-texto);border-color:currentColor}
+.ped-sessao .ped-vf-limpar{min-width:44px;min-height:44px;padding:0;justify-content:center;border:0;background:none;color:var(--ped-texto-2)}
+.ped-vf-retorno{display:inline-flex;align-items:center;gap:4px;font:700 .82rem var(--fonte-texto);color:var(--ped-texto-2)}
+.ped-vf-retorno svg{width:16px;height:16px}
+[data-situacao=certa]>* .ped-vf-retorno{color:var(--ped-sim)}
+[data-situacao=errada]>* .ped-vf-retorno{color:var(--ped-nao)}
+.ped-afirmativa{margin:0;padding:14px 0 14px 16px;border-left:3px solid var(--ped-marca);font-size:1.06em;line-height:1.55}
+.ped-afirmativa small{display:block;color:var(--ped-texto-2);font-size:.82rem}
+@media(max-width:620px){
+ .ped-linha-vf{grid-template-columns:minmax(0,1fr);padding:12px 4px 12px 8px}
+ .ped-linha-vf__acoes{justify-content:flex-start;padding-left:calc(1.4em + 12px)}
+}

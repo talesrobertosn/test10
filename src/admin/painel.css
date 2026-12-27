@@ -1,0 +1,47 @@
+.ped-admin {overflow-wrap:anywhere}
+.pa-linha,.pa-filtros,.pa-lista li {display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.pa-linha h2,.pa-lista li>div {flex:1 1 12rem}
+.ped-admin :is(h1,h2,h3) {margin:0;line-height:1.15}
+.ped-admin h2 {font-size:1.15rem}
+.ped-admin h3 {font-size:1.05rem}
+.ped-admin small {display:block;color:var(--ped-texto);font-weight:500;font-size:.9rem}
+.pa-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
+.ped-admin article {border:1px solid var(--ped-traco);border-radius:var(--raio-2);padding:1.1rem;background:var(--ped-cartao);margin-bottom:1rem}
+.pa-cards article{margin:0}
+.ped-admin strong {font-size:1.75rem;font-family:var(--fonte-titulo);color:var(--ped-marca-forte)}
+.ped-admin p {color:var(--ped-texto-2)}
+.ped-admin article p {margin:0}
+.ped-admin progress {display:block;width:100%;accent-color:var(--ped-marca-forte);margin-bottom:.75rem}
+.pa-filtros {margin-top:1rem;align-items:end;padding:1rem;background:var(--ped-cartao-2);border-radius:var(--raio-2)}
+.pa-filtros label {max-width:100%}
+.ped-admin :is(input[type=search],input[type=text],input[type=month],select) {display:block;width:100%;min-height:44px;margin-top:.3rem;border:1px solid var(--ped-texto-2);padding:.45rem;border-radius:var(--raio-1);background:var(--ped-cartao);color:inherit;font:inherit}
+.pa-lista {list-style:none;padding:0}
+.pa-lista li {padding:1rem .2rem;border-top:1px solid var(--ped-traco)}
+.pa-alerta {background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto);border-radius:var(--raio-1);padding:.3rem .6rem}
+.ped-admin dialog {background:var(--ped-cartao);color:var(--ped-texto);border:1px solid var(--ped-traco);border-radius:var(--raio-3);width:min(92vw,30rem);padding:1.4rem}
+.ped-admin dialog::backdrop {background:#17142c99}
+.ped-admin dialog button {margin-top:1rem}
+@media(max-width:760px){
+  .pa-filtros label {width:100%}
+}
+
+.pa-avisos article {margin-top:1rem}
+.pa-opcoes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-top:1rem}
+.pa-opcoes label {min-width:0}
+.pa-celular {max-width:340px;border:5px solid var(--ped-traco);border-radius:1.2rem;overflow:hidden;margin:1.25rem auto}
+@media(max-width:560px){
+  .pa-celular {display:none}
+  .pa-avisos .botao {margin-top:1rem}
+}
+
+.pa-filtros input[type=file] {display:block;width:100%;min-width:0;max-width:100%;margin-top:.4rem}
+.pa-lista summary {cursor:pointer;color:var(--ped-marca-forte);margin-top:.5rem}
+.pa-lista .pa-figura {display:block;max-width:100%;height:auto}
+.pa-lista li>div {min-width:0}
+
+.pa-excluir {margin-top:1rem}
+.pa-excluir summary {cursor:pointer;font-weight:600}
+.pa-excluir input {display:block;max-width:100%;margin-top:.5rem}
+
+.pa-agenda {min-width:0;padding:0;border:0}
+.pa-agenda input {display:block;min-width:0;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem}

@@ -1,0 +1,18 @@
+AnestesioQuestões
+
+Confirme sua identidade
+
+Para concluir a alteração na sua conta, digite este código na tela em que fez o pedido. Não compartilhe o código com ninguém.
+
+{{ .Token }}
+
+O botão abre o site e não confirma a alteração.
+
+Abrir o AnestesioQuestões
+{{ .SiteURL }}
+
+Questões de anestesiologia para o ME, o TEA, o TSA e concursos
+
+Equipe AnestesioQuestões
+
+Você recebeu esta mensagem em {{ .Email }} porque uma alteração na conta exigiu uma nova verificação no AnestesioQuestões. Se não reconhece o pedido, pode ignorar esta mensagem.

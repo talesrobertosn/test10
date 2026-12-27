@@ -1,0 +1,33 @@
+import {MARCA} from "../../src/marca.ts";
+import {temaSalvo,estilo} from "../tema.ts";
+
+export type PaginaDeBusca={caminho:string;titulo:string;descricao:string;html:string};
+export type Link=[string,string];
+export const escapar=(s:string)=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+export const link=(base:string,caminho:string,nome:string)=>`<a href="${escapar(new URL(base).pathname+caminho)}">${escapar(nome)}</a>`;
+export const lista=(itens:string[])=>itens.length?"<ul>"+itens.map(i=>`<li>${i}</li>`).join("")+"</ul>":"";
+
+export function pagina(base:string,caminho:string,titulo:string,descricao:string,corpo:string,pai?:Link,tipo="WebPage",extra:object={}):PaginaDeBusca{
+  const url=base+caminho;
+  const trilha:Link[]=[["",MARCA.nome],...pai?[pai]:[],[caminho,titulo]];
+  const dados={"@context":"https://schema.org","@type":tipo,url,name:titulo,description:descricao,inLanguage:"pt-BR",
+    about:MARCA.slogan,publisher:{"@type":"Organization",name:MARCA.nome,url:base},...extra,
+    breadcrumb:{"@type":"BreadcrumbList",itemListElement:trilha.map(([c,name],i)=>({"@type":"ListItem",position:i+1,name,item:base+c}))}};
+  const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${temaSalvo}${estilo}
+<title>${escapar(titulo)} | ${MARCA.nome}</title>
+<meta name="description" content="${escapar(descricao)}">
+<link rel="canonical" href="${escapar(url)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="${tipo==="BlogPosting"?"article":"website"}">
+<meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${MARCA.nome}">
+<meta property="og:title" content="${escapar(titulo)}"><meta property="og:description" content="${escapar(descricao)}">
+<meta property="og:url" content="${escapar(url)}"><meta property="og:image" content="${escapar(base)}icone-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">${JSON.stringify(dados).replaceAll("<","\\u003c")}</script>
+</head><body><header>${link(base,"",MARCA.nome)}${pai?link(base,...pai):'<a href="#conteudo">Pular para o conteúdo</a>'}</header>
+<main id="conteudo"><h1>${escapar(titulo)}</h1><p>${escapar(descricao)}</p>${corpo}</main>
+<footer>${link(base,"","Voltar ao início")}</footer></body></html>`;
+  return {caminho,titulo,descricao,html};
+}

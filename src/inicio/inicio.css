@@ -1,0 +1,488 @@
+/*
+ * Página inicial no molde do Orto Questões: o quarto no topo e, abaixo, os níveis da página.
+ * Tudo aqui começa com "ini-". O topo reaproveita .heroi, .palco e .boas-vindas de casa.css.
+ */
+.ini{--ini-papel:var(--papel,var(--ped-cartao));--ini-raio:20px;--ini-tinta:#f7f8f8;--ini-madeira:#a56a52;--ini-sol:#efc777;--ini-certo:#09685f;--ini-certo-veu:#e1efed;--ini-errado:#b8343a;--ini-errado-veu:#fde8e4}
+:root[data-tema=escuro] .ini{--ini-madeira:#7a5148;--ini-certo:#8adccd;--ini-certo-veu:#17373d;--ini-errado:#ff9aa0;--ini-errado-veu:#472a35}
+:where(.ini) :where(h2,h3,p,ol,ul,dl,dd,figure){margin:0}
+:where(.ini) :where(ol,ul){list-style:none;padding:0}
+.ini p{max-width:none}
+.ini-heroi .legenda{margin:15px auto 0}
+.ini-heroi .boas-vindas h1{text-wrap:balance}
+.ini-heroi .boas-vindas .botao--contorno{background:#1b1120a6;color:#f7f8f8;box-shadow:inset 0 0 0 2px #efc777}
+.ini-heroi .boas-vindas .botao--contorno:hover{background:#18242ed9}
+.ini-nivel{max-width:1160px;margin:clamp(34px,5vw,60px) auto 0}
+.ini-nivel>*+*{margin-top:18px}
+.ini-so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ini-reserva{max-width:1160px;min-height:70vh;margin:40px auto 0;padding:24px;color:var(--ped-texto-2);text-align:center}
+.ini-rotulo{font:700 12px var(--fonte-texto);letter-spacing:.11em;text-transform:uppercase;color:var(--ped-texto-2)}
+.ini-selo{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--fonte-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--ped-marca-forte)}
+.ini-nota{font-size:13.5px;line-height:1.5;color:var(--ped-texto-2)}
+.ini-texto{font-size:15px;line-height:1.55;color:var(--ped-texto-2)}
+.ini-barra{display:block;height:10px;border-radius:10px;background:color-mix(in srgb,var(--ped-traco) 80%,transparent);overflow:hidden}
+.ini-barra>span{display:block;height:100%;border-radius:inherit;background:var(--ped-marca)}
+.ini button{font:inherit;color:inherit}
+.ini .botao{cursor:pointer}
+
+.ini-cabeca{display:flex;align-items:end;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.ini-cabeca h2{font-size:clamp(24px,3vw,32px)}
+.ini-cabeca p{margin-top:6px;color:var(--ped-texto-2);font-size:16px}
+.ini-cabeca--centro{justify-content:center;text-align:center}
+
+/* ── O topo: o quarto, a saudação e a missão do dia ── */
+.ini-heroi .boas-vindas .lide strong{color:var(--ini-sol)}
+.ini-missao{margin-top:22px;padding:18px 20px;border-radius:20px;background:#1a1020b8;border:1px solid #ffffff2e;backdrop-filter:blur(7px);min-height:252px;text-shadow:none;color:var(--ini-tinta)}
+.ini-missao__selo{font:700 12px var(--fonte-texto);letter-spacing:.1em;text-transform:uppercase;color:var(--ini-sol)}
+.ini-missao h2{font-size:clamp(22px,2.2vw,28px);margin:6px 0 4px;color:#fff}
+.ini-missao__detalhe{font-size:15px;line-height:1.5;color:#f6ecdf}
+.ini-missao__progresso{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.ini-missao__progresso .ini-barra{flex:1;background:#ffffff33}
+.ini-missao__progresso .ini-barra>span{background:var(--ini-sol)}
+.ini-missao__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}
+.ini-missao__depois{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:var(--ini-tinta)}
+.ini-heroi--painel .boas-vindas{padding-top:36px;padding-bottom:36px}
+.ini-heroi--painel .boas-vindas h1{font-size:clamp(36px,4.2vw,62px);margin:12px 0 14px}
+@media(max-width:1040px){
+  .ini-heroi--painel .boas-vindas{display:contents}
+  .ini-saudacao{grid-area:1/1;align-self:start;position:relative;z-index:1;width:min(100%,30em);padding:28px 24px 0;pointer-events:none}
+  .ini-missao{grid-area:2/1;position:relative;z-index:2;width:min(100% - 24px,560px);margin:-40px auto 0;min-height:214px;padding:16px;background:#1f1528f2;backdrop-filter:none;box-shadow:0 10px 26px #1a0f2040}
+  .ini-heroi--painel .legenda{grid-area:3/1}
+}
+@media(max-width:600px){
+  .ini-saudacao{padding:24px 20px 0}
+  .ini-missao{min-height:236px;margin-top:-58px}
+  .ini-missao .botao{flex:1 0 100%;justify-content:center;padding:12px 14px;font-size:15px}
+  .ini-missao__depois{min-height:32px}
+}
+
+/* ── Vitrine: a questão de amostra ── */
+.ini-amostra{padding:clamp(16px,2.4vw,26px);border-radius:var(--ini-raio);background:var(--ped-cartao);border:1px solid var(--ped-traco);min-height:540px}
+.ini-amostra__topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-bottom:12px}
+.ini-amostra__prova{font-size:13.5px;font-weight:600;color:var(--ped-texto-2)}
+.ini-amostra__enunciado{font-size:16.5px;line-height:1.6;max-width:none}
+.ini-amostra__alternativas{display:grid;gap:8px;margin-top:14px}
+.ini-alt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:48px;padding:9px 14px;text-align:left;border-radius:14px;border:1.5px solid var(--ped-traco);background:var(--ini-papel);cursor:pointer;font-size:15.5px;line-height:1.4}
+.ini-alt b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ped-marca-veu);color:var(--ped-marca-forte);font:700 15px var(--fonte-titulo)}
+.ini-alt:not([data-estado]):hover{border-color:var(--ped-marca);background:var(--ped-marca-veu)}
+.ini-alt[data-estado]{cursor:default}
+.ini-alt[data-estado=certa]{border-color:var(--ini-certo);background:var(--ini-certo-veu);font-weight:600}
+.ini-alt[data-estado=certa] b{background:var(--ini-certo);color:var(--ped-cartao)}
+.ini-alt[data-estado=certa] svg{color:var(--ini-certo)}
+.ini-alt[data-estado=errada]{border-color:var(--ini-errado);border-style:dashed;background:var(--ini-errado-veu)}
+.ini-alt[data-estado=errada] :is(b,svg){color:var(--ini-errado)}
+.ini-alt[data-estado=apagada]{opacity:.62}
+.ini-amostra__dica{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ped-texto-2)}
+.ini-amostra__retorno{margin-top:14px;padding-top:14px;border-top:1px dashed var(--ped-traco)}
+.ini-amostra__veredito{font:700 19px var(--fonte-titulo);color:var(--ini-errado)}
+.ini-amostra__veredito[data-certo=true]{color:var(--ini-certo)}
+.ini-amostra__veredito:focus{outline:none}
+.ini-amostra__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px}
+.ini-amostra__esqueleto{display:grid;gap:10px}
+.ini-amostra__esqueleto i{display:block;height:48px;border-radius:14px;background:var(--ini-papel);border:1px solid var(--ped-traco)}
+.ini-amostra__esqueleto i:first-child{height:96px}
+
+/* O cartão do TEA ocupa duas colunas. */
+
+/* ── A estante de resumos e o quadro da turma ── */
+
+/* ── Painel: a sequência ── */
+.ini--painel .ini-trilha{margin-top:18px}
+.ini-trilha{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 28px;align-items:center;padding:14px clamp(14px,2.4vw,26px)}
+.ini-trilha>*+*{margin-top:0}
+.ini-trilha__numero{display:flex;align-items:center;gap:12px}
+.ini-abajur{flex:none;width:clamp(72px,7vw,92px);aspect-ratio:1;background:url("../arte/turma/sequencia.webp") no-repeat 0 0/500% 100%}
+[data-tema=escuro] .ini-abajur{background-image:url("../arte/turma/sequencia-noite.webp")}
+.ini-trilha__dias{font:600 17px/1.1 var(--fonte-titulo)}
+.ini-trilha__dias strong{font-size:44px;font-variant-numeric:tabular-nums;color:var(--ped-marca-forte)}
+.ini-trilha__dias--zero{font-size:22px;font-weight:700;margin:4px 0}
+.ini-trilha__marco{font-size:13.5px;color:var(--ped-texto-2)}
+.ini-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:460px;width:100%;justify-self:center}
+.ini-dias li{display:grid;justify-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--ped-texto-2)}
+.ini-dias__marca{display:block;position:relative;width:clamp(32px,4.4vw,46px);max-width:100%;aspect-ratio:1;background:url("../arte/turma/semana.webp") no-repeat 0 0/300% 200%}
+[data-tema=escuro] .ini-dias__marca{background-image:url("../arte/turma/semana-noite.webp")}
+.ini-dias [data-estado=hoje-feito] .ini-dias__marca{background-position:50% 0}
+.ini-dias [data-estado=hoje] .ini-dias__marca{background-position:100% 0}
+.ini-dias [data-estado=parcial] .ini-dias__marca{background-position:0 100%}
+.ini-dias [data-estado=perdido] .ini-dias__marca{background-position:50% 100%}
+.ini-dias [data-estado=futuro] .ini-dias__marca{background-position:100% 100%}
+.ini-dias__marca b{position:absolute;bottom:0;right:-2px;border-radius:50%;display:grid;place-items:center;background:var(--ped-cartao);color:var(--ped-texto);font-size:12px;width:18px;height:18px;border:1px solid var(--ped-traco)}
+.ini-dias :is([data-estado=hoje],[data-estado=hoje-feito]) small{color:var(--ped-texto)}
+.ini-trilha__meta{display:flex;gap:22px;font-size:14px}
+.ini-trilha__meta dt{font:700 11.5px var(--fonte-texto);letter-spacing:.1em;text-transform:uppercase;color:var(--ped-texto-2)}
+.ini-trilha__meta b{font:700 20px var(--fonte-titulo);font-variant-numeric:tabular-nums}
+.ini-medidor{display:flex;gap:3px;margin-top:4px}
+.ini-medidor i{width:16px;height:7px;border-radius:4px;background:var(--ped-traco)}
+.ini-medidor i[data-cheio=true]{background:var(--ped-marca)}
+.ini-atalho{display:block;width:54px;aspect-ratio:1;background:url("../arte/turma/atalhos.webp") no-repeat 0 0/500% 100%}
+
+/* ── Painel: o caminho até a prova ── */
+.ini-caminho{display:grid;gap:14px;padding:clamp(14px,2.4vw,24px);text-decoration:none;color:var(--ped-texto)}
+.ini-caminho:is(:hover,:focus-visible){color:var(--ped-texto);border-color:var(--ped-marca)}
+.ini-caminho--convite{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;font-size:14.5px;color:var(--ped-texto-2)}
+.ini-caminho--convite .objeto{width:54px}
+.ini-caminho--convite strong{display:block;font:700 20px/1.2 var(--fonte-titulo);color:var(--ped-texto)}
+.ini-caminho--convite>b{display:inline-flex;align-items:center;gap:6px;color:var(--ped-marca-forte)}
+.ini-caminho__cabeca{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.ini-caminho__cabeca strong{font:700 22px var(--fonte-titulo)}
+.ini-caminho__abrir{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--ped-marca-forte)}
+.ini-caminho__linha{position:relative;height:96px;margin:0 46px}
+.ini-caminho__linha::before,.ini-caminho__feito{content:"";position:absolute;left:0;top:52px;height:8px;border-radius:8px}
+.ini-caminho__linha::before{right:0;background:var(--ped-traco)}
+.ini-caminho__feito{width:var(--andado);background:var(--ped-marca)}
+.ini-caminho__linha>span:not(.ini-caminho__feito){position:absolute;top:0;display:grid;justify-items:center;transform:translateX(-50%);white-space:nowrap}
+.ini-caminho__linha small{position:absolute;top:70px;font-size:12.5px;font-weight:600;color:var(--ped-texto-2)}
+.ini-caminho__linha i{margin-top:46px;width:20px;height:20px;border-radius:50%;background:var(--ped-cartao);border:3px solid var(--ped-marca-forte)}
+.ini-caminho__inicio{left:0}
+.ini-caminho__prova{left:100%}
+.ini-caminho__prova i{width:44px;height:44px;margin:14px 0 0 30px;border:0;border-radius:0;background:url("../arte/turma/chegada.webp") center/contain no-repeat}
+.ini-caminho__voce{left:var(--andado);z-index:1}
+.ini-caminho__voce .personagem{width:56px;height:56px;margin-top:2px}
+.ini-caminho__voce small{font-weight:700;color:var(--ped-texto);top:80px;display:none}
+.ini-caminho__fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px;padding-top:12px;border-top:1px dashed var(--ped-traco)}
+.ini-caminho__fatos dt{font:700 11.5px var(--fonte-texto);letter-spacing:.1em;text-transform:uppercase;color:var(--ped-texto-2)}
+.ini-caminho__fatos dd{font-size:14.5px;font-weight:600}
+
+/* ── Painel: as quatro células do progresso ── */
+.ini-painel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ini-celula{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:clamp(16px,2.2vw,24px)}
+.ini-celula h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:21px}
+.ini-celula h3 a{display:inline-flex;align-items:center;gap:3px;font:600 14px var(--fonte-texto);text-decoration:none}
+.ini-celula .botao{align-self:flex-start;margin-top:auto}
+.ini-numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ini-numeros dt{font:700 11.5px var(--fonte-texto);letter-spacing:.1em;text-transform:uppercase;color:var(--ped-texto-2)}
+.ini-numeros dd{font:700 30px/1.15 var(--fonte-titulo);font-variant-numeric:tabular-nums}
+.ini-numeros dd[data-palavra=true]{font-size:15px;line-height:1.25;padding-top:7px}
+.ini-numeros small{font:600 14px var(--fonte-texto);color:var(--ped-texto-2)}
+.ini-colunas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
+.ini-colunas li{display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ped-texto-2);text-transform:capitalize}
+.ini-colunas__trilho{position:relative;display:flex;align-items:flex-end;width:100%;max-width:44px;height:84px;border-radius:10px;background:var(--ped-cartao)}
+.ini-colunas__trilho>span{display:block;width:100%;height:calc(var(--h)*100%);border-radius:10px;background:color-mix(in srgb,var(--ped-marca) 62%,var(--ped-cartao))}
+.ini-colunas [data-hoje=true] .ini-colunas__trilho>span{background:var(--ped-marca)}
+.ini-colunas [data-hoje=true]{color:var(--ped-texto)}
+.ini-colunas__trilho b{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 13px var(--fonte-titulo);color:#112d2a}
+.ini-sessoes{display:grid;border-top:1px dashed var(--ped-traco);padding-top:4px}
+.ini-sessoes a{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:center;min-height:42px;font-size:14px;text-decoration:none;color:var(--ped-texto)}
+.ini-sessoes__quando{color:var(--ped-texto-2);white-space:nowrap}
+.ini-sessoes__nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.ini-sessoes__estado{font-weight:700;color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
+.ini-missoes{display:grid;gap:8px}
+.ini-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px 8px 10px;border-radius:16px;border:1px solid var(--ped-traco);background:var(--ped-cartao);text-align:left;text-decoration:none;color:var(--ped-texto);cursor:pointer}
+.ini-item:is(:hover,:focus-visible){border-color:var(--ped-marca);color:var(--ped-texto)}
+.ini-item .objeto{width:42px}
+.ini-item strong{display:block;font:700 17px/1.2 var(--fonte-titulo)}
+.ini-item small{display:block;font-size:13px;line-height:1.35;color:var(--ped-texto-2)}
+.ini-item>b{font:700 22px var(--fonte-titulo);font-variant-numeric:tabular-nums;color:var(--ped-marca-forte)}
+.ini-item--destaque{background:var(--ped-marca-veu);border-color:var(--ped-marca)}
+.ini-alvo__tema{font:700 clamp(24px,2.6vw,30px)/1.1 var(--fonte-titulo);color:var(--ped-marca-forte)}
+.ini-alvo__medida{display:grid;gap:4px;font-size:13.5px;color:var(--ped-texto-2)}
+.ini-quase{display:grid;gap:10px}
+.ini-quase li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.ini-quase strong{display:block;font:700 16px/1.2 var(--fonte-titulo)}
+.ini-quase small{display:block;font-size:13px;color:var(--ped-texto-2)}
+.ini-quase b{font-variant-numeric:tabular-nums;font-size:14px}
+.ini progress{appearance:none;display:block;width:100%;height:8px;border:0;border-radius:8px;background:var(--ped-traco);overflow:hidden;accent-color:var(--ped-marca)}
+.ini progress::-webkit-progress-bar{background:var(--ped-traco)}
+.ini progress::-webkit-progress-value{background:var(--ped-marca);border-radius:8px}
+.ini-quase progress{grid-column:1/-1}
+
+/* ── Painel: treinar por tema ── */
+.ini-temas h3{font-size:clamp(21px,2.3vw,26px)}
+.ini-temas header p{font-size:14.5px;color:var(--ped-texto-2);max-width:none}
+.ini-temas ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.ini-tema{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;width:100%;min-height:58px;padding:10px 14px;border-radius:14px;border:1px solid var(--ped-traco);background:var(--ped-cartao);text-align:left;cursor:pointer}
+.ini-tema:is(:hover,:focus-visible){border-color:var(--ped-marca);background:var(--ped-marca-veu)}
+.ini-tema__nome{font-weight:700;font-size:15px;line-height:1.25}
+.ini-tema__pct{font:700 14px var(--fonte-titulo);font-variant-numeric:tabular-nums;color:var(--ped-marca-forte)}
+.ini-tema[data-novo=true] .ini-tema__pct{color:var(--ped-texto-2)}
+.ini-tema .ini-barra{grid-column:1/-1;height:6px}
+
+@media(max-width:940px){
+  .ini-trilha{grid-template-columns:minmax(0,1fr) auto}
+  .ini-dias{grid-column:1/-1;order:3;max-width:none}
+}
+@media(max-width:720px){
+  .ini-painel{grid-template-columns:minmax(0,1fr)}
+  .ini-caminho--convite{grid-template-columns:auto minmax(0,1fr)}
+  .ini-caminho--convite>b{grid-column:1/-1}
+  .ini-caminho__fatos{grid-template-columns:minmax(0,1fr)}
+  .ini-caminho__abrir{margin-left:0;width:100%}
+  .ini-temas ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ini-trilha__meta{gap:14px}
+  .ini-amostra{min-height:640px}
+}
+@media(max-width:430px){
+  .ini-nivel{margin-top:30px}
+  .ini-trilha{grid-template-columns:minmax(0,1fr)}
+  .ini-trilha__dias strong{font-size:38px}
+  .ini-temas ul{grid-template-columns:minmax(0,1fr)}
+  .ini-alt{padding:9px 10px;gap:9px;font-size:15px}
+  .ini-sessoes a{grid-template-columns:minmax(0,1fr) auto}
+  .ini-sessoes__quando{display:none}
+}
+
+/* Coleções de provas da especialização. */
+
+/* Convite dos planos: a turma acena ao lado de uma frase e de um botão só. */
+
+/* ── A linguagem da página: pintura inteira e papel ──
+   Duas formas só. O cartão tem a pintura em cima; a página aberta tem a pintura ao lado. Nenhum véu sobre a arte. */
+.ini>:not(.heroi) .botao,.ini-planos .botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border:1px solid var(--ped-texto-2);box-shadow:none}
+.ini>:not(.heroi) .botao.principal,.ini-planos .botao.principal{border-color:transparent}
+.ini>:not(.heroi) .link-casa{font-size:15px;color:var(--ped-marca-forte)}
+.ini .botao{font-weight:700}
+.ini>:not(.heroi) :where(h2){margin:0}
+.ini-nivel h2,.ini-planos h2{margin-bottom:0}
+:is(.ini-cartao,.ini-aberta,.ini-folha,.ini-trilha,.ini-planos,.ini-amostra,.colecoes-painel){border:1px solid var(--ped-traco);border-radius:var(--ini-raio);background:var(--ped-cartao);box-shadow:0 2px 10px #18242e0d}
+:root[data-tema=escuro] .ini :is(.ini-cartao>img,.ini-cartao>.ped-brisa,.colecoes-chamada img){filter:brightness(.88) saturate(.92)}
+
+.ini-cartoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ini-cartoes--vivos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ini-cartoes--vivos>:only-child{grid-column:1/-1}
+.ini-cartoes--seis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ini-cartoes+.ini-cartoes{margin-top:16px}
+.ini-cartao{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;height:100%;padding:0 18px 16px;overflow:hidden;color:var(--ped-texto);text-decoration:none}
+.ini-cartao>img{width:calc(100% + 36px);max-width:none;height:auto;aspect-ratio:2/1;object-fit:cover;margin:0 -18px 10px}
+.ini-cartao h3{font:700 20px/1.2 var(--fonte-titulo)}
+.ini-cartao h3 a{color:inherit;text-decoration:none}
+.ini-cartao>p{font-size:15px;line-height:1.5;color:var(--ped-texto-2)}
+.ini-ir{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px;font:700 15px var(--fonte-texto);color:var(--ped-marca-forte);text-decoration:none}
+.ini-cartao[data-vivo=false] h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+:is(a.ini-cartao,.ini-cartao[data-vivo=false]):is(:hover,:focus-within){border-color:var(--ped-marca)}
+.ini-cartao[data-vivo=false]:focus-within{outline:3px solid var(--ped-marca-forte);outline-offset:2px}
+.ini-cartao[data-vivo=false] h3 a:focus-visible{outline:none}
+.ini-cartoes--vivos .ini-cartao>img{aspect-ratio:5/2}
+.ini-cartoes--vivos .ini-cartao h3{font-size:clamp(22px,2.2vw,26px)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  :root[data-pausa=false] .ini-cartao>img{transition:transform .35s ease}
+}
+
+.ini-aberta{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
+.ini-aberta>*+*{margin-top:0}
+.ini-aberta .ini-cena{display:block;width:100%;height:100%;min-height:260px;object-fit:cover}
+.ini-aberta--virada .ini-cena{order:2}
+.ini-aberta__papel{display:grid;align-content:center;gap:12px;min-width:0;padding:clamp(20px,3vw,38px)}
+.ini-aberta h2{font-size:clamp(24px,2.8vw,32px)}
+.ini-aberta p{color:var(--ped-texto-2);font-size:16px}
+.ini-aberta__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:6px}
+
+/* Os números do acervo */
+.ini-acervo{padding:20px 0;border-block:1px solid var(--ped-traco)}
+.ini-acervo__numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ini-acervo__numeros div{display:flex;flex-direction:column-reverse;justify-content:flex-end;text-align:center}
+.ini-acervo__numeros dd{font:700 clamp(28px,3.4vw,40px)/1.05 var(--fonte-titulo);font-variant-numeric:tabular-nums;min-height:1.05em}
+.ini-acervo__numeros dt{font-size:13.5px;line-height:1.35;color:var(--ped-texto-2)}
+
+/* O cartão do TEA ocupa duas colunas. */
+.ini-objetivos [data-prova=tea]{grid-column:span 2}
+.ini-objetivos__anos{font-size:13.5px;font-weight:700;color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
+.ini-objetivos__casas{font-size:13.5px;font-weight:600;line-height:1.5}
+@media(min-width:601px){
+  .ini-objetivos [data-prova=tea] .ini-cartao{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto auto 1fr;column-gap:22px;padding:0 22px 0 0}
+  .ini-objetivos [data-prova=tea] img{grid-row:1/-1;width:100%;height:100%;min-height:100%;aspect-ratio:auto;margin:0}
+  .ini-objetivos [data-prova=tea] .ini-cartao>:not(img,.ped-brisa){grid-column:2}
+  .ini-objetivos [data-prova=tea] h3{grid-row:2;font-size:clamp(22px,2.2vw,27px)}
+  .ini-objetivos [data-prova=tea] .ini-objetivos__anos{grid-row:3}
+  .ini-objetivos [data-prova=tea] p{grid-row:4}
+  .ini-objetivos [data-prova=tea] .ini-objetivos__casas{grid-row:5}
+  .ini-objetivos [data-prova=tea] .ini-ir{grid-row:6;margin:0}
+}
+
+/* O método em quatro passos */
+.ini-jornada{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px;position:relative}
+.ini-jornada::before{content:"";position:absolute;left:12%;right:12%;top:34px;border-top:2px dashed var(--ped-traco)}
+.ini-jornada li{position:relative;text-align:center;display:grid;gap:6px;justify-items:center;align-content:start}
+.ini-jornada__marco{position:relative;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--ped-cartao);border:1px solid var(--ped-traco)}
+.ini-jornada__marco .objeto{width:46px}
+.ini-jornada__marco b{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ped-marca);color:var(--ped-sobre-marca);font:700 13px var(--fonte-titulo)}
+.ini-jornada h3{font-size:19px}
+.ini-jornada p{font-size:15px;line-height:1.5;color:var(--ped-texto-2);max-width:26ch}
+
+/* Uma questão para responder */
+.ini-experimente{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.ini-experimente>*+*{margin-top:0}
+.ini-experimente__lado{display:grid;gap:12px;justify-items:start}
+.ini-experimente__lado .personagem{width:130px;height:auto}
+.ini-experimente__lado h2{font-size:clamp(24px,3vw,32px)}
+.ini-experimente__lado p{color:var(--ped-texto-2);font-size:16px}
+.ini-experimente__lado ul{width:100%;font-size:15px}
+.ini-experimente__lado li{padding:9px 0;border-top:1px solid var(--ped-traco)}
+
+/* As capas dos resumos */
+.ini-capas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.ini-capas a{display:grid;gap:14px;color:var(--ped-texto-2);font-size:13.5px;font-weight:600;text-align:center;text-decoration:none}
+.ini-capas a:is(:hover,:focus-visible){color:var(--ped-marca-forte)}
+.ini-capas__vaga{display:block;aspect-ratio:3/4;margin-bottom:36px;border-radius:5px 11px 11px 5px;background:var(--ped-cartao-2)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  :root[data-pausa=false] .ini-capas .bbc-capa{transition:transform .25s ease}
+  :root[data-pausa=false] .ini-capas a:hover .bbc-capa{transform:translateY(-5px) rotate(-1deg)}
+}
+
+/* A conta até a prova */
+.ini-conta fieldset{border:0;padding:0;margin:0;min-width:0}
+.ini-conta legend,.ini-conta__data{font-weight:700;font-size:15px;padding:0}
+.ini-conta__ritmos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.ini-conta__ritmos button{display:grid;gap:1px;min-height:52px;padding:6px 4px;border-radius:12px;border:1px solid var(--ped-traco);background:var(--ped-cartao);cursor:pointer}
+.ini-conta__ritmos small{font-size:12px;color:var(--ped-texto-2)}
+.ini-conta__ritmos button[aria-pressed=true]{border-color:var(--ped-marca-forte);background:var(--ped-marca-veu)}
+.ini-conta__data{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ini-conta__data input{min-height:44px;padding:6px 10px;font:inherit;color:var(--ped-texto);background:var(--ped-cartao);border:1px solid var(--ped-texto-2);border-radius:10px}
+.ini-conta__resultado{min-height:46px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.ini-conta__resultado strong{font:700 38px/1 var(--fonte-titulo);color:var(--ped-texto);font-variant-numeric:tabular-nums}
+.ini-conta .botao{justify-self:start}
+
+/* Coleções de provas da especialização. */
+.colecoes-painel{display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;overflow:hidden}
+.colecoes-chamada{min-width:0;background:var(--ped-cartao-2)}
+.colecoes-chamada img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.colecoes-escolha{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;min-width:0;gap:20px;padding:24px clamp(20px,3vw,38px) 28px}
+.colecoes-controles,.colecoes-controles :is(button,label){display:flex;align-items:center;gap:8px}
+.colecoes-controles{font-size:.875rem;font-weight:650}
+.colecoes-controles span{min-width:6ch;text-align:center;font-variant-numeric:tabular-nums;color:var(--ped-texto-2)}
+.colecoes-controles :is(button,label){justify-content:center;min-height:44px;border:1px solid var(--ped-traco);background:var(--ped-cartao);cursor:pointer;border-radius:24px}
+.colecoes-controles button{width:44px;padding:0}
+.colecoes-controles label{position:relative;margin-right:auto;padding:0 14px;color:var(--ped-marca-forte)}
+.colecoes-controles select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.colecoes-controles :is(button,label):hover{border-color:var(--ped-marca)}
+.colecoes-controles label:focus-within{outline:3px solid var(--ped-marca-forte);outline-offset:2px}
+.colecoes-escolha [aria-live]{align-self:center}
+.colecoes-escolha h3{font:700 clamp(1.7rem,3vw,2.3rem)/1.05 var(--fonte-titulo);overflow-wrap:anywhere;margin:0 0 12px}
+.colecoes-escolha strong{font-size:1rem;color:var(--ped-marca-forte)}
+.colecoes-escolha p,.colecoes-escolha small{display:block;margin:4px 0 0;font-size:.9rem;line-height:1.5;color:var(--ped-texto-2)}
+.colecoes-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-weight:700}
+.colecoes-links a:not(.botao),.colecoes-misturar{color:var(--ped-marca-forte);text-underline-offset:4px}
+.colecoes-misturar{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px}
+.colecoes-mais{display:flex;flex-wrap:wrap;gap:0 32px}
+
+/* Novidades, em texto */
+.ini-novas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ini-novas a{display:grid;gap:4px;height:100%;align-content:start;padding-top:14px;border-top:2px solid var(--ped-traco);color:var(--ped-texto-2);font-size:14.5px;line-height:1.45;text-decoration:none}
+.ini-novas a:is(:hover,:focus-visible){border-color:var(--ped-marca)}
+.ini-novas small{font-size:12.5px;font-weight:700;color:var(--ped-marca-forte)}
+.ini-novas strong{font:700 18px/1.25 var(--fonte-titulo);color:var(--ped-texto)}
+.ini-novas strong svg{vertical-align:-2px}
+
+/* A apresentação do projeto */
+.ini-sobre{padding-top:24px;border-top:1px solid var(--ped-traco)}
+.ini-sobre h2{font-size:20px}
+.ini-sobre p{font-size:14.5px;color:var(--ped-texto-2)}
+.ini-sobre h3{font:700 14px var(--fonte-texto);margin:14px 0 6px}
+.ini-sobre ul{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;font-weight:600}
+.ini-sobre li a{display:inline-flex;align-items:center;min-height:32px}
+
+/* Os planos: a turma acena ao lado de uma frase e de um botão só. */
+.ini-planos,.ini-simulado{display:grid;grid-template-columns:144px minmax(0,1fr) auto;align-items:center;gap:8px 20px;max-width:1160px;margin:48px auto 0;padding:14px 26px 14px 14px}
+.ini-simulado{margin-top:20px;text-decoration:none;border-radius:var(--ini-raio);background:var(--ped-marca-veu);border:1px solid var(--ped-traco);overflow-wrap:anywhere}
+.ini-simulado:is(:hover,:focus-visible){border-color:var(--ped-marca-forte)}
+.ini-simulado .pt-medalha{background:url("../arte/turma/objetos-menu.webp") 0 0/400% 400% no-repeat;width:66px;aspect-ratio:1;justify-self:center}
+.ini-simulado+.ini-podio{margin-top:26px}
+.ini-planos__pet{display:block;position:relative;width:144px;height:144px;margin:-56px 0 -14px;align-self:end;pointer-events:none}
+.ini-planos__texto{display:grid;gap:2px}
+.ini-planos__texto strong{font:700 1.4rem/1.2 var(--fonte-titulo);color:var(--ped-texto)}
+.ini-planos__texto span{font-size:.98rem;line-height:1.5;color:var(--ped-texto-2);text-wrap:pretty}
+.ini-planos__acoes{display:flex;align-items:center;gap:18px}
+.ini-planos__acoes :is(.botao,.link-casa){white-space:nowrap}
+
+
+/* A folha do progresso: caminho, semana, hoje, foco e conquistas numa superfície só, separados por uma linha. */
+.ini-folha{overflow:hidden}
+.ini-folha .ini-caminho{border-bottom:1px solid var(--ped-traco)}
+.ini-folha .ini-caminho:is(:hover,:focus-visible){background:var(--ped-marca-veu)}
+.ini-folha .ini-painel{gap:1px;background:var(--ped-traco)}
+.ini-folha .ini-celula{background:var(--ped-cartao)}
+.ini-folha .ini-colunas__trilho{background:var(--ped-cartao-2)}
+.ini .ped-cracha{max-width:1160px;margin:26px auto 0}
+
+@media(max-width:1000px){
+  .ini-objetivos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ini-objetivos [data-prova=tea]{grid-column:1/-1}
+  .ini-novas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .ini-experimente,.ini-cartoes--vivos,.colecoes-painel,.ini-aberta{grid-template-columns:minmax(0,1fr)}
+  .ini-aberta .ini-cena{order:0;height:auto;min-height:0;aspect-ratio:2/1}
+  .colecoes-chamada img{height:auto;aspect-ratio:2/1}
+  .ini-experimente__lado{order:-1}
+  .ini-experimente__lado :is(.personagem,ul){display:none}
+  .ini-capas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(150px,38vw);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:16px;margin-inline:-16px;padding:4px 16px 12px;scrollbar-width:none}
+  .ini-capas li{scroll-snap-align:start}
+  .ini-planos,.ini-simulado{grid-template-columns:clamp(84px,24vw,116px) minmax(0,1fr);gap:12px 10px;padding:14px 14px 16px}
+  .ini-simulado .botao{grid-column:1/-1}
+  .ini-simulado .pt-medalha{width:56px}
+  .ini-planos__pet{width:120%;height:auto;aspect-ratio:1;margin:-46px -10% -6px;align-self:start}
+  .ini-planos__texto strong{font-size:1.2rem}
+  .ini-planos__texto span{font-size:.93rem}
+  .ini-planos__acoes{grid-column:1/-1;flex-wrap:wrap;justify-content:center}
+  .ini-planos__acoes .botao{flex:1 1 220px}
+}
+@media(max-width:600px){
+  .ini-cartoes:not(.ini-cartoes--vivos){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ini-cartao{padding:0 14px 14px}
+  .ini-cartao>img{width:calc(100% + 28px);margin:0 -14px 8px}
+  .ini-cartoes:not(.ini-cartoes--vivos) h3{font-size:17px}
+  .ini-objetivos li:not([data-prova=tea]) :is(p,.ini-objetivos__casas){display:none}
+  .ini-cartoes--seis .ini-ir{display:none}
+  .ini-cartoes--seis .ini-cartao>p{font-size:14px}
+  .ini-acervo__numeros,.ini-jornada{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .ini-jornada::before{display:none}
+  .ini-novas{grid-template-columns:minmax(0,1fr);gap:14px}
+  .ini-aberta .botao.principal,.colecoes-links .botao{width:100%}
+  .colecoes-escolha{padding:16px 16px 20px;gap:14px}
+  .colecoes-controles label{padding:0 11px}
+}
+@media(max-width:400px){.ini-conta__ritmos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* A faixa do ranking: o pódio da turma ao lado do convite, com os três primeiros quando a lista estiver aberta. */
+.ini-podio__cena{position:relative;overflow:hidden;min-height:270px}
+.ini-podio__quadro{position:absolute;left:50%;top:50%;height:100%;min-width:100%;aspect-ratio:1920/860;transform:translate(-50%,-50%)}
+.ini-podio__quadro>img{position:absolute;height:auto}
+.ini-podio__quadro>img:first-child{inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.ini-podio__quadro [data-quem=azul]{left:43.5%;bottom:39%;width:14%}
+.ini-podio__quadro [data-quem=verde]{left:28%;bottom:33%;width:13%}
+.ini-podio__quadro [data-quem=ambar]{left:60.5%;bottom:28%;width:12.5%}
+:root[data-tema=escuro] .ini-podio__quadro>img:not(:first-child){filter:brightness(.82) saturate(.92)}
+.ini-podio ol{list-style:none;display:grid;gap:6px;margin:0;padding:0}
+.ini-podio li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px}
+.ini-podio li img{display:block;width:32px;height:32px}
+.ini-podio li strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ini-podio li span{color:var(--ped-texto-2)}
+@media(max-width:900px){.ini-podio__cena{min-height:0;aspect-ratio:1920/860}}
+/* O que a conta grátis dá: embaixo dos botões no computador, embaixo da pintura no celular. */
+.ini-heroi .ini-gratis{margin:16px 0 0;color:#f7f8f8;font-size:15px;font-weight:600}
+.ini-heroi .ini-gratis--celular{display:none}
+@media(max-width:600px){
+  .ini-heroi .boas-vindas .ini-gratis{display:none}
+  .ini-heroi .ini-gratis--celular{display:block;margin:14px auto 0;color:var(--ped-tinta);text-align:center;text-wrap:balance}
+  .ini-heroi .ini-gratis--celular~.ini-toque{grid-area:3/1;margin-top:6px}
+}
+
+/* O papel da ilustração já reserva a margem do texto. */
+.ini--vitrine .palco .quarto-turma::after{background:none}
+.ini--vitrine .boas-vindas{color:#18242e;text-shadow:none;align-self:center;width:48%;padding-block:28px}
+.ini--vitrine .boas-vindas :is(.data-dia,.lide,.ini-gratis,h1,a:not(.botao)){color:inherit}
+.ini--vitrine .boas-vindas h1{font-size:clamp(30px,3.5vw,54px);line-height:1.08;max-width:none}
+.ini--vitrine .boas-vindas .botao.principal{color:white;background:#09685f;min-height:48px}
+.ini--vitrine .boas-vindas .botao.principal:focus-visible{outline:3px solid var(--ped-marca-forte)}
+.ini--vitrine .boas-vindas .botao.principal:hover{background:#104456}
+.ini--vitrine .boas-vindas .ini-gratis{display:block;margin-top:6px;font-size:14px;font-weight:500}
+.ini--vitrine .ini-gratis a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+.ini--vitrine .boas-vindas :focus-visible{outline-color:currentColor;outline-offset:3px}
+:root[data-tema=escuro] .ini--vitrine .boas-vindas{color:#f7f8f8}
+@media(max-width:860px){
+  .ini--vitrine .boas-vindas{padding:20px;width:100%;background:var(--ped-cartao);pointer-events:auto;grid-area:1/1}
+  .ini--vitrine .boas-vindas .acoes{position:static;margin-top:16px;justify-content:flex-start}
+  .ini--vitrine .boas-vindas .data-dia{max-width:none}
+  .ini--vitrine .palco{grid-area:2/1;min-height:0;aspect-ratio:2/1}
+  .ini--vitrine .ini-heroi .ini-toque{grid-area:3/1}
+}
+
+.ini--vitrine .ini-gratis a{min-width:44px}
+.ini--vitrine .ini-heroi .palco .quarto-turma[data-lugar]::after{background:none}
+.ini--vitrine .palco .quarto-turma{background:var(--ped-cartao)}
+.ini--vitrine .palco .quarto-turma.vertical{width:100%}
+.ini--vitrine .palco .quarto-turma .abajur{min-width:44px;min-height:44px}
+@media(max-width:600px){
+  .ini--vitrine .ini-heroi .palco .quarto-turma:not(.vertical) .ator{bottom:9%;width:30%}
+  /* O cenário vertical inteiro aparece ao ampliar. Na faixa curta ficam os três controles ilustrados. */
+  .ini--vitrine .palco .quarto-turma:not(.vertical) :is(.ambiente.animado,.observatorio,.viagem){visibility:hidden}
+  .ini--vitrine .palco .quarto-turma .controle-quarto .ampliar{width:44px;height:44px}
+}

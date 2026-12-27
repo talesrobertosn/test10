@@ -1,0 +1,90 @@
+import {MARCA} from "../../marca";
+import {carregarLivros} from "../../biblioteca/arquivos";
+import {useEffect,useState,type CSSProperties} from "react";
+import {diaCivil,diaDaSemana} from "../../util/dia";
+import {ler} from "../historico";
+import {duracao} from "../ritmo";
+import type {Roteiro} from "../plano/painel";
+import type {Questao} from "../tipos";
+
+import {corDaArea} from "../temas/areas";
+export const corDoTema=corDaArea;
+export const tinta=(tema:string)=>({"--cg-area":corDoTema(tema)}) as CSSProperties;
+
+export const SEM3=["dom","seg","ter","qua","qui","sex","sáb"];
+export const SEMANA=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+export const plural=(n:number,um:string,varios:string)=>n+" "+(n===1?um:varios);
+export const juntar=(nomes:string[])=>nomes.length<=1?nomes.join(""):nomes.slice(0,-1).join(", ")+" e "+nomes[nomes.length-1];
+export const curta=(chave:string)=>chave.slice(8)+"/"+chave.slice(5,7);
+export const longa=(chave:string,ano=false)=>diaCivil(chave).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",...(ano?{year:"numeric"}:{})});
+export const porExtenso=(chave:string)=>diaCivil(chave).toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});
+export const diaSemana=(chave:string)=>SEMANA[diaDaSemana(chave)];
+export function tempo(minutos:number){
+  const m=Math.max(1,Math.round(minutos));
+  return m<60?m+" min":Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):"");
+}
+export const minutosDe=(questoes:number,porQuestao=duracao)=>questoes*porQuestao;
+/** "1 min e 30 s", "2 min", "45 s": o tempo por questão por extenso. */
+export function porQuestao(minutos:number){
+  const s=Math.round(minutos*60),m=Math.floor(s/60),r=s%60;
+  return [m?m+" min":"",r?r+" s":""].filter(Boolean).join(" e ");
+}
+
+/** Os assuntos mais frequentes de um tema dentro de uma lista de questões (sem os rótulos genéricos). */
+export function assuntosDe(ids:string[],porId:Map<string,Questao>,tema:string,n=3){
+  const conta=new Map<string,number>();
+  for(const id of ids){
+    const q=porId.get(id);
+    if(!q || q.tema!==tema || /^(Sem subtema|Prova de )/.test(q.subtema)) continue;
+    conta.set(q.subtema,(conta.get(q.subtema)??0)+1);
+  }
+  return [...conta].sort((a,b)=>b[1]-a[1]).slice(0,n).map(([nome])=>nome);
+}
+export const temasDoDia=(temas:Map<string,number>)=>[...temas].sort((a,b)=>b[1]-a[1]).map(([nome,n])=>({nome,n}));
+
+export type Resumo={id:string;titulo:string;tema:string;minutos:number};
+import {AREAS} from "../../biblioteca/modelo";
+let cache:Resumo[]|undefined;
+/** A lista de resumos da biblioteca (o mesmo arquivo da tela Resumos), só com o que o cronograma usa. */
+export function useResumos(){
+  const [lista,definir]=useState<Resumo[]|null>(cache??null);
+  useEffect(()=>{
+    if(cache) return;
+    let vivo=true;
+    carregarLivros().then(itens=>{
+      cache=itens.map(r=>({id:r.id,titulo:r.titulo,tema:AREAS[r.area]?.tema??r.area,minutos:Math.max(2,Math.round(r.palavras/180))}));
+      if(vivo)definir(cache);
+    }).catch(()=>{if(vivo)definir([])});
+    return ()=>{vivo=false};
+  },[]);
+  return lista;
+}
+/** Os resumos dos temas do dia, na ordem de quantas questões do dia cada tema tem; os não lidos primeiro dentro do tema. */
+export function resumosDoDia(resumos:Resumo[]|null,temas:Map<string,number>,lidos:string[],n=3){
+  if(!resumos) return [];
+  const porTema=new Map<string,number>();
+  return resumos.filter(r=>temas.has(r.tema)).map(r=>({resumo:r,questoes:temas.get(r.tema)!,lido:lidos.includes(r.id)}))
+    .sort((a,b)=>b.questoes-a.questoes||Number(a.lido)-Number(b.lido))
+    .filter(r=>{const k=(porTema.get(r.resumo.tema)??0)+1;porTema.set(r.resumo.tema,k);return k<=2}).slice(0,n);
+}
+export const lerLidos=()=>{const l=ler<string[]>("anestesio:livros:lidos",[]);return Array.isArray(l)?l:[]};
+
+/** O plano como arquivo de calendário: um compromisso por dia com questões, no horário escolhido (horário de Brasília). */
+export function gerarIcs(p:Roteiro,hora:number,agora:number){
+  const carimbo=new Date(agora).toISOString().replace(/[-:]|\.\d+/g,"");
+  const linhas=["BEGIN:VCALENDAR","VERSION:2.0",`PRODID:-//${MARCA.nome}//Cronograma//PT-BR`,"CALSCALE:GREGORIAN"];
+  for(const d of p.dias.slice(0,180)){
+    const n=d.novas.length+d.revisar.length;
+    if(!n) continue;
+    const data=d.data.replace(/-/g,""),h=String(hora).padStart(2,"0");
+    // O horário vai em UTC (Brasília + 3h), que todo aplicativo de calendário entende sem tabela de fusos.
+    const utc=String(hora+3).padStart(2,"0");
+    linhas.push("BEGIN:VEVENT","UID:anestesio-"+data+"-"+h+"@"+new URL(MARCA.dominio).hostname+"","DTSTAMP:"+carimbo,
+      "DTSTART:"+data+"T"+utc+"0000Z","DURATION:PT"+Math.max(10,Math.ceil(minutosDe(n,p.minutosQuestao)))+"M",
+      `SUMMARY:${MARCA.nome}: `+plural(n,"questão","questões"),
+      "DESCRIPTION:"+juntar(temasDoDia(d.temas).slice(0,4).map(t=>t.nome)).replace(/,/g,"\\,")+". O plano se ajusta conforme você responde.",
+      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Hora de estudar","TRIGGER:PT0M","END:VALARM","END:VEVENT");
+  }
+  linhas.push("END:VCALENDAR");
+  return linhas.join("\r\n");
+}

@@ -1,0 +1,11 @@
+.meu-acervo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:32px 0;max-width:960px}
+.meu-acervo__texto{display:grid;gap:14px;justify-items:start}
+.meu-acervo__texto>*{margin:0;max-width:62ch}
+.meu-acervo b{overflow-wrap:anywhere}
+.meu-acervo__privado{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;opacity:.85}
+.meu-acervo__privado svg{flex:none;width:18px;height:18px;margin-top:2px}
+.meu-acervo__acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.meu-acervo__acoes :is(a,button){min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.meu-acervo progress{vertical-align:middle;width:min(240px,40vw)}
+.meu-acervo__erro{color:var(--ped-nao,#a3312b);font-weight:600}
+@media(max-width:640px){.meu-acervo{grid-template-columns:1fr;gap:16px;padding:20px 0}.meu-acervo__banco{display:none}}
