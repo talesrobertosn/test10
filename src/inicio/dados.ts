@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useState} from "react";
+import {permiteAmostraDeProva} from "./amostras";
 import {indicadores} from "../treino/acervo";
 import {buscarNoAcervo} from "../treino/acervoPrivado";
 import {idDaQuestao,semMistura} from "../treino/identidade";
@@ -82,9 +83,10 @@ type Bruta={numero:number;enunciado?:string;alternativas?:string[];gabarito?:str
  * A questão de amostra do visitante: uma múltipla escolha real, com gabarito, curta e sem imagem.
  * Muda a cada dia. Baixa só o catálogo e um caderno, para aparecer logo.
  */
-export async function amostraDoDia(dia=chaveDoDia()):Promise<Amostra>{
+export async function amostraDoDia(dia=chaveDoDia()):Promise<Amostra|null>{
+  if(!permiteAmostraDeProva)return null;
   const provas=(await catalogo()).filter(p=>p.tipo!=="simulado"&&!!p.formatos?.includes("unica")&&!!p.corrigidas);
-  if(!provas.length) throw Error("sem cadernos");
+  if(!provas.length) return null;
   const s=semente("amostra:"+dia);
   for(let i=0;i<provas.length;i++){
     const prova=provas[(s+i)%provas.length];
@@ -98,7 +100,7 @@ export async function amostraDoDia(dia=chaveDoDia()):Promise<Amostra>{
       return {prova,numero:q.numero,enunciado:q.enunciado!,alternativas:q.alternativas!,gabarito:q.gabarito!};
     }
   }
-  throw Error("sem amostra");
+  return null;
 }
 
 /** Abre uma sessão nova, como a área de estudo faz (src/paginas/Treinar.tsx). */

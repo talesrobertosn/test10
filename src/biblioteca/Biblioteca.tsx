@@ -25,7 +25,8 @@ import {areasNaEstante,Capa,Catalogo} from "./Estante";
 import {Guia,ConviteGuia,type PassoGuia} from "./Guia";
 import salaDia from "../arte/casa/biblioteca-dia.webp";
 import salaNoite from "../arte/casa/biblioteca-noite.webp";
-import azulLendo from "../arte/turma/leitura-azul-1.webp";
+import {Topo,Placa} from "../treino/cadernos/Comuns";
+import {Layers,Clock3} from "lucide-react";
 import "./biblioteca.css";
 
 const Leitor=lazy(()=>import("./Leitor").then(m=>({default:m.Leitor})));
@@ -146,22 +147,17 @@ function Salao({livros}:{livros:Livro[]}){
   const escolherArea=(a:string)=>{escolher(a);if(a)window.setTimeout(irResultados,60)};
   const soBusca=busca.trim()&&!filtrados.length?indexados.filter(x=>palavras.every(p=>x.indice.includes(p))).length:0;
 
-  return <div className={"bb bb--"+vista}>
-    <header className="bb-salao">
-      <div className="bb-palco"><Arte/><Brisa tipo="po"/><span className="bb-palco__veu" aria-hidden="true"/><Retrato cena="leitura" className="bb-palco__azul" src={azulLendo} alt="" width={420} height={420} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
-      <div className="bb-entrada">
-        <div className="bb-placa">
-          <p className="bb-placa__selo">Biblioteca de anestesiologia</p>
-          <h1>Biblioteca de <em>resumos</em></h1>
-          {livros.length>0&&<div className="bb-trofeu" aria-label={`${livros.length} resumos em ${nAreas} grandes áreas, cerca de ${Math.round(minutos/60)} horas de leitura`}>
-            <p className="bb-trofeu__grande"><b><ContaSobe ate={livros.length}/></b><span>resumos<small>para estudar</small></span></p>
-            <ul className="bb-trofeu__mais" aria-hidden="true">
-              <li><b>{nAreas}</b> grandes áreas</li>
-              <li><b>~{Math.round(minutos/60)} h</b> de leitura</li>
-            </ul>
-            {lidos>0&&<p className="bb-trofeu__seus">{lidos} {lidos===1?"lido":"lidos"} por você</p>}
-          </div>}
-        </div>
+  return <div className={"bb cd-coluna bb--"+vista}>
+    <Topo id="bb-titulo" selo="Biblioteca de anestesiologia" titulo="Biblioteca de resumos" icone={BookOpen} cena="resumos"
+      placas={livros.length>0&&<>
+        <Placa icone={BookOpen} nome="Resumos" valor={<ContaSobe ate={livros.length}/>} apoio="para estudar"/>
+        <Placa icone={Layers} nome="Áreas" valor={nAreas} apoio="grandes áreas"/>
+        <Placa icone={Clock3} nome="Leitura" valor={"~"+Math.round(minutos/60)+" h"} apoio="tempo aproximado"/>
+      </>}>
+      {lidos>0&&<p>{lidos} {lidos===1?"lido":"lidos"} por você</p>}
+      <button type="button" className="cd-acao" onClick={irResultados}><BookOpen size={18}/><strong>Ver resumos</strong></button>
+    </Topo>
+    <div className="bb-ferramentas">
         <ConviteGuia id="biblioteca" abrir={()=>definirGuia(true)}/>
         <BuscaPrincipal livros={pesquisaveis} leitura={leitura} valor={busca} aoMudar={buscar} aoAbrir={abrirFicha}
           aoArea={a=>{buscar("");escolherArea(a)}} aoVerResultados={irResultados}/>
@@ -172,8 +168,7 @@ function Salao({livros}:{livros:Livro[]}){
           <button type="button" className="bb-botao-vidro" aria-pressed={grupo==="Favoritos"} onClick={()=>{filtrar(grupo==="Favoritos"?"Todos":"Favoritos");window.setTimeout(irResultados,60)}}><Star size={15}/> Favoritos{est.favoritos.length?<span className="bb-botao-vidro__n">{est.favoritos.length}</span>:null}</button>
           <button type="button" className="bb-botao-vidro" onClick={()=>definirGuia(true)}><CircleHelp size={15}/> Como usar</button>
         </div>
-      </div>
-    </header>
+    </div>
 
     {busca.trim()&&textos===undefined&&<p className="bb-porta" role="status">Buscando no texto…</p>}
     {busca.trim()&&textos===null&&<p className="bb-porta" role="alert">A busca no texto falhou. <button className="botao" onClick={tentar}>Tentar de novo</button></p>}

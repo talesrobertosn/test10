@@ -182,8 +182,8 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   const titulo=idsHoje.length?quantas(idsHoje.length)+areaUnica+" para hoje":folga?"Hoje é dia de folga":feitas?"Revisão de hoje em dia":"Tudo em dia por aqui";
   const mesmoRitmo=rascunho.teto===ritmo.teto&&rascunho.retomadaEm===ritmo.retomadaEm&&[...rascunho.folgas].sort().join()===[...ritmo.folgas].sort().join();
 
+  const escolha=seletor&&<div className="rv-colecao">{seletor}<small>Usada para calcular a prioridade dos assuntos.</small></div>;
   return <div className="rv">
-    {seletor&&<div>{seletor} <small>Usada para calcular a prioridade dos assuntos.</small></div>}
     <div id="rv-topo" className={"rv-alvo"+(compacto?" rv--compacto":"")}><Topo id="rv-titulo" selo={"Revisão · "+maiuscula(dataDe(agora))} icone={CalendarCheck} cena="revisao" titulo={titulo}
       placas={<>
         <div><dt>Hoje</dt><dd className="rv-hoje"><Anel feitas={feitas} total={feitas+idsHoje.length}/><small>{idsHoje.length?(idsHoje.length===1?"falta 1":"faltam "+idsHoje.length):feitas?"seu passo está feito":"nada reservado"}</small></dd></div>
@@ -204,6 +204,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
       {emAndamento&&<a className="rv-continuar" href={"#/sessao/"+emAndamento.r.chave}><Play size={16} aria-hidden="true"/> Continuar a revisão em andamento<small>questão {Math.min((emAndamento.s?.pos??0)+1,emAndamento.r.ids.length)} de {emAndamento.r.ids.length}</small></a>}
     </Topo></div>
 
+    {!pendentesGerais.length&&escolha}
     <NestaPagina/>
 
     <section className="rv-folha rv-carga" aria-labelledby="rv-carga-titulo"><div><h2 id="rv-carga-titulo">Quanto cabe na sua rotina?</h2><p>Nenhuma pendência é apagada. Você só escolhe o esforço de cada dia.</p>
@@ -216,6 +217,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
 
     {pendentesGerais.length>0&&<section className="rv-folha rv-filtros" aria-label="O que você quer revisar?">
       <Cabeca titulo="O que você quer revisar?" texto="O recorte vale para a página toda. Ele não muda o ritmo nem as datas."/>
+      {escolha}
       <div className="rv-campos">
         <label>Prova<select value={filtro.prova} onChange={e=>mudarFiltro({prova:e.target.value})}><option value="">Todas as provas</option>
           {provas.some(p=>p.tipo==="simulado")&&<option value={TODOS_SIMULADOS}>Todos os simulados</option>}{provas.map(p=><option key={p.id} value={p.id}>{p.nome}</option>)}</select></label>

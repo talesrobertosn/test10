@@ -1,9 +1,11 @@
+import {Topo} from "../cadernos/Comuns";
+import {CalendarDays as Agenda} from "lucide-react";
+import "./abertura.css";
 import type {Estado,Marca,Opcoes} from "./estado";
 import type {Abertura} from "../Cronograma";
 import selo from "../../arte/cronograma/mini-simulado.webp";
 import {useMemo,useState,type ReactNode} from "react";
 import {ChartNoAxesColumn,ChevronDown,Clock3,Compass,Flame,History,Pencil,RotateCcw,Target,type LucideIcon} from "lucide-react";
-import {useTurma} from "../../componentes/Turma";
 import {calcularStreak} from "../../estado/streak";
 import {diaDaSemana,diasEntre,somarDias} from "../../util/dia";
 import {progresso,rodadas} from "../historico";
@@ -13,7 +15,6 @@ import type {Plano} from "../ritmo";
 import type {Dados,Modo,Questao} from "../tipos";
 import {SEM3,SEMANA,assuntosDe,curta,diaSemana,gerarIcs,lerLidos,longa,minutosDe,plural,porExtenso,porQuestao,resumosDoDia,temasDoDia,tempo,tinta,useResumos} from "./apoio";
 import {Calendario} from "./Calendario";
-import {CenaTopo} from "./Formulario";
 import {FaltaPorTema,GraficoAcerto,GraficoProgresso,GraficoRitmo,Resumo14} from "./Graficos";
 import {ListaResumos} from "./Resumos";
 
@@ -29,7 +30,6 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
   p:Roteiro;plano:Plano;questoes:Questao[];dados:Dados;agora:number;estado:Estado;aoPreferir:(parte:Pick<Estado,"vista"|"tour">)=>void;aoMarcar:(parte:Marca)=>void;mini:EstadoMini;idsMini:string[];
   abrir:(ids:string[],modo:Modo,info:Abertura)=>void;aoAjustar:()=>void;aoMudar:(parte:Partial<Plano>)=>void;simular:(opcoes:Opcoes)=>Roteiro;aoOpcoes:(opcoes:Opcoes)=>void;aoAbandonar:()=>void
 }){
-  const {escuro}=useTurma();
   const hoje=p.hoje;
   const porId=useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
   const feitos=useMemo(()=>historicoDosDias(questoes,dados,agora),[questoes,dados,agora]);
@@ -102,30 +102,26 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
     :proximo?{temas:proximo.temas,total:proximo.novas.length+proximo.revisar.length,deHoje:false,data:proximo.data}:null;
   const leitura=useMemo(()=>diaLeitura?resumosDoDia(resumos,diaLeitura.temas,lidos):[],[resumos,diaLeitura?.data,lidos,p]); // eslint-disable-line react-hooks/exhaustive-deps
   const leituraFeita=!!painel.marcas[hoje]?.leitura;
-  const pose=folgaHoje?"folga":metaFeita||diaDaProva?"feito":"marca";
 
-  return <div className="cg">
+  return <div className="cd-coluna cg">
     {/* 1. A cena, os dias que faltam e os indicadores */}
-    <section className="cg-topo" aria-labelledby="cg-titulo">
-      <CenaTopo escuro={escuro} pose={pose}/>
-      <div className="cg-topo__texto">
-        <p className="cg-topo__selo">Cronograma · Prova</p>
-        <h1 id="cg-titulo">{encerrada?"Prova encerrada":diaDaProva?"É o dia da prova":p.ate===null?"Seu plano de estudo":<>{p.ate===1?"Falta":"Faltam"} <em>{p.ate}</em> {p.ate===1?"dia":"dias"}</>}</h1>
-        <p className="cg-topo__sub">{encerrada?"A data informada já passou. Informe a próxima data para montar um plano novo."
-          :p.ate===null?`Sem data de prova: o plano segue pelos seus ${tempo(plano.minutos)} por dia. Informe a data para distribuir as questões até a véspera.`
-          :<>Prova em {porExtenso(plano.dataProva)}{semanas && !diaDaProva?` · semana ${Math.min(semanas.atual,semanas.total)} de ${semanas.total}`:""} · {tempo(plano.minutos)} por dia</>}</p>
-        <div className="cg-topo__acoes">{Acao()}<button type="button" className="cg-btn cg-btn--vidro" onClick={aoAjustar}><Pencil size={15}/> {p.ate===null||encerrada?"Informar a data":"Ajustar plano"}</button></div>
-      </div>
-      <dl className="cg-indicadores">
+    <Topo id="cg-titulo" cena="cronograma" icone={Agenda} selo="Cronograma · Prova" titulo={encerrada?"Prova encerrada":diaDaProva?"É o dia da prova":p.ate===null?"Seu plano de estudo":<>{p.ate===1?"Falta":"Faltam"} <em>{p.ate}</em> {p.ate===1?"dia":"dias"}</>}
+      placas={<>
         <Indicador rotulo="Hoje" valor={semDias?"Sem dados":`${p.usadas}/${cargaHoje}`} nota={semDias?"sem meta":folgaHoje?"folga":metaFeita||!treino.length?"em dia":`faltam ${treino.length}`}/>
         <Indicador rotulo="Sequência" valor={String(sequencia.atual)} nota={`${sequencia.atual===1?"dia":"dias"} · recorde ${sequencia.recorde}`}/>
         <Indicador rotulo="Seu ritmo" valor={prev.ritmo!==null?String(Math.round(prev.ritmo)):"Sem dados"} nota={`novas por dia · o plano pede ${prev.precisa}`} tom={prev.ritmo!==null && prev.ritmo<prev.precisa*.85?"aviso":undefined}/>
+      </>}>
+      <p>{encerrada?"A data informada já passou. Informe a próxima data para montar um plano novo."
+          :p.ate===null?`Sem data de prova: o plano segue pelos seus ${tempo(plano.minutos)} por dia. Informe a data para distribuir as questões até a véspera.`
+          :<>Prova em {porExtenso(plano.dataProva)}{semanas && !diaDaProva?` · semana ${Math.min(semanas.atual,semanas.total)} de ${semanas.total}`:""} · {tempo(plano.minutos)} por dia</>}</p>
+      <div className="cg-topo__acoes">{Acao()}<button type="button" className="cg-btn cg-btn--vidro" onClick={aoAjustar}><Pencil size={15}/> {p.ate===null||encerrada?"Informar a data":"Ajustar plano"}</button></div>
+    </Topo>
+    <dl className="cg-indicadores">
         <Indicador rotulo="Banco visto" valor={pctPlano+"%"} nota="das questões do plano"/>
         <Indicador rotulo="Acerto" valor={media!==null?media+"%":"Sem dados"} nota="média dos temas"/>
         <Indicador rotulo="Erros a refazer" valor={String(erros.pendentes.length)} nota={erros.resolvidos?`${erros.resolvidos} já resolvidos`:"última resposta errada"} tom={erros.pendentes.length>30?"aviso":undefined}/>
-      </dl>
-      {lista.length>0 && <Estrada etapas={lista} hoje={hoje} plano={plano}/>}
-    </section>
+    </dl>
+    {lista.length>0 && <Estrada etapas={lista} hoje={hoje} plano={plano}/>}
 
     {!painel.tour && <p className="cg-boasvindas"><span><strong>Primeira vez aqui?</strong> Siga a caixa <b>Hoje</b>, na ordem. O resto da página mostra a semana e o seu progresso. As regras estão em <a className="cg-link" href="#como-funciona" onClick={e=>{e.preventDefault();document.getElementById("como-funciona")?.scrollIntoView({block:"start"})}}>Como funciona</a>.</span>
       <button type="button" className="cg-btn" onClick={()=>aoPainel({tour:true})}>Entendi</button></p>}

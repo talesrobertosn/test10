@@ -1,11 +1,11 @@
+import {Topo,Placa} from "../cadernos/Comuns";
+import {CalendarDays,Layers,Files,TrendingUp as Frequencia} from "lucide-react";
 import {usarColecao} from "../desempenho/frequenciaFiltro";
 import {Retrato} from "../../componentes/Retrato";
 import {livros as resumos} from "../../inicio/livros";
 import {useMemo,useRef,useState,type CSSProperties} from "react";
 import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronDown,Info,Search,Signal,SignalHigh,SignalLow,SignalMedium,
   Table2,Target,TrendingDown,TrendingUp,Zap} from "lucide-react";
-import azulDia from "../../arte/turma/temas-azul-dia.webp";
-import azulNoite from "../../arte/turma/temas-azul-noite.webp";
 import vazioDia from "../../arte/turma/temas-vazio-dia.webp";
 import vazioNoite from "../../arte/turma/temas-vazio-noite.webp";
 import {useTurma} from "../../componentes/Turma";
@@ -126,12 +126,10 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const semTemas=edicoes.filter(e=>!e.contadas.length).sort((a,b)=>a.ano-b.ano);
   const avisoRecentes=semTemas.length>0&&<>As edições {listar(semTemas.map(e=>e.nome))} ainda não têm questões classificadas com gabarito e ficam fora de qualquer período.</>;
 
-  if(!ranking.base) return <section className="tq">{seletor}<div className="tq-vazio">
-    <Retrato cena="descanso" className="tq-vazio__arte" src={escuro?vazioNoite:vazioDia} alt="" width={200} height={150} decoding="async" draggable={false} loading="lazy"/>
-    <div><h2>Ainda não há questões com tema para contar</h2>
+  if(!ranking.base) return <section className="tq"><Topo id="tq-titulo" cena="temas" selo="Temas que mais caem" icone={Frequencia} titulo="Ainda não há questões com tema para contar">
       <p>{edicoes.length?"Nenhuma questão classificada com gabarito nesta seleção.":"Não há questões de múltipla escolha da SBA disponíveis."}</p>
-      <a className="botao principal" href="#/treinar">Treinar por prova <ArrowRight size={16}/></a></div>
-  </div></section>;
+      <a className="botao principal" href="#/treinar">Treinar por prova <ArrowRight size={16}/></a>
+  </Topo>{seletor}</section>;
 
   const {areas}=ranking;
   const area=areas.find(a=>a.nome===areaNome)??areas[0];
@@ -216,25 +214,23 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const duasMaiores=areas.slice(0,2);
 
   return <div className="tq">
-    <section className="tq-heroi" aria-labelledby="tq-titulo">
-      <div className="tq-heroi__texto">
-        <p className="tq-selo">Temas que mais caem · SBA</p>
-        <h1 id="tq-titulo">Assuntos mais frequentes nas provas da SBA</h1>
-        <p className="tq-heroi__lead">Compare a frequência por área e assunto.</p>
-        <p>Contamos uma por uma as questões de múltipla escolha de <b>{edicoesTexto(ranking.edicoes.length)}</b> da SBA ({anos}): {nAreas} áreas{outras>0?" e um grupo de outros temas":""}, {num(assuntos.length)} assuntos.</p>
+    <Topo id="tq-titulo" selo="Provas da SBA" icone={Frequencia} cena="temas" titulo="Temas que mais caem" placas={<>
+      <Placa icone={Files} nome="Questões" valor={ranking.base.toLocaleString("pt-BR")} apoio="de múltipla escolha"/>
+      <Placa icone={CalendarDays} nome="Edições" valor={ranking.edicoes.length} apoio={anos}/>
+      <Placa icone={Layers} nome="Assuntos" valor={num(assuntos.length)} apoio={nAreas+" áreas"+(outras>0?" e outros temas":"")}/>
+    </>}>
+      <p>Compare a frequência dos assuntos por área e escolha o que treinar.</p>
         {fezAlgo&&<p className="tq-heroi__pessoal"><Target size={16} aria-hidden="true"/>
           {topTreinados?"Você já treinou "+(topTreinados===top.length?"todos os":topTreinados+" dos")+" "+top.length+" assuntos que mais caíram."
             :"Que tal começar pelo primeiro dos "+top.length+" assuntos que mais caíram?"}</p>}
-      </div>
-      <div className="tq-heroi__lado">
-        <Retrato cena="curiosidade" className="tq-heroi__azul" src={escuro?azulNoite:azulDia} alt="" width={260} height={195} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
-        <ol className="tq-passos" aria-label="Como usar esta página">
+      <button type="button" className="cd-acao" onClick={()=>document.getElementById("tq-top-titulo")?.focus()}><strong>Ver assuntos</strong><ArrowRight size={17} aria-hidden="true"/></button>
+    </Topo>
+    <ol className="tq-passos" aria-label="Como usar esta página">
           <li><span className="tq-numero" aria-hidden="true">1</span><span><strong>Escolha a área</strong><span>A barra mais longa é a da área que mais caiu.</span></span></li>
           <li><span className="tq-numero" aria-hidden="true">2</span><span><strong>Compare os assuntos</strong><span>Escolha entre frequência e dificuldade.</span></span></li>
           <li><span className="tq-numero" aria-hidden="true">3</span><span><strong>Treine ou leia o resumo</strong><span>O treino começa pelas questões que você ainda não fez.</span></span></li>
         </ol>
-      </div>
-    </section>
+
 
     <section className="tq-periodo" aria-label="Período contado">
       {seletor}
@@ -329,7 +325,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
 
     <section className="tq-top" aria-labelledby="tq-top-titulo">
       <header className="tq-cabeca"><span className="tq-numero" aria-hidden="true">3</span><div>
-        <h2 id="tq-top-titulo">{termo?"Assuntos encontrados":derruba?"Assuntos por dificuldade":"Tempo curto? Os "+top.length+" assuntos com mais questões"}</h2>
+        <h2 id="tq-top-titulo" tabIndex={-1}>{termo?"Assuntos encontrados":derruba?"Assuntos por dificuldade":"Tempo curto? Os "+top.length+" assuntos com mais questões"}</h2>
         <p>{termo?achados.length+" de "+assuntos.length+" assuntos, com o lugar no ranking geral.":derruba?"Todas as áreas, começando pelo menor acerto na prova real.":"Somando todas as áreas, do mais frequente para o menos."}</p>
       </div>
         <label className="tq-busca"><Search size={17} aria-hidden="true"/>

@@ -15,7 +15,11 @@ export function BlocoVF({q,item,corrigir,simulado,linha,focar,marcar,certeza,lim
 }){
   const bloco=corrigirBloco(q,item.valor),feitas=respondidos(item.valor);
   return <div className="ped-bloco">
-    <p className="ped-bloco__guia" id={"guia-"+q.id}>Marque V ou F em cada linha. <b role="status">{feitas} de {bloco.total} marcadas</b></p>
+    <div className="ped-bloco__topo">
+      <p className="ped-bloco__guia" id={"guia-"+q.id}>{corrigir?<><strong>{bloco.itens.filter(l=>l.situacao==="certa").length} de {bloco.total}</strong> afirmações certas</>:<><strong>Verdadeiro ou falso?</strong> Julgue uma por uma. <b role="status">{feitas} de {bloco.total} marcadas</b></>}</p>
+      <ol className="ped-bloco__folha" aria-hidden="true">{bloco.itens.map((l,i)=><li key={l.letra} data-situacao={corrigir?l.situacao:undefined} data-marcada={!!marcaDe(item.valor,i)} data-atual={!corrigir&&linha===i}>
+        <small>{l.letra}</small><b>{marcaDe(item.valor,i)??""}</b></li>)}</ol>
+    </div>
     <ol className="ped-bloco__linhas" aria-describedby={"guia-"+q.id}>
       {bloco.itens.map((l,i)=>{
         const marcada=marcaDe(item.valor,i),conf=item.certezas?.[i]??item.confianca??CONFIANCA_PADRAO;
@@ -24,12 +28,14 @@ export function BlocoVF({q,item,corrigir,simulado,linha,focar,marcar,certeza,lim
           <p id={"linha-"+q.id+l.letra}><b>{l.letra}</b><span>{l.texto||"Linha "+l.letra.toUpperCase()+" do caderno"}</span></p>
           <div className="ped-linha-vf__acoes" role="group" aria-labelledby={"linha-"+q.id+l.letra}>
             {(["V","F"] as const).map(m=><button key={m} type="button" className="ped-vf" disabled={corrigir} aria-pressed={marcada===m} aria-label={NOME[m]} title={NOME[m]+" ("+m+")"}
-              data-chave={corrigir&&l.chave===m} onClick={()=>marcar(i,m)}>{m}</button>)}
-            {!corrigir&&marcada&&!simulado&&<button type="button" className="ped-vf-certeza" data-confianca={conf} title="Trocar a confiança desta linha"
-              aria-label={"Linha "+l.letra+": "+confiancas[conf]+". Trocar"} onClick={()=>certeza(i,PROXIMA[conf])}>{CURTA[conf]}</button>}
-            {!corrigir&&marcada&&<button type="button" className="ped-vf-limpar" aria-label={"Limpar a linha "+l.letra} title="Limpar esta linha" onClick={()=>marcar(i,null)}><X aria-hidden="true"/></button>}
+              data-chave={corrigir&&l.chave===m} onClick={()=>marcar(i,m)}><b>{m}</b><span aria-hidden="true">{NOME[m]}</span></button>)}
+            {!corrigir&&marcada&&<span className="ped-vf-ajustes">
+              {!simulado&&<button type="button" className="ped-vf-certeza" data-confianca={conf} title="Trocar a confiança desta linha"
+                aria-label={"Linha "+l.letra+": "+confiancas[conf]+". Trocar"} onClick={()=>certeza(i,PROXIMA[conf])}>{CURTA[conf]}</button>}
+              <button type="button" className="ped-vf-limpar" aria-label={"Limpar a linha "+l.letra} title="Limpar esta linha" onClick={()=>marcar(i,null)}><X aria-hidden="true"/></button>
+            </span>}
             {corrigir&&<em className="ped-vf-retorno">{l.situacao==="certa"?<Check aria-hidden="true"/>:l.situacao==="errada"?<X aria-hidden="true"/>:<Minus aria-hidden="true"/>}
-              {FEEDBACK[l.situacao]}{l.chave&&l.situacao!=="certa"?": "+NOME[l.chave].toLowerCase():""}
+              {FEEDBACK[l.situacao]}{l.chave&&l.situacao!=="certa"?". A banca diz "+NOME[l.chave].toLowerCase():""}
               {item.certezas?.[i]&&item.certezas[i]!=="seguro"?" · "+CURTA[item.certezas[i]].toLowerCase():""}</em>}
           </div>
         </li>;

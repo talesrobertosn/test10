@@ -3,7 +3,10 @@ import {resolve} from "node:path";
 import {jornadas,preparar} from "./jornadas.mjs";
 
 export function selecionar(filtro=""){
-  const fila=Object.entries(jornadas).filter(([nome])=>nome.toLowerCase().includes(filtro.toLowerCase()));
+  const nomes=filtro.toLowerCase().split(",").map(s=>s.trim());
+  const fila=Object.entries(jornadas).filter(([nome])=>nomes.length===1
+    ?nome.toLowerCase().includes(nomes[0])
+    :nomes.includes(nome.toLowerCase()));
   if(!fila.length)throw Error("Filtro sem jornadas. Opções: "+Object.keys(jornadas).join(", "));
   return fila;
 }
@@ -25,7 +28,7 @@ export async function jornada(browser,base,nome,teste){
     await p.setViewport({width:1440,height:900});
     await p.emulateMediaFeatures([{name:"prefers-color-scheme",value:"light"},{name:"prefers-reduced-motion",value:"reduce"}]);
     p.on("pageerror",e=>erros.add(p.url()+" "+e.message));
-    p.on("console",m=>{if(m.type()==="error")erros.add(p.url()+" "+m.text())});
+    p.on("console",m=>{if(m.type()==="error")erros.add(p.url()+" "+m.location().url+" "+m.text())});
     await p.setRequestInterception(true);
     p.on("request",r=>{
       const local=r.url().startsWith(base)||/^(data:|blob:|about:)/.test(r.url());

@@ -1,9 +1,8 @@
 import {SeloServico} from "../../orto/ranking/Servico";
-import {Brisa} from "../../componentes/Brisa";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowDown,ArrowUp,ChevronDown,ChevronUp,Flame,LocateFixed,TrendingUp,Trophy} from "lucide-react";
 import {Insignia} from "./Insignia";
-import {cena,pintura,turma} from "./arte";
+import {pintura} from "./arte";
 import type {Linha,Periodo,Ranking} from "./api";
 import {TOPO,iniciais,mil,movimento,subidas} from "./regras";
 
@@ -26,16 +25,9 @@ function Selos({l,tamanho}:{l:Linha;tamanho:number}){
 }
 const Nome=({l}:{l:Linha})=><strong className="rk-nome">{l.apelido}{l.voce&&<small className="rk-eu">você</small>}</strong>;
 
-/** A cena do pódio, com a turma no chão, e uma placa embaixo de cada degrau. */
-export function Podio({lista,periodo,escuro,children}:{lista:Linha[];periodo:Periodo;escuro:boolean;children?:ReactNode}){
-  const {larga,alta,nova}=cena(escuro);
+/** Uma placa para cada lugar do pódio. */
+export function Podio({lista,periodo,children}:{lista:Linha[];periodo:Periodo;children?:ReactNode}){
   return <section className="rk-palco" id="rk-podio" tabIndex={-1} aria-label={"Três primeiros, "+(periodo==="semana"?"últimos 7 dias":"geral")}>
-    <div className="rk-cena" data-nova={nova||undefined}>
-      <picture>{alta&&<source media="(max-width:640px)" srcSet={alta} width={900} height={1100}/>}
-        <img className="rk-cena__fundo" src={larga} alt="" width={nova?1920:1620} height={nova?860:540} decoding="async" {...{fetchpriority:"high"}}/></picture><Brisa tipo="ceu"/>
-      <span className="rk-luzes" aria-hidden="true"><i/><i/><i/><i/><i/></span>
-      {turma.map(([quem,arte])=><img key={quem} className={"rk-cena__amigo rk-cena__amigo--"+quem} src={arte} alt="" width={240} height={240} loading="lazy" decoding="async" draggable={false}/>)}
-    </div>
     {lista.length>0?<ol className="rk-placas">{lista.slice(0,3).map(l=>{const medalha=pintura("medalha-"+l.posicao);
       return <li key={l.posicao} data-lugar={l.posicao} data-voce={l.voce||undefined}>
         <span className="rk-lugar">{medalha&&<img src={medalha} alt="" width={40} height={40} loading="lazy" decoding="async"/>}{l.posicao}º</span>

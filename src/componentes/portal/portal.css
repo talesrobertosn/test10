@@ -40,7 +40,8 @@ html:has(.pt--janela[open]) { overflow: hidden; }
 .pt-busca { position: relative; }
 .pt-busca__campo { display: flex; align-items: center; gap: 0.65rem; min-height: 46px; padding: 0 0.6rem 0 0.9rem; border: 1px solid var(--pt-linha-forte); border-radius: var(--r3);
   background: var(--pt-cartao); color: var(--pt-tinta-2); box-shadow: 0 2px 6px rgba(24, 36, 46, 0.08); cursor: text; transition: border-color 0.15s, box-shadow 0.15s; }
-.pt-busca__campo:focus-within { border-color: var(--pt-verde); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ped-marca) 26%, transparent), 0 2px 6px rgba(24, 36, 46, 0.08); }
+.pt-busca__campo:focus-within { border-color: var(--pt-verde); box-shadow: inset 0 0 0 1px var(--pt-verde); }
+:root .pt .pt-busca__campo input:focus-visible { outline: none !important; box-shadow: none; }
 .pt-busca__campo input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--pt-tinta); font: 400 1rem var(--fonte-texto); }
 .pt-busca__campo input::placeholder { color: var(--pt-tinta-2); opacity: 1; }
 .pt-busca__campo input::-webkit-search-cancel-button { display: none; }

@@ -24,7 +24,9 @@ import {arvoreAssuntos,atalhos,avancados,chaveLocal,contar,doTipo,estados,filtra
   recuperar,semInexistentes,tipos,type Atalho,type Recorte,type Salvo} from "./filtros/motor";
 import {SeletorArvore} from "./filtros/SeletorArvore";
 import {Gaveta, PedirNome} from "./filtros/Gaveta";
+import {Topo} from "./cadernos/Comuns";
 import "./filtros.css";
+import "./treinar.css";
 
 type Tipo=Recorte["tipo"]; type Estado=Recorte["estado"];
 const chaves=<T extends object>(obj:T)=>Object.keys(obj) as (keyof T)[];
@@ -172,10 +174,10 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const provas=useMemo(()=>[...new Map(grupo.map(({q})=>[q.prova.id,q.prova])).values()].sort((a,b)=>b.ano-a.ano||a.nome.localeCompare(b.nome,"pt-BR")),[grupo]);
   // Mostrar apenas origens presentes no acervo.
   const porTipo=useMemo(()=>chaves(tipos).flatMap((tipo):Pick<Recorte,"tipo"|"categoria">[]=>tipo==="objetiva"?[{tipo},...listaCategorias.filter(c=>c!=="concurso").map(c=>({tipo,categoria:c}))]:[{tipo}]).map(t=>{
-    const existe=base.some(l=>doTipo(l.q,t));
-    return {...t,existe,nome:t.categoria?categorias[t.categoria].nome:tipos[t.tipo].replace(" • "," · "),
+    const n=base.reduce((s,l)=>s+Number(doTipo(l.q,t)),0);
+    return {...t,n,nome:t.categoria?categorias[t.categoria].nome:tipos[t.tipo].replace(" • "," · "),
       descricao:t.categoria?categorias[t.categoria].descricao:DESCRICAO_TIPO[t.tipo]};
-  }).filter(t=>t.existe),[base]);
+  }).filter(t=>t.n),[base]);
   const prontos=useMemo(()=>atalhos(base),[base]);
   const temClassificacao=arvore.some(t=>t.nome!=="Sem classificação");
   const temImagem=grupo.some(l=>temFigura(l.q)), temComentario=grupo.some(l=>l.comentada);
@@ -385,16 +387,16 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
   const sugestoes=total===0&&!pendente?recuperar(base,f):[];
   const situacoes=chaves(estados).filter(k=>k==="turmaErra"?temTurma:!livres||SITUACOES_LIVRES.includes(k));
-  const nAvancados=avancados(f);
-  const nMais=nAvancados-Number(!!f.dificuldade);
-  // Tudo aberto, uma seção embaixo da outra: título, o que está valendo agora e o conteúdo.
+  const nMais=avancados(f)+Number(!!f.real);
+  const passos:Record<string,number>={prova:1,assuntos:2,situacao:3,mais:4};
+  const numero=(id:string)=>passos[id]&&<span className="tn-passo" aria-hidden="true">{passos[id]}</span>;
   const bloco=(id:string,titulo:string,conta:ReactNode,texto:ReactNode,filhos:ReactNode)=>
     <section className="tn-bloco" id={"tn-"+id} aria-labelledby={"tn-"+id+"-titulo"}>
       {id==="prova"?<>
-        <header className="tn-bloco__cabeca"><h3 id="tn-prova-titulo">{titulo}</h3><p>{texto}</p></header>
+        <header className="tn-bloco__cabeca"><h3 id="tn-prova-titulo">{numero(id)}{titulo}</h3><p>{texto}</p></header>
         {filhos}
-      </>:<details>
-        <summary id={"tn-"+id+"-titulo"}>{titulo} <span className="tn-bloco__n tn-num">{conta||"Todas"}</span></summary>
+      </>:<details open={id==="assuntos"||id==="situacao"}>
+        <summary id={"tn-"+id+"-titulo"}>{numero(id)}{titulo} <span className="tn-bloco__n tn-num">{conta||"Todas"}</span></summary>
         <div className="tn-opcional"><p className="tn-nota">{texto}</p>{filhos}</div>
       </details>}
     </section>;
@@ -402,49 +404,46 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const vistas=recentes.slice(0,4);
 
   return <div className="tn">
-    <section className="tn-palco" aria-labelledby="tn-titulo">
-      <div className="tn-palco__texto">
-        <p className="tn-trilha"><span>Estudar</span><span aria-hidden="true">/</span><span>Treinar</span></p>
-        <h1 id="tn-titulo">Montar sessão</h1>
+    <div className="tn-abertura">
+      <Topo id="tn-titulo" selo="Treinar" icone={Target} cena="treinar" titulo="Montar sessão">
         <p className="tn-palco__frase">{fraseTreinar(respondidas,acerto,prontos.find(a=>a.id==="revisar")?.n??0,nome)}</p>
         <button type="button" className="tn-rapido" disabled={!total||pendente} onClick={comecar}>
           <Zap size={20} aria-hidden="true"/>
           <span><strong>{!total?"Ajuste os filtros":verbo+" "+(tudo?"todas":quantidade)}</strong><small>{escolha}</small></span>
         </button>
         <p className="tn-palco__links">
-          <a href="#/provas"><BookOpen size={15} aria-hidden="true"/> Cadernos de prova</a>
+          <a href="#/provas"><BookOpen size={15} aria-hidden="true"/> Provas</a>
           <a href="#/temas"><ChartNoAxesColumn size={15} aria-hidden="true"/> Temas que mais caem</a>
-          <a href="#/cronograma"><CalendarDays size={15} aria-hidden="true"/> Hoje no cronograma</a>
+          <a href="#/cronograma"><CalendarDays size={15} aria-hidden="true"/> Cronograma</a>
           <a href="#/flashcards"><Layers size={15} aria-hidden="true"/> Flashcards</a>
         </p>
-      </div>
-      <div className="tn-palco__arte"><Passeio rota="treinar"/></div>
-    </section>
-
-    <details className="tn-recortes">
-      <summary>Atalhos rápidos <small>Comece sem montar filtros</small></summary>
-      <ul>
-        {prontos.map(a=>{
-          const Icone=ICONE_ATALHO[a.id], vai=a.recorte.limite?Math.min(a.recorte.limite,a.n):a.n;
-          const meu=pessoal(a.recorte.estado);
-          return <li key={a.id}>
-            <button type="button" className="tn-atalho" disabled={!a.n} onClick={()=>rapida(a.recorte)}
-              aria-label={a.titulo+": "+(a.n?"começar "+vai+(meu&&a.n>vai?" de "+qtd(a.n):"")+", "+a.dica:"nenhuma questão agora")}>
-              <Icone size={18} aria-hidden="true"/>
-              <span className="tn-atalho__nome">{a.titulo}<small>{a.n?a.dica:"nenhuma agora"}</small></span>
-              <b className="tn-num tn-atalho__n">{qtd(meu?a.n:vai)}</b>
-            </button>
-          </li>;
-        })}
-        {provaInteira && <li>
-          <a className="tn-atalho" href={"#/treinar/"+provaInteira.id} aria-label={"Prova inteira: "+provaInteira.nome+", na ordem do caderno"}>
-            <BookOpen size={18} aria-hidden="true"/>
-            <span className="tn-atalho__nome">Prova inteira<small>{provaInteira.nome}, na ordem do caderno</small></span>
-            <ArrowRight size={18} aria-hidden="true"/>
-          </a>
-        </li>}
-      </ul>
-    </details>
+      </Topo>
+      <div className="tn-interacao"><Passeio rota="treinar"/></div>
+      <details className="tn-recortes" open>
+        <summary>Atalhos rápidos <small>Comece sem montar filtros</small></summary>
+        <ul>
+          {prontos.map(a=>{
+            const Icone=ICONE_ATALHO[a.id], vai=a.recorte.limite?Math.min(a.recorte.limite,a.n):a.n;
+            const meu=pessoal(a.recorte.estado);
+            return <li key={a.id}>
+              <button type="button" className="tn-atalho" disabled={!a.n} onClick={()=>rapida(a.recorte)}
+                aria-label={a.titulo+": "+(a.n?"começar "+vai+(meu&&a.n>vai?" de "+qtd(a.n):"")+", "+a.dica:"nenhuma questão agora")}>
+                <Icone size={18} aria-hidden="true"/>
+                <span className="tn-atalho__nome">{a.titulo}<small>{a.n?a.dica:"nenhuma agora"}</small></span>
+                <b className="tn-num tn-atalho__n">{qtd(meu?a.n:vai)}</b>
+              </button>
+            </li>;
+          })}
+          {provaInteira && <li>
+            <a className="tn-atalho" href={"#/treinar/"+provaInteira.id} aria-label={"Prova inteira: "+provaInteira.nome+", na ordem do caderno"}>
+              <BookOpen size={18} aria-hidden="true"/>
+              <span className="tn-atalho__nome">Prova inteira<small>{provaInteira.nome}, na ordem do caderno</small></span>
+              <ArrowRight size={18} aria-hidden="true"/>
+            </a>
+          </li>}
+        </ul>
+      </details>
+    </div>
 
     {visiveis.length>0 && <section className="tn-salvos" aria-labelledby="tn-salvos-titulo">
       <h2 id="tn-salvos-titulo" className="tn-rotulo"><Star size={15} aria-hidden="true"/> Seus filtros salvos</h2>
@@ -481,6 +480,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
             {porTipo.map(t=><button key={t.tipo+(t.categoria??"")} type="button" role="radio" className="tn-prova" aria-checked={f.tipo===t.tipo&&f.categoria===t.categoria}
               title={t.descricao} onClick={()=>{if(t.tipo!==f.tipo||t.categoria!==f.categoria) aplicar({...padraoDoTipo(t.tipo),...(t.categoria?{categoria:t.categoria}:{}),ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
               <strong>{t.nome}</strong>
+              {t.n < base.length && <span className="tn-prova__n tn-num">{qtd(t.n)} {questoesDe(t.n)}</span>}
               <small className="so-leitor">{t.descricao}</small>
               <Check size={16} aria-hidden="true"/>
             </button>)}
@@ -525,7 +525,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
         </>)}
 
-        {bloco("assuntos","Assuntos",selecionados?selecionados+(selecionados===1?" marcado":" marcados"):"Todos os assuntos",
+        {bloco("assuntos","Assunto",selecionados?selecionados+(selecionados===1?" marcado":" marcados"):"Todos os assuntos",
           selecionados?"A sessão sai só do que está marcado. Toque de novo para desmarcar.":"Sem marcar nenhum, entram todas as áreas. Marque a área inteira ou só os assuntos que quiser.",<>
           {temClassificacao
             ?<SeletorArvore arvore={arvore} marcados={f.temas} porArea={contagem.porArea} porAssunto={contagem.porAssunto} aoMudar={temas=>atualizar({temas})}/>
@@ -550,31 +550,30 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           </p>}
         </>)}
 
-        {f.tipo==="objetiva" && temReal && bloco("real","Dificuldade na prova real",f.real?faixas[f.real]:"Qualquer uma",
-          "Percentual de acertos de quem fez a prova. Ao escolher uma faixa, entram só questões com dados publicados pela banca.",
-          <div className="tn-pilulas" role="group" aria-label="Dificuldade na prova real">
-            {chaves(faixas).map(id=><button key={id} type="button" className="tn-pilula" aria-pressed={f.real===id}
-              onClick={()=>atualizar({real:f.real===id?undefined:id})}>
-              {faixas[id]} <span>{id==="facil"?"75% ou mais":id==="media"?"40% a 74%":"menos de 40%"}</span>
-            </button>)}
-            <button type="button" className="tn-fantasma" disabled={atalhoReal} onClick={()=>treinarDificeis(true)}>
-              As que mais derrubaram <ArrowRight size={16} aria-hidden="true"/>
-            </button>
-            {banco===null&&<p role="status">Não foi possível carregar os dados da banca. Tente de novo.</p>}
-          </div>)}
-
-        {!livres && bloco("dificuldade","Dificuldade",f.dificuldade?<>{qtd(porDificuldade[f.dificuldade])} {questoesDe(porDificuldade[f.dificuldade])}</>:"Qualquer uma",
-          "Para você, pela sua última resposta em cada questão."+(f.estado==="novas"?" Escolher uma troca a situação para Todas.":" Toque de novo para tirar."),<>
-          <div className="tn-pilulas" role="group" aria-label="Dificuldade para você">
-            {DIFICULDADES.map(([id,nome])=><button key={id} type="button" className="tn-pilula" aria-pressed={f.dificuldade===id}
-              disabled={f.dificuldade!==id&&!porDificuldade[id]} onClick={()=>atualizar(f.dificuldade===id?{dificuldade:""}:{dificuldade:id,...(f.estado==="novas"?{estado:"todas" as const}:{})})}>
-              {nome}<span className="tn-num">{qtd(porDificuldade[id])}</span>
-            </button>)}
-          </div>
-          {!respondidas && <p className="tn-nota">Aparece aqui depois das suas primeiras respostas.</p>}
-        </>)}
-
         {bloco("mais","Mais filtros",nMais?nMais+(nMais===1?" ativo":" ativos"):"Nenhum ativo","Escolha cadernos, opções de correção e ordem das questões.",<>
+          {f.tipo==="objetiva" && temReal && bloco("real","Dificuldade na prova real",f.real?faixas[f.real]:"Qualquer uma",
+            "Percentual de acertos de quem fez a prova. Ao escolher uma faixa, entram só questões com dados publicados pela banca.",
+            <div className="tn-pilulas" role="group" aria-label="Dificuldade na prova real">
+              {chaves(faixas).map(id=><button key={id} type="button" className="tn-pilula" aria-pressed={f.real===id}
+                onClick={()=>atualizar({real:f.real===id?undefined:id})}>
+                {faixas[id]} <span>{id==="facil"?"75% ou mais":id==="media"?"40% a 74%":"menos de 40%"}</span>
+              </button>)}
+              <button type="button" className="tn-fantasma" disabled={atalhoReal} onClick={()=>treinarDificeis(true)}>
+                As que mais derrubaram <ArrowRight size={16} aria-hidden="true"/>
+              </button>
+              {banco===null&&<p role="status">Não foi possível carregar os dados da banca. Tente de novo.</p>}
+            </div>)}
+
+          {!livres && bloco("dificuldade","Dificuldade",f.dificuldade?<>{qtd(porDificuldade[f.dificuldade])} {questoesDe(porDificuldade[f.dificuldade])}</>:"Qualquer uma",
+            "Para você, pela sua última resposta em cada questão."+(f.estado==="novas"?" Escolher uma troca a situação para Todas.":" Toque de novo para tirar."),<>
+            <div className="tn-pilulas" role="group" aria-label="Dificuldade para você">
+              {DIFICULDADES.map(([id,nome])=><button key={id} type="button" className="tn-pilula" aria-pressed={f.dificuldade===id}
+                disabled={f.dificuldade!==id&&!porDificuldade[id]} onClick={()=>atualizar(f.dificuldade===id?{dificuldade:""}:{dificuldade:id,...(f.estado==="novas"?{estado:"todas" as const}:{})})}>
+                {nome}<span className="tn-num">{qtd(porDificuldade[id])}</span>
+              </button>)}
+            </div>
+            {!respondidas && <p className="tn-nota">Aparece aqui depois das suas primeiras respostas.</p>}
+          </>)}
           <div className="tn-grupo">
             <span className="tn-grupo__rotulo" id="tn-edicoes">{porNome?"Caderno":"Edição"}</span>
             {provas.length>8&&<input className="tn-entrada" type="search" aria-label="Localizar caderno" placeholder="Filtrar cadernos por nome ou ano" value={caderno} onChange={e=>{buscarCaderno(e.target.value);mostrarTodos(false)}}/>}

@@ -72,7 +72,10 @@ export function leituras(conteudo:Fonte):Plugin{
     },
     configureServer(server){
       let arquivos:ReturnType<typeof gerar>|undefined;
-      server.watcher.on("all",(_,nome)=>{
+      // No modo privado os comentários ficam fora da pasta do projeto, que o Vite não vigia sozinho.
+      server.watcher.add(conteudo.caminho("provas/comentarios"));
+      server.watcher.on("all",(_,caminho)=>{
+        const nome=caminho.replaceAll("\\","/");
         if(nome.endsWith("/biblioteca.json")||nome.includes("/provas/comentarios/"))arquivos=undefined;
       });
       server.middlewares.use("/leituras",(req,res,next)=>{

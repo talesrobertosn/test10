@@ -56,7 +56,7 @@ export function Favoritas({questoes,dados,iniciar,favoritar,registro}:PainelProp
   const desfazer=removida&&!dados.favoritas.includes(removida)&&<Desfazer texto="Tirada das favoritas." voltar={()=>{favoritar(removida);remover("")}} encerrar={()=>remover("")}/>;
 
   if(!favoritas.length&&!comNota.length) return <>
-    <Topo id="fv-titulo" selo="Favoritas" icone={Heart} cena="biblioteca" titulo={comNome(nome,"suas favoritas moram aqui")}>
+    <Topo id="fv-titulo" selo="Favoritas" icone={Heart} cena="favoritas" titulo={comNome(nome,"suas favoritas moram aqui")}>
       <p>Você ainda não favoritou nenhuma questão. Guarde as que quer rever e treine só com elas quando quiser.</p>
       <div className="cd-acoes"><a className="cd-acao" href="#/treinar"><Zap aria-hidden="true"/><span><strong>Montar uma sessão</strong><small>e guardar as que valem rever</small></span></a></div>
     </Topo>
@@ -85,7 +85,7 @@ export function Favoritas({questoes,dados,iniciar,favoritar,registro}:PainelProp
 
   const n=favoritas.length;
   return <>
-    <Topo id="fv-titulo" selo="Favoritas" icone={Heart} cena="biblioteca" titulo={comNome(nome,n>=10?milhar(n)+" questões guardadas para rever":n?"os primeiros passos das suas favoritas":"suas anotações moram aqui")}
+    <Topo id="fv-titulo" selo="Favoritas" icone={Heart} cena="favoritas" titulo={comNome(nome,n>=10?milhar(n)+" questões guardadas para rever":n?"os primeiros passos das suas favoritas":"suas anotações moram aqui")}
       placas={n>0&&<><Placa icone={X} nome="Errou na última" valor={contagem.errou} apoio="pedem revanche"/>
         <Placa icone={Target} nome="Ainda novas" valor={contagem.nova} apoio="guardadas sem responder"/>
         <Placa icone={Check} nome="Acertou na última" valor={contagem.acertou} apoio="vale manter de olho"/></>}>

@@ -243,5 +243,7 @@ if __name__=="__main__":
         (ARTE/"banco").mkdir(exist_ok=True)
         for f in sorted((FONTE/"banco").glob("*.png")):
             for q in QUEM: caber(banco(f.stem,q),480,480,.04,True).save(ARTE/"banco"/f"{f.stem}-{q}.webp","WEBP",quality=82,alpha_quality=90)
+    if not FILTRO or "heroi" in FILTRO:
+        for n in ("parado","pensa","biombo","soneca"): caber(banco(n),760,760,.04,True).save(ARTE/"banco"/f"heroi-{n}.webp","WEBP",quality=84,alpha_quality=90)
     if not FILTRO: icones()
     print(len(lista)-len(erros),"imagens;",len(erros),"erros"); print("\n".join(erros[:30]))

@@ -188,7 +188,7 @@ function precargaPorRota(base:string,servidor?:string):Plugin{
       const estudo=["treinar","provas","sessao","questao","cronograma","minha-pagina","conquistas","desempenho","temas","favoritas","erros","revisao"];
       const dados=`if(${JSON.stringify(estudo)}.indexOf(s[0])>=0){var d=document.createElement("link");d.rel="preload";d.as="fetch";d.crossOrigin="anonymous";d.href=b+"provas/indicadores.json?v=${versaoDoIndice}";document.head.appendChild(d)}`;
       const script=`<script>(function(){try{var b=${JSON.stringify(base)},l=${JSON.stringify(lista)},m=${JSON.stringify(rotas)};var h=location.hash?location.hash.replace(/^#\\/?/,""):location.pathname.slice(b.length).replace(/(index\\.html|\\/)$/,"");var s=h.split("?")[0].split("/"),r=s[0]||"";if(s[1]&&(r==="calculadoras"||r==="treinar"&&s[1]!=="provas"&&s[1]!=="historico"))r+="/";(m[r]||[]).forEach(function(i){var e=document.createElement("link"),c=/css$/.test(l[i]);e.rel=c?"preload":"modulepreload";if(c)e.as="style";e.crossOrigin="";e.href=b+l[i];document.head.appendChild(e)});${capa}${dados}}catch(e){}})()</script>`;
-      const fontes=Object.values(bundle).filter(p=>p.type==="asset"&&/(?:inter-latin-400|baloo-2-latin-700)-normal-.*\.woff2$/.test(p.fileName))
+      const fontes=Object.values(bundle).filter(p=>p.type==="asset"&&/archivo-latin-wdth-normal-.*\.woff2$/.test(p.fileName))
         .map(p=>`<link rel="preload" as="font" type="font/woff2" crossorigin href="${base+p.fileName}">`);
       // A conta é consultada logo na abertura: a conexão segura começa junto com o código.
       const conexao=servidor?`<link rel="preconnect" href="${new URL(servidor).origin}" crossorigin>`:"";
@@ -246,6 +246,7 @@ export default defineConfig(({mode,command}) => {
     __CONTEUDO_PRIVADO__:JSON.stringify(conteudo.modo==="privado"),
     __TOTAL_QUESTOES__:JSON.stringify(catalogo.reduce((n,p)=>n+p.total,0)),
     __TEM_ACERTOS__:JSON.stringify(Object.keys(ler("provas/acertos",{})).length>0),
+    "import.meta.env.ATLAS_INCLUIDO":JSON.stringify(existsSync("public/atlas3d/v1/estruturas.json")),
     __INVESTIGA_PED__: JSON.stringify(["achados","doencas","casos"].every(nome=>existsSync("public/investiga/"+nome+".json"))),
     __DOSES_LIBERADAS__:JSON.stringify(DOSES_LIBERADAS),
     __SITE_PED__: JSON.stringify(site),

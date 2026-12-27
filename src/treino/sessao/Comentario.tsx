@@ -9,6 +9,8 @@ import {BookOpen,Check,Hourglass,Target,TriangleAlert,X} from "lucide-react";
 import type {Questao} from "../tipos";
 import {respostaOficial,type Comentario as Dados,type EstadoComentario} from "../comentarios";
 import {TextoEditorial,TextoEmLinha,Mencoes} from "./TextoEditorial";
+import {ehBloco,linhasDoBloco} from "../blocos";
+import {ComentarioBloco} from "./ComentarioBloco";
 import {semEco} from "./ecoAlternativa";
 import {ResumoDoTema} from "./ResumoDoTema";
 import {AvaliarComentario} from "./AvaliarComentario";
@@ -51,7 +53,9 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
     return ()=>observar.disconnect();
   },[livros,estado,q.id]);
   const livro=q.prova.tipo==="discursiva";
-  const gabarito=chaveDeCorrecao(q);
+  // No bloco V/F, e na afirmativa que saiu dele, não há uma letra certa: a explicação é linha por linha.
+  const bloco=ehBloco(q)||!!q.pai;
+  const gabarito=bloco?undefined:chaveDeCorrecao(q);
 
   const texto=(letra:string)=>alternativas[originais.indexOf(letra)]||undefined;
   const letras=originais.slice(0,alternativas.length).split("");
@@ -63,7 +67,8 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
   const idParte=(parte:string)=>"ped-cm-"+q.id.replace(/[^a-z0-9]/gi,"-")+"-"+parte;
   const partes:[string,string][]=[];
   if(c?.conceito) partes.push(["conceito","Conceito-chave"]);
-  if(c&&!livro){
+  if(c&&bloco) partes.push(["alternativas",q.linha?"A afirmativa "+q.linha:"Item por item"]);
+  if(c&&!livro&&!bloco){
     if(gabarito) partes.push(["correta","Por que a "+vista(gabarito)]);
     if(erradas.length) partes.push(["alternativas",gabarito?"As outras":"Alternativas"]);
   }
@@ -77,7 +82,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
     {estado==="falhou" && <p className="ped-cm-espera" role="status">O comentário não pôde ser carregado. <button type="button" className="ped-cm-vinculo" onClick={tentar}>Tentar de novo</button></p>}
     {estado==="pronto" && <p className="ped-cm-preparo">
       <Hourglass aria-hidden="true"/>
-      <span><strong>Comentário em preparo.</strong> {livro?"Sua resposta fica guardada para comparar quando ele chegar.":gabarito?(!q.gabarito?"Resposta provável: ":q.prova.tipo==="simulado"?`Gabarito do ${MARCA.nome}: `:"Por enquanto vale o gabarito da banca: ")+vista(gabarito)+".":"Esta questão está sem gabarito confirmado."}</span>
+      <span><strong>Comentário em preparo.</strong> {bloco?"Por enquanto vale o gabarito da banca, marcado em cada linha acima.":livro?"Sua resposta fica guardada para comparar quando ele chegar.":gabarito?(!q.gabarito?"Resposta provável: ":q.prova.tipo==="simulado"?`Gabarito do ${MARCA.nome}: `:"Por enquanto vale o gabarito da banca: ")+vista(gabarito)+".":"Esta questão está sem gabarito confirmado."}</span>
     </p>}
     {estado!=="carregando" && apoio}
   </section>;
@@ -87,7 +92,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
       <span className="ped-cm-cabeca__icone" aria-hidden="true"><BookOpen/></span>
       <div>
         <h2>Comentário</h2>
-        <p>{livro?(respostaOficial(c)?"O que a banca espera na resposta e o conceito por trás dela.":"Uma resposta possível, montada com os livros citados, e o conceito por trás dela."):"O conceito, por que a correta está certa e por que as outras não servem."}</p>
+        <p>{livro?(respostaOficial(c)?"O que a banca espera na resposta e o conceito por trás dela.":"Uma resposta possível, montada com os livros citados, e o conceito por trás dela."):bloco?"O conceito e a explicação de cada afirmativa.":"O conceito, por que a correta está certa e por que as outras não servem."}</p>
       </div>
     </header>
 
@@ -121,7 +126,10 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
       <TextoEditorial texto={c.conceito} realce/>
     </section>}
 
-    {livro ? c.correta?.trim() && <section className="ped-cm-alt ped-cm-alt--certa">
+    {bloco ? <>
+      <h3 className="ped-cm-secao" id={idParte("alternativas")}>{q.linha?"Por que a afirmativa "+q.linha+" é assim":"Item por item"}</h3>
+      <ComentarioBloco q={q} linhas={c.linhas??{}} escolhida={escolhida}/>
+    </> : livro ? c.correta?.trim() && <section className="ped-cm-alt ped-cm-alt--certa">
       <h3 className="ped-cm-rotulo"><Check aria-hidden="true"/> Resposta comentada</h3>
       <TextoEditorial texto={c.correta} realce/>
     </section> : <>

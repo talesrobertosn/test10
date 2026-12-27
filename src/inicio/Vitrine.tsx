@@ -1,4 +1,5 @@
 import {totalQuestoes} from "../totalQuestoes";
+import {permiteAmostraDeProva} from "./amostras";
 import {MARCA} from "../marca";
 import type {ReactNode} from "react";
 import {ArrowRight} from "lucide-react";
@@ -18,9 +19,9 @@ const passos=[
 /** As seções da vitrine do visitante, abaixo das ferramentas. */
 export default function Vitrine({amostra,acompanhamento}:{amostra:ReactNode;acompanhamento:ReactNode}){
   return <>
-    {totalQuestoes>0?amostra:<div className="ini-nivel ini-sem-acervo"><p>Para responder às questões, abra seu acervo neste navegador.</p><a className="botao" href="#/acervo">Abrir acervo</a></div>}
+    {totalQuestoes>0?(permiteAmostraDeProva&&amostra):<div className="ini-nivel ini-sem-acervo"><p>Abra o acervo neste navegador para começar a responder.</p><a className="botao" href="#/acervo">Abrir acervo</a></div>}
     <section className="ini-nivel ini-metodo" aria-labelledby="ini-metodo-titulo">
-      <Cabeca id="ini-metodo-titulo" titulo="Como organizar o treino para a prova de título"/>
+      <Cabeca id="ini-metodo-titulo" titulo="Como funciona o treino"/>
       <ol className="ini-jornada">
         {passos.map((p,i)=><li key={p.titulo}>
           <span className="ini-jornada__marco" aria-hidden="true"><b>{i+1}</b></span>

@@ -4,17 +4,24 @@ import {PortaoConta} from "../componentes/ConviteConta";
 import {exigeConta} from "../treino/situacaoConta";
 import {idDaQuestao} from "../treino/identidade";
 import {amostraDoDia,type Amostra as Dados} from "./dados";
+import {permiteAmostraDeProva} from "./amostras";
 
 const LETRAS="ABCDE";
+
+type Props={aoMudar?:(estado:{emJogo:boolean;acertou:boolean|null})=>void};
+export function Amostra(props:Props){
+  return permiteAmostraDeProva?<AmostraPrivada {...props}/>:null;
+}
 
 /**
  * Uma questão real na página inicial. O visitante lê e marca; para responder, entra na conta e volta para esta
  * mesma questão, com a alternativa marcada (como no Orto). Sem servidor de contas, responde ali mesmo, fora do histórico. `aoMudar` avisa a página para a turma sossegar enquanto a questão
  * está em jogo e voltar quando ela é respondida.
  */
-export function Amostra({aoMudar}:{aoMudar?:(estado:{emJogo:boolean;acertou:boolean|null})=>void}){
+function AmostraPrivada({aoMudar}:Props){
   const [amostra,definir]=useState<Dados|null>(null);
   const [falhou,falhar]=useState(false);
+  const [vazia,semAmostra]=useState(false);
   const [marcada,marcar]=useState<string|null>(null);
   const [escolhida,escolher]=useState<string|null>(null);
   const [portao,abrirPortao]=useState(false);
@@ -24,7 +31,7 @@ export function Amostra({aoMudar}:{aoMudar?:(estado:{emJogo:boolean;acertou:bool
 
   useEffect(()=>{
     let ativo=true;
-    const carregar=()=>amostraDoDia().then(a=>{if(ativo)definir(a)},()=>{if(ativo)falhar(true)});
+    const carregar=()=>amostraDoDia().then(a=>{if(ativo){definir(a);semAmostra(!a)}},()=>{if(ativo)falhar(true)});
     if(typeof IntersectionObserver==="undefined"){carregar();return ()=>{ativo=false}}
     const observador=new IntersectionObserver(([item])=>{
       if(item.isIntersecting){observador.disconnect();carregar()}
@@ -48,6 +55,7 @@ export function Amostra({aoMudar}:{aoMudar?:(estado:{emJogo:boolean;acertou:bool
     <span className="ini-amostra__prova">{amostra?amostra.prova.nome+" · Questão "+amostra.numero:"Uma questão de prova"}</span>
   </figcaption>;
 
+  if(vazia)return <figure ref={caixa} className="ini-sem-amostra">Este acervo não tem uma amostra para a página inicial. <a href="#/treinar">Escolher questões no treino</a></figure>;
   if(!amostra) return <figure ref={caixa} className="ini-amostra" aria-label="Questão de amostra para responder" aria-busy={!falhou}>
     {topo}
     {falhou?<p className="ini-amostra__dica">Não foi possível abrir a questão de amostra agora. <a href="#/treinar">Abrir o treino</a></p>:

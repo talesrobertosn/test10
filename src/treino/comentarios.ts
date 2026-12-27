@@ -7,7 +7,7 @@ import {aoMudarEdicoes,aplicarNoComentario,edicaoDoComentario} from "./edicoes";
  * Comentários das questões, carregados só quando uma questão é corrigida (não pesam a abertura do acervo).
  * O Vite divide os arquivos publicados em blocos de números consecutivos.
  */
-export type Comentario = Pick<Questao,"provavel"|"alerta"|"conceito"|"correta"|"incorretas"|"referencias"> & {discursiva?:true; respostaModelo?:string; itens?:{pergunta:string;resposta:string}[]; geradoEm?:string; conferido?:boolean};
+export type Comentario = Pick<Questao,"provavel"|"alerta"|"conceito"|"correta"|"incorretas"|"referencias"> & {discursiva?:true; /** Bloco V/F: a explicação de cada linha, pela letra impressa ("a", "b"...). */ linhas?:Record<string,string>; respostaModelo?:string; itens?:{pergunta:string;resposta:string}[]; geradoEm?:string; conferido?:boolean};
 type DaProva = Record<string,Comentario>;
 
 declare const __INDICE_COMENTARIOS__:string;

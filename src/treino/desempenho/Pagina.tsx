@@ -32,7 +32,7 @@ import { Assuntos, type Resumo } from "./Assuntos";
 import { ErrosComCerteza, ResumosIndicados, Retencao, type ResumoIndicado } from "./Retencao";
 import { lerVistos, marcarVistos } from "./vistos";
 import { Calendario } from "./Calendario";
-import telescopio from "../../arte/turma/telescopio-turma.webp";
+import {Topo} from "../cadernos/Comuns";
 import "./pagina.css";
 
 /*
@@ -132,52 +132,43 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
 
   const festa = streak.metaHojeAtingida && !vazio;
   return (
-    <article className={"dpg" + (vazio ? " dpg--vazio" : "")}>
-      {/* ---------- Topo: os números de um lado, o que fazer agora do outro ---------- */}
-      <section className="dp-topo" aria-labelledby="dp-titulo">
-        <header className="dp-topo__titulo">
+    <article className={"dpg cd-coluna" + (vazio ? " dpg--vazio" : "")}>
+      <Topo id="dp-titulo" selo="Ficha de estudo" icone={ChartNoAxesColumn} cena="desempenho" titulo="Seu desempenho"
+        placas={!vazio&&<>
           <div>
-            <p className="dp-rotulo"><ChartNoAxesColumn size={14} /> Ficha de estudo</p>
-            <h1 id="dp-titulo">Seu desempenho</h1>
+            <dt>Respondidas</dt>
+            <dd><strong>{n(d.distintas)}</strong><small>questões diferentes</small></dd>
           </div>
-          {!vazio && <div className="ds-seg dp-periodo" role="group" aria-label="Período do desempenho" title="Sequência, retenção e calendário contam sempre o total.">
+          <div>
+            <dt>{periodo === "tudo" ? "Acerto geral" : "Acerto no período"}</dt>
+            <dd><strong>{pct === null ? "-" : `${pct}%`}</strong>{pct !== null && <Medidor valor={pct} rotulo={`${pct}% de acerto`} />}<small>{d.total ? `${n(d.certas)} certas em ${plural(d.total, "resposta", "respostas")}` : "Sem respostas corrigidas"}</small></dd>
+          </div>
+          <div>
+            <dt>Tempo de estudo</dt>
+            <dd><strong>{tempo(d.tempo.total)}</strong><small>respostas cronometradas</small></dd>
+          </div>
+        </>}>
+        <Mensagem respondidas={historico.size} pct={pctDe(todos.filter((e) => e.correta).length, todos.filter((e) => e.correta !== null).length)}
+              contadas={todos.filter((e) => e.correta !== null).length} forte={temDestaques && forte.certas / forte.n >= 0.5 ? forte.nome : null} />
+        {!vazio && <div className="ds-seg dp-periodo" role="group" aria-label="Período do desempenho" title="Sequência, retenção e calendário contam sempre o total.">
             {PERIODOS.map(([p, r]) => <button key={p} type="button" aria-pressed={periodo === p} onClick={() => definirPeriodo(p)}>{r}</button>)}
           </div>}
-        </header>
-        {!vazio && <dl className="dp-numeros" aria-live="polite">
-          <div className="dp-numero">
-            <dt>Respondidas</dt>
-            <dd><b>{n(d.distintas)}</b><small>questões diferentes</small></dd>
-          </div>
-          <div className="dp-numero dp-numero--acerto">
-            <dt>{periodo === "tudo" ? "Acerto geral" : "Acerto no período"}</dt>
-            <dd><b>{pct === null ? "-" : `${pct}%`}</b>{pct !== null && <Medidor valor={pct} rotulo={`${pct}% de acerto`} />}<small>{d.total ? `${n(d.certas)} certas em ${plural(d.total, "resposta", "respostas")}` : "Sem respostas corrigidas"}</small></dd>
-          </div>
-          <div className="dp-numero">
-            <dt>Tempo de estudo</dt>
-            <dd><b>{tempo(d.tempo.total)}</b><small>respostas cronometradas</small></dd>
-          </div>
-          <div className="dp-numero">
-            <dt>Sequência</dt>
-            <dd><b>{streak.atual}<i> {streak.atual === 1 ? "dia" : "dias"}</i></b><small>recorde de {plural(streak.recorde, "dia", "dias")}</small></dd>
-          </div>
-        </dl>}
-        <div className="dp-topo__painel">
-          <div className="dp-topo__mensagem">
-            <Mensagem respondidas={historico.size} pct={pctDe(todos.filter((e) => e.correta).length, todos.filter((e) => e.correta !== null).length)}
-              contadas={todos.filter((e) => e.correta !== null).length} forte={temDestaques && forte.certas / forte.n >= 0.5 ? forte.nome : null} />
-            {vazio ? <img className="dp-turma" src={telescopio} alt="" width={280} height={210} decoding="async" draggable={false} {...{fetchpriority:"high"}}/> : <>
-
-              <ul className="dp-atalhos">
+        <a className="cd-acao" href="#/treinar"><ListFilter size={16} /> <strong>Montar um treino</strong></a>
+      </Topo>
+      {!vazio && <div className="dp-navegacao">
+        <ul className="dp-atalhos">
                 <li><a href="#/erros"><BookOpen size={15} /><span>Caderno de erros</span><b>{n(pendentes.length)}</b></a></li>
                 <li><a href="#/favoritas"><span>Favoritas</span><b>{n(dados.favoritas.length)}</b></a></li>
                 <li><a href="#/temas"><span>Temas que mais caem</span></a></li>
                 <li><a href="#/conquistas"><Award size={15} /><span>Conquistas</span></a></li>
                 <li><a href="#/ranking"><Trophy size={15} /><span>Ranking</span></a></li>
               </ul>
-            </>}
-          </div>
-          <aside className="dp-agora" aria-labelledby="dp-agora-titulo">
+        <dl><div className="dp-numero">
+            <dt>Sequência</dt>
+            <dd><b>{streak.atual}<i> {streak.atual === 1 ? "dia" : "dias"}</i></b><small>recorde de {plural(streak.recorde, "dia", "dias")}</small></dd>
+          </div></dl>
+      </div>}
+      <aside className="dp-agora" aria-labelledby="dp-agora-titulo">
             <header>
               {!vazio && <Personagem quem={festa ? "verde" : fila.length ? "azul" : "ambar"} movimento={festa ? "festa" : fila.length ? "pensando" : "aceno"} tamanho={76} />}
               <div>
@@ -196,10 +187,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
                 </li>;
               })}
             </ol>
-            <a className="dp-agora__montar" href="#/treinar"><ListFilter size={16} /> Montar um treino do seu jeito</a>
-          </aside>
-        </div>
-      </section>
+      </aside>
 
       {seletor&&<div className="dp-colecao">{seletor} <small>A seleção altera a frequência e a prioridade dos assuntos.</small></div>}
       {!base.length&&<p role="status">{seletor?"Sem questões classificadas com gabarito nesta seleção.":"Sem questões de múltipla escolha da SBA no acervo."}</p>}

@@ -114,3 +114,18 @@ test("A chave completa identifica a edição e não substitui outro comentário 
   const anulada={...questoes[0],gabarito:null,estado:"anulada"};
   expect(publicarProva(prova,{"2024-1":{...completo,provavel:"B"}},[anulada]).erros).toHaveLength(1);
 });
+
+test("No bloco V/F cada linha tem explicação e repete a chave da banca",()=>{
+  const bloco={numero:1,formato:"vf",alternativas:["x","y","z"],gabarito:"VF*",itens:[{gabarito:"V"},{gabarito:"F"},{gabarito:null,estado:"anulada"}]};
+  const linhas={a:"**Verdadeira.** Texto 1.",b:"**Falsa.** Texto 2.",c:"A banca anulou."};
+  const modelo={conceito:"X",linhas,referencias:["R"]};
+  const publicar=(c:unknown)=>publicarProva("me1-2024-tri-03-regular",{"2024-1":c},[bloco]);
+  const {saida,erros}=publicar(modelo);
+  expect(erros).toEqual([]);
+  expect(saida[1]).toEqual({...modelo,conferido:false});
+  expect(conferirPublicado("me1-2024-tri-03-regular",saida,[bloco])).toEqual([]);
+  for(const troca of [{a:"**Falsa.** Texto."},{b:" "},{c:"**Falsa.** Texto."}]) expect(publicar({...modelo,linhas:{...linhas,...troca}}).erros).toHaveLength(1);
+  expect(publicar({conceito:"X",linhas:{a:linhas.a,b:linhas.b}}).erros).toHaveLength(1);
+  expect(publicar({...modelo,correta:"Y"}).erros).toHaveLength(1);
+  expect(publicarProva("tea-2019",{"2019-1":{...completo,linhas}},questoes).erros).toHaveLength(1);
+});

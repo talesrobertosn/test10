@@ -18,6 +18,8 @@ export async function respostaEstatica(raiz,url){
     if(/^(provas\/indicadores|treino)\.json$/i.test(nome)){
       return {tipo,dados:'{"provas":[],"temas":{},"itens":[]}'};
     }
+    // O pacote público traz apenas o índice vazio. Nunca abrir a classificação local.
+    if(nome==="provas/temas.json")return {tipo,dados:'{}'};
     if(/^provas\/(textos|figuras|catalogo|temas)/i.test(nome))throw Error();
     const arquivo=await realpath(resolve(raiz,nome));
     if(!arquivo.startsWith(raiz+sep))throw Error();
@@ -25,7 +27,7 @@ export async function respostaEstatica(raiz,url){
   }catch{return null}
 }
 export async function servir(){
-  const raiz=await realpath("dist");
+  const raiz=await realpath(process.env.SAIDA||"dist");
   const servidor=createServer(async(req,res)=>{
     const resposta=await respostaEstatica(raiz,req.url);
     if(!resposta)return res.writeHead(404).end();

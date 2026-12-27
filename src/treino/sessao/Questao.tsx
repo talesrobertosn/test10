@@ -58,6 +58,7 @@ export function Cartao(props:Props) {
   const real=usarProvaReal(q,corrigir,item.valor);
   const [copiado,avisarCopia]=useState("");
   const blocoComentario=useRef<HTMLDivElement>(null);
+  const blocoRespostas=useRef<HTMLDivElement>(null);
   const rolou=useRef(false);
   const aperto=useRef<{x:number;y:number}>();
   // Como no Orto: marcar a alternativa não mexe na página. Só quem errou agora é levado, uma vez, ao comentário, e
@@ -66,7 +67,8 @@ export function Cartao(props:Props) {
     if(!corrigir||abriuCorrigida||rolou.current||certa!==false||!pronto) return;
     const quadro=requestAnimationFrame(()=>{
       rolou.current=true;
-      blocoComentario.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+      // No bloco, primeiro a folha corrigida: é nela que se vê qual linha caiu.
+      (emBloco?blocoRespostas:blocoComentario).current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     });
     return ()=>cancelAnimationFrame(quadro);
   },[corrigir,abriuCorrigida,certa,pronto]);
@@ -78,6 +80,8 @@ export function Cartao(props:Props) {
   const mostrarTemas=(etiquetas||corrigir)&&temas.length>0;
   const lendo=leitura&&corrigir&&comentario&&!livro;
   const marcada=item.valor?.trim();
+  // Caso longo ou com figura fica ao lado das respostas em tela larga; pergunta curta ocupa a linha inteira.
+  const dupla=!livro&&!lendo&&(!!q.imagem||!!q.figuras?.length||(q.enunciado?.length??0)>260);
   return <article className="ped-cartao">
     <div className="ped-linha ped-metadados">
       <div className="ped-identidade">
@@ -95,9 +99,13 @@ export function Cartao(props:Props) {
     {copiado && <small role="status">{copiado}</small>}
     {mostrarTemas && <p className="ped-tags">{temas.map(t=><span key={t}>{t}</span>)}</p>}
     {externa && !q.enunciado?.trim() && <p>O enunciado desta questão não está no site. Com a prova em mãos, marque aqui a sua alternativa.</p>}
+    <div className="ped-mesa" data-dupla={dupla}>
+    <div className="ped-mesa__caso">
     {q.enunciado && <Enunciado texto={q.enunciado} grifos={item.grifos ?? []} salvar={grifos=>trocar({grifos})}/>}
     {q.imagem && <Figura tamanho={q.tamanhoImagem} url={import.meta.env.BASE_URL+"provas/"+q.imagem} indice={q.numero}/>}
     <FigurasDaQuestao q={q}/>
+    </div>
+    <div className="ped-mesa__resposta" ref={blocoRespostas}>
     {q.afirmativa&&!lendo&&<p className="ped-afirmativa"><small>Julgue a afirmativa {q.linha}</small>{q.afirmativa}</p>}
     {anulada&&<p className="ped-aviso">A banca anulou esta questão. Ela serve para estudo e não entra na nota.</p>}
     {!livro && !anulada && !q.gabarito && (!corrigir||!q.provavel) && <p className="ped-aviso">{q.provavel?AVISO_PROVAVEL:"Sem gabarito confirmado. Esta questão não entra na nota."}</p>}
@@ -157,6 +165,8 @@ export function Cartao(props:Props) {
       :<AcaoResponder confianca={item.confianca} marcada={!!marcada} teclas={props.dicasTeclado?letras.length:0} bloco={emBloco} mudar={emBloco?props.bloco.todas:confianca=>trocar({confianca})}
         rotulo={emBloco?!feitas?"Marque ao menos uma linha":feitas===linhas?"Responder o bloco":"Responder com "+feitas+" de "+linhas+" linhas":marcada?"Responder "+letraExibida(ordem,marcada):"Escolha uma alternativa"} responder={props.responder}/>)}
     {corrigir && <Resultado {...{q,item,dados,turma,certa,ordem}} rotulo={l=>q.formato==="julgamento"?({V:"Verdadeiro",F:"Falso",C:"Certo",E:"Errado"})[l]??l:letraExibida(ordem,l)} agora={!abriuCorrigida} comentada={comentario}/>}
+    </div>
+    </div>
     {!lendo&&!livro&&real&&<ResumoReal real={real} ano={q.prova.ano} ordem={ordem}/>}
     {corrigir && !anulada && (q.estado==="preliminar"||!q.estado&&q.prova.preliminar) && <p>Esta prova usa o gabarito preliminar da banca. Uma resposta pode ter mudado depois dos recursos.</p>}
     {corrigir && !!q.baseadaEm?.length && <p>Baseada em: {q.baseadaEm.map((chave,i)=>{

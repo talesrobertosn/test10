@@ -39,10 +39,10 @@ test("fechada, a página avisa, não vende e mostra só o total geral",()=>{
   expect(contagens.filter(c=>!maisDeQuestoes.includes(c))).toEqual([]);
   expect(t.toLowerCase()).toContain(maisDeQuestoes.toLowerCase());
 });
-test("os planos aparecem após a demonstração e voltam no fim, e a arte não se repete em mosaico",()=>{
+test("os planos aparecem logo após a abertura e voltam no fim, e a arte não se repete em mosaico",()=>{
   const html=renderToStaticMarkup(createElement(Turma,null,createElement(Planos)));
   expect(html.match(/<ul class="vd-planos /g)).toHaveLength(2);
-  const ordem=["vd-titulo","vd-tempo","vd-demo","vd-recursos","vd-periodos","vd-planos--topo","vd-faq","vd-planos--final"].map(id=>html.indexOf(id));
+  const ordem=["vd-titulo","vd-periodos","vd-planos--topo","vd-tempo","vd-demo","vd-recursos","vd-faq","vd-planos--final"].map(id=>html.indexOf(id));
   expect(ordem[0]).toBeGreaterThan(-1);
   for(let i=1;i<ordem.length;i++)expect(ordem[i]).toBeGreaterThan(ordem[i-1]);
   expect(html).toContain("Título de Especialista em Anestesiologia");

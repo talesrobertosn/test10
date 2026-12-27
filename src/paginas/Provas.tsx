@@ -1,4 +1,5 @@
-import {CenaViva} from "../componentes/CenaViva";
+import {FileText,ListChecks,BookOpenCheck} from "lucide-react";
+import {Topo,Placa,milhar} from "../treino/cadernos/Comuns";
 import {MARCA} from "../marca";
 import {lerConsulta} from "../rota";
 import {colecoesDe,colecoes,ehColecao,documentoDaProva,urlColecao,listaColecoes} from "../treino/colecoes";
@@ -25,7 +26,7 @@ export function catalogar(questoes:Questao[],dados:PainelProps["dados"]){
     const p=lista[0].prova;
     const comentarios=lista.filter(q=>q.comentada||q.comentario||q.conceito).length;
     const estados=[
-      p.tipo==="discursiva"?"Discursiva":p.tipo==="simulado"?`Gabarito do ${MARCA.nome}`:
+      p.tipo==="discursiva"?"Autoavaliação":p.tipo==="simulado"?`Gabarito do ${MARCA.nome}`:
       !p.corrigidas?"Sem gabarito publicado":p.preliminar?"Gabarito preliminar da banca":p.corrigidas<p.total?"Gabarito parcial":"Com gabarito",
       p.anuladas&&(p.anuladas===1?"Uma questão anulada":p.anuladas+" questões anuladas"),
       lista.some(q=>!q.gabarito&&q.provavel)&&"Resposta provável",
@@ -33,8 +34,26 @@ export function catalogar(questoes:Questao[],dados:PainelProps["dados"]){
       p.tipo==="externa"&&lista.some(semEnunciado)&&"Tenha a prova em mãos"
     ].filter(Boolean);
     const ids=lista.map(q=>q.id);
-    return {p,banca:banca(p),grupo:grupoDe(p),areas:comColecao(categoria(p))||p.modalidade==="me"?colecoesDe(p).map((id):string=>colecoes[id]):[],estados,ids,erros:ids.filter(id=>historico[id]?.c===false)};
+    return {p,banca:banca(p),grupo:grupoDe(p),areas:comColecao(categoria(p))||p.modalidade==="me"?colecoesDe(p).map((id):string=>colecoes[id]):[],estados,ids,respondidas:ids.filter(id=>historico[id]).length,erros:ids.filter(id=>historico[id]?.c===false)};
   }).sort((a,b)=>b.p.ano-a.p.ano||a.p.nome.localeCompare(b.p.nome,"pt-BR",{numeric:true}));
+}
+
+// A paginação limita os cartões, não a sessão do ano.
+export function agruparPorAno(resultado:ReturnType<typeof catalogar>,limite:number){
+  const anos=new Map<number,typeof resultado>();
+  for(const prova of resultado){
+    const ano=prova.p.ano;
+    const grupo=anos.get(ano)??[];
+    grupo.push(prova);
+    anos.set(ano,grupo);
+  }
+  const gruposVisiveis=[];
+  for(const [ano,cadernos] of anos){
+    if(limite<=0)break;
+    gruposVisiveis.push({ano,cadernos,cartoes:cadernos.slice(0,limite)});
+    limite-=cadernos.length;
+  }
+  return gruposVisiveis;
 }
 
 const grupoDe=(p:Prova)=>categoria(p)??p.tipo;
@@ -80,25 +99,29 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
   const [area,especificar]=useState<string>(volta?.area??(ehColecao(inicial)?colecoes[inicial]:""));
   const [ano,escolher]=useState(volta?.ano??"");
   const [busca,buscar]=useState(volta?.busca??"");
-  const [mais,abrirMais]=useState(false);
+  const [mais,abrirMais]=useState(!!(filtro||area||ano));
   const [limite,mostrar]=useState(volta?.limite??porPagina);
   const disponiveis=provas.filter(({grupo})=>!tipo||grupo===tipo);
   const areas=[...new Set(disponiveis.flatMap(p=>p.areas))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
   const bancas=[...new Set(disponiveis.filter(p=>!area||p.areas.includes(area)).map(p=>p.banca))].sort((a,b)=>a==="SBA"?-1:b==="SBA"?1:a.localeCompare(b,"pt-BR"));
   const lista=disponiveis.filter(p=>(!filtro||p.banca===filtro)&&(!area||p.areas.includes(area)));
   const resultado=buscarProvas(lista.filter(({p})=>!ano||p.ano===+ano),busca);
-  if(!tipo&&!filtro&&!area&&!busca.trim()) resultado.sort((a,b)=>Number(b.banca==="SBA")-Number(a.banca==="SBA"));
-  const visiveis=resultado.slice(0,limite);
+  if(!tipo&&!filtro&&!area&&!busca.trim()) resultado.sort((a,b)=>b.p.ano-a.p.ano||Number(b.banca==="SBA")-Number(a.banca==="SBA"));
+  const anos=agruparPorAno(resultado,limite);
+  const visiveis=Math.min(resultado.length,limite);
+  const primeiro=provas[provas.length-1]?.p.ano,ultimo=provas[0]?.p.ano;
   function selecionar(t:string){
     mudarTipo(t);gravar(chaveTipo,t);filtrar("");especificar("");escolher("");mostrar(porPagina);
   }
-  return <section className="mesa-pagina">
-    <style>{estiloProvas}</style>
-    <div className="provas-sala"><CenaViva lugar="provas"/></div>
-    <header className="mesa-cabeca">
-      <h1>Provas</h1>
-      <p>Escolha um caderno para começar ou continuar de onde parou. Você também pode refazer só as questões que errou.</p>
-    </header>
+  return <section className="mesa-pagina provas-acervo">
+    <Topo id="provas-titulo" selo="Provas" icone={FileText} cena="biblioteca" titulo="As provas que já caíram" placas={<>
+      <Placa icone={FileText} nome="Cadernos" valor={milhar(provas.length)} apoio={!provas.length?"sem edições":primeiro===ultimo?"de "+ultimo:"de "+primeiro+" a "+ultimo}/>
+      <Placa icone={ListChecks} nome="Iniciados" valor={milhar(provas.filter(p=>p.respondidas>0).length)} apoio="com alguma resposta"/>
+      <Placa icone={BookOpenCheck} nome="Respondidas" valor={milhar(provas.reduce((n,p)=>n+p.respondidas,0))} apoio="neste aparelho"/></>}>
+      <p>Elas costumam voltar. As trimestrais da SBA têm 5 questões e as quadrimestrais de 2026 têm 15; dá para juntar o ano inteiro.</p>
+      <p className="provas-atalhos">{!tipo&&<a className="mesa-botao" href="#/treinar?prova=todas">Treinar todas juntas</a>}<a className="mesa-link" href="#/treinar/historico">Histórico de sessões</a></p>
+    </Topo>
+    <div className="provas-caixa">
     <label className="provas-categoria">Tipo de prova
       <select value={tipo} onChange={e=>selecionar(e.target.value)}>
         <option value="">Todas</option>
@@ -110,11 +133,11 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
       {Object.entries(grupos).filter(([t])=>provas.some(({grupo})=>grupo===t)).map(([t,n])=>
         <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>selecionar(t)}>{n}</button>)}
     </div>
-    <div className="provas-filtros" data-mais={mais||!!(filtro||area||ano)}>
+    <div className="provas-filtros" data-mais={mais}>
       <label>Buscar prova<input type="search" placeholder="Ex. ME2 2024 ou EBSERH" value={busca}
         onChange={e=>{buscar(e.target.value);mostrar(porPagina)}}/></label>
-      <button type="button" className="mesa-link provas-mais" aria-expanded={mais||!!(filtro||area||ano)} onClick={()=>abrirMais(!mais)}>Mais filtros</button>
-      {areas.length>1&&<label>Coleção<select value={area} onChange={e=>{especificar(e.target.value);filtrar("");escolher("");mostrar(porPagina)}}>
+      <button type="button" className="mesa-link provas-mais" aria-expanded={mais} onClick={()=>abrirMais(!mais)}>{mais?"Ocultar filtros":"Mais filtros"}</button>
+      {areas.length>1&&<label className="provas-colecao">Coleção<select value={area} onChange={e=>{especificar(e.target.value);filtrar("");escolher("");mostrar(porPagina)}}>
         <option value="">Todas</option>
         {areas.map(a=><option key={a}>{a}</option>)}
       </select></label>}
@@ -128,43 +151,38 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
       </select></label>
       {(busca||tipo||filtro||area||ano)&&<button type="button" className="mesa-link" onClick={()=>{buscar("");selecionar("")}}>Limpar filtros</button>}
     </div>
-    <p className="provas-atalhos">{!tipo&&<a className="mesa-link" href="#/treinar?prova=todas">Treinar todas as provas juntas</a>}<a className="mesa-link" href="#/treinar/historico">Histórico de sessões</a></p>
+    </div>
     {ehCategoria(tipo)&&comColecao(tipo)&&<p className="mesa-nota"><a className="mesa-link" href={urlColecao(tipo,listaColecoes.find(id=>colecoes[id]===area))}>Treinar {categorias[tipo].nome}{area?", "+area.toLowerCase():""}, com todos os anos juntos</a></p>}
-    <p role="status" className="mesa-nota">{!visiveis.length?"Nenhuma prova encontrada. Tente outro nome ou limpe os filtros.":resultado.length===1?"Uma prova encontrada.":visiveis.length+" de "+resultado.length+" cadernos em exibição."}</p>
-    <ul className="mesa-grade provas-ficha">{visiveis.map(({p,ids,estados,erros})=>{
-      const salva=ler<{pos:number;fim:boolean;assinatura:string}|null>(chaveSessao("prova-"+p.id),null);
-      const andamento=salva?.assinatura==="treino:"+ids.join("|")?salva:null;
-      return <li key={p.id}><article className="provas-edicao">
-        <h2>{p.nome}{!p.nome.includes(String(p.ano))&&" · "+p.ano}{p.tipo==="discursiva"?" · Discursiva":""}</h2>
-        <p><strong>{p.total} {p.total===1?"questão":"questões"}</strong>{!!p.formatos?.length&&" · "+p.formatos.map(f=>formatos[f]).join(" e ").toLowerCase().replace("v ou f","V ou F")}
-          {documentoDaProva(p)&&<><br/><a className="mesa-link" href={documentoDaProva(p)!} target="_blank" rel="noreferrer">Fonte da banca</a></>}</p>
-        <p>{estados.filter(e=>e!=="Discursiva").join(" · ")}</p>
-        <div>
-          <a className="mesa-botao" href={"#/treinar/"+p.id} ref={volta?.edicao===p.id?alvo:undefined}
-            onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)retorno={conta:versaoConta,tipo,filtro,area,ano,busca,limite,edicao:p.id}}}>{andamento?.fim?"Ver resultado":andamento?"Continuar na questão "+(andamento.pos+1):"Prova inteira"}</a>
-          {andamento&&<button type="button" onClick={()=>iniciar(ids,"treino")}>Nova tentativa</button>}
-          {!!erros.length&&<button type="button" onClick={()=>iniciar(erros,"treino",true)}>Só erradas ({erros.length})</button>}
-        </div>
-      </article></li>;
-    })}</ul>
+    <p role="status" className="mesa-nota">{!visiveis?"Nenhuma prova encontrada. Tente outro nome ou limpe os filtros.":resultado.length===1?"Uma prova encontrada.":visiveis+" de "+resultado.length+" cadernos em exibição."}</p>
+    {anos.map(({ano:edicao,cadernos,cartoes})=><section key={edicao} className="provas-ano" aria-labelledby={"ano-"+edicao}>
+      <header>
+        <h2 id={"ano-"+edicao}>{edicao}</h2>
+        {cadernos.length>1&&<button type="button" className="mesa-botao"
+          onClick={()=>iniciar(cadernos.flatMap(c=>c.ids),"treino")}>
+          Juntar as {cadernos.length} numa sessão
+        </button>}
+      </header>
+      <ul className="mesa-grade provas-ficha">{cartoes.map(({p,ids,estados,erros,respondidas})=>{
+        const salva=ler<{pos:number;fim:boolean;assinatura:string}|null>(chaveSessao("prova-"+p.id),null);
+        const andamento=salva?.assinatura==="treino:"+ids.join("|")?salva:null;
+        return <li key={p.id}><article className="provas-edicao">
+          <h3>{p.nome}{!p.nome.includes(String(p.ano))&&" · "+p.ano}{p.tipo==="discursiva"?" · Discursiva":""}</h3>
+          <p><strong>{p.total} {p.total===1?"questão":"questões"}</strong>{!!p.formatos?.length&&" · "+p.formatos.map(f=>formatos[f]).join(" e ").toLowerCase().replace("v ou f","V ou F")}
+            {documentoDaProva(p)&&<><br/><a className="mesa-link" href={documentoDaProva(p)!} target="_blank" rel="noreferrer">Fonte da banca</a></>}</p>
+          <p>{estados.join(" · ")}</p>
+          <p className="provas-progresso">Respondidas · {respondidas} de {ids.length}
+            <span className="mesa-barra" aria-hidden="true"><i style={{width:100*respondidas/ids.length+"%"}}/></span>
+          </p>
+          <div>
+            <a className="mesa-botao" href={"#/treinar/"+p.id} ref={volta?.edicao===p.id?alvo:undefined}
+              onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)retorno={conta:versaoConta,tipo,filtro,area,ano,busca,limite,edicao:p.id}}}>{andamento?.fim?"Ver resultado":andamento?"Continuar na questão "+(andamento.pos+1):"Prova inteira"}</a>
+            {andamento&&<button type="button" onClick={()=>iniciar(ids,"treino")}>Nova tentativa</button>}
+            {!!erros.length&&<button type="button" onClick={()=>iniciar(erros,"treino",true)}>Só erradas ({erros.length})</button>}
+          </div>
+        </article></li>;
+      })}</ul>
+    </section>)}
     {limite<resultado.length&&<div><button type="button" className="mesa-botao" onClick={()=>mostrar(n=>n+porPagina)}>Mostrar mais provas</button></div>}
     <p className="mesa-nota">Provas históricas para estudo. As recomendações podem ter mudado.</p>
   </section>;
 }
-
-const estiloProvas=`
-:root main .mesa-pagina .provas-sala::before{inset-inline:0}
-:root main .mesa-pagina .provas-filtros :is(input,select){scroll-margin-block:96px;min-height:44px}
-@media(max-width:832px){:root main .mesa-pagina .provas-sala{margin:0 0 12px auto;width:100%;height:112px}}
-.mesa-pagina .provas-ficha{grid-template-columns:1fr;gap:0;background:var(--ped-cartao);border-block:1px solid var(--ped-traco)}
-.provas-ficha li+li{border-top:1px solid var(--ped-traco)}
-.provas-ficha li .provas-edicao{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 18px;padding:16px;align-items:center;box-shadow:none;border:0;border-radius:0;font-variant-numeric:tabular-nums}
-.provas-ficha .provas-edicao>*{margin:0;min-width:0;overflow-wrap:anywhere}
-.provas-ficha .provas-edicao>div{display:flex;flex-wrap:wrap;gap:8px}
-.provas-ficha .provas-edicao :is(a,button){min-height:44px;display:inline-flex;align-items:center}
-.provas-atalhos{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 24px;margin:0}
-.provas-atalhos a{min-height:44px;display:inline-flex;align-items:center}
-.mesa-pagina .provas-filtros .provas-mais{display:none}
-@media(max-width:832px){.mesa-pagina .provas-filtros .provas-mais{display:inline-flex;align-items:center;justify-content:center;min-height:44px;grid-column:1/-1}.provas-filtros[data-mais=false] label:has(select){display:none}.provas-atalhos{justify-content:space-between;font-size:.9rem}:root:root main .mesa-pagina .provas-sala{display:none}}
-@media(min-width:900px){.provas-ficha li .provas-edicao{grid-template-columns:1.3fr 1fr 1fr 1fr}}
-`;

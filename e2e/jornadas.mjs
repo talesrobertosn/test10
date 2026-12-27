@@ -1,3 +1,4 @@
+import {mkdir} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {pacote,exemplo} from "./acervo.mjs";
 
@@ -29,7 +30,7 @@ export async function preparar(p,base){
     await ir("treinar?"+consulta(formato,extra));
     await ver("#tn-titulo");
     await clicar(".tn-resumo__comecar:enabled");
-    await ver(".ped-posicao");
+    await p.waitForSelector(".ped-sessao .ped-posicao");
   }
   async function errar(favoritar=false){
     await montar();
@@ -73,6 +74,8 @@ export const jornadas={
       await p.waitForFunction(n=>document.querySelectorAll('.ped-linha-vf[data-marcada="true"]').length===n,{},i);
     }
     await tecla("Enter");
+    await ver('.ped-linha-vf[data-situacao="errada"], .ped-fim__fechar');
+    if(await p.$(".ped-fim__fechar"))await p.locator(".ped-fim__fechar").click();
     await ver('.ped-linha-vf[data-situacao="errada"]');
     assert.deepEqual(await p.$$eval(".ped-linha-vf",ls=>ls.map(l=>l.dataset.situacao)),
       ["certa","errada","certa","anulada","sem-chave"]);
@@ -127,12 +130,12 @@ export const jornadas={
     await clicar("button.cd-acao");
     await ver(".ped-opcao");
   },
-  async revisao({errar,ir,ver,clicar}){
+  async revisao({p,errar,ir,clicar}){
     await errar();
     await ir("revisao");
     await clicar("#rv-topo button.cd-acao");
     await clicar(".rv-previa .ped-principal");
-    await ver(".ped-posicao");
+    await p.waitForSelector(".ped-sessao .ped-posicao");
   },
   async cronograma({p,ir,ver,clicar}){
     await ir("cronograma");
@@ -145,11 +148,13 @@ export const jornadas={
   async desempenho({p,errar,ir,ver,clicar}){
     await errar();
     await ir("desempenho");
-    await ver(".dp-numero--acerto b");
-    assert.equal(await p.$eval(".dp-numero--acerto b",el=>el.textContent),"0%");
-    const periodo=await ver('.dp-periodo button[aria-pressed="false"]');
-    await periodo.click();
-    await p.waitForFunction(el=>el.getAttribute("aria-pressed")==="true",{},periodo);
+    const acerto=".dpg .cd-placas > div:nth-child(2)";
+    await ver(acerto+" dd strong");
+    assert.equal(await p.$eval(acerto+" dt",el=>el.textContent),"Acerto geral");
+    assert.equal(await p.$eval(acerto+" dd strong",el=>el.textContent),"0%");
+    await clicar('.dp-periodo button[aria-pressed="false"]');
+    await ver('.dp-periodo button:nth-child(2)[aria-pressed="true"]');
+    await p.waitForFunction(s=>document.querySelector(s)?.textContent==="Acerto no período",{},acerto+" dt");
   },
   async flashcards({p,ir,clicar,ver}){
     await ir("flashcards");
@@ -164,7 +169,7 @@ export const jornadas={
     await p.reload();
     await ver(campo);
     assert.equal(await p.$eval(campo,el=>el.value),valor);
-    await clicar('.fl-cabeca a[href="#/flashcards"]');
+    await clicar('main a.fl-link[href="#/flashcards"]');
     await ver(".fl-atalhos");
   },
   async escuro({p,clicar,ver}){
@@ -182,7 +187,7 @@ export const jornadas={
     await ver(".tn-resumo__comecar:enabled");
     assert.equal(await p.evaluate(()=>navigator.onLine),false);
     await clicar(".tn-resumo__comecar");
-    await ver(".ped-posicao");
+    await p.waitForSelector(".ped-sessao .ped-posicao");
   },
   async foco({p,ir,ver,tecla}){
     await ir("menu");
@@ -210,14 +215,22 @@ export const jornadas={
     const falhas=[];
     for(const url of internos){
       try{
-        await p.goto("about:blank");
         const resposta=await p.goto(url,{waitUntil:"domcontentloaded"});
-        assert.ok(resposta?.ok(),"HTTP "+resposta?.status());
-        await ver("main h1");
+        if(resposta)assert.ok(resposta.ok(),"HTTP "+resposta.status());
+        else assert.equal(new URL(p.url()).hash,new URL(url).hash);
+        const rota=new URL(url).hash.slice(2).split(/[/?]/)[0];
+        const alvos={shorts:'main [role="dialog"][aria-label="Shorts"]',apoio:'main nav[aria-label="Apoio"] a',atlas:'.atlas, .atlas-ausente a[href="#/treinar"]'};
+        await ver(alvos[rota]??"main h1");
+        if(rota==="atlas")await p.waitForFunction(()=>!document.querySelector(".atlas__carregando")||!!document.querySelector(".atlas__carregando button"));
+        assert.equal(await p.$(".atlas__carregando button"),null,"Erro de carga no atlas");
         await p.waitForNetworkIdle({idleTime:250});
         assert.equal(await p.$("main .nao-encontrada"),null,"Página não encontrada");
         assert.doesNotMatch(await p.$eval("main",el=>el.innerText),/não foi possível (abrir|carregar)|página não encontrada/i);
-      }catch(e){falhas.push(url+" "+e.message)}
+      }catch(e){
+        falhas.push(url+" "+e.message);
+        await mkdir("e2e/e2e-saida",{recursive:true});
+        await p.screenshot({path:"e2e/e2e-saida/menu-"+new URL(url).hash.replace(/[^a-z0-9]+/gi,"-")+".png"});
+      }
     }
     assert.equal(falhas.length,0,falhas.join("\n"));
   }

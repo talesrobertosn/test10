@@ -6,7 +6,7 @@ import {Incidencia} from "./desempenho/Incidencia";
 import {TemasVisitante} from "./temas/TemasVisitante";
 import {usarAcesso} from "./niveis";
 import {PaginaDesempenho} from "./desempenho/Pagina";
-import {SecoesDoEstudo} from "./cadernos/Comuns";
+import {NavegacaoEstudo,SecoesDoEstudo} from "./cadernos/Comuns";
 import {CadernoErros} from "./cadernos/CadernoErros";
 import {Favoritas} from "./cadernos/Favoritas";
 import {Revisao} from "./revisao/Revisao";
@@ -31,11 +31,12 @@ function Secoes(props:DesempenhoProps) {
   const devidas=useMemo(()=>new Set(itens.filter(i=>i.devida).map(i=>i.q.id)),[itens]);
   const comecar=(lista:Estado[])=>{if(lista.length) iniciar(lista.map(i=>i.q.id),"treino")};
   return <div className="cd">
-    <SecoesDoEstudo atual={aba} fila={devidas.size}/>
+    <NavegacaoEstudo.Provider value={<SecoesDoEstudo atual={aba} fila={devidas.size}/>}>
     {aba==="temas"?<div className="ped-ds">{soComeco?<TemasVisitante itens={itens} comecar={comecar}/>:<Incidencia itens={itens} comecar={comecar}/>}</div>:
       aba==="erros"?<CadernoErros {...props} registro={registro} devidas={devidas}/>:
       aba==="favoritas"?<Favoritas {...props} registro={registro}/>:
       <Revisao {...props} {...{registro,itens,agora}} aoMudarRitmo={()=>atualizar(Date.now())}/>}
+    </NavegacaoEstudo.Provider>
     <p className="cd-dica cd-nao-imprime">Seu histórico, suas favoritas e suas anotações ficam neste navegador e, quando você entra, na sua conta. Os dias seguem o horário de Brasília.</p>
   </div>;
 }

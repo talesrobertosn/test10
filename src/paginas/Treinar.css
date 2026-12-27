@@ -67,20 +67,11 @@
 .provas-filtros :is(input,select),.provas-edicao button:not(.mesa-botao) {background:var(--ped-cartao);color:var(--ped-marca-forte);min-height:44px;padding:0 10px;border:1px solid var(--ped-traco);border-radius:var(--r3);font:inherit;cursor:pointer}
 .provas-filtros .mesa-link {align-self:end;min-height:44px;display:inline-flex;align-items:center}
 .provas-edicao {display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--ped-traco);border-radius:var(--r3);background:var(--ped-cartao);color:var(--ped-texto)}
-.provas-edicao h2 {margin:0;font-size:1.13rem;overflow-wrap:anywhere}
+.provas-edicao h3 {margin:0;font-size:1.13rem;overflow-wrap:anywhere}
 .provas-edicao p {margin:0}
-.provas-edicao p {color:var(--ped-texto-2);font-size:.9rem;line-height:1.5;margin-bottom:auto}
+.provas-edicao p {color:var(--ped-texto-2);font-size:.9rem;line-height:1.5}
 .provas-edicao div .mesa-botao,.provas-edicao div button:not(.mesa-botao) {flex:1 0 auto;font-size:14px;justify-content:center;padding-inline:9px}
 .provas-edicao div button:disabled {color:var(--ped-texto-2);cursor:default;border-style:dashed}
-
-@media(max-width:760px){
-  .mesa-pagina:has(>.provas-sala){gap:10px}
-  .provas-sala~.provas-filtros{row-gap:2px}
-  .provas-sala~section>h2{margin-block:0 8px}
-}
-@media(max-height:700px){
-  .provas-sala~.mesa-cabeca{gap:0}
-}
 
 .provas-categoria{display:none}
 @media(max-width:42rem){
@@ -88,10 +79,62 @@
  .provas-categoria{display:grid;gap:6px;font-weight:700;margin-bottom:12px}
  .provas-categoria select{min-width:0;width:100%;padding:0 10px;min-height:44px;font:inherit;border-radius:var(--r3);background:var(--ped-marca-veu);color:var(--ped-marca-forte);border:1px solid var(--ped-marca)}
  .provas-filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .provas-filtros label:has(input),.provas-filtros label:has(select):nth-child(2){grid-column:1/-1}
+ .provas-filtros label:has(input),.provas-colecao{grid-column:1/-1}
  .provas-filtros :is(input,select){max-width:100%}
  .provas-filtros .mesa-link{font-size:.9rem}
 }
 
 .provas-filtros button.mesa-link{font:inherit;cursor:pointer;justify-content:center;color:var(--ped-marca-forte);border:1px solid var(--ped-traco);border-radius:var(--r3);background:var(--ped-cartao);padding-inline:12px}
 .provas-filtros button.mesa-link:hover{background:var(--ped-marca-veu)}
+
+/* A largura disponível já desconta o menu lateral. */
+.provas-acervo { grid-template-columns: minmax(0,1fr); }
+
+.provas-acervo { gap: 14px; }
+.provas-acervo :is(.provas-formatos, .mesa-nota, .provas-grupos, .provas-categoria) { margin: 0; }
+.provas-formatos { font-size: .95rem; line-height: 1.5; text-wrap: pretty; }
+.provas-atalhos { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; }
+:root:root .provas-acervo .mesa-link { display: inline-flex; align-items: center; min-height: 44px; }
+.provas-acervo .provas-filtros .provas-mais { display: none; }
+.provas-filtros label { flex: 1 1 10rem; }
+.provas-filtros label:has(input) { flex: 2 1 16rem; }
+:root:root .provas-acervo .provas-filtros :is(input,select) { min-width: 0; max-width: 100%; scroll-margin-block: 96px; }
+.provas-ano > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-block: 12px; border-top: 1px solid var(--ped-traco); }
+.provas-ano h2 { margin: 0; font-size: 1.85rem; color: var(--ped-marca-forte); }
+.provas-ano > header button { padding-block: 8px; text-wrap: balance; justify-content: center; }
+:root:root .provas-ficha .provas-edicao { display: flex; align-items: stretch; padding: 18px; font-variant-numeric: tabular-nums; }
+.provas-ficha .provas-edicao > * { min-width: 0; overflow-wrap: anywhere; }
+.provas-ficha .provas-progresso { margin-top: auto; padding-top: 6px; }
+.provas-progresso .mesa-barra { display: block; margin-top: 6px; }
+.provas-ficha .provas-edicao div :is(a,button) { min-height: 44px; flex-shrink: 1; }
+
+@media (max-width: 832px) {
+  :root:root .provas-acervo .provas-filtros .provas-mais { display: inline-flex; grid-column: 1/-1; }
+  .provas-filtros[data-mais=false] label:has(select) { display: none; }
+  .provas-atalhos { justify-content: space-between; }
+}
+@media (max-width: 42rem) {
+  .mesa-ped a { padding-inline: 6px; gap: 4px; }
+  .mesa-ped__abas svg { display: none; }
+  .provas-ano > header button { width: 100%; }
+}
+
+/* Provas no modelo da Revisão: abertura, um cartão de filtros e um cartão por ano com linhas finas. */
+.provas-caixa, .provas-ano { border: 1px solid var(--ped-traco); border-radius: var(--mao); background: var(--ped-cartao); padding: 20px 24px; min-width: 0; }
+.provas-caixa { display: grid; gap: 16px; }
+.provas-ano > header { border: 0; padding: 0 0 12px; }
+.provas-acervo .provas-atalhos { align-items: center; justify-content: flex-start; margin-top: 8px; }
+:root:root .provas-ficha { display: block; margin: 0; padding: 0; }
+:root:root .provas-ficha > li { border-top: 1px solid var(--ped-traco); }
+:root:root .provas-ficha .provas-edicao { display: grid; grid-template-columns: minmax(12rem, 1.1fr) minmax(12rem, 1.1fr) minmax(8rem, .8fr) minmax(8rem, .7fr) auto; gap: 4px 20px; align-items: center; padding: 12px 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.provas-ficha .provas-edicao p { margin: 0; }
+:root:root .provas-acervo .provas-edicao .mesa-link { min-height: 28px; font-weight: 500; }
+:root:root .provas-acervo .cd-topo { border: 1px solid var(--ped-traco); border-radius: var(--mao); overflow: clip; }
+:root:root .provas-acervo .cd-placas { border-top: 1px solid var(--ped-traco); }
+:root:root .provas-acervo .cd-placas > div + div { border-left: 1px solid var(--ped-traco); }
+:root:root .provas-acervo .cd-placas dd { margin: 0; }
+@media (min-width: 833px) { :root:root .provas-acervo .provas-filtros .provas-mais { display: none; } }
+.provas-ficha .provas-progresso { padding: 0; }
+.provas-ficha .provas-edicao > div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin: 0; }
+@media (max-width: 64rem) { :root:root .provas-ficha .provas-edicao { grid-template-columns: minmax(0, 1fr) auto; } .provas-ficha .provas-edicao > div { grid-column: 2; grid-row: 1 / span 4; align-self: center; } .provas-ficha .provas-edicao > :not(div) { grid-column: 1; } }
+@media (max-width: 42rem) { .provas-caixa, .provas-ano { padding: 16px; } .provas-ficha .provas-progresso { grid-column: 1; } }

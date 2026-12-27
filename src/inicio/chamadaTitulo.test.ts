@@ -9,7 +9,7 @@ test("a vitrine identifica o banco, o título e uma ação principal",()=>{
   const html=renderToStaticMarkup(createElement(ChamadaTitulo));
   expect(html).toContain("Banco de questões de anestesiologia");
   expect(html).toContain("Prova de título");
-  expect(html).toContain("TEA e TSA");
+  expect(html).toContain("TEA e\u00a0TSA");
   expect(html.match(/class="botao principal"/g)).toHaveLength(1);
   expect(html).toContain('href="#/treinar">Treinar questões');
   expect(html).toContain('href="#/conta/criar"');

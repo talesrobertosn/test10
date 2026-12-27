@@ -40,9 +40,9 @@ function PaginaNaoAbriu() {
   return <section role="alert" className="pagina-caiu">
     <div className="pagina-caiu__azul"><Animado personagem="azul" acao={cenas[cena]} tamanho="100%" /></div>
     <div>
-      <h1>{online ? "O site foi atualizado" : "Você está sem internet"}</h1>
+      <h1>{online ? "Não foi possível abrir a página" : "Você está sem internet"}</h1>
       <p className="lide">{online
-        ? "Saiu uma versão nova enquanto esta aba estava aberta. Atualize para continuar de onde parou."
+        ? "Confira a conexão e atualize a página para tentar novamente."
         : "Assim que a conexão voltar, esta página abre sozinha."}</p>
       <p>O que você já respondeu continua guardado neste aparelho.</p>
       <div className="pagina-caiu__acoes">

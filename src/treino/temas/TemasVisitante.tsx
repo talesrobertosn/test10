@@ -1,15 +1,13 @@
+import {Topo,Placa} from "../cadernos/Comuns";
+import {CalendarDays,Layers,Files,TrendingUp as Frequencia} from "lucide-react";
 import {usarColecao} from "../desempenho/frequenciaFiltro";
-import {Retrato} from "../../componentes/Retrato";
 import {useMemo} from "react";
 import {ArrowRight} from "lucide-react";
-import azulDia from "../../arte/turma/temas-azul-dia.webp";
-import azulNoite from "../../arte/turma/temas-azul-noite.webp";
 import {CorteConta} from "../../componentes/ConviteConta";
-import {useTurma} from "../../componentes/Turma";
 import {edicoesSba} from "../desempenho/frequencia";
 import type {Estado} from "../desempenho/metricas";
 import {montarRanking,paraTreinar,recortar} from "./ranking";
-import {SeloTendencia,corDe,edicoesTexto} from "./Temas";
+import {SeloTendencia,corDe} from "./Temas";
 import {Detalhes,usarDificuldade} from "./Comparacao";
 import {ABERTOS} from "./dificuldade";
 import "./temas.css";
@@ -20,24 +18,23 @@ export {ABERTOS};
 /** Temas que mais caem para quem ainda não entrou: o começo da lista e, no lugar do resto, o convite. */
 export function TemasVisitante({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>void}){
   const {colecao,seletor}=usarColecao(useMemo(()=>itens.map(e=>e.q),[itens]));
-  const {escuro}=useTurma();
   const {base,edicoes,assuntos:lista}=useMemo(()=>montarRanking(recortar(edicoesSba(itens,colecao),"todas")),[itens,colecao]);
   const {assuntos,controle,leituras}=usarDificuldade(lista,true);
-  if(!base) return <div className="tq">{seletor}<p>{seletor?"Nenhuma questão classificada com gabarito nesta seleção.":"Não há questões de múltipla escolha da SBA disponíveis."} <a href="#/treinar">Montar um treino</a></p></div>;
+  if(!base) return <div className="tq"><Topo id="tq-titulo" cena="temas" selo="SBA" icone={Frequencia} titulo="Temas que mais caem"><p>{seletor?"Nenhuma questão classificada com gabarito nesta seleção.":"Não há questões de múltipla escolha da SBA disponíveis."} <a href="#/treinar">Montar um treino</a></p></Topo>{seletor}</div>;
   return <div className="tq">
-    <section className="tq-heroi" aria-labelledby="tq-titulo">
-      <div className="tq-heroi__texto">
-        <p className="tq-selo">Temas que mais caem · SBA</p>
-        <h1 id="tq-titulo">Assuntos mais frequentes nas provas da SBA</h1>
-        <p className="tq-heroi__lead">Contamos uma por uma as questões de múltipla escolha de <b>{edicoesTexto(edicoes.length)}</b> da SBA, de {edicoes[0].ano} a {edicoes[edicoes.length-1].ano}.</p>
-        <p>Aqui está o começo da lista. É uma ordem de estudo pelo que já caiu; não garante a próxima prova.</p>
-      </div>
-      <div className="tq-heroi__lado"><Retrato cena="curiosidade" className="tq-heroi__azul" src={escuro?azulNoite:azulDia} alt="" width={260} height={195} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>
-    </section>
+    <Topo id="tq-titulo" selo="Provas da SBA" icone={Frequencia} cena="temas" titulo="Temas que mais caem" placas={<>
+      <Placa icone={Files} nome="Questões" valor={base.toLocaleString("pt-BR")} apoio="de múltipla escolha"/>
+      <Placa icone={CalendarDays} nome="Edições" valor={edicoes.length} apoio={edicoes[0].ano+" a "+edicoes[edicoes.length-1].ano}/>
+      <Placa icone={Layers} nome="Assuntos" valor={lista.length} apoio="no levantamento"/>
+    </>}>
+      <p>Veja o início da lista por frequência nas provas anteriores. A ordem pode mudar na próxima prova.</p>
+      <button type="button" className="cd-acao" onClick={()=>document.getElementById("tq-top-titulo")?.focus()}><strong>Ver assuntos</strong><ArrowRight size={17} aria-hidden="true"/></button>
+    </Topo>
+
     {seletor}
     <section className="tq-top" aria-labelledby="tq-top-titulo">
       <header className="tq-cabeca"><div>
-        <h2 id="tq-top-titulo">Assuntos mais frequentes</h2>
+        <h2 id="tq-top-titulo" tabIndex={-1}>Assuntos mais frequentes</h2>
         {controle}
       </div></header>
       <ol className="tq-top__lista">{assuntos.map((a,i)=><li key={a.chave} className="tq-top__item" style={corDe(a.area)}>

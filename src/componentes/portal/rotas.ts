@@ -120,12 +120,12 @@ export const SO_NA_BUSCA: Pagina[] = [
 
 /** Trilho lateral, em telas largas: o caminho do estudo, na ordem em que se usa. */
 export const TRILHO: [string, string][] = [
-  ["/treinar", "Treinar"], ["/provas", "Provas"], ["/revisao", "Revisão do dia"], ["/erros", "Caderno de erros"],
+  ["/", "Início"], ["/treinar", "Treinar"], ["/temas", "Temas que mais caem"], ["/provas", "Provas"], ["/revisao", "Revisão do dia"], ["/erros", "Caderno de erros"],
   ["/resumos", "Resumos"], ["/cronograma", "Cronograma"], ["/desempenho", "Desempenho"], ["/ranking", "Ranking"],
 ];
 /** O resto do trilho, dentro de "Mais". */
 export const TRILHO_MAIS: [string, string][] = [
-  ["/simulado-nacional", "Simulado Nacional"], ["/shorts", "Shorts"], ["/favoritas", "Favoritas"], ["/flashcards", "Flashcards"], ["/temas", "Temas que mais caem"],
+  ["/simulado-nacional", "Simulado Nacional"], ["/shorts", "Shorts"], ["/favoritas", "Favoritas"], ["/flashcards", "Flashcards"],
 ];
 
 /** Barra de cima (computador). Os secundários somem quando a barra aperta e continuam no Menu. */

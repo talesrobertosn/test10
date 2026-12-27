@@ -5,7 +5,7 @@ import {ArrowRight,Flame,Star,X} from "lucide-react";
 import {META_STREAK_DIARIA} from "../estado/streak";
 import {useRota} from "../rota";
 import {FAMILIAS,NIVEIS,VITRINE_MAXIMO,usarAlbum,usarVitrine,type Item} from "./conquistas/album";
-import {Barra,Medalha,Pose} from "./conquistas/Medalha";
+import {Barra,Medalha} from "./conquistas/Medalha";
 import bau from "../arte/emblemas/bau-secreto.webp";
 import {gravar,ler} from "./historico";
 import {usarPerfil} from "./minha/perfil";
@@ -96,19 +96,6 @@ export function Conquistas({dados,questoes,iniciar}:PainelProps){
     .sort((a,b)=>Number(feitos.has(a.id))-Number(feitos.has(b.id))).slice(0,faltam||META_STREAK_DIARIA);
   const nome=perfil.nome||"Você";
   return <section className="arm">
-    <header className="arm-galeria" aria-labelledby="arm-titulo">
-      <div className="arm-galeria__texto">
-        <p className="arm-rotulo">Armário de emblemas</p>
-        <h1 id="arm-titulo">Conquistas</h1>
-        <p>Cada questão, cada dia de estudo e cada revisão destravam emblemas da Turma. Escolha três para a vitrine da sua ficha.</p>
-      </div>
-      <div className="arm-placar">
-        <Pose pose="trofeu" tamanho={92}/>
-        <strong>{ganhos.length}<small>/{emblemas.length}</small></strong>
-        <span>emblemas conquistados</span>
-      </div>
-    </header>
-
     <div className="arm-corpo">
       <div className="sala-conquistas">
       <SalaDaTurma ganhos={ganhos} vitrine={vitrine} editar={()=>escolher(true)}/>

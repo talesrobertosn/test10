@@ -312,3 +312,10 @@
 .cad :is(.cad-cartao,.cad-bloco,.cad-pessoa){box-shadow:none;border-radius:var(--r2);background:var(--ped-cartao)}
 .cad :is(.cad-olho,.cad-rubrica){text-transform:none;letter-spacing:normal}
 .cad .cad-opcao{min-height:44px}
+
+.cad .cad-acoes .botao.principal{min-height:44px}
+
+/* A vinheta do portal invadia o título quando a caderneta ocupava uma coluna. */
+@media(max-width:760px){
+  :root:root main:has(.cad-topo) > .passeio{display:none}
+}

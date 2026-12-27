@@ -1,3 +1,5 @@
+import {Topo} from "../../treino/cadernos/Comuns"
+import {Medal} from "lucide-react"
 import {lazy,Suspense,useEffect,useState} from "react"
 import {lerConsulta} from "../../rota"
 import {Medalha} from "../../treino/conquistas/Medalha"
@@ -12,12 +14,13 @@ const Geral=lazy(()=>import("../../treino/ranking/Pagina"))
 export function Ranking({rota}:{rota:string[]}){
   const conta=usarConta(),aba=rota[1]||lerConsulta().get("aba")
   if(aba==="cripta"||aba==="torre"||aba==="flashcards")return <RankingModalidade rota={rota}/>
-  return <>
-    <div className="ox-sala"><Abas atual="ranking"/>
-      {conta===null?<><h1>Ranking</h1><Local/></>:<button onClick={()=>{limparRanking();window.dispatchEvent(new Event("anestesio:ranking"))}}>Atualizar ranking</button>}
-    </div>
-    {conta!==null&&<Suspense fallback={<p role="status">Carregando ranking...</p>}><Geral key={conta}/></Suspense>}
-  </>
+  return <div className="cd-coluna ox-classificacao">
+    {conta===null?<><Local/><div className="ox-sala"><Abas atual="ranking"/></div></>:
+      <Suspense fallback={<p role="status">Carregando ranking...</p>}><Geral key={conta} navegacao={
+        <div className="ox-sala"><Abas atual="ranking"/>
+          <button onClick={()=>{limparRanking();window.dispatchEvent(new Event("anestesio:ranking"))}}>Atualizar ranking</button>
+        </div>}/></Suspense>}
+  </div>
 }
 
 export function RankingModalidade({rota}:{rota:string[]}){
@@ -30,14 +33,16 @@ function Torneio({modo,conectado}:{modo:Modo;conectado:boolean}){
   const [nivel,mudar]=useState("todos")
   const [vez,atualizar]=useState(0)
   const melhor=recorde(modo,ler(CHAVE_RECORDES,RECORDES_VAZIOS))
-  return <div className="ox-sala">
-    <Abas atual={"ranking/"+modo}/>
-    <h1>Ranking da {modo==="torre"?"Torre":"Cripta"}</h1>
-    <section>
-      <p className="ox-destaque">Seu recorde local em todas as dificuldades válidas<br/>
-        <strong>{melhor?"Andar "+melhor:"Nenhum andar registrado"}</strong></p>
+  return <div className="cd-coluna ox-classificacao">
+    <Topo id="rk-modalidade" icone={Medal} cena="ranking" selo="Ranking" titulo={modo==="torre"?"Ranking da Torre":"Ranking da Cripta"}>
+      <p>Seu recorde local em todas as dificuldades válidas<br/><strong>{melhor?"Andar "+melhor:"Nenhum andar registrado"}</strong></p>
+      <a className="cd-acao" href={modo==="torre"?"#/cripta/torre":"#/cripta"}><strong>Jogar na {modo==="torre"?"Torre":"Cripta"}</strong></a>
+    </Topo>
+    <div className="ox-sala">
+      <Abas atual={"ranking/"+modo}/>
+      <section>
       {!conectado&&<SemConta/>}
-      <div className="ox-linha"><a href={modo==="torre"?"#/cripta/torre":"#/cripta"}>Jogar na {modo==="torre"?"Torre":"Cripta"}</a>
+      <div className="ox-linha">
         <a href="#/cripta/inventario">Inventário e recordes</a><a href="#/conquistas">Ver emblemas</a></div>
     </section>
     {conectado&&<>
@@ -52,6 +57,7 @@ function Torneio({modo,conectado}:{modo:Modo;conectado:boolean}){
       <p>Vale o maior andar de cada modalidade em partidas normais ou difíceis. O servidor confere as rodadas. Em caso de empate, fica à frente quem chegou primeiro. O recorde local pode incluir partidas sem conexão.</p>
       <p>O placar mostra os 50 primeiros e a sua posição. Só participa quem escolhe um apelido no <a href="#/ranking">ranking geral</a>. Você pode sair por lá.</p>
     </details>
+    </div>
   </div>
 }
 function Placar({modo,nivel}:{modo:Modo;nivel:string}){

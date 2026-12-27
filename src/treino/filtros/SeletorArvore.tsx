@@ -64,7 +64,7 @@ export function SeletorArvore({arvore,marcados,porArea,porAssunto,aoMudar}:{
       <label className="seletor__filtro-rotulo" htmlFor={idBusca}>Achar uma área ou um assunto pelo nome</label>
       <div className="seletor__filtro-campo">
         <ListFilter size={16} aria-hidden="true"/>
-        <input id={idBusca} className="tn-entrada" type="search" autoComplete="off" placeholder="Ex.: bronquiolite, icterícia, vacinas" value={busca} onChange={e=>buscar(e.target.value)}/>
+        <input id={idBusca} className="tn-entrada" type="search" autoComplete="off" placeholder="Digite o nome da área ou do assunto" value={busca} onChange={e=>buscar(e.target.value)}/>
         {busca && <button type="button" className="seletor__limpar-busca" onClick={()=>buscar("")} aria-label="Limpar a busca de assunto"><X size={16}/></button>}
       </div>
       {total>0 && !buscando && <button type="button" className="seletor__so-marcados" aria-pressed={soMarcados} onClick={()=>verMarcados(v=>!v)}>

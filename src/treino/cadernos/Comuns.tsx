@@ -1,9 +1,7 @@
-import {Brisa} from "../../componentes/Brisa";
-import {useEffect,type ReactNode} from "react";
+import {createContext,useContext,useEffect,type ReactNode} from "react";
 import {CalendarCheck,ChartNoAxesColumn,Heart,Medal,Target,TrendingUp,Trophy,type LucideIcon} from "lucide-react";
 import {Personagem} from "../../componentes/Personagem";
 import {useTurma} from "../../componentes/Turma";
-import {cenaLarga} from "../../componentes/pinturas";
 import type {Questao} from "../tipos";
 import "./cadernos.css";
 
@@ -13,8 +11,9 @@ import "./cadernos.css";
  * cores são as do aplicativo.
  */
 
-const cenas=import.meta.glob("../../arte/casa/{treinar,biblioteca,revisao}-{dia,noite}{,-cel}.webp",{eager:true,import:"default"}) as Record<string,string>;
-export type CenaDoTopo="treinar"|"biblioteca"|"revisao";
+const pinturas=import.meta.glob("../../arte/casa/{biblioteca,cronograma,desempenho,ranking,resumos,revisao,varanda}-{dia,noite}{,-cel}.webp",{eager:true,import:"default"}) as Record<string,string>;
+export type CenaDoTopo="treinar"|"biblioteca"|"revisao"|"temas"|"erros"|"desempenho"|"resumos"|"cronograma"|"favoritas"|"conquistas"|"ranking"|"shorts"|"planos"|"entrar";
+export const NavegacaoEstudo=createContext<ReactNode>(null);
 
 const SECOES:[string,string,LucideIcon][]=[["desempenho","Desempenho",ChartNoAxesColumn],["revisao","Revisão",CalendarCheck],["erros","Caderno de erros",Target],
   ["favoritas","Favoritas",Heart],["temas","Temas que mais caem",TrendingUp],["conquistas","Conquistas",Trophy],["ranking","Ranking",Medal]];
@@ -25,17 +24,24 @@ export function SecoesDoEstudo({atual,fila}:{atual:string;fila:number}){
       {id==="revisao"&&fila>0&&<b><span className="so-leitor">, para hoje: </span>{fila}</b>}</a>)}</nav>;
 }
 
-export function Topo({id,selo,icone:Icone,cena,titulo,placas,children}:{id:string;selo:string;icone:LucideIcon;cena:CenaDoTopo;titulo:string;placas?:ReactNode;children:ReactNode}){
-  const {escuro}=useTurma();
-  return <section className="cd-topo" aria-labelledby={id}>
+export function Topo({id,selo,icone:Icone,cena,titulo,placas,children}:{id:string;selo:string;icone:LucideIcon;cena:CenaDoTopo;titulo:ReactNode;placas?:ReactNode;children:ReactNode}){
+  const {escuro,pausa}=useTurma()??{escuro:false,pausa:true};
+  const nav=useContext(NavegacaoEstudo);
+  const original={treinar:"desempenho",biblioteca:"biblioteca",revisao:"revisao",temas:"cronograma",erros:"desempenho",desempenho:"desempenho",resumos:"resumos",cronograma:"cronograma",favoritas:"revisao",conquistas:"ranking",ranking:"ranking",shorts:"varanda",planos:"biblioteca",entrar:"varanda"}[cena];
+  const chave=`../../arte/casa/${original}-${escuro?"noite":"dia"}`;
+  const pintura=pinturas[chave+".webp"];
+  return <><section className="cd-topo" aria-labelledby={id}>
     <div className="cd-topo__texto">
       <p className="cd-selo"><Icone size={15} aria-hidden="true"/> {selo}</p>
       <h1 id={id}>{titulo}</h1>
       {children}
     </div>
-    <span className="cd-topo__cena ped-moldura"><img {...cenaLarga(cenas,`../../arte/casa/${cena}-${escuro?"noite":"dia"}.webp`,cena==="revisao"?1620:1254)} alt="" width={cena==="revisao"?1620:1254} height={cena==="revisao"?540:410} decoding="async" draggable={false} {...{fetchpriority:"high"}}/><Brisa tipo="po"/></span>
-    {placas&&<dl className="cd-placas">{placas}</dl>}
-  </section>;
+    <picture className="cd-pintura" data-original={original} data-pausa={pausa}>
+      <source media="(max-width: 600px)" width={840} height={original==="ranking"||original==="revisao"?280:275} srcSet={pinturas[chave+"-cel.webp"]}/>
+      <img {...{fetchpriority:"high"}} src={pintura} alt="" width={original==="ranking"||original==="revisao"?1620:1254} height={original==="ranking"||original==="revisao"?540:410} decoding="async" draggable={false}/>
+    </picture>
+    {placas&&<dl className="cd-placas" aria-live="polite">{placas}</dl>}
+  </section>{nav}</>;
 }
 export function Placa({icone:Icone,nome,valor,apoio,dica}:{icone:LucideIcon;nome:string;valor:ReactNode;apoio:string;dica?:string}){
   return <div title={dica}><dt><Icone size={15} aria-hidden="true"/> {nome}</dt><dd><strong>{valor}</strong><small>{apoio}</small></dd></div>;

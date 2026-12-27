@@ -1,3 +1,5 @@
+import {Topo,Placa} from "../cadernos/Comuns";
+import {Trophy,Star,Medal,Award} from "lucide-react";
 import {Brisa} from "../../componentes/Brisa";
 import {Ator} from "../../componentes/Quarto";
 import {proprias} from "../../componentes/Animado";
@@ -16,7 +18,17 @@ export function SalaDaTurma({ganhos,vitrine,editar}:{ganhos:Item[];vitrine:numbe
   const legenda=mural.length
     ? (vitrine.length?"Na vitrine":"Conquistas recentes")+": "+mural.map(e=>e.nome).join(", ")+"."
     : "Responda à primeira questão para ganhar um emblema.";
-  return <section className="estacao" aria-label="Sala da Turma">
+  return <>
+    <Topo id="arm-abertura" selo="Armário de emblemas" titulo="Conquistas" icone={Trophy} cena="conquistas"
+      placas={<>
+        <Placa nome="Emblemas" valor={ganhos.length} apoio="conquistados" icone={Medal}/>
+        <Placa nome="Na vitrine" valor={vitrine.length} apoio="escolhidos por você" icone={Star}/>
+        <Placa nome="Vagas" valor={VITRINE_MAXIMO-vitrine.length} apoio="livres na vitrine" icone={Award}/>
+      </>}>
+      <p>Cada questão, cada dia de estudo e cada revisão destravam emblemas. Escolha três para a vitrine da sua ficha.</p>
+      <button className="cd-acao" type="button" onClick={editar} aria-haspopup="dialog"><Star size={17}/><strong>Editar vitrine</strong></button>
+    </Topo>
+    <section className="estacao" aria-label="Sala da Turma">
     <div className="quarto-turma estacao-cena" data-noite={escuro} data-pausa={pausa}>
       <img className="estacao-pintura" src={escuro?noite:dia} alt="Sala de leitura na antiga estação de trem" width="1360" height="765" decoding="async" loading="lazy"/>
       <Brisa tipo="po"/><span className="estacao-luz" aria-hidden="true"/>
@@ -28,5 +40,5 @@ export function SalaDaTurma({ganhos,vitrine,editar}:{ganhos:Item[];vitrine:numbe
     </div>
     <h2>Sala da Turma</h2>
     <p>{legenda} Toque na turma para conversar.</p>
-  </section>;
+  </section></>;
 }

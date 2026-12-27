@@ -1,4 +1,5 @@
-import {CenaViva} from "../../componentes/CenaViva"
+import {Topo} from "../../treino/cadernos/Comuns"
+import {Medal} from "lucide-react"
 import {useState} from "react"
 import {lerDados} from "../../treino/historico"
 import {contaPed} from "../../treino/imagens"
@@ -20,7 +21,8 @@ export function SemConta(){
 }
 export function Local(){
   const [semana,mudar]=useState(false)
-  return <section className="ox-local"><span className="ox-local__arte"><CenaViva lugar="ranking"/></span><h2>Seu resultado neste aparelho</h2><Periodo semana={semana} mudar={mudar}/>
-    <p>Questões diferentes com correção <strong>{diferentes(lerDados().historico,semana)}</strong></p>
-    <SemConta/><a className="botao principal" href="#/treinar">Treinar questões</a></section>
+  return <Topo id="rk-local" cena="ranking" selo="Ranking" titulo="Seu resultado neste aparelho" icone={Medal}>
+    <Periodo semana={semana} mudar={mudar}/>
+    <p className="ox-total"><strong>{diferentes(lerDados().historico,semana)}</strong> questões diferentes com correção</p>
+    <SemConta/><a className="botao principal" href="#/treinar">Treinar questões</a></Topo>
 }

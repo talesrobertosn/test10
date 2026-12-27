@@ -21,3 +21,13 @@
   .sala-conquistas{grid-template-columns:minmax(0,1fr)}
   .sala-conquistas .arm-jogador__cta{justify-self:stretch;justify-content:center}
 }
+
+:root:root .arm:has(#arm-abertura) { max-width:1180px; margin-inline:auto; grid-template-columns:minmax(0,1fr); }
+:root:root .arm:has(#arm-abertura) :is(.arm-corpo,.sala-conquistas) { display:contents; }
+:root:root .arm .cd-topo:has(#arm-abertura) { order:-1; }
+:root:root .arm:has(#arm-abertura) .arm-galeria { min-height:0; padding:0; background:none; }
+:root:root .arm:has(#arm-abertura) .arm-galeria__texto,
+:root:root .arm:has(#arm-abertura) .arm-placar .pose { display:none; }
+:root:root .arm:has(#arm-abertura) .arm-placar { width:100%; display:flex; align-items:baseline; gap:8px; background:var(--ped-cartao-2); }
+:root:root .arm:has(#arm-abertura) .arm-placar :is(strong,small) { font-size:1rem; }
+:root:root .arm:has(#arm-abertura) .arm-placar span { align-self:auto; }

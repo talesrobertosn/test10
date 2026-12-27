@@ -16,6 +16,49 @@ export type Dica={id:string;baralho:string;resumo:string;fonte:{livro:string;edi
 export type Hora="madrugada"|"manha"|"tarde"|"noite";
 export type Dueto={de:"verde"|"ambar";fala:string;para:Quem;resposta:string};
 
+export const salaQuatro={
+  desconfiado:[
+    "Quando dizem que a sala está livre, eu olho atrás da porta.",
+    "Você vai devolver a altura do jeito que encontrou?",
+    "Conheço esse olhar. Quem foi que sumiu com a cadeira da outra sala?",
+    "Se a escala é definitiva, por que veio a lápis?",
+    "Disseram que era só para cobrir o almoço. De que dia?",
+    "Guardei seu lugar. Se perguntarem, eu estava no caminho.",
+  ],
+  girando:[
+    "Fui promovido. Agora alcanço a bancada.",
+    "Esse rodízio da esquerda tem planos de carreira em outro setor.",
+    "Minha primeira volta no hospital foi com a etiqueta do preço.",
+    "A direção mudou de novo. Dessa vez fui eu.",
+    "Fiz a volta completa. A senha do computador ainda é a mesma.",
+    "Com esse piso encerado, até o café vem até mim.",
+  ],
+  entediado:[
+    "O cirurgião disse só mais vinte minutos. Dá tempo de um bloco inteiro.",
+    "Senta. Todo mundo senta. Ninguém pergunta como foi o meu dia.",
+    "Já decorei o mural. Inclusive o verso.",
+    "O café estava quente quando começaram a discutir onde almoçar.",
+    "Estou na fila da manutenção. Aprendi a conviver com o rangido.",
+    "A planta e eu entramos juntos. Ela já mudou de setor duas vezes.",
+  ],
+  encolhendo:[
+    "Outra reunião em pé. Faço o quê com a minha formação?",
+    "Pediram um banco mais baixo. Custava pedir por favor?",
+    "O esparadrapo era provisório. Fez aniversário em maio.",
+    "A escala nova chegou. Nem abri e já senti na coluna.",
+    "Levaram minha vaga na copa para pôr uma lixeira com pedal.",
+    "O sofá ganhou uma manta. Eu ganhei um número de patrimônio.",
+  ],
+  dormindo:[
+    "Estou de sobreaviso. Avise baixo.",
+    "Se alguém perguntar, estou testando o travesseiro.",
+    "Pode estudar. Viro a página com você daqui a pouco.",
+    "O descanso é coletivo. O travesseiro é meu.",
+    "Fechei os rodízios só um minuto.",
+    "Deixei o abajur aceso pra você. Foi sem querer.",
+  ],
+} as const;
+
 const azul=[
   "Leia a última frase do enunciado primeiro. Ela diz o que a banca quer.",
   "Marque a confiança antes de ver o gabarito. Depois ninguém lembra com honestidade.",

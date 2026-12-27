@@ -305,3 +305,8 @@
 .bb-entrada--espera{min-height:520px;align-items:center}
 .bb-entrada--espera .et-esqueleto{max-width:380px}
 @media(max-width:860px){.bb-entrada--espera{min-height:390px}}
+
+.bb .bb-ferramentas { position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding:clamp(14px,2vw,24px); background:var(--ped-cartao-2); border:1px solid var(--ped-traco); border-radius:var(--mao); }
+.bb .bb-ferramentas .bb-entrada__acoes { display:flex; gap:8px; flex-wrap:wrap; }
+
+.bb.cd-coluna .bb-ferramentas { margin-block:18px; z-index:3; }

@@ -438,3 +438,13 @@ main:has(.dpg) > .folha > .dpg > .dp-topo { border-radius: 0 0 var(--r3) var(--r
  .dpg .dp-numero:nth-child(3){border-left:0}
  .dpg .dp-numero:nth-child(n+3){border-top:1px solid var(--ped-traco)}
 }
+
+.dpg.cd-coluna { --raio-cartao:var(--mao); --corpo-menor:.93rem; grid-template-columns:minmax(0,1fr); gap:20px; }
+.dp-navegacao { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+.dp-navegacao dl { margin:0; }
+.dp-navegacao .dp-numero { padding:8px 16px; background:color-mix(in srgb,var(--ped-sol) 20%,var(--ped-cartao)); border-radius:var(--mao-2); }
+.dp-navegacao .dp-numero dd { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.dp-navegacao .dp-numero b { font-size:1.25rem; }
+.dpg .dp-periodo { flex-wrap:wrap; max-width:100%; justify-self:start; }
+.dpg .dp-agora { background:var(--ped-cartao-2); }
+.dpg .cd-placas dd { display:grid; gap:4px; }

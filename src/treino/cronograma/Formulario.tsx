@@ -1,8 +1,8 @@
-import {Brisa} from "../../componentes/Brisa";
-import {Retrato} from "../../componentes/Retrato";
+import {Topo} from "../cadernos/Comuns";
+import {CalendarDays as Agenda} from "lucide-react";
+import "./abertura.css";
 import {useDeferredValue,useMemo,useState} from "react";
 import {Clock3} from "lucide-react";
-import {useTurma} from "../../componentes/Turma";
 import {chaveDoDia,diasEntre,somarDias} from "../../util/dia";
 import {limites,metas,normalizar,tempos,type Plano} from "../ritmo";
 import {elegivel,roteiro,type Ajustes} from "../plano/roteiro";
@@ -11,14 +11,6 @@ import {SEM3,porQuestao,tempo} from "./apoio";
 import type {Opcoes} from "./estado";
 import {Personalizar} from "./Personalizar";
 
-const fundos=import.meta.glob("../../arte/casa/cronograma-capa-*.webp",{eager:true,import:"default"}) as Record<string,string>;
-const azuls=import.meta.glob("../../arte/turma/cronograma-azul-*.webp",{eager:true,import:"default"}) as Record<string,string>;
-export const cenario=(escuro:boolean)=>fundos[`../../arte/casa/cronograma-capa-${escuro?"noite":"dia"}.webp`];
-/** A cena do topo: a estufa em formato de capa (dia e noite) e o Banco com o calendário. */
-export function CenaTopo({escuro,pose}:{escuro:boolean;pose:"marca"|"folga"|"feito"}){
-  return <div className="cg-topo__cena"><img src={cenario(escuro)} alt="" width={1800} height={600} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>
-    <Brisa tipo="luz"/><Retrato cena={pose==="feito"?"alegria":pose==="folga"?"descanso":"leitura"} className="cg-topo__azul" src={azuls[`../../arte/turma/cronograma-azul-${pose}.webp`]} alt="" width={400} height={400} decoding="async" draggable={false} {...{fetchpriority:"high"}}/></div>;
-}
 const ritmos=[{min:30,nome:"Leve",texto:"Para encaixar entre plantões e manter o hábito."},
   {min:60,nome:"Firme",texto:"Uma hora por dia, com espaço para rever o que errou."},
   {min:120,nome:"Intenso",texto:"Duas horas por dia, para quem quer ver o banco inteiro."},
@@ -32,7 +24,6 @@ const ritmos=[{min:30,nome:"Leve",texto:"Para encaixar entre plantões e manter 
 export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,agora,aoSalvar,aoCancelar,erro}:{
   questoes:Questao[];dados:Dados;atual:Plano;opcoes:Opcoes;ajustes:Ajustes;agora:number;aoSalvar:(p:Plano,o:Opcoes)=>void;aoCancelar?:()=>void;erro:boolean
 }){
-  const {escuro}=useTurma();
   const hoje=chaveDoDia(agora),amanha=somarDias(hoje,1),limite=somarDias(hoje,730);
   const [data,definirData]=useState(atual.dataProva>hoje?atual.dataProva:"");
   const [semData,definirSemData]=useState(!!aoCancelar && !atual.dataProva);
@@ -65,19 +56,15 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
   const salvar=()=>{if(pronto) aoSalvar(rascunho,{...opcoes,diasLeves:opcoes.diasLeves.filter(d=>!rascunho.folgas.includes(d))})};
   const leves=adiado.opcoes.diasLeves.filter(d=>!adiado.plano.folgas.includes(d));
 
-  return <div className="cg cg-form">
-    <section className="cg-topo cg-topo--form">
-      <CenaTopo escuro={escuro} pose="marca"/>
-      <div className="cg-topo__texto">
-        <p className="cg-topo__selo">{aoCancelar?"Ajustar o cronograma":"Seu estudo até a prova"}</p>
-        <h1>Cronograma de estudo</h1>
-        <p className="cg-topo__sub">Cinco perguntas, todas nesta página, e ele diz <strong>o que estudar em cada dia</strong>: as revisões primeiro, depois as questões novas, com mais peso para os temas em que você erra.</p>
-      </div>
-    </section>
+  return <div className="cd-coluna cg cg-form">
+    <Topo id="cg-titulo" cena="cronograma" icone={Agenda} selo={aoCancelar?"Ajustar o cronograma":"Seu estudo até a prova"} titulo="Cronograma de estudo">
+      <p>Cinco perguntas, todas nesta página, e ele diz <strong>o que estudar em cada dia</strong>: as revisões primeiro, depois as questões novas, com mais peso para os temas em que você erra.</p>
+      <button type="button" className="cd-acao" onClick={()=>document.getElementById("cg-f1")?.focus()}><strong>Começar pela data</strong></button>
+    </Topo>
     <div className="cg-montar">
       <div className="cg-pilha">
         <section className="cg-caixa cg-form__cartao" aria-labelledby="cg-f1">
-          <h2 className="cg-form__titulo" id="cg-f1"><b>1</b> Quando é a sua prova?</h2>
+          <h2 className="cg-form__titulo" id="cg-f1" tabIndex={-1}><b>1</b> Quando é a sua prova?</h2>
           <div className="cg-form__campos">
             <label className="cg-campo">Data da prova
               <input type="date" min={amanha} max={limite} value={data} disabled={semData} aria-invalid={!!data && !dataValida}
@@ -125,10 +112,10 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
           <h2 className="cg-form__titulo" id="cg-f4"><b>4</b> Quais são os limites do dia?</h2>
           <div className="cg-form__campos">
             <h3 className="cg-form__sub">Máximo de questões novas por dia</h3>
-            <div className="cg-pilulas">{metas.map(n=><button key={n} type="button" className="cg-pilula" aria-pressed={novas===n} onClick={()=>definirNovas(n)}>{n||"Só revisão"}</button>)}</div>
+            <div className="cg-pilulas">{metas.map(n=><button key={n} type="button" className="cg-pilula" aria-label={n?n+" questões novas por dia":"Só revisão"} aria-pressed={novas===n} onClick={()=>definirNovas(n)}>{n||"Só revisão"}</button>)}</div>
             <h3 className="cg-form__sub">Máximo de revisões por dia</h3>
             <p className="cg-nota">As revisões entram primeiro. O que passar do limite vai para o próximo dia com espaço.</p>
-            <div className="cg-pilulas">{limites.map(n=><button key={n} type="button" className="cg-pilula" aria-pressed={teto===n} onClick={()=>definirTeto(n)}>{n}</button>)}
+            <div className="cg-pilulas">{limites.map(n=><button key={n} type="button" className="cg-pilula" aria-label={n+" revisões por dia"} aria-pressed={teto===n} onClick={()=>definirTeto(n)}>{n}</button>)}
               <button type="button" className="cg-pilula" aria-pressed={teto===null} onClick={()=>definirTeto(null)}>Até o tempo diário</button></div>
             {!!rascunho.dataProva && <>
               <h3 className="cg-form__sub">Reta final sem questões novas</h3>

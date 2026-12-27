@@ -1,0 +1,127 @@
+.tn {
+  --tn-petroleo: #0f3440;
+  --tn-ambar: #f0b94a;
+  --rc: var(--mao-2);
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tn-abertura {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: var(--fio);
+  border-radius: var(--mao);
+  overflow: clip;
+  background: var(--s1);
+}
+.tn-abertura .cd-topo {
+  grid-area: 1 / 1 / 2 / -1;
+  grid-template-columns: subgrid;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.tn-abertura .cd-topo__texto { min-width: 0; grid-template-columns: minmax(0,1fr); gap: 8px; padding: 24px 0 16px clamp(16px, 2vw, 32px); }
+.tn-abertura .cd-topo__cena { grid-area: 1 / 2; min-height: 0; height: 100%; align-self: center; }
+.tn-abertura .cd-topo__cena img { width: 100%; height: 100%; object-fit: contain; }
+.tn-abertura .tn-palco__links { gap: 0 14px; max-width: none; }
+.tn-palco__links a { font-size: .875rem; }
+.tn-abertura .tn-rapido { width: fit-content; max-width: 100%; padding-inline: 22px; box-shadow: none; }
+.tn-abertura .tn-rapido small { overflow-wrap: anywhere; }
+
+/* A pintura já inclui o Banco. Sobre ela ficam os controles do Passeio. */
+.tn-interacao { grid-area: 1 / 2; position: relative; align-self: center; aspect-ratio: 2; width: 100%; }
+:root:root .tn-interacao .passeio[data-lugar] { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; }
+:root:root .tn-interacao .passeio::before, .tn-interacao .cena-viva-palco, .tn-interacao .passeio .caminhante::before { display: none; }
+:root:root .tn-interacao .passeio .caminhante[data-quem] { display: block; left: 51% !important; width: 28%; height: 64%; bottom: 7%; }
+.tn-interacao .caminhante > * { visibility: hidden; }
+.tn-interacao .caminhante:is(:hover,:focus-visible) { outline: 2px solid var(--tn-ambar); border-radius: var(--mao); }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-pausa=false] .tn-abertura .cd-topo__cena img { animation: tn-aquarela .85s ease-out; }
+}
+@keyframes tn-aquarela { from { opacity: .25; } }
+
+:root .tn-abertura .tn-recortes {
+  grid-column: 1 / -1;
+  display: block;
+  margin: 0;
+  padding: 0 clamp(14px, 2vw, 26px);
+  border: 0;
+  border-top: var(--fio);
+  border-radius: 0;
+  background: var(--s3);
+}
+:root .tn-abertura .tn-recortes summary { line-height: 1.4; }
+.tn-abertura .tn-recortes ul { margin: 0 0 16px; padding: 0; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.tn-abertura .tn-atalho { gap: 7px; padding: 8px 10px; min-height: 60px; }
+.tn-abertura .tn-atalho__nome { overflow-wrap: anywhere; }
+
+.tn .tn-bloco__cabeca h3, .tn .tn-bloco summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 1.25rem/1.25 var(--fonte-titulo);
+}
+.tn-passo { display: grid; place-items: center; flex: none; width: 32px; height: 32px; background: var(--veu); color: var(--v); border-radius: var(--mao-2); }
+.tn .tn-bloco__n { margin-left: auto; }
+.tn .tn-bloco summary::after { width: 8px; height: 8px; flex: none; border: solid var(--v); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.tn .tn-bloco details[open] > summary::after { transform: rotate(225deg); }
+.tn .tn-provas .tn-prova { flex-direction: column; justify-content: center; align-items: start; }
+.tn .tn-provas .tn-prova strong { font-size: 1rem; }
+.tn-prova .tn-prova__n { padding: 0; font-weight: 500; }
+.tn .seletor__grade { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; max-height: min(65vh, 640px); overflow-y: auto; }
+.tn .tema-cartao__principal { grid-template-columns: auto minmax(0,1fr); }
+.tn .tema-cartao__estado { grid-column: 2; }
+.tn .subtemas-lista { columns: 1; }
+.tn .subtemas-lista__item label { min-height: 44px; }
+.tn .subtemas-lista__qtd:empty { display: none; }
+
+.tn .tn-resumo {
+  --s1: var(--tn-petroleo);
+  --s2: #1a4755;
+  --s3: #254956;
+  --t1: #eef3f5;
+  --t2: #bfd0cf;
+  --ped-traco: #527580;
+  --fio: 1px solid var(--ped-traco);
+  --v: var(--tn-ambar);
+  --veu: #304e50;
+  color: var(--t1);
+  background: var(--s1);
+  color-scheme: dark;
+}
+.tn .tn-resumo { scroll-padding-block: 16px 90px; }
+.tn .tn-resumo :is(button,input):focus-visible { outline-color: var(--tn-ambar); }
+.tn-resumo .tn-resumo__cartao { border: 0; border-radius: var(--mao); }
+.tn .tn-resumo .tn-resumo__cabeca h2 { color: var(--t1); font-size: 1.25rem; }
+.tn-resumo .tn-resumo__total strong { font-size: 3.25rem; }
+.tn-resumo .tn-resumo__rotulo { font-weight: 700; }
+.tn-resumo .tn-quantas:has(.tn-escolha--tempo) { grid-template-columns: 1.7fr repeat(4,1fr); }
+.tn-resumo .tn-escolha--tempo { padding-inline: 2px; font-size: .875rem; }
+.tn .tn-resumo .tn-entrada { min-width: 0; }
+.tn-resumo .tn-resumo__acoes .tn-fantasma { font-size: .85rem; padding-inline: 4px; }
+:root .tn .tn-resumo .tn-resumo__comecar:enabled { background: var(--tn-ambar); color: var(--tn-petroleo); box-shadow: none; }
+:root .tn .tn-resumo .tn-resumo__comecar:disabled { color: var(--t2); }
+@media (min-width: 64.01rem) {
+  .tn .tn-grade { grid-template-columns: minmax(0,1fr) clamp(20rem,30%,22.5rem); }
+  .tn-resumo .tn-resumo__comecar { position: sticky; bottom: 0; }
+}
+@media (min-width: 1180px) {
+  .tn .tn-resumo { top: 20px; max-height: calc(100dvh - 40px); }
+}
+@media (max-width: 54rem) {
+  .tn-abertura .tn-recortes ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 43rem) {
+  .tn-abertura { grid-template-columns: minmax(0,1fr); }
+  .tn-abertura .cd-topo__cena, .tn-interacao { grid-area: 1 / 1; height: auto; aspect-ratio: 2; }
+  .tn-abertura .cd-topo__texto { grid-row: 2; padding: 14px 16px; }
+  .tn-abertura .cd-topo { grid-row: 1 / 3; grid-template-rows: subgrid; }
+  .tn-abertura .tn-rapido { width: 100%; }
+  .tn-abertura .tn-atalho { grid-template-columns: 1fr auto; }
+  .tn-abertura .tn-atalho > svg:first-child { display: none; }
+  .tn .seletor__grade { grid-template-columns: minmax(0,1fr); }
+  .tn .tn-bloco summary { font-size: 1.05rem; gap: 6px; }
+  .tn .tn-bloco summary .tn-bloco__n { max-width: 42%; padding-inline: 6px; }
+}

@@ -1,11 +1,8 @@
 import {MARCA} from "../marca";
 import {Brisa} from "../componentes/Brisa";
-import {Retrato} from "../componentes/Retrato";
+import {Topo} from "../treino/cadernos/Comuns";
 import {lazy,Suspense,useEffect,useRef,useState,type CSSProperties,type ReactNode,type RefObject} from "react";
 import {ArrowRight,Check,LockKeyhole,Mail,ShieldCheck} from "lucide-react";
-import azul from "../arte/turma/caderno-azul.webp";
-import ambar from "../arte/turma/leitura-ambar-1.webp";
-import verde from "../arte/turma/leitura-verde-1.webp";
 import plantao from "../arte/estudo/monitor.webp";
 import corredor from "../arte/estudo/prancheta.webp";
 import casa from "../arte/estudo/livros.webp";
@@ -39,7 +36,7 @@ import "./planos.css";
 /** A janela de pagamento só é baixada por quem vai comprar. */
 const Checkout=lazy(()=>import("../vendas/Checkout"));
 
-const cenarios=import.meta.glob<string>("../arte/{casa/{calculadoras,treinar,varanda},quadros/flashcards,investiga/capa}-{dia,noite}.webp",{eager:true,import:"default"});
+const cenarios=import.meta.glob<string>("../arte/{casa/{calculadoras,resumos,varanda},quadros/flashcards,investiga/capa}-{dia,noite}.webp",{eager:true,import:"default"});
 /** O cenário acompanha o tema, como nas outras páginas: de dia no claro, de noite no escuro. */
 const usarCenario=(nome:string)=>cenarios[`../arte/${nome}-${useTurma().escuro?"noite":"dia"}.webp`];
 
@@ -103,8 +100,21 @@ export default function Planos(){
       escolherPlano(pix?.estado==="pending"?pix.plano:p);
     }};
   const melhor=planos.find(p=>p.destaque)!;
-  return <div className="vd" ref={raiz}>
-    <Topo alvo={topo} nome={nome} venda={venda}/>
+  return <div className="vd cd-coluna" ref={raiz}>
+    <Abertura alvo={topo} nome={nome} venda={venda}/>
+    <section className="vd-secao" aria-labelledby="vd-periodos">
+      <Cabeca id="vd-periodos" sobre="Assinatura" titulo="O que vem no plano">Mensal, semestral e anual incluem os mesmos recursos. O que muda é a duração e o valor do período.</Cabeca>
+      <div className="vd-heroi__planos vd-periodos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
+        {(!venda.compra.assinatura?.ativa||venda.compra.assinatura.renovar)&&<CartoesPlanos aberta={vendasAbertas} local="topo" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
+        {!vendasAbertas&&<p className="vd-abertura--faixa"><LockKeyhole size={18} aria-hidden="true"/><span><strong>As assinaturas ainda não abriram.</strong> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
+        <ul className="vd-confianca" aria-label={vendasAbertas?"Pagamento e garantia":"Como será o pagamento"}>
+          <li className="vd-confianca__pix"><IconePix/> <span><strong>Pix</strong>, pagamento único pelo período</span></li>
+          <li className="vd-confianca__cartao"><IconeCartao/> <span><strong>Cartão</strong>, pelo Mercado Pago</span></li>
+          <li><ShieldCheck size={16} aria-hidden="true"/> <span><strong>7 dias</strong> para desistir e receber de volta</span></li>
+        </ul>
+        <Rodape/>
+      </div>
+    </section>
     <Tempo/>
     <Demonstracao nome={nome}/>
     <Cronograma/>
@@ -119,19 +129,6 @@ export default function Planos(){
       <Comparacao/>
       <p className="vd-nota">As {GRATIS.questao} questões e os {GRATIS.flashcard} flashcards voltam 24 horas depois do primeiro. Refazer e revisar também contam.</p>
     </section>}
-    <section className="vd-secao" aria-labelledby="vd-periodos">
-      <Cabeca id="vd-periodos" sobre="Assinatura" titulo="O que vem no plano">Mensal, semestral e anual incluem os mesmos recursos. O que muda é a duração e o valor do período.</Cabeca>
-      <div className="vd-heroi__planos vd-periodos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
-        {(!venda.compra.assinatura?.ativa||venda.compra.assinatura.renovar)&&<CartoesPlanos aberta={vendasAbertas} local="topo" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
-        {!vendasAbertas&&<p className="vd-abertura--faixa"><LockKeyhole size={18} aria-hidden="true"/><span><strong>As assinaturas ainda não abriram.</strong> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
-        <ul className="vd-confianca" aria-label={vendasAbertas?"Pagamento e garantia":"Como será o pagamento"}>
-          <li className="vd-confianca__pix"><IconePix/> <span><strong>Pix</strong>, pagamento único pelo período</span></li>
-          <li className="vd-confianca__cartao"><IconeCartao/> <span><strong>Cartão</strong>, pelo Mercado Pago</span></li>
-          <li><ShieldCheck size={16} aria-hidden="true"/> <span><strong>7 dias</strong> para desistir e receber de volta</span></li>
-        </ul>
-        <Rodape/>
-      </div>
-    </section>
     <Garantia/>
     <Duvidas/>
     <Fim alvo={fim} nome={nome} venda={venda}/>
@@ -176,24 +173,17 @@ function Avisos({venda:{compra,verPix}}:{venda:Venda}){
   return null;
 }
 
-function Topo({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
-  const cenario=usarCenario("casa/calculadoras");
-  return <section className="vd-heroi" ref={alvo} aria-labelledby="vd-titulo">
-    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} decoding="async" {...{fetchpriority:"high"}} draggable={false}/><Brisa tipo="luz"/></div>
-    <div className="vd-heroi__texto">
-      <p className="tr-heroi__selo">Planos do {MARCA.nome}</p>
-      <h1 id="vd-titulo">{nome?nome+", treine":"Treine"} para a prova de título em anestesiologia</h1>
+function Abertura({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
+  return <header ref={alvo}>
+    <Topo id="vd-titulo" cena="planos" icone={ShieldCheck} selo={"Planos do "+MARCA.nome}
+      titulo={(nome?nome+", treine":"Treine")+" para a prova de título em anestesiologia"}>
       <p className="vd-heroi__lide">Escolha o TEA ou o TSA e treine com {maisDeQuestoes} por tema ou edição. O banco também inclui ME1, ME2, ME3 e concursos.</p>
       <p className="vd-heroi__lide">{MARCA.independencia}</p>
       <p className="vd-heroi__acoes"><button type="button" className="botao principal" onClick={()=>irPara("planos")}>Ver os 3 planos</button>
         <button type="button" className="vd-link-botao" onClick={()=>irPara("experimentar")}>Experimentar uma questão</button></p>
-    </div>
-    <div className="vd-heroi__lado" aria-hidden="true">
-      <Retrato cena="leitura" className="vd-ator--azul" src={azul} alt="" width={560} height={560} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
-      <Retrato cena="descanso" className="vd-ator--ambar" src={ambar} alt="" width={420} height={420} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
-    </div>
+    </Topo>
     {venda.compra.assinatura?.ativa?<MinhaAssinatura venda={venda}/>:<Avisos venda={venda}/>}
-  </section>;
+  </header>;
 }
 
 function Rodape(){
@@ -209,7 +199,7 @@ const momentos=[
   [casa,"À noite, em casa","Senta, faz a lista do dia e descansa. O que fica para amanhã já está marcado."]
 ] as const;
 function Tempo(){
-  const cenario=usarCenario("casa/treinar");
+  const cenario=usarCenario("casa/resumos");
   return <section className="vd-secao vd-tempo" aria-labelledby="vd-tempo">
     <Cabeca id="vd-tempo" sobre="Como funciona o banco" titulo="Da escolha da prova à revisão">Escolha uma edição ou um tema. Responda às questões e indique seu grau de certeza. Confira o gabarito e o comentário quando disponíveis.</Cabeca>
     <div className="vd-tempo__grade">
@@ -351,13 +341,10 @@ function Duvidas(){
 }
 
 function Fim({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
-  const cenario=usarCenario("casa/varanda");
   return <section className="vd-final" ref={alvo} aria-labelledby="vd-final">
-    <div className="vd-cena"><img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/><Brisa tipo="luz"/></div>
     <div className="vd-final__cabeca">
       <div><h2 id="vd-final">{nome?nome+", escolha":"Escolha"} como continuar o treino</h2>
         <p>{vendasAbertas?"Selecione o período da assinatura ou continue com a conta gratuita.":"As assinaturas ainda não abriram. Você já pode treinar."}</p></div>
-      <Retrato cena="leitura" className="vd-final__verde" src={verde} alt="" width={420} height={420} loading="lazy" decoding="async" draggable={false}/>
     </div>
     {!venda.compra.assinatura?.ativa&&<CartoesPlanos aberta={vendasAbertas} local="final" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
     <p className="vd-final__gratis">{vendasAbertas?"Ainda não é a hora?":"Nada é cobrado hoje."} <a href="#/treinar">{vendasAbertas?"Comece por um treino":"Comece agora por um treino"}</a>.</p>

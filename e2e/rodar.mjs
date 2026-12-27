@@ -8,7 +8,7 @@ import {executar,jornada,selecionar} from "./executor.mjs";
 const fila=selecionar(process.argv[2]);
 const executablePath=["C:/Program Files","C:/Program Files (x86)",process.env.LOCALAPPDATA]
   .filter(Boolean).map(dir=>resolve(dir,"Google/Chrome/Application/chrome.exe")).find(p=>existsSync(p));
-if(!executablePath||!existsSync("dist/index.html"))throw Error("Confira o Chrome e o build em dist.");
+if(!executablePath||!existsSync(resolve(process.env.SAIDA||"dist","index.html")))throw Error("Confira o Chrome e o build em dist.");
 const perfil=await mkdtemp(resolve("e2e/perfil-"));
 let browser,servidor;
 try{

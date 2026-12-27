@@ -308,3 +308,20 @@
 .tq-tabela tbody tr{background:var(--ped-cartao)}
 .tq-tabela td{font-variant-numeric:tabular-nums}
 @media(max-width:520px){.tq-tabela :is(th,td){padding-inline:5px;font-size:.86rem}}
+
+.tq, .tq .tq-periodo { grid-template-columns:minmax(0,1fr); }
+.tq :is(.tq-periodo,.tq-sugestao,.tq-legenda,.tq-grafico,.tq-detalhe,.tq-top) { border-radius:var(--mao); box-shadow:none; min-width:0; }
+.tq .tq-periodo { background:var(--ped-cartao-2); }
+.tq select, .tq input, .tq label { min-width:0; max-width:100%; }
+.tq .tq-periodo > label:not(.tq-comentadas), .tq > label { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.tq #tq-top-titulo { scroll-margin-block:96px; }
+@media(min-width:840px){.tq .tq-passos { grid-template-columns:repeat(3,minmax(0,1fr)); }}
+
+.tq .tq-heroi__pessoal { display:flex; align-items:center; gap:8px; }
+.tq .tq-periodo__opcoes { min-width:0; }
+@media (max-width:640px) {
+  .tq .tq-periodo__opcoes { flex-wrap:wrap; margin:0; padding:0; overflow:visible; }
+  .tq .tq-periodo__opcoes .tq-rotulo { flex-basis:100%; }
+  .tq .tq-periodo__opcoes select { width:100%; }
+  .tq .tq-periodo__opcoes button { white-space:normal; max-width:100%; }
+}

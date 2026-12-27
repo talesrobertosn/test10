@@ -1,7 +1,9 @@
 import {Servicos} from "../../orto/ranking/Servico";
 import {useEffect,useState} from "react";
 import {BotoesConta} from "../../componentes/ConviteConta";
-import {useTurma} from "../../componentes/Turma";
+import {Topo,Placa} from "../cadernos/Comuns";
+import {Medal,Users,Target,ListOrdered} from "lucide-react";
+import type {ReactNode} from "react";
 import {contaDoEstudo} from "../historico";
 import {usarSituacao} from "../situacaoConta";
 import {buscarRanking,intervaloRanking,type Leitura,type Periodo} from "./api";
@@ -14,8 +16,7 @@ import "./ranking.css";
 export {PerfilRanking};
 const PERIODOS:[Periodo,string][]=[["geral","Geral"],["semana","Últimos 7 dias"]];
 
-export default function PaginaRanking(){
-  const {escuro}=useTurma();
+export default function PaginaRanking({navegacao}:{navegacao?:ReactNode}={}){
   const situacao=usarSituacao(),ativa=situacao==="ativa"&&!!contaDoEstudo(),visitante=situacao==="visitante";
   const [periodo,trocar]=useState<Periodo>("geral");
   const [vez,refazer]=useState(0),[pedido,encontrar]=useState(0);
@@ -47,15 +48,21 @@ export default function PaginaRanking(){
   const semLista=visitante&&!!leitura&&!r;
 
   return <Servicos ranking={ativa?r:null} periodo={periodo}><div className="rk">
-    <header className="rk-topo">
-      <h1>Ranking</h1>
+    <Topo id="rk-titulo" selo="Questões" cena="ranking" icone={Medal} titulo="Ranking" placas={r&&<>
+      <Placa icone={Users} nome="Pessoas" valor={r.participantes} apoio="participantes"/>
+      <Placa icone={Target} nome="Mínimo" valor={r.minimo} apoio="questões para participar"/>
+      <Placa icone={ListOrdered} nome="Posição" valor={r.voce?.posicao?r.voce.posicao+"º":"Sem posição"} apoio="na classificação"/>
+    </>}>
+      <p>Cada questão diferente com resposta corrigida conta uma vez. Você escolhe se quer aparecer na lista.</p>
       {!semLista&&leitura?.estado!=="fechado"&&<div className="rk-periodo" role="group" aria-label="Período do ranking">
         {PERIODOS.map(([id,nome])=><button key={id} type="button" aria-pressed={periodo===id} onClick={()=>trocar(id)}>{nome}</button>)}
       </div>}
-    </header>
+          <a className="cd-acao" href="#/treinar"><strong>Treinar questões</strong></a>
+    </Topo>
+    {navegacao}
 
     <div className="rk-corpo">
-      <Podio lista={lista} periodo={periodo} escuro={escuro}>
+      <Podio lista={lista} periodo={periodo}>
         {!leitura?<div className="rk-espera" role="status"><span className="so-leitor">Carregando o ranking…</span><i/><i/><i/></div>:
         r?<div className="rk-aviso"><h2>{periodo==="semana"?"Pouca gente nos últimos 7 dias":"A turma está se formando"}</h2>
           <p><strong>{r.participantes} de {r.gente} participantes</strong> para abrir a lista.</p>

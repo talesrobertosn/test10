@@ -546,3 +546,22 @@ main:has(.vd){max-width:1200px}
 .vd .vd-heroi .vd-cena{display:none}
 .vd .vd-heroi .vd-heroi__lado .vd-ator--ambar{display:none}
 .vd .vd-heroi .vd-heroi__lado .vd-ator--azul{left:24%}
+
+.vd.cd-coluna { --corpo-menor:.94rem; --raio-cartao:var(--mao); gap:clamp(24px,4vw,54px); }
+.vd.cd-coluna > header { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.vd.cd-coluna .vd-heroi__acoes { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; }
+:root:root .vd.cd-coluna .vd-final {
+  --heroi:var(--ped-cartao-2); --sobre-heroi:var(--ped-texto); --sobre-heroi-2:var(--ped-texto-2); --heroi-traco:var(--ped-traco);
+  grid-template-columns:minmax(0,1fr); margin-inline:0; padding:clamp(14px,2vw,28px);
+  border:1px solid var(--ped-traco); background:var(--ped-cartao-2); box-shadow:none; gap:18px;
+}
+.vd.cd-coluna .vd-final__cabeca { min-height:0; }
+.vd.cd-coluna .vd-final__cabeca > div { max-width:60ch; }
+.vd.cd-coluna .vd-final :is(.vd-link-botao,.vd-suporte a,.vd-suporte svg,.vd-final__gratis a) { color:var(--ped-marca-forte); }
+.vd.cd-coluna .vd-final :focus-visible { outline-color:var(--ped-marca-forte); }
+
+/* Preços sobre a cor da casa, no lugar do bloco preto. */
+:root:root .vd .vd-periodos { --heroi: var(--ped-cartao-2); --sobre-heroi: var(--ped-texto); --sobre-heroi-2: var(--ped-texto-2); --heroi-traco: var(--ped-traco); --heroi-vidro: transparent; background: var(--heroi); border: 1px solid var(--ped-traco); border-radius: var(--mao); }
+:root:root .vd .vd-periodos a { color: var(--ped-marca-forte); }
+:root:root .vd .vd-periodos :is(.vd-abertura--faixa strong, .vd-experimentar, .vd-abertura--faixa svg, .vd-confianca svg) { color: var(--ped-marca-forte) !important; }
+:root:root .vd .vd-periodos :is(a, button):not(.botao):not(.vd-planos *) { color: var(--ped-marca-forte) !important; }

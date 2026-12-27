@@ -32,6 +32,13 @@ export function PaginaAtlas() {
   const completo = usarAcesso('atlasCompleto')
   const conta = usarAcesso('painel')
   if (completo === 'conferindo' || conta === 'conferindo') return <EsperaDaRota rota={['atlas']} />
+  if (import.meta.env.ATLAS_INCLUIDO === false) return (
+    <section className="cd-coluna atlas-ausente" aria-labelledby="atlas-titulo">
+      <h1 id="atlas-titulo">Atlas 3D</h1>
+      <p>Os modelos anatômicos não estão disponíveis nesta versão.</p>
+      <a className="botao principal" href="#/treinar">Ir para o treino</a>
+    </section>
+  )
   const nivel = completo === 'livre' ? 'assinante' : conta === 'livre' ? 'conta' : 'visitante'
   // Trocar de conta descarta a cena anterior, inclusive as camadas já baixadas.
   return createPortal(<Atlas nivel={nivel} key={nivel} segmentos={segmentos} consulta={consulta} aoFechar={fechar} />, document.body)

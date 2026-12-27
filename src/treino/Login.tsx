@@ -1,7 +1,5 @@
 import {MARCA} from "../marca";
-import {Brisa} from "../componentes/Brisa";
 import {useEffect,useState} from "react";
-import {useTurma} from "../componentes/Turma";
 import {usarContaAtiva} from "../componentes/AcessoConta";
 import {seguirDepoisDeEntrar} from "./depoisDeEntrar";
 import {retorno} from "./Conta";
@@ -11,11 +9,9 @@ import {Acesso} from "./Acesso";
 import {iniciar} from "./PainelConta";
 import {fraseGratis} from "./cota";
 import type {configurarConta} from "./configConta";
-import dia from "../arte/casa/biblioteca-alta-dia.webp";
-import noite from "../arte/casa/biblioteca-alta-noite.webp";
-import {Animado} from "../componentes/Animado";
 import {EsperaTurma} from "../componentes/EsperaTurma";
-import "../inicio/inicio.css";
+import {Topo} from "./cadernos/Comuns";
+import {LogIn} from "lucide-react";
 
 declare const __CONTA_PED__: ReturnType<typeof configurarConta>;
 
@@ -24,7 +20,6 @@ declare const __CONTA_PED__: ReturnType<typeof configurarConta>;
 const conf=__CONTA_PED__;
 
 export default function Login(){
-  const {escuro}=useTurma();
   const ativa=usarContaAtiva();
   const [jaEntrou]=useState(ativa);
   const confirmando=location.hash==="#/conta/confirmando"&&!!retorno;
@@ -36,22 +31,19 @@ export default function Login(){
     if(conf)usar(iniciar(conf.url,conf.chave));
   },[conf]);
   useEffect(()=>{if(ativa&&!confirmando&&(!mensagem||!jaEntrou)){if(jaEntrou)location.replace("#/minha-pagina");else seguirDepoisDeEntrar()}},[ativa,confirmando,mensagem,jaEntrou]);
-  return <div className="entrada-ped">
-    <section className="ep-cena" style={{backgroundImage:"url("+(escuro?noite:dia)+")"}}>
-      <Brisa tipo="luz"/><div className="ep-texto">
-        <strong>{MARCA.nome}</strong>
+  return <div className="cd-coluna cd-login">
+    <Topo id="entrada-titulo" selo={MARCA.nome} icone={LogIn} cena="entrar" titulo={criando?"Comece grátis hoje":"Entrar na sua conta"}>
         {mensagem&&<p role="alert">{mensagem}</p>}
-        {criando?<><h1>Comece grátis hoje.</h1>
-          <p>Crie a conta, responda e veja o gabarito na hora. {fraseGratis}</p></>:
-        <><h1>Entrar na sua conta</h1>
-          <p>{conf?"Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.":"As contas ainda não estão abertas. Enquanto isso, seu progresso fica salvo neste aparelho."}</p></>}
+        {criando?
+          <p>Crie a conta, responda e veja o gabarito na hora. {fraseGratis}</p>:
+          <p>{conf?"Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.":"As contas ainda não estão abertas. Enquanto isso, seu progresso fica salvo neste aparelho."}</p>}
         <a href="#/temas">Ver os temas que mais caem</a>
-        <Animado personagem="azul" acao="pagina" tamanho="100%"/>
-      </div>
+    </Topo>
+    <div className="cd-login__form">
       {confirmando?<div className="ped-acesso"><EsperaTurma compacta>Confirmando o acesso…</EsperaTurma></div>:
         ativa&&mensagem?<section className="ped-acesso"><p>Já existe uma conta aberta neste navegador.</p>
           <a href="#/minha-pagina">Abrir Minha página</a>{" · "}<a href="#/minha-pagina/dados">Conferir conta e sair</a></section>:
         cliente?<Acesso cliente={cliente} google={google.estado==="ativo"} tentarGoogle={google.estado==="falha"?google.tentar:undefined} inicial={location.hash==="#/conta/criar"?"criar":"entrar"} aoMudarModo={mudarModo}/>:<div className="ped-acesso">{conf?<EsperaTurma compacta>Abrindo sua conta…</EsperaTurma>:<><p role="status">Dá para usar o banco inteiro sem conta. Respostas, erros e revisões ficam neste navegador.</p><a className="botao" href="#/treinar">Continuar sem conta</a></>}</div>}
-    </section>
+    </div>
   </div>;
 }

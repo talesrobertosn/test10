@@ -1,0 +1,8 @@
+.cg.cd-coluna { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+.cg.cd-coluna .cg-indicadores { margin:0; grid-template-columns:repeat(3,minmax(0,1fr)); border-radius:var(--mao); }
+.cg.cd-coluna .cg-ind { min-width:0; padding:clamp(8px,1.5vw,18px); }
+.cg.cd-coluna .cg-ind dt { text-transform:none; letter-spacing:0; font-size:.82rem; }
+.cg.cd-coluna .cg-ind b { font-size:clamp(1.05rem,4vw,1.65rem); }
+.cg.cd-coluna .cd-placas .cg-ind { background:var(--ped-cartao-2); }
+.cg.cd-coluna .cg-caixa { border-radius:var(--mao); box-shadow:none; }
+.cg.cd-coluna #cg-f1 { scroll-margin-block:96px; }

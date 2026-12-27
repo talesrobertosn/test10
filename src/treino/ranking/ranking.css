@@ -202,3 +202,5 @@
 .rk-lista .rk-linhas{background:var(--ped-cartao);border-radius:var(--r2);font-variant-numeric:tabular-nums}
 .rk-palco .rk-cena{max-width:32rem;margin-inline:auto}
 @media(max-width:540px){.rk-placas li[data-lugar]{grid-template-columns:3.5rem minmax(0,1fr);gap:2px 6px;padding:10px}.rk-placas .rk-placas__total{grid-column:2}}
+
+.rk :is(.rk-palco,.rk-voce,.rk-regras) { border-radius:var(--mao); min-width:0; }

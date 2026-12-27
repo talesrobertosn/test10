@@ -40,6 +40,23 @@ export function horaDeBrasilia(agora:number):Hora{
   const h=Number(new Intl.DateTimeFormat("en-US",{timeZone:FUSO_DIA,hour:"2-digit",hourCycle:"h23"}).format(agora));
   return h<5?"madrugada":h<12?"manha":h<18?"tarde":"noite";
 }
+
+/** Uma volta por todas as poses, cada uma com seu próprio baralho de falas. */
+export function conversaDaSala(falas:Falas["salaQuatro"],acaso=Math.random){
+  const poses=Object.keys(falas) as (keyof typeof falas)[];
+  function baralho(tamanho:number){
+    let cartas:number[]=[],ultima:number|undefined;
+    return ()=>{
+      if(!cartas.length)cartas=embaralhar(tamanho,acaso,ultima);
+      return ultima=cartas.pop()!;
+    };
+  }
+  const pose=baralho(poses.length),frases=poses.map(p=>baralho(falas[p].length));
+  return ():Fala=>{
+    const i=pose(),gesto=poses[i];
+    return {quem:"azul",gesto,texto:falas[gesto][frases[i]()]};
+  };
+}
 /** Quanto tempo o balão fica: o bastante para ler com calma, entre 4 e 16 segundos. */
 export const tempoDeLeitura=(texto:string)=>Math.min(16000,Math.max(4000,2200+68*texto.length));
 
@@ -165,10 +182,19 @@ const vizinho=(ancora:HTMLElement,quem:Quem)=>ancora.closest(".quarto-turma,.pas
   ?.querySelector<HTMLElement>(`.ator-${quem},.caminhante[data-quem=${quem}]`)??null;
 
 /** Alguém tocou num mascote. */
+let sala:ReturnType<typeof conversaDaSala>|undefined;
 export async function tocarNaTurma(quem:Quem,ancora:HTMLElement){
   if(emSilencio())return;
   const meu=++pedido;
   try{
+    if(ancora.querySelector(".ini-banco")){
+      if(!sala){
+        const {salaQuatro}=await import("./falas");
+        sala??=conversaDaSala(salaQuatro);
+      }
+      if(ancora.isConnected&&!emSilencio()&&meu===pedido)mostrar(sala(),ancora);
+      return;
+    }
     const {conversar,meta}=await acordarFalas();
     if(meu!==pedido||!ancora.isConnected||emSilencio())return;
     mostrar(conversar(quem,{agora:Date.now(),ausencia:registrarVisita(),meta,presente:q=>!!vizinho(ancora,q),acaso:Math.random}),ancora);
@@ -183,7 +209,7 @@ export function encerrarFala(){
   else fecharBalao();
 }
 
-export const useBalao=()=>useSyncExternalStore(assinar,()=>atual);
+export const useBalao=()=>useSyncExternalStore(assinar,()=>atual,()=>null);
 /** O gesto que este mascote deve fazer agora, ou nada. */
 export const useGesto=(ref:RefObject<HTMLElement>)=>useSyncExternalStore(assinar,()=>
   atual?.gesticula&&atual.ancora===ref.current?atual.fala.gesto:"");

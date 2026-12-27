@@ -9,7 +9,6 @@ import {usarContaAtiva} from "../componentes/AcessoConta";
 import {lazy,Suspense,useCallback,useState,type ReactNode} from "react";
 import {ArrowRight,CalendarCheck,CornerUpLeft,Zap} from "lucide-react";
 import {usarProximidade} from "../inicio/usarProximidade";
-import {Personagem} from "../componentes/Personagem";
 import {Quarto} from "../componentes/Quarto";
 import {Ilustracao} from "../inicio/Ilustracao";
 import {tocarNaTurma} from "../componentes/conversa";
@@ -52,7 +51,7 @@ const INCENTIVOS=["Um pouco por dia leva longe.","Sessões curtas e frequentes f
 interface Acao {selo:string; titulo:string; detalhe:ReactNode; botao:ReactNode; destino?:string; aoClicar?:()=>void; progresso?:{feitas:number;total:number}}
 
 export function Inicio(){
-  const {guia,pausa}=useTurma();
+  const {guia}=useTurma();
   const aluno=usarContaAtiva();
   const {agora,dados}=usarEstudo();
   const {questoes,erro}=usarAcervo(aluno);
@@ -69,8 +68,6 @@ export function Inicio(){
     const quadroAmostra=<section className="ini-nivel ini-experimente" aria-labelledby="ini-experimente-titulo">
       <Amostra aoMudar={aoMudar}/>
       <div className="ini-experimente__lado">
-        <Personagem quem={guia} tamanho={130} quieto={amostra.acertou===null}
-          movimento={amostra.acertou===null?"pensando":amostra.acertou?"festa":"aceno"}/>
         <h2 id="ini-experimente-titulo">Responda uma agora</h2>
         <p>Junto com a resposta, você diz se tinha certeza. É isso que decide quando a questão volta.</p>
         <ul>

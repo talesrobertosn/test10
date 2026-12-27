@@ -32,11 +32,15 @@ export function ProvasPorObjetivo(){
   const mostrada=cartoes.find(c=>c.id===foco)??cartoes[0];
   const anos=(provas??[]).map(p=>p.ano), de=Math.min(...anos), ate=Math.max(...anos);
   const escala=anos.length?Array.from({length:ate-de+1},(_,i)=>de+i):[];
+  const [detalhar,alternar]=useState(false);
+  const comAnos=detalhar&&escala.length>1;
   return <section className="ini-nivel ini-escolha" aria-labelledby="ini-objetivo-titulo">
-    <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto={provas?.length?"Escolha a etapa para filtrar as questões. Só entram na nota as que têm gabarito.":"Escolha uma prova para abrir o treino. Para responder, carregue o acervo."}/>
-    <div className="ini-ficha" data-catalogo={!!escala.length}>
+    <Cabeca id="ini-objetivo-titulo" titulo="Qual prova você vai fazer?" texto={provas?.length?"Escolha a etapa para filtrar as questões. Só entram na nota as que têm gabarito.":undefined}>
+      {escala.length>1&&<button type="button" className="botao" aria-pressed={comAnos} onClick={()=>alternar(!comAnos)}>{comAnos?"Ver cartões":"Ver por ano"}</button>}
+    </Cabeca>
+    <div className="ini-ficha" data-catalogo={comAnos}>
       <div className="ini-ficha__grade">
-        {escala.length>0&&<div className="ini-ficha__eixo" aria-hidden="true" style={{gridTemplateColumns:`repeat(${escala.length},1fr)`}}>
+        {comAnos&&<div className="ini-ficha__eixo" aria-hidden="true" style={{gridTemplateColumns:`repeat(${escala.length},1fr)`}}>
           {escala.map((a,i)=><span key={a}>{(escala.length-1-i)%4===0?a:""}</span>)}</div>}
         <ul aria-busy={!provas}>
           {cartoes.map(c=>{
@@ -44,9 +48,9 @@ export function ProvasPorObjetivo(){
             for(const p of c.lista)com.set(p.ano,(com.get(p.ano)??0)+1);
             return <li key={c.id} data-prova={c.id} data-foco={mostrada?.id===c.id}><a href={c.destino} onPointerEnter={()=>focar(c.id)} onFocus={()=>focar(c.id)}>
               <h3>{c.id==="concurso"?"Concursos":c.nome}</h3>
-              <span className="ini-ficha__texto"><b>{c.publico.split(":")[0].replace(/\.$/,"")}</b>{c.lista.length>0&&<small>{periodo(c.lista)}{c.nomes.filter(Boolean).length>0&&" · "+c.nomes.filter(Boolean).join(" · ")}</small>}</span>
-              <span className="ini-ficha__anos" aria-hidden="true" style={{gridTemplateColumns:`repeat(${escala.length||1},1fr)`}}>{escala.map(a=><i key={a} data-n={Math.min(3,com.get(a)??0)}/>)}</span>
-              <span className="ini-ir">Treinar <ArrowRight size={16} aria-hidden="true"/></span>
+              <span className="ini-ficha__texto"><b>{c.publico.split(":")[0].replace(/\.$/,"")}</b>{c.lista.length>0&&<small>{periodo(c.lista)}{comAnos&&c.nomes.filter(Boolean).length>0&&" · "+c.nomes.filter(Boolean).join(" · ")}</small>}</span>
+              {comAnos&&<span className="ini-ficha__anos" aria-hidden="true" style={{gridTemplateColumns:`repeat(${escala.length||1},1fr)`}}>{escala.map(a=><i key={a} data-n={Math.min(3,com.get(a)??0)}/>)}</span>}
+              <span className="ini-ir">Treinar <ArrowRight size={19} aria-hidden="true"/></span>
             </a></li>;
           })}
         </ul>

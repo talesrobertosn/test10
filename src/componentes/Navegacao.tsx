@@ -1,6 +1,6 @@
 import {rotaDoEndereco} from "../rota";
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Search, TrendingUp, Trophy } from "lucide-react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { Award, BookOpen, CalendarCheck, CalendarDays, ChartColumn, ChevronDown, CirclePlay, FileText, Heart, House, Layers, Pencil, Search, Target, TrendingUp, Trophy, type LucideIcon } from "lucide-react";
 import rostoBanco from "../arte/turma/retrato-verde.webp";
 import {lazy,Suspense} from "react";
 import {registrarVisita} from "./portal/recentes";
@@ -9,6 +9,11 @@ import { LINKS, LINKS_CELULAR, TRILHO, TRILHO_MAIS, estaEm, href } from "./porta
 import { Personagem } from "./Personagem";
 import { useTurma } from "./Turma";
 import "./navegacao.css";
+import "./menuLateral.css";
+
+const ICONE_TRILHO:Record<string,LucideIcon>={"/":House,"/treinar":Pencil,"/temas":TrendingUp,"/provas":FileText,"/revisao":CalendarCheck,"/erros":Target,"/resumos":BookOpen,
+  "/cronograma":CalendarDays,"/desempenho":ChartColumn,"/ranking":Trophy,"/simulado-nacional":Award,"/shorts":CirclePlay,"/favoritas":Heart,"/flashcards":Layers};
+const noTrilho=(destino:string)=>{const I=ICONE_TRILHO[destino];return I?<I size={18} strokeWidth={1.75} aria-hidden="true"/>:null};
 
 const carregarMenu=()=>import("./portal/Portal");
 const MenuModal=lazy(()=>carregarMenu().then(m=>({default:m.MenuModal})));
@@ -52,11 +57,11 @@ function IconeBarra({destino}:{destino:string}){
 
 const lerCaminho = () => "/" + rotaDoEndereco().replace(/^#\/?/, "").replace(/\?.*$/, "").replace(/\/+$/, "");
 
-const CHAVE_MAIS = "anestesio:trilho-mais";
+const chaveMais = () => "anestesio:trilho-mais:" + (window.innerHeight >= 860 ? "alto" : "baixo");
 /** "Mais" começa aberto quando a janela tem altura para tudo; depois vale a escolha da pessoa. */
 function lerMais() {
   if (typeof window === "undefined") return false;
-  try { const v = localStorage.getItem(CHAVE_MAIS); if (v) return v === "sim"; } catch { /* Segue pela altura. */ }
+  try { const v = localStorage.getItem(chaveMais()); if (v) return v === "sim"; } catch { /* Segue pela altura. */ }
   return window.innerHeight >= 860;
 }
 
@@ -64,6 +69,13 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
   const nav = useRef<HTMLElement>(null);
   const [menu, abrir] = useState<"busca" | "menu" | null>(null);
   const [mais, abrirMais] = useState(lerMais);
+  useEffect(() => {
+    if (celular) return;
+    const altura = window.matchMedia("(min-height: 860px)");
+    const ajustar = () => abrirMais(lerMais());
+    altura.addEventListener("change", ajustar);
+    return () => altura.removeEventListener("change", ajustar);
+  }, [celular]);
   const { guia, pausa } = useTurma();
   const caminho = lerCaminho();
   useEffect(() => {
@@ -84,7 +96,7 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
   }, []);
   const atual = (destino: string) => (estaEm(caminho, destino) ? "page" as const : undefined);
   const maisAberto = mais || TRILHO_MAIS.some(([destino]) => !!atual(destino));
-  const alternarMais = (valor: boolean) => { abrirMais(valor); try { localStorage.setItem(CHAVE_MAIS, valor ? "sim" : "nao"); } catch { /* Sem armazenamento vale só nesta visita. */ } };
+  const alternarMais = (valor: boolean) => { abrirMais(valor); try { localStorage.setItem(chaveMais(), valor ? "sim" : "nao"); } catch { /* Sem armazenamento vale só nesta visita. */ } };
   const janela = menu && <RecuperarPagina alternativa={<MenuIndisponivel fechar={()=>abrir(null)}/>}><Suspense fallback={<span role="status">Abrindo menu…</span>}><MenuModal buscar={menu === "busca"} encerrar={() => abrir(null)} caminho={caminho} /></Suspense></RecuperarPagina>;
 
   if (celular) return <>
@@ -119,10 +131,14 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
         </a>;
       })}
       <div className="trilho">
-        {TRILHO.map(([destino, rotulo]) => <a key={destino} className="nav-link" href={href(destino)} aria-current={atual(destino)}>{rotulo}</a>)}
+        {TRILHO.map(([destino, rotulo]) => <Fragment key={destino}>
+          {destino === "/treinar" && <span className="trilho__grupo">Estudar</span>}
+          {destino === "/cronograma" && <span className="trilho__grupo">Acompanhar</span>}
+          <a className="nav-link" href={href(destino)} aria-current={atual(destino)}>{noTrilho(destino)}{rotulo}</a>
+        </Fragment>)}
         <button type="button" className="nav-link trilho__mais" aria-expanded={maisAberto} aria-controls="trilho-mais" onClick={() => alternarMais(!maisAberto)}>Mais<ChevronDown size={17} aria-hidden="true"/></button>
         {maisAberto && <div id="trilho-mais" className="trilho__resto">
-          {TRILHO_MAIS.map(([destino, rotulo]) => <a key={destino} className="nav-link" href={href(destino)} aria-current={atual(destino)}>{rotulo}</a>)}
+          {TRILHO_MAIS.map(([destino, rotulo]) => <a key={destino} className="nav-link" href={href(destino)} aria-current={atual(destino)}>{noTrilho(destino)}{rotulo}</a>)}
         </div>}
       </div>
       <button type="button" className="nav-link nav-link--menu" onClick={() => abrir("menu")} aria-haspopup="dialog" aria-expanded={!!menu} aria-keyshortcuts="Control+K" title="Menu (Ctrl + K)">

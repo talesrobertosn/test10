@@ -16,7 +16,7 @@ const ler=nome=>JSON.parse(linhas.find(l=>l.n===nome).d);
 const banco=ler("treino.json");
 
 it("serve o build em /test10/ e mantém o acervo fora das respostas estáticas",async()=>{
-  const raiz=await realpath("dist");
+  const raiz=await realpath(process.env.SAIDA||"dist");
   const obter=url=>respostaEstatica(raiz,url);
   const inicio=await obter("/test10/");
   expect(inicio.tipo).toContain("text/html");
@@ -24,6 +24,8 @@ it("serve o build em /test10/ e mantém o acervo fora das respostas estáticas",
   expect((await obter(script[1])).tipo).toBe("text/javascript");
   expect(await obter("/index.html")).toBeNull();
   expect(await obter("/test10/provas/textos/exemplo.json")).toBeNull();
+  expect(JSON.parse((await obter("/test10/provas/temas.json?v=1")).dados)).toEqual({});
+  expect(await obter("/test10/provas/temas/exemplo.json")).toBeNull();
   expect(JSON.parse((await obter("/test10/provas/indicadores.json?v=1")).dados).itens).toEqual([]);
 });
 

@@ -10,7 +10,7 @@ const fundos=import.meta.glob("../arte/inicio/*.webp",{eager:true,import:"defaul
 /** As duas cenas grandes da inicial: a estufa do plano e a mesa da varanda. De dia no tema claro, à noite no escuro. */
 export function Cena({lugar}:{lugar:"plano"|"convite"}){
   const {escuro}=useTurma();
-  return <span className="ini-cena ped-moldura"><img src={fundos[`../arte/inicio/${lugar}-${escuro?"noite":"dia"}.webp`]} alt=""
+  return <span className="ini-cena ped-moldura"><img src={fundos[`../arte/inicio/${lugar}-${escuro&&lugar!=="plano"?"noite":"dia"}.webp`]} alt=""
     width={1000} height={640} loading="lazy" decoding="async" draggable={false}/><Brisa tipo="folhas"/></span>;
 }
 

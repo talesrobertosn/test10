@@ -69,15 +69,15 @@ export function CadernoErros({questoes,dados,iniciar,registro,devidas}:PainelPro
   const limpar=()=>{definirTema("");definirProva("");buscar("")};
 
   if(!todos.length) return <>
-    <Topo id="ce-titulo" selo="Caderno de erros" icone={Target} cena="treinar" titulo={comNome(nome,"nenhum erro por aqui, ainda")}>
+    <Topo id="ce-titulo" selo="Caderno de erros" icone={Target} cena="erros" titulo={comNome(nome,"nenhum erro por aqui, ainda")}>
       <p>Cada questão que você errar vem para este caderno, com o que você marcou, o gabarito e o porquê. É o material de revisão feito sob medida pelas suas próprias dúvidas.</p>
-      <div className="cd-acoes"><a className="cd-acao" href="#/treinar"><Zap aria-hidden="true"/><span><strong>Treinar agora</strong><small>os erros chegam sozinhos</small></span></a></div>
+      <div className="cd-acoes"><a className="cd-acao" href="#/treinar"><Zap aria-hidden="true"/><span><strong>Treinar agora</strong><small>as dúvidas ficam guardadas</small></span></a></div>
     </Topo>
     <Passos titulo="Como o caderno funciona" passos={PASSOS}/>
   </>;
 
   return <>
-    <Topo id="ce-titulo" selo="Caderno de erros" icone={Target} cena="treinar" titulo={tituloCaderno(nome,abertos.length)} placas={<>
+    <Topo id="ce-titulo" selo="Caderno de erros" icone={Target} cena="erros" titulo={tituloCaderno(nome,abertos.length)} placas={<>
       <Placa icone={X} nome="Ainda erro" valor={milhar(abertos.length)} apoio="esperando revanche"/>
       <Placa icone={Check} nome="Já recuperei" valor={milhar(corrigidos)} apoio="errou, refez e acertou"/>
       <Placa icone={TriangleAlert} nome="Errou com certeza" valor={milhar(certeza.length)} apoio="o conceito, não o esquecimento" dica="Errou marcando “tenho certeza”"/></>}>
