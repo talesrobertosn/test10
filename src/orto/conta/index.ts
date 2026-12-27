@@ -1,0 +1,14 @@
+export * from "./contexto";
+export * from "./regras";
+export * from "./convites";
+export * from "./assinatura";
+export * from "./avisos";
+export * from "./integracao";
+export {LimiteRespostas as AvisoLimite} from "./avisos";
+export {default as CondicoesAssinatura} from "../../paginas/CondicoesAssinatura";
+export {default as CompletarPerfil} from "../../componentes/CompletarPerfil";
+export {Backup as BackupProgresso} from "../../treino/Backup";
+export {default as Contato} from "../../suporte/Contato";
+export {Sobre} from "../../paginas/Sobre";
+export {NaoEncontrada} from "../../paginas/NaoEncontrada";
+export {usarCota,SaldoCota} from "../../componentes/Cota";

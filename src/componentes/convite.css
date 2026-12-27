@@ -1,6 +1,6 @@
 /* Convite para entrar: a página inteira (ExigeConta) e a janela sobre a questão (PortaoConta). */
 .convite-conta { display: grid; justify-items: center; gap: 14px; max-width: 36rem; margin: 28px auto; padding: clamp(20px, 4vw, 36px); text-align: center;
-  background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: 26px; box-shadow: var(--sombra-2); }
+  background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: var(--r3); box-shadow: var(--sombra-2); }
 .convite-conta img { width: 150px; height: auto; }
 .convite-conta h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.12; text-wrap: balance; }
 .convite-conta p { margin: 0; max-width: 46ch; color: var(--ped-texto-2); text-wrap: pretty; }
@@ -14,13 +14,13 @@
 @media (max-width: 30rem) { .convite-acoes { display: grid; width: 100%; } .convite-conta { margin: 10px auto; } }
 
 /* Pedido do nome, uma vez, para quem criou a conta sem ele. */
-.pedir-nome { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 24px; margin: 14px 0 22px; padding: 16px 20px; background: var(--ped-marca-veu); border: 1px solid var(--ped-traco); border-radius: 20px; }
+.pedir-nome { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 24px; margin: 14px 0 22px; padding: 16px 20px; background: var(--ped-marca-veu); border: 1px solid var(--ped-traco); border-radius: var(--r3); }
 .pedir-nome > div { flex: 1 1 17rem; }
 .pedir-nome h2 { margin: 0 0 4px; font-size: 1.3rem; }
 .pedir-nome p { margin: 0; color: var(--ped-texto-2); font-size: .92rem; line-height: 1.45; }
 .pedir-nome form { flex: 2 1 26rem; display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .pedir-nome label { flex: 1 1 9rem; min-width: 0; font-weight: 600; font-size: .9rem; }
-.pedir-nome input { display: block; box-sizing: border-box; width: 100%; min-height: 46px; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--ped-traco); border-radius: 12px; background: var(--ped-cartao); color: var(--ped-texto); font: 400 1rem var(--fonte-texto); }
+.pedir-nome input { display: block; box-sizing: border-box; width: 100%; min-height: 46px; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--ped-traco); border-radius: var(--r3); background: var(--ped-cartao); color: var(--ped-texto); font: 400 1rem var(--fonte-texto); }
 .pedir-nome .botao { min-height: 46px; }
 .pedir-nome [role=alert] { flex-basis: 100%; color: var(--ped-texto); font-weight: 600; }
 
@@ -29,29 +29,29 @@
 .so-para-ver > [inert] { user-select: none; -webkit-user-select: none; }
 .exemplo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .exemplo-faixa { position: sticky; top: 72px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 12px 18px;
-  background: var(--ped-cartao); border: 2px solid #e9b44c; border-radius: 20px; box-shadow: var(--sombra-2); }
+  background: var(--ped-cartao); border: 2px solid #e9b44c; border-radius: var(--r3); box-shadow: var(--sombra-2); }
 .exemplo-faixa p { flex: 1 1 22rem; margin: 0; color: var(--ped-texto); font-size: .95rem; line-height: 1.45; }
 .exemplo-faixa p > span:last-child { color: var(--ped-texto-2); }
-.exemplo-selo { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; padding: 2px 10px; border-radius: 999px; background: #e9b44c; color: #18242e; font-size: .82rem; font-weight: 700; }
-.exemplo-fim { display: grid; justify-items: center; gap: 10px; padding: 28px 20px; text-align: center; background: var(--ped-marca-veu); border: 1px solid var(--ped-traco); border-radius: 26px; }
+.exemplo-selo { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; padding: 2px 10px; border-radius: var(--r2); background: #e9b44c; color: #18242e; font-size: .82rem; font-weight: 700; }
+.exemplo-fim { display: grid; justify-items: center; gap: 10px; padding: 28px 20px; text-align: center; background: var(--ped-marca-veu); border: 1px solid var(--ped-traco); border-radius: var(--r3); }
 .exemplo-fim h2, .exemplo-fim p { margin: 0; }
 .exemplo-fim p { max-width: 48ch; color: var(--ped-texto-2); }
 
 /* Onde a parte aberta termina: as linhas não têm texto nenhum. */
 .corte-conta { position: relative; display: grid; justify-items: center; margin-top: -30px; padding: 0 0 24px; }
 .corte-conta__linhas { position: absolute; inset: 0; display: grid; align-content: start; gap: 15px; padding-top: 34px; overflow: hidden; -webkit-mask-image: linear-gradient(#000, transparent 88%); mask-image: linear-gradient(#000, transparent 88%); }
-.corte-conta__linhas i { display: block; height: 12px; border-radius: 6px; background: currentColor; opacity: .13; filter: blur(2px); }
+.corte-conta__linhas i { display: block; height: 12px; border-radius: var(--r2); background: currentColor; opacity: .13; filter: blur(2px); }
 .corte-conta__linhas i:nth-child(3n) { width: 82%; }
 .corte-conta__linhas i:nth-child(5n) { width: 58%; }
 .corte-conta__cartao { position: relative; display: grid; justify-items: center; gap: 10px; box-sizing: border-box; width: min(34rem, 100%); margin-top: 92px; padding: 24px clamp(16px, 4vw, 30px) 26px; text-align: center;
-  background: var(--ped-cartao); color: var(--ped-texto); border: 1px solid var(--ped-traco); border-radius: 26px; box-shadow: var(--sombra-2); font-family: var(--fonte-texto); font-size: 1rem; line-height: 1.5; }
+  background: var(--ped-cartao); color: var(--ped-texto); border: 1px solid var(--ped-traco); border-radius: var(--r3); box-shadow: var(--sombra-2); font-family: var(--fonte-texto); font-size: 1rem; line-height: 1.5; }
 .corte-conta .corte-conta__cartao h2 { margin: 0; font-family: var(--fonte-titulo, inherit); font-size: 1.45rem; line-height: 1.2; color: var(--ped-texto); text-wrap: balance; }
 .corte-conta .corte-conta__cartao p { margin: 0; color: var(--ped-texto-2); }
 .corte-conta__selo { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ped-marca-veu); color: var(--ped-marca-forte); }
 .corte-conta__cartao .convite-acoes { margin-top: 6px; }
 
 /* A calculadora do visitante: tudo à vista, com o aviso logo acima dos campos. */
-.calc-trava { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin: 16px 0; padding: 14px 18px; background: var(--ped-marca-veu); border: 1px solid var(--ped-traco); border-radius: 20px; }
+.calc-trava { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin: 16px 0; padding: 14px 18px; background: var(--ped-marca-veu); border: 1px solid var(--ped-traco); border-radius: var(--r3); }
 .calc-trava p { flex: 1 1 16rem; margin: 0; line-height: 1.45; }
 @media (max-width: 40rem) {
   .exemplo-faixa { top: 62px; gap: 8px; padding: 10px 12px; }
@@ -72,12 +72,12 @@
 .cota-lista { list-style: none; display: grid; gap: 9px; margin: 0; padding: 0; }
 .cota-lista li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
 .cota-lista svg { flex: none; width: 19px; height: 19px; margin-top: 1px; color: var(--ped-marca-forte); }
-.cota-saldo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 12px 0; padding: 9px 14px; border: 1px solid var(--ped-traco); border-radius: 14px; background: var(--ped-marca-veu); color: var(--ped-texto); font-size: .92rem; line-height: 1.4; }
+.cota-saldo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 12px 0; padding: 9px 14px; border: 1px solid var(--ped-traco); border-radius: var(--r3); background: var(--ped-marca-veu); color: var(--ped-texto); font-size: .92rem; line-height: 1.4; }
 .cota-saldo a { color: var(--ped-marca-forte); font-weight: 600; }
 .cota-espera { margin: 8px 0; color: var(--ped-texto-2); font-size: .92rem; }
 @media (max-width: 30rem) { .cota-topo { align-items: flex-start; gap: 12px; } .cota-topo img { width: 68px; } }
 
-.cota-relogio{display:flex;gap:6px 14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0;padding:12px 16px;border-radius:16px;background:#134e4a;color:#fff}
+.cota-relogio{display:flex;gap:6px 14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0;padding:12px 16px;border-radius:var(--r3);background:#134e4a;color:#fff}
 .cota-relogio>span{display:grid;font-weight:600;font-size:.9rem;line-height:1.3}
 .cota-relogio b,.cota-curta b{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .cota-relogio b{font-size:1.65rem;color:#ffe39f}
@@ -92,7 +92,7 @@
 @keyframes cota-cai{to{transform:translateY(3px)}}
 
 /* O compromisso de uso, antes da primeira conta. */
-.calc-uso { max-width: 46rem; margin: 18px 0; padding: 22px clamp(16px, 4vw, 28px); background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: 20px; }
+.calc-uso { max-width: 46rem; margin: 18px 0; padding: 22px clamp(16px, 4vw, 28px); background: var(--ped-cartao); border: 1px solid var(--ped-traco); border-radius: var(--r3); }
 .calc-uso h2 { margin: 0 0 12px; }
 .calc-uso ul { display: grid; gap: 10px; margin: 0 0 18px; padding-left: 1.2rem; line-height: 1.5; }
 .calc-uso__aceite { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; margin-bottom: 16px; line-height: 1.45; cursor: pointer; }

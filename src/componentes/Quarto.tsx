@@ -1,7 +1,6 @@
-import {Brisa} from "./Brisa";
-import { Viagem } from "./Viagem";
-import {Observatorio,useCenarioInicio} from "./Observatorio";
-import { Ambiente, Animado, proprias, type Acao } from "./Animado";
+import {CenaViva} from "./CenaViva";
+import {Animado,proprias,type Acao} from "./Animado";
+import {useCenarioInicio} from "./Observatorio";
 import { useRef, useState } from "react";
 import { tocarNaTurma, useGesto } from "./conversa";
 import { useTurma } from "./Turma";
@@ -35,8 +34,8 @@ export function Quarto({vitrine=false,inicio=false}:{vitrine?:boolean;inicio?:bo
   const luz = escuro ? "Ver de dia" : "Ver à noite";
   return (
     <div className={vertical ? "quarto-turma vertical" : "quarto-turma"} role="group" aria-label={titulo[lugar]} data-lugar={lugar} data-noite={escuro} data-pausa={pausa} data-sossego={sossego}>
-      {rio || mar ? <Viagem rio={rio} escuro={escuro}/> : lugar==="observatorio"?<Observatorio escuro={escuro}/>:<Ambiente/>}
-      {lugar==="rio"&&<Brisa tipo="folhas"/>}{lugar==="quarto"&&<button type="button" title={luz} aria-label={luz} className="abajur" onClick={trocar} />}
+      <CenaViva lugar={lugar}/>
+      {lugar==="quarto"&&<button type="button" title={luz} aria-label={luz} className="abajur" onClick={trocar} />}
       {ordem.filter(quem => !(rio && quem==="verde" || mar && quem==="ambar")).map((quem) =>
         <Ator key={lugar+quem} pose={mar ? (quem==="azul" ? "lupa" : "aceno") : proprias[quem]} quem={quem} pausa={pausa} vitrine={vitrine} />)}
       <div className="controle-quarto">

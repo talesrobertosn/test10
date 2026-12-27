@@ -3,22 +3,22 @@
 .vac-linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 .vac button, .vac input:not([type=checkbox]) {
   font: inherit; color: inherit; background: var(--ped-cartao); border: 1px solid var(--ped-texto-2);
-  min-height: 44px; border-radius: 12px; padding: 7px 13px; max-width: 100%;
+  min-height: 44px; border-radius: var(--r3); padding: 7px 13px; max-width: 100%;
 }
 .vac button, .vac summary { cursor: pointer; font-weight: 650 }
 .vac button:hover, .vac button:focus-visible { outline: 2px solid var(--ped-marca-forte); outline-offset: -2px }
 .vac button[aria-pressed=true], .vac dialog button { background: var(--ped-marca); color: var(--ped-sobre-marca); border-color: transparent }
 .vac-imprimir { margin-left: auto }
-.vac-aviso, .vac-nota { color: var(--ped-aviso-texto); background: var(--ped-aviso-fundo); padding: 8px 14px; border-radius: 12px }
+.vac-aviso, .vac-nota { color: var(--ped-aviso-texto); background: var(--ped-aviso-fundo); padding: 8px 14px; border-radius: var(--r3)}
 .vac-aviso { font-weight: bold; margin-top: 12px }
 .vac summary { color: var(--ped-marca-forte); padding: 9px 0; min-height: 44px }
-.vac-filtros { background: var(--ped-cartao-2); padding: 16px; border-radius: 18px; font-size: .94rem }
+.vac-filtros { background: var(--ped-cartao-2); padding: 16px; border-radius: var(--r3); font-size: .94rem }
 .vac-filtros > div + div { margin-top: 12px; align-items: end; gap: 14px }
 .vac label { font-weight: 600; min-width: 0; flex: 1 1 190px }
 .vac input:not([type=checkbox]) { display: block; width: 100%; margin-top: 4px; font-weight: 400 }
 .vac label:has([type=checkbox]) { display: flex; align-items: center; min-height: 44px; gap: 6px }
 .vac input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ped-marca-forte) }
-.vac-grade { overflow: auto; max-height: 66vh; border: 1px solid var(--ped-traco); border-radius: 14px; scroll-padding: 64px 0 0 210px }
+.vac-grade { overflow: auto; max-height: 66vh; border: 1px solid var(--ped-traco); border-radius: var(--r3); scroll-padding: 64px 0 0 210px }
 .vac table { border-spacing: 0; width: 100%; font-size: .9rem }
 .vac th, .vac td { border-right: 1px solid var(--ped-traco); border-bottom: 1px solid var(--ped-traco); min-width: 113px; padding: 4px }
 .vac th { background: var(--ped-cartao-2); padding: 12px; position: sticky; z-index: 1 }
@@ -29,7 +29,7 @@
 .vac button.vac-dif small { color:var(--ped-marca-forte); font-weight:700 }
 .vac button small, .vac button strong { display: block }
 .vac-lista { display: none }
-.vac dialog { width: min(680px,94vw); max-height: 88dvh; background: var(--ped-cartao); color: inherit; border: var(--contorno); border-radius: 18px; padding: 0 20px 20px }
+.vac dialog { width: min(680px,94vw); max-height: 88dvh; background: var(--ped-cartao); color: inherit; border: var(--contorno); border-radius: var(--r3); padding: 0 20px 20px }
 .vac dialog::backdrop { background: #15102799 }
 body:has(.vac dialog[open]) { overflow: hidden }
 .vac dialog header { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; background: var(--ped-cartao); padding: 14px 0 }
@@ -51,27 +51,27 @@ body:has(.vac dialog[open]) { overflow: hidden }
   body:has(.vac), .vac * { color: black !important; background: white !important; overflow: visible }
   .vac dialog { display:none }
   .vac-lista h2 { break-after: avoid }
-  .vac .vac-lista button { break-inside: avoid; margin: 0; min-height: 0; padding: 4px; border-bottom: 1px solid #aaa; border-radius: 0 }
+  .vac .vac-lista button { break-inside: avoid; margin: 0; min-height: 0; padding: 4px; border-bottom: 1px solid #aaa; border-radius: 0}
   .vac button :is(strong,small) { display: inline }
 }
 .vac-grade:has(td button small:only-child) td:has(button small) { min-width: 165px }
 .vac button small { font-size: .85rem; font-weight: 500 }
 
-.vac-modos { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; background:var(--ped-cartao-2); border-radius:16px }
+.vac-modos { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; background:var(--ped-cartao-2); border-radius:var(--r3)}
 .vac-modos button, .vac-fontes button { font-size:.925rem; border-color:transparent }
 .vac-modos button:not([aria-pressed=true]) { background:transparent }
 .vac-fontes { margin:14px 0 }
 .vac-fontes button { border-color:var(--ped-traco) }
-.vac-regua, .vac-desafio { border-radius:16px; padding:16px 22px; background:var(--ped-marca-veu) }
+.vac-regua, .vac-desafio { border-radius:var(--r3); padding:16px 22px; background:var(--ped-marca-veu) }
 .vac-regua { overflow:clip; overflow-clip-margin:14px }
 .vac-regua .vac-linha { justify-content:center }
 .vac-regua button { font-size:24px; line-height:1; width:44px }
 .vac-regua button:disabled { opacity:.45; cursor:default }
-.vac-regua select { font:inherit; font-weight:700; color:inherit; border:0; background:var(--ped-cartao); border-radius:12px; min-height:44px; padding:0 10px }
+.vac-regua select { font:inherit; font-weight:700; color:inherit; border:0; background:var(--ped-cartao); border-radius:var(--r3); min-height:44px; padding:0 10px }
 .vac .vac-regua input[type=range] { padding:0; margin:6px 0; accent-color:var(--ped-marca-forte); cursor:pointer; background:transparent; border:none }
 .vac-marcas { display:flex; justify-content:space-between; font-size:.82rem; font-weight:600 }
 .vac-cartoes { display:grid; gap:14px; margin-top:16px }
-.vac .vac-cartao, .vac-item { border:1px solid var(--ped-traco); border-radius:16px; padding:16px; text-align:left; background:var(--ped-cartao); min-width:0; font-weight:400 }
+.vac .vac-cartao, .vac-item { border:1px solid var(--ped-traco); border-radius:var(--r3); padding:16px; text-align:left; background:var(--ped-cartao); min-width:0; font-weight:400 }
 .vac-cartao strong { font-size:1.1rem }
 .vac-comparar { display:grid; gap:12px; grid-auto-columns:1fr; grid-auto-flow:column; margin:12px 0 }
 .vac-cita { display:flex; flex-direction:column; gap:6px; font-size:.95rem; line-height:1.5 }
@@ -99,7 +99,7 @@ body:has(.vac dialog[open]) { overflow: hidden }
 @media screen { .vac-so-imprimir { display:none } }
 @media print { .vac-modos,.vac-estudo,.vac-fontes { display:none } }
 
-.vac mark { color:inherit; background:color-mix(in srgb,#e9a23a 29%,transparent); border-radius:3px }
+.vac mark { color:inherit; background:color-mix(in srgb,#e9a23a 29%,transparent); border-radius:var(--r1)}
 .vac-menu { display:none; position:relative; margin-left:auto }
 .vac-menu summary { list-style:none; width:44px; text-align:center }
 .vac-menu summary::-webkit-details-marker { display:none }
@@ -130,9 +130,9 @@ body:has(.vac dialog[open]) { overflow: hidden }
 .vac-retorno button { text-align:left; border-top:4px solid var(--ped-marca-forte); font-weight:400 }
 .vac-retorno button[data-erro=true] { border-top-color:#da7549 }
 .vac-retorno button>small { font-weight:700; color:var(--ped-marca-forte) }
-.vac-retorno button[data-erro=true]>small { color:var(--ped-aviso-texto); background:var(--ped-aviso-fundo); padding:3px 6px; border-radius:6px }
+.vac-retorno button[data-erro=true]>small { color:var(--ped-aviso-texto); background:var(--ped-aviso-fundo); padding:3px 6px; border-radius:var(--r2)}
 .vac-retorno strong { margin:6px 0 }
-.vac-arrastar,.vac-desafio blockquote { display:flex; align-items:center; width:fit-content; gap:8px; border-radius:12px; padding:14px; background:var(--ped-cartao); margin:16px auto; font-weight:600 }
+.vac-arrastar,.vac-desafio blockquote { display:flex; align-items:center; width:fit-content; gap:8px; border-radius:var(--r3); padding:14px; background:var(--ped-cartao); margin:16px auto; font-weight:600 }
 .vac-arrastar { cursor:grab; touch-action:none; user-select:none; position:relative; z-index:1; border:1px dashed var(--ped-marca-forte) }
 .vac-arrastar:active { cursor:grabbing; opacity:.8 }
 .vac-idade { grid-template-columns:repeat(4,minmax(0,1fr)); border-top:2px solid var(--ped-marca-forte); margin-top:30px; padding-top:14px }

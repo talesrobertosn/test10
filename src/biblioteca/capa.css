@@ -1,9 +1,9 @@
 /* A capa do resumo: na estante, no caderno e no fim da questão. */
-.bbc-capa{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;container-type:inline-size;border-radius:5px 11px 11px 5px;overflow:hidden;isolation:isolate;color:#f7f8f8;
+.bbc-capa{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;container-type:inline-size;border-radius:var(--r1) var(--r2) var(--r2) var(--r1);overflow:hidden;isolation:isolate;color:#f7f8f8;
   background:var(--capa);box-shadow:0 2px 0 #ffebcc,0 5px 0 color-mix(in srgb,var(--capa) 45%,#0b151b),0 12px 18px #2a152f2e}
 .bbc-capa::before,.bbc-capa::after{content:"";position:absolute;pointer-events:none;z-index:1}
 .bbc-capa::before{inset:0;background:linear-gradient(90deg,#1c0b2066,#fff2cb38 3%,#230f2259 6%,#230f2270 7%,#fff2cb40 8%,transparent 11%);box-shadow:inset 0 1px 0 #fff5, inset -2px -2px 3px #180e223b}
-.bbc-capa::after{inset:3.5% 4.5% 3.5% 11%;border:1px solid #ffe9a880;border-radius:2px 6px 6px 2px}
+.bbc-capa::after{inset:3.5% 4.5% 3.5% 11%;border:1px solid #ffe9a880;border-radius:var(--r1) var(--r2) var(--r2) var(--r1)}
 .bbc-capa__area,.bbc-capa__titulo,.bbc-capa__pe{position:absolute;left:15%;right:9%}
 .bbc-capa__area{top:7%;right:21%;font:700 7cqw/1.1 var(--fonte-texto);letter-spacing:.04em;text-transform:uppercase;color:#f7e4bf;text-wrap:balance}
 .bbc-capa__num{margin:auto;font:700 34px/1 var(--fonte-titulo);color:#e9b44c}
@@ -16,10 +16,10 @@
 .bbc-capa__lido,.bbc-capa__fav{position:absolute;z-index:2;top:5%;right:5%;display:grid;place-items:center;width:14cqw;height:14cqw;border-radius:50%;background:#f7f8f8;color:#1F7F70;box-shadow:0 2px 0 #0000002e}
 .bbc-capa__fav{background:#e9b44c;color:#18242e}
 .bbc-capa__lido+.bbc-capa__fav,.bbc-capa__fav:has(+.bbc-capa__lido){top:17%}
-.bbc-capa__prog{position:absolute;z-index:2;left:21px;right:12px;bottom:6px;height:5px;border-radius:9px;background:#0000004d;overflow:hidden}
-.bbc-capa__prog i{display:block;height:100%;background:#e9b44c;border-radius:9px}
+.bbc-capa__prog{position:absolute;z-index:2;left:21px;right:12px;bottom:6px;height:5px;border-radius:var(--r2);background:#0000004d;overflow:hidden}
+.bbc-capa__prog i{display:block;height:100%;background:#e9b44c;border-radius:var(--r2)}
 .bbc-capa--andamento .bbc-capa__pe{visibility:hidden}
-.bbc-capa--mini{width:64px;flex:0 0 auto;border-radius:4px 8px 8px 4px;box-shadow:0 3px 0 color-mix(in srgb,var(--capa) 45%,#0b151b)}
+.bbc-capa--mini{width:64px;flex:0 0 auto;border-radius:var(--r1) var(--r2) var(--r2) var(--r1);box-shadow:0 3px 0 color-mix(in srgb,var(--capa) 45%,#0b151b)}
 .bbc-capa--mini::after,.bbc-capa--mini .bbc-capa__area{display:none}
 .bbc-capa--mini .bbc-capa__objeto{left:13%;top:16%;width:83%;height:68%}
 .bbc-capa--mini .bbc-capa__num{margin:auto;font-size:24px;padding-left:1px}

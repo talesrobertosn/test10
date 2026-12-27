@@ -48,7 +48,7 @@ main:has(.ex) {
   border: var(--linha);
   background: var(--papel);
   color: var(--ped-texto);
-  border-radius: 10px;
+  border-radius: var(--r2);
   padding: 7px 12px;
   text-align: left;
 }
@@ -108,7 +108,7 @@ main:has(.ex) {
 }
 .ex-caixa,
 .ex-destaque {
-  border-radius: 14px;
+  border-radius: var(--r3);
   border: var(--linha);
   padding: 16px 20px;
   margin: 0 0 14px;
@@ -124,7 +124,7 @@ main:has(.ex) {
 }
 .ex-selo {
   flex: none;
-  border-radius: 7px;
+  border-radius: var(--r2);
   padding: 2px 8px;
   font: 700 12px/1.5 var(--fonte-texto);
   background: var(--ped-cartao-2);
@@ -142,7 +142,7 @@ main:has(.ex) {
 /* ---------- Faixa pintada, com as abas ---------- */
 .ex-faixa {
   position: relative;
-  border-radius: 18px;
+  border-radius: var(--r3);
   overflow: hidden;
   padding: 16px 20px 14px;
   margin-bottom: 14px;
@@ -174,7 +174,7 @@ main:has(.ex) {
 .ex-faixa nav a {
   min-height: 44px;
   padding: 7px 14px;
-  border-radius: 10px;
+  border-radius: var(--r2);
   text-decoration: none;
   background: var(--papel);
   color: var(--ped-texto);
@@ -194,7 +194,7 @@ main:has(.ex) {
   display: block;
   width: 44px;
   aspect-ratio: 1;
-  border-radius: 9px;
+  border-radius: var(--r2);
   overflow: hidden;
   background-color: var(--leve);
 }
@@ -249,7 +249,7 @@ main:has(.ex) {
   margin-left: auto;
   min-width: 22px;
   padding: 0 6px;
-  border-radius: 99px;
+  border-radius: var(--r2);
   background: var(--acao);
   color: var(--ped-fundo);
   text-align: center;
@@ -261,7 +261,7 @@ main:has(.ex) {
 .ex-texto,
 .ex-visual {
   border: var(--linha);
-  border-radius: 16px;
+  border-radius: var(--r3);
   background: var(--papel);
 }
 .ex-marcar {
@@ -277,7 +277,7 @@ main:has(.ex) {
   margin: 12px 0;
 }
 .ex-chips button {
-  border-radius: 99px;
+  border-radius: var(--r2);
   padding: 7px 14px;
 }
 .ex-selecao {
@@ -321,7 +321,7 @@ main:has(.ex) {
   gap: 10px;
   padding: 9px 12px;
   margin-bottom: 10px;
-  border-radius: 12px;
+  border-radius: var(--r3);
   background: var(--leve);
   font-weight: 600;
 }
@@ -335,7 +335,7 @@ main:has(.ex) {
 .ex-hipotese em {
   margin-left: 8px;
   padding: 1px 7px;
-  border-radius: 6px;
+  border-radius: var(--r2);
   background: var(--ped-aviso-fundo);
   color: var(--ped-aviso-texto);
   font: 700 12px/1.5 var(--fonte-texto);
@@ -374,7 +374,7 @@ main:has(.ex) {
 }
 .ex-hipotese {
   border: var(--linha);
-  border-radius: 12px;
+  border-radius: var(--r3);
   background: var(--papel);
   margin-bottom: 6px;
 }
@@ -439,7 +439,7 @@ main:has(.ex) {
   margin: 10px 0 14px;
 }
 .ex-tipos button {
-  border-radius: 99px;
+  border-radius: var(--r2);
   min-height: 44px;
 }
 .ex-lista {
@@ -455,7 +455,7 @@ main:has(.ex) {
   gap: 12px;
   padding: 9px;
   border: var(--linha);
-  border-radius: 14px;
+  border-radius: var(--r3);
   background: var(--papel);
   color: var(--ped-texto);
   text-decoration: none;
@@ -501,7 +501,7 @@ main:has(.ex) {
 .ex-indice a {
   width: 100%;
   padding: 4px 6px;
-  border-radius: 9px;
+  border-radius: var(--r2);
   color: var(--ped-texto);
   text-decoration: none;
   font-weight: 500;
@@ -510,7 +510,7 @@ main:has(.ex) {
 }
 .ex-indice .ex-mini {
   width: 32px;
-  border-radius: 7px;
+  border-radius: var(--r2);
 }
 .ex-indice a:hover {
   background: var(--ped-cartao-2);
@@ -585,7 +585,7 @@ main:has(.ex) {
   align-items: center;
   gap: 4px;
   padding: 3px 9px;
-  border-radius: 8px;
+  border-radius: var(--r2);
   background: #241a29cc;
   color: #fff;
   font-size: 12.5px;
@@ -615,7 +615,7 @@ main:has(.ex) {
 }
 .ex-lupa {
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--r3);
   padding: 14px;
   max-width: 94vw;
   max-height: 94dvh;
@@ -649,7 +649,7 @@ main:has(.ex) {
   flex: none;
   border: 0;
   border-bottom: 3px solid transparent;
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--r2) var(--r2) 0 0;
   background: none;
   white-space: nowrap;
 }
@@ -707,7 +707,7 @@ main:has(.ex) {
 .ex-estudar a {
   padding: 8px 14px;
   border: var(--linha);
-  border-radius: 10px;
+  border-radius: var(--r2);
   text-decoration: none;
 }
 
@@ -733,20 +733,20 @@ main:has(.ex) {
   display: block;
   padding: 9px;
   background: var(--leve);
-  border-radius: 8px;
+  border-radius: var(--r2);
 }
 .ex-trilho {
   height: 11px;
   position: relative;
   background: var(--ped-cartao-2);
-  border-radius: 6px;
+  border-radius: var(--r2);
   margin: 7px 3px 14px;
 }
 .ex-trilho span,
 .ex-trilho i {
   position: absolute;
   inset-block: 0;
-  border-radius: 6px;
+  border-radius: var(--r2);
   min-width: 4px;
 }
 .ex-trilho .desenho {
@@ -844,7 +844,7 @@ main:has(.ex) {
 .ex-criterio h3 {
   background: var(--ped-cartao-2);
   padding: 5px 10px;
-  border-radius: 8px;
+  border-radius: var(--r2);
 }
 .ex-lado {
   margin: 0;
@@ -978,7 +978,7 @@ main:has(.ex) {
     overflow-x: auto;
     scrollbar-width: none;
     background: var(--papel);
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--r3) var(--r3) 0 0;
   }
   .ex-foto img {
     height: 260px;

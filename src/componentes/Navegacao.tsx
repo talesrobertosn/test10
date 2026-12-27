@@ -5,7 +5,7 @@ import rostoBanco from "../arte/turma/retrato-verde.webp";
 import {lazy,Suspense} from "react";
 import {registrarVisita} from "./portal/recentes";
 import {RecuperarPagina} from "./RecuperarPagina";
-import { LINKS, LINKS_CELULAR, estaEm, href } from "./portal/rotas";
+import { LINKS, LINKS_CELULAR, TRILHO, estaEm, href } from "./portal/rotas";
 import { Personagem } from "./Personagem";
 import { useTurma } from "./Turma";
 import "./navegacao.css";
@@ -107,8 +107,17 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
           {link.selo && <span className="selo-beta">{link.selo}</span>}
         </a>;
       })}
+      <div className="trilho">
+        {TRILHO.map(grupo => <div key={grupo.titulo} role="group" aria-label={grupo.titulo}><p aria-hidden="true">{grupo.titulo}</p>
+          {grupo.itens.map(([destino, rotulo]) => {
+            const aqui = atual(destino);
+            return <a key={destino} className="nav-link" href={href(destino)} aria-current={aqui}>{rotulo}
+              {aqui && <span className="nav-link__guia" data-rosto={guia} aria-hidden="true"><Personagem quem={guia} tamanho={28} quieto={pausa} movimento="retrato" /></span>}</a>;
+          })}
+        </div>)}
+      </div>
       <button type="button" className="nav-link nav-link--menu" onClick={() => abrir("menu")} aria-haspopup="dialog" aria-expanded={!!menu} aria-keyshortcuts="Control+K" title="Menu (Ctrl + K)">
-        <span className="nav-link--menu__disco" aria-hidden="true" style={{ backgroundImage: "url(" + rostoBanco + ")" }} /><span>Menu</span>
+        <span className="nav-link--menu__disco" aria-hidden="true" style={{ backgroundImage: "url(" + rostoBanco + ")" }} /><span>Menu</span><kbd aria-hidden="true">Ctrl K</kbd>
       </button>
     </nav>
     {janela}

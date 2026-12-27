@@ -102,7 +102,7 @@ DE={n:c for c,ns in LUGAR.items() for n in ns.split()}
 @lru_cache(None)
 def cena_mestra(nome):
     """O desenho, a caixa do assunto e um pedaço de papel vazio da mesma folha."""
-    im=mestre("cenas/"+nome); a=np.asarray(im).astype(int); W,H=im.size; papel=np.median(a[:,:W//4].reshape(-1,3),0)
+    tem=(FONTE/("cenas/"+nome+".png")).exists(); im=mestre("cenas/"+nome) if tem else noturno(mestre("cenas/"+nome.replace("-noite","-dia"))); a=np.asarray(im).astype(int); W,H=im.size; papel=np.median(a[:,:W//4].reshape(-1,3),0)
     tinta=ndimage.binary_opening(np.abs(a-papel).max(2)>34,iterations=1); ys,xs=np.where(tinta)
     x0,x1=np.percentile(xs,[.05,99.95]).astype(int); y0,y1=np.percentile(ys,[.05,99.95]).astype(int)
     return im,(x0,y0 if y0>H*.03 else 0,x1,y1),im.crop((8,8,round(W*.24),H-8))
@@ -122,7 +122,12 @@ def cena(nome,luz,w,h):
     tam=(max(1,round(c.width*e)),max(1,round(c.height*e))); c=c.resize(tam,Image.LANCZOS); k=Image.fromarray((k*255).astype("uint8")).resize(tam,Image.LANCZOS)
     cx=w*.5 if centro else w-max(sw*e/2+w*.05,w*(.24 if largo>2 else .3)); x=round(cx-(m+sw/2)*e)
     y=0 if y0==0 else round((h-sh*e)*(.55)-(y0-cy0)*e)
-    t.paste(c,(x,y),k); return t
+    t.paste(c,(x,y),k)
+    return branquear(t) if luz=="dia" else t
+def branquear(im):
+    """Papel branco puro: na página, o desenho cai direto sobre a quadrícula."""
+    a=np.asarray(im.convert("RGB")).astype(float); papel=np.percentile(a.reshape(-1,3),60,0)-3
+    return Image.fromarray(np.clip(a*255/papel,0,255).astype("uint8"))
 
 AREAS="ampola mascara coracao pulmao monitor tubo bloqueio balanca cerebro prancheta livros lupa livro frasco soro seringa".split()
 CAPAS="farmacologia anestesia-por-especialidade perioperatorio fisiologia equipamentos via-aerea anestesia-regional etica dor avaliacao-e-risco outros-temas simulado".split()
@@ -135,7 +140,7 @@ POSES=dict(aceno="aceno",festa="festa",pensando="pensa",esconde="biombo",soneca=
 
 def area(nome,luz,w,h):
     im=mestre("areas/"+nome); W,H=im.size; lw=min(W,round(H*w/h)); lh=min(H,round(lw*h/w)); im=im.crop(((W-lw)//2,(H-lh)//2,(W+lw)//2,(H+lh)//2)).resize((w,h),Image.LANCZOS)
-    return im if luz=="dia" else noturno(im)
+    return branquear(im) if luz=="dia" else noturno(im)
 def noturno(im):
     """O mesmo desenho em papel petróleo: a linha preta vira tinta clara e a aguada continua petróleo ou âmbar."""
     a=np.asarray(im.convert("RGB")).astype(float); m=a.mean(2,keepdims=True); escuro=np.clip((248-m)/210,0,1); cor=a-m
@@ -149,6 +154,7 @@ def montar(arquivo,w,h,alfa):
     sem=arquivo[:-5]; pasta,_,nome=sem.rpartition("/"); luz="noite" if "noite" in nome else "dia"
     base="-".join(p for p in nome.split("-") if p not in("dia","noite","cel","800") and not(p.isdigit() and len(p)>2)) or nome
     quem=next((q for q in QUEM if q in sem.replace("/","-").split("-")),None); cor=quem or "azul"
+    if nome.startswith("cena-"): return cena(nome.split("-")[1],luz,w,h)
     if nome.startswith("marca"): return marca(w,h,luz=="noite")
     if pasta=="carregar":
         p={"azul-livro":"livro","verde-ambulancia":"prancheta","ambar-pistas":"lupa"}.get(nome,"pilha"); ang=[0,2,3,2,0,-2,-3,-2]
@@ -197,7 +203,7 @@ def marca(w,h,claro=False):
     from PIL import ImageDraw,ImageFont
     E=4; t=Image.new("RGBA",(w*E,h*E)); s=caber(recortar(mestre("objetos/marca"),.004),round(h*E*1.0),h*E,.03); t.alpha_composite(s,(0,0)); d=ImageDraw.Draw(t)
     f=ImageFont.truetype(str(FONTE/"fonte-marca.ttf"),round(h*E*.4))
-    f.set_variation_by_axes([680 if "eight" in str(e["name"]) else 48 for e in f.get_variation_axes()])
+    f.set_variation_by_axes([680 if "eight" in str(e["name"]) else 82 for e in f.get_variation_axes()])
     d.text((h*E*1.02,h*E*.47),"Anestesio",font=f,fill="#EEF3F5" if claro else "#18242E",anchor="ls"); d.text((h*E*1.02,h*E*.86),"Questões",font=f,fill="#8ADCCD" if claro else "#104456",anchor="ls"); return t.resize((w,h),Image.LANCZOS)
 
 def salvar(item):

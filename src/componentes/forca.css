@@ -14,7 +14,7 @@
 .forca i {
   width: 5px;
   height: 7px;
-  border-radius: 2px;
+  border-radius: var(--r1);
   background: var(--ped-traco);
 }
 .forca i:nth-child(2) {

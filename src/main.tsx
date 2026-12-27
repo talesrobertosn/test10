@@ -1,13 +1,11 @@
 import {RecuperarPagina} from "./componentes/RecuperarPagina";
-// Sem o pacote no ambiente offline, permanece a serifada de reserva.
-import.meta.glob("/node_modules/@fontsource-variable/source-serif-4/index.css", { eager: true, exhaustive: true });
-import.meta.glob("/node_modules/@fontsource-variable/source-serif-4/full.css", { eager: true, exhaustive: true });
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "./estilo.css";
 import "./componentes/cenarios.css";
 import "./casa.css";
+import "./ficha.css";
 import "./impressao.css";
 import { Turma } from "./componentes/Turma";
 import { StrictMode } from "react";

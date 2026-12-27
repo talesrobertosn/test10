@@ -12,7 +12,7 @@
 .ator-ambar .desenho{transform:scaleX(-1)}
 .quarto-turma[data-noite=true] .desenho{filter:brightness(.82) saturate(.76) drop-shadow(0 0 3px #ffbf764d)}
 .quarto-turma[data-noite=true] .ator-verde .desenho{filter:brightness(.96) sepia(.14) drop-shadow(0 0 4px #ffb24b61)}
-.quarto-turma .controle-quarto{position:absolute;right:2%;top:3%;display:flex;gap:3px;background:#201620a8;padding:3px;border-radius:30px;backdrop-filter:blur(6px)}
+.quarto-turma .controle-quarto{position:absolute;right:2%;top:3%;display:flex;gap:3px;background:#201620a8;padding:3px;border-radius:var(--r3);backdrop-filter:blur(6px)}
 .quarto-turma .controle-quarto button{display:grid;place-items:center;position:relative;width:clamp(30px,3vw,42px);aspect-ratio:1;border-radius:50%}
 .controle-quarto svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .quarto-turma .controle-quarto button:hover{background:#ffffff35}

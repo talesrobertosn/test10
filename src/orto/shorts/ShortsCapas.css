@@ -1,5 +1,5 @@
 .ox-shorts {
- --borda:var(--ped-traco,#d7e1e4); --raio-pequeno:8px; --sombra-media:0 4px 18px #18242e1a;
+ --borda:var(--ped-traco,#d7e1e4); --raio-pequeno:var(--r3); --sombra-media:0 4px 18px #18242e1a;
  --superficie:var(--ped-cartao,#fff); --superficie-2:var(--ped-cartao-2,#f7f8f8);
  --texto:var(--ped-texto,#18242e); --texto-2:var(--ped-texto-2,#435762);
  --traco:var(--ped-traco,#d7e1e4); --traco-forte:var(--ped-traco,#677983);
@@ -7,8 +7,8 @@
  --ouro:#c98a1b; --ouro-texto:#875807; --destaque:#efbd61; --sombra-ouro:#714b00; --tinta:#18242e;
  --erro:var(--ped-erro,#aa342a); --sobre-erro:white; --fonte-marca:var(--fonte-titulo);
  --e-1:4px; --e-2:8px; --e-3:12px; --e-4:16px; --e-5:20px; --e-6:24px; --e-8:32px;
- --raio-controle:10px; --raio-cartao:16px; --altura-cabecalho:64px; --altura-nav-mobile:64px;
- --corpo-menor:.875rem; color:var(--texto);
+ --raio-controle:var(--r3); --raio-cartao:var(--r3); --altura-cabecalho:64px; --altura-nav-mobile:64px;
+ --corpo-menor:var(--r3); color:var(--texto);
 }
 .ox-shorts {
   --sup: var(--superficie); --sup-2: var(--superficie-2); --ardosia-sh: var(--texto-2);
@@ -22,7 +22,7 @@
 }
 .ox-shorts .sh-rotulo { margin: 0 0 6px; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ardosia-sh); display: flex; align-items: center; gap: 8px; }
 .ox-shorts .sh-rotulo--claro { color: rgba(255,255,255,.8); }
-.ox-shorts .sh-selo-novo { background: var(--ouro); color: var(--tinta); border-radius: 999px; padding: 2px 9px; letter-spacing: .06em; font-size: .75rem; }
+.ox-shorts .sh-selo-novo { background: var(--ouro); color: var(--tinta); border-radius: var(--r2); padding: 2px 9px; letter-spacing: .06em; font-size: .75rem; }
 .ox-shorts .sh-botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: var(--r-c); border: 1px solid transparent; background: var(--verdete); color: #fff; font-weight: 650; font-size: .9375rem; white-space: nowrap; transition: background .15s, transform .15s; }
 :root[data-tema="escuro"] .ox-shorts .sh-botao:not(.sh-botao--contorno) { color: #0b1514; }
 .ox-shorts .sh-botao:hover { background: var(--verdete-tinta); }
@@ -47,7 +47,7 @@
 .ox-shorts .sh-trilho-moldura { position: relative; }
 .ox-shorts .sh-trilho { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 4px 20px 18px; margin: 0 -20px; scrollbar-width: none; }
 .ox-shorts .sh-trilho::-webkit-scrollbar { display: none; }
-.ox-shorts .sh-trilho-seta { position: absolute; top: calc(50% - 30px); z-index: 2; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--traco); background: var(--sup); box-shadow: var(--sombra-sh); display: grid; place-items: center; color: var(--texto); }
+.ox-shorts .sh-trilho-seta { position: absolute; top: calc(50% - 30px); z-index: 2; width: 44px; height: 44px; border-radius: var(--r2); border: 1px solid var(--traco); background: var(--sup); box-shadow: var(--sombra-sh); display: grid; place-items: center; color: var(--texto); }
 .ox-shorts .sh-trilho-seta svg { width: 22px; height: 22px; }
 .ox-shorts .sh-trilho-seta--esq { left: -22px; } .ox-shorts .sh-trilho-seta--dir { right: -22px; }
 @media (max-width: 760px) { .ox-shorts .sh-trilho-seta { display: none; } }
@@ -59,13 +59,13 @@
 .ox-shorts .sh-capa-img.sh-contem { object-fit: contain; object-position: 50% 32%; }
 .ox-shorts .sh-capa:hover .sh-capa-img { transform: scale(1.04); }
 .ox-shorts .sh-capa::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,12,11,.55) 0%, rgba(5,12,11,0) 22%, rgba(5,12,11,0) 46%, rgba(5,12,11,.92) 100%); }
-.ox-shorts .sh-capa-prova { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(5,12,11,.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); font-size: .6875rem; font-weight: 800; letter-spacing: .06em; }
+.ox-shorts .sh-capa-prova { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: var(--r2); background: rgba(5,12,11,.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); font-size: .6875rem; font-weight: 800; letter-spacing: .06em; }
 .ox-shorts .sh-capa-pe { position: absolute; left: 12px; right: 12px; bottom: 12px; }
 .ox-shorts .sh-capa-tema { display: block; font-size: .6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro-hd); margin-bottom: 3px; }
 .ox-shorts .sh-capa-titulo { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font: 750 .9375rem/1.22 var(--f-marca); letter-spacing: -.015em; text-wrap: balance; }
 .ox-shorts .sh-capa-meta { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: .75rem; font-weight: 650; color: rgba(255,255,255,.8); }
 .ox-shorts .sh-capa-meta svg { width: 14px; height: 14px; color: var(--ouro); }
-.ox-shorts .sh-capa-play { position: absolute; top: 34%; left: 50%; width: 52px; height: 52px; margin-left: -26px; border-radius: 999px; display: grid; place-items: center; background: rgba(5,12,11,.55); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); opacity: 0; transform: scale(.85); transition: .25s var(--ease); }
+.ox-shorts .sh-capa-play { position: absolute; top: 34%; left: 50%; width: 52px; height: 52px; margin-left: -26px; border-radius: var(--r2); display: grid; place-items: center; background: rgba(5,12,11,.55); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); opacity: 0; transform: scale(.85); transition: .25s var(--ease); }
 .ox-shorts .sh-capa-play svg { width: 24px; height: 24px; margin-left: 3px; }
 .ox-shorts .sh-capa:hover .sh-capa-play, .ox-shorts .sh-capa:focus-visible .sh-capa-play { opacity: 1; transform: none; }
 .ox-shorts .sh-capa--primeira .sh-capa-prova { background: var(--ouro); color: var(--tinta); box-shadow: none; }
@@ -77,13 +77,13 @@
 .ox-shorts .sh-vertical-topo { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; }
 .ox-shorts .sh-vertical-marca { display: flex; align-items: center; gap: 8px; font: 800 1.125rem var(--f-marca); letter-spacing: -.02em; }
 .ox-shorts .sh-vertical-marca .sh-ic-shorts { width: 24px; height: 24px; }
-.ox-shorts .sh-vertical-play { position: absolute; top: 38%; left: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 999px; display: grid; place-items: center; background: var(--ouro); color: var(--tinta); box-shadow: 0 0 0 10px rgba(244,207,124,.18), 0 12px 30px rgba(0,0,0,.4); transition: transform .3s var(--ease), box-shadow .3s; }
+.ox-shorts .sh-vertical-play { position: absolute; top: 38%; left: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: var(--r2); display: grid; place-items: center; background: var(--ouro); color: var(--tinta); box-shadow: 0 0 0 10px rgba(244,207,124,.18), 0 12px 30px rgba(0,0,0,.4); transition: transform .3s var(--ease), box-shadow .3s; }
 .ox-shorts .sh-vertical-play svg { width: 32px; height: 32px; margin-left: 4px; }
 .ox-shorts .sh-vertical:hover .sh-vertical-play { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(244,207,124,.16), 0 14px 34px rgba(0,0,0,.45); }
 .ox-shorts .sh-vertical-pe { position: absolute; left: 20px; right: 20px; bottom: 20px; }
 .ox-shorts .sh-vertical-titulo { display: block;  margin: 0 0 4px; font: 800 1.5rem/1.1 var(--f-marca); letter-spacing: -.03em; }
 .ox-shorts .sh-vertical-texto { display: block;  margin: 0; color: rgba(255,255,255,.78); font-size: .9375rem; line-height: 1.45; }
-.ox-shorts .sh-vertical-cota { display: block; width: fit-content; line-height: 1.35; border-radius: 10px; margin-top: 12px; padding: 5px 11px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); font-size: .8125rem; font-weight: 650; }
+.ox-shorts .sh-vertical-cota { display: block; width: fit-content; line-height: 1.35; border-radius: var(--r2); margin-top: 12px; padding: 5px 11px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); font-size: .8125rem; font-weight: 650; }
 .ox-shorts .sh-vertical-cota b { color: var(--ouro-hd); }
 .ox-shorts .jn-shorts { min-width: 0; }
 .ox-shorts .sh-prateleira { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
@@ -101,12 +101,12 @@
 .ox-shorts .sh-vertical-titulo { color: #fff; }
 @media (max-width: 760px) { .ox-shorts .sh-prateleira-acoes { width: 100%; } .ox-shorts .sh-prateleira-acoes .sh-botao { flex: 1; } }
 .ox-shorts .pt-jornada-topo { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: .75rem; align-items: stretch; }
-.ox-shorts .sh-quadrado { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 120px; padding: .9rem; border-radius: 18px;
+.ox-shorts .sh-quadrado { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 120px; padding: .9rem; border-radius: var(--r3);
   text-decoration: none; color: #fff; background: #0b1614; box-shadow: var(--sombra-contorno); transition: transform .15s var(--ease); cursor: pointer; border: 0; font: inherit; text-align: left; }
 .ox-shorts .sh-quadrado:hover { transform: translateY(-2px); }
 .ox-shorts .sh-quadrado-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .7; }
 .ox-shorts .sh-quadrado::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,12,11,.15), rgba(5,12,11,.92) 85%); }
-.ox-shorts .sh-quadrado-play { position: absolute; top: .75rem; right: .75rem; width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; background: var(--ouro); color: var(--tinta); box-shadow: 0 0 0 6px rgba(244,207,124,.2); }
+.ox-shorts .sh-quadrado-play { position: absolute; top: .75rem; right: .75rem; width: 40px; height: 40px; border-radius: var(--r2); display: grid; place-items: center; background: var(--ouro); color: var(--tinta); box-shadow: 0 0 0 6px rgba(244,207,124,.2); }
 .ox-shorts .sh-quadrado-play svg { width: 18px; height: 18px; margin-left: 2px; }
 .ox-shorts .sh-quadrado-textos { display: grid; gap: 2px; }
 .ox-shorts .sh-quadrado small { font-size: .6875rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ouro-hd); }

@@ -9,13 +9,13 @@
 .ped-linha-vf>p b{flex:none;width:1.4em;text-align:center;color:var(--ped-texto-2);font:700 1.05rem/1.5 var(--fonte-titulo)}
 .ped-linha-vf>p span{min-width:0;overflow-wrap:anywhere}
 .ped-linha-vf__acoes{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.ped-sessao .ped-vf{width:48px;min-height:44px;padding:0;justify-content:center;font:700 1.1rem var(--fonte-titulo);border:2px solid var(--ped-traco);border-radius:12px;background:var(--ped-cartao);color:var(--ped-texto);opacity:1}
+.ped-sessao .ped-vf{width:48px;min-height:44px;padding:0;justify-content:center;font:700 1.1rem var(--fonte-titulo);border:2px solid var(--ped-traco);border-radius:var(--r3);background:var(--ped-cartao);color:var(--ped-texto);opacity:1}
 .ped-sessao .ped-vf:enabled:hover{border-color:var(--ped-marca)}
 .ped-sessao .ped-vf[aria-pressed=true]{background:var(--ped-marca);border-color:var(--ped-marca);color:var(--ped-sobre-marca)}
 .ped-sessao .ped-vf[data-chave=true]{outline:2px solid var(--ped-sim);outline-offset:2px}
 .ped-linha-vf[data-situacao=certa] .ped-vf[aria-pressed=true]{background:var(--ped-sim);border-color:var(--ped-sim);color:var(--ped-cartao)}
 .ped-linha-vf[data-situacao=errada] .ped-vf[aria-pressed=true]{background:var(--ped-nao);border-color:var(--ped-nao);color:var(--ped-cartao)}
-.ped-sessao .ped-vf-certeza{min-height:44px;min-width:78px;justify-content:center;padding:0 10px;font-size:.82rem;border:1px solid var(--ped-traco);border-radius:12px;background:none;color:var(--ped-texto-2)}
+.ped-sessao .ped-vf-certeza{min-height:44px;min-width:78px;justify-content:center;padding:0 10px;font-size:.82rem;border:1px solid var(--ped-traco);border-radius:var(--r3);background:none;color:var(--ped-texto-2)}
 .ped-sessao .ped-vf-certeza:not([data-confianca=seguro]){color:var(--ped-aviso-texto);border-color:currentColor}
 .ped-sessao .ped-vf-limpar{min-width:44px;min-height:44px;padding:0;justify-content:center;border:0;background:none;color:var(--ped-texto-2)}
 .ped-vf-retorno{display:inline-flex;align-items:center;gap:4px;font:700 .82rem var(--fonte-texto);color:var(--ped-texto-2)}

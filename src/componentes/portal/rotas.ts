@@ -107,6 +107,13 @@ export const SO_NA_BUSCA: Pagina[] = [
   { destino: "/menu", rotulo: "Todas as páginas", texto: "O menu inteiro, numa página.", icone: "livro", chaves: "menu mapa do site todas as paginas" },
 ];
 
+/** Trilho lateral, em telas largas: o caminho do estudo, na ordem em que se usa. */
+export const TRILHO: { titulo: string; itens: [string, string][] }[] = [
+  { titulo: "Responder", itens: [["/treinar", "Treinar"], ["/provas", "Provas"], ["/simulado-nacional", "Simulado Nacional"], ["/shorts", "Shorts"]] },
+  { titulo: "Rever", itens: [["/revisao", "Revisão do dia"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/flashcards", "Flashcards"], ["/resumos", "Resumos"]] },
+  { titulo: "Acompanhar", itens: [["/temas", "Temas que mais caem"], ["/desempenho", "Desempenho"], ["/cronograma", "Cronograma"], ["/ranking", "Ranking"]] },
+];
+
 /** Barra de cima (computador). Os secundários somem quando a barra aperta e continuam no Menu. */
 export interface Destino { destino: string; rotulo: string; curto?: string; secundario?: boolean; selo?: string }
 export const LINKS: Destino[] = [

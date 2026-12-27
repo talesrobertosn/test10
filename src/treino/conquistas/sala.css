@@ -8,7 +8,7 @@
 .estacao-cena .ator-azul{left:28%;bottom:15%;width:26%}
 .estacao-cena .ator-verde{left:50%;bottom:10%;width:21%}
 .estacao-cena .ator-ambar{left:72%;bottom:10%;width:23%}
-.estacao-cena .estacao-mural{left:35%;top:10%;width:30%;height:23%;display:flex;align-items:center;justify-content:center;border-radius:3px;color:#f7f8f8;font:700 1.6rem/1 var(--fonte-titulo);text-shadow:0 1px 4px #482719}
+.estacao-cena .estacao-mural{left:35%;top:10%;width:30%;height:23%;display:flex;align-items:center;justify-content:center;border-radius:var(--r1);color:#f7f8f8;font:700 1.6rem/1 var(--fonte-titulo);text-shadow:0 1px 4px #482719}
 .estacao-mural .medalha{width:32%;height:auto;filter:drop-shadow(1px 2px 2px #3c1e17aa)}
 .estacao-mural:hover{background:#f7f8f820}
 .estacao-luz{position:absolute;left:44%;top:30%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffde8980,transparent 70%);pointer-events:none}

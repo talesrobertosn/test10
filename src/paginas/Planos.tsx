@@ -121,16 +121,16 @@ export default function Planos(){
     </section>}
     <section className="vd-secao" aria-labelledby="vd-periodos">
       <Cabeca id="vd-periodos" sobre="Assinatura" titulo="O que vem no plano">Mensal, semestral e anual incluem os mesmos recursos. O que muda é a duração e o valor do período.</Cabeca>
-    <div className="vd-heroi__planos vd-periodos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
-      {(!venda.compra.assinatura?.ativa||venda.compra.assinatura.renovar)&&<CartoesPlanos aberta={vendasAbertas} local="topo" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
-      {!vendasAbertas&&<p className="vd-abertura--faixa"><LockKeyhole size={18} aria-hidden="true"/><span><strong>As assinaturas ainda não abriram.</strong> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
-      <ul className="vd-confianca" aria-label={vendasAbertas?"Pagamento e garantia":"Como será o pagamento"}>
-        <li className="vd-confianca__pix"><IconePix/> <span><strong>Pix</strong>, pagamento único pelo período</span></li>
-        <li className="vd-confianca__cartao"><IconeCartao/> <span><strong>Cartão</strong>, pelo Mercado Pago</span></li>
-        <li><ShieldCheck size={16} aria-hidden="true"/> <span><strong>7 dias</strong> para desistir e receber de volta</span></li>
-      </ul>
-      <Rodape/>
-    </div>
+      <div className="vd-heroi__planos vd-periodos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
+        {(!venda.compra.assinatura?.ativa||venda.compra.assinatura.renovar)&&<CartoesPlanos aberta={vendasAbertas} local="topo" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
+        {!vendasAbertas&&<p className="vd-abertura--faixa"><LockKeyhole size={18} aria-hidden="true"/><span><strong>As assinaturas ainda não abriram.</strong> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
+        <ul className="vd-confianca" aria-label={vendasAbertas?"Pagamento e garantia":"Como será o pagamento"}>
+          <li className="vd-confianca__pix"><IconePix/> <span><strong>Pix</strong>, pagamento único pelo período</span></li>
+          <li className="vd-confianca__cartao"><IconeCartao/> <span><strong>Cartão</strong>, pelo Mercado Pago</span></li>
+          <li><ShieldCheck size={16} aria-hidden="true"/> <span><strong>7 dias</strong> para desistir e receber de volta</span></li>
+        </ul>
+        <Rodape/>
+      </div>
     </section>
     <Garantia/>
     <Duvidas/>

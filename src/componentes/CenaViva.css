@@ -1,0 +1,6 @@
+.cena-viva-palco{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size}
+/* A folha cobre o palco pela direita, onde o desenho mora. */
+.cena-viva__folha{position:absolute;right:0;top:50%;width:max(100cqw,177.8cqh);aspect-ratio:16/9;transform:translateY(-50%)}
+.cena-viva__folha>*{position:absolute;inset:0;width:100%;height:100%}
+.cena-viva__folha[data-viva=true]>img,.cena-viva__folha:not([data-viva=true])>canvas,.cena-viva-palco[data-parada=true] canvas{opacity:0}
+.cena-viva-palco[data-parada=true] img{opacity:1!important}

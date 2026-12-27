@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, useLayoutEffect, type CSSProperties } from "react";
 import { movimento, type Quadro } from "../arte/animada/movimentos";
+import { aquarela } from "../arte/animada/aquarela";
 import { usePalco } from "../arte/animada/relogio";
 import { useTurma } from "./Turma";
 import type { Quem } from "./Personagem";
@@ -21,13 +22,16 @@ export function corpo(q:Quadro){
   return `translateX(${num(q.rola/2)}%) rotate(${num(q.inclina)}deg) scale(${lado},${num(1+q.altura/200)})`;
 }
 function montar(quem:Quem, acao:Acao) {
-  let el:HTMLImageElement|null=null, t=0, feito="";
+  let el:HTMLSpanElement|null=null, img:HTMLImageElement|null=null, tela:HTMLCanvasElement|null=null, t=0, feito="";
+  const pintar=aquarela({semente:{azul:1.3,verde:4.7,ambar:8.2}[quem]+desenho[acao].length});
   function desenhar(dt:number) {
     t+=dt;
     const novo=corpo(movimento(acao,quem,t));
     if(el&&novo!==feito)el.style.transform=feito=novo;
+    const viva=pintar(dt,img,tela)?"true":"false";
+    if(el&&el.dataset.viva!==viva)el.dataset.viva=viva;
   }
-  const camadas=<img ref={(no:HTMLImageElement|null)=>{el=no;feito=""}} className="banco-desenho" src={bancoDe(quem,acao)} alt="" width={480} height={480} decoding="async" loading="lazy" draggable={false}/>;
+  const camadas=<span ref={no=>{el=no;feito=""}} className="banco-desenho"><canvas ref={no=>{tela=no}}/><img ref={no=>{img=no}} src={bancoDe(quem,acao)} alt="" width={480} height={480} decoding="async" loading="lazy" draggable={false}/></span>;
   return {desenhar,camadas};
 }
 
@@ -44,6 +48,7 @@ export function Animado({personagem,acao="parado",tamanho=160,quieto=false}:{
   </span>;
 }
 
+const temWebgl=typeof window!=="undefined"&&"WebGLRenderingContext" in window;
 const fundos = import.meta.glob("../arte/cenarios/*.webp", { eager:true, import:"default" }) as Record<string,string>;
 const minis = import.meta.glob("../arte/cenarios/mini/*.webp", { eager:true, import:"default" }) as Record<string,string>;
 const proporcoes = { quarto:16/9, celular:9/16, quintal:3, patio:3 };
@@ -54,15 +59,15 @@ const fundo = (nome:Cena) => fundos["../arte/cenarios/"+nome+".webp"];
 /** A pintura e, por baixo, a miniatura que já vem no código, para a cena não abrir vazia. */
 const camadasDoFundo = (nome:Cena) => [fundo(nome),minis["../arte/cenarios/mini/"+nome+".webp"]].filter(Boolean).map(u=>`url("${u}")`).join(", ");
 
-/** A sala com a luz do dia ou da noite. Por cima da pintura, só a luz da janela respira e o monitor pulsa. */
+/** A sala com a luz do dia ou da noite. A pintura se refaz em aquarela viva. */
 function montarAmbiente(nome:Cena) {
-  const objetos:Record<string,HTMLElement|null> = {};
-  const registrar = (id:string) => (el:HTMLElement|null) => { objetos[id]=el; };
   const noite=nome.endsWith("noite");
-  const partes=["luz","monitor"].map(id=><span key={id} ref={registrar(id)} className={"ambiente-"+id} data-noite={noite} data-peca={id} style={{opacity:0}}/>);
+  let img:HTMLImageElement|null=null,tela:HTMLCanvasElement|null=null,antes=0;
+  const pintar=aquarela({cena:true,noite,semente:2.4,maximo:1100});
+  const partes=<><img ref={no=>{img=no}} className="cena-fonte" src={fundo(nome)} alt="" width={1600} height={900} decoding="async" loading="lazy"/><canvas ref={no=>{tela=no}} className="cena-viva"/></>;
   function desenhar(t:number) {
-    if(objetos.luz) objetos.luz.style.opacity=String(Math.round(100*((noite?.16:.3)+.1*Math.sin(t*.42)))/100);
-    if(objetos.monitor) objetos.monitor.style.opacity=String(Math.round(100*(.12+.1*Math.max(0,Math.sin(t*6.2))**6))/100);
+    const dt=Math.max(0,t-antes);antes=t;
+    if(tela)tela.style.opacity=pintar(dt,img,tela)?"1":"0";
   }
   return {nome,desenhar,partes};
 }
@@ -137,7 +142,7 @@ export function Ambiente({quintal=false}:{quintal?:boolean}) {
 
   function plano(cena:ReturnType<typeof montarAmbiente>,sobrepor=false) {
     return <span className="plano-turma" key={cena.nome} ref={sobrepor?frente:undefined}
-      style={{backgroundImage:camadasDoFundo(cena.nome),backgroundSize:"100% 100%",opacity:sobrepor?0:1}}>
+      style={{backgroundImage:visivel&&!pausa&&temWebgl?undefined:camadasDoFundo(cena.nome),backgroundSize:"100% 100%",opacity:sobrepor?0:1}}>
       {visivel && !pausa && <span className="plano-turma" >{cena.partes}</span>}
     </span>;
   }

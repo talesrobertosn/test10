@@ -1,0 +1,16 @@
+.painel-adicional,.painel-adicional :is(.a3-pilha,.a3-grade,.a3-mural,.a3-mural li){
+  display:grid;gap:1rem;min-width:0;grid-template-columns:minmax(0,1fr)
+}
+.painel-adicional .a3-grade> * {grid-column:auto!important;min-width:0}
+.painel-adicional .a3-faixa-metricas{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.painel-adicional :is(.a3-mural__topo,.a3-mural__notas,.a3-nota){display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.painel-adicional .a3-mural{list-style:none;padding:0;overflow-wrap:anywhere}
+.painel-adicional :is(.pn-quadro,.pn-quadro>div,.a3-painel){overflow-x:auto}
+.painel-adicional .a3-tabela{border-collapse:collapse;width:100%;text-align:left}
+.painel-adicional :is(td,th,.a3-mural li){padding:.8rem;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.painel-adicional :is(button,input,textarea,a){min-height:44px;min-width:44px}
+.painel-adicional a{display:inline-flex;align-items:center}
+.painel-adicional :is(input,textarea){color:inherit;background:transparent;border:1px solid currentColor;max-width:100%}
+.painel-adicional .a3-classificacoes{font-weight:600}
+.painel-adicional .a3-tag{color:inherit;text-decoration:underline}
+.painel-adicional .a3-campo{display:grid;gap:.5rem}

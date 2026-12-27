@@ -25,14 +25,14 @@
 .te-titulo {
   display: flex; align-items: center; gap: 0.5rem; margin: 1.35rem 0 0.55rem; font-size: 1.06rem; font-weight: 800; color: var(--texto); letter-spacing: -0.01em;
 }
-.te-titulo::before { content: ""; width: 0.35rem; height: 1.05rem; border-radius: 999px; background: var(--verdete); flex: 0 0 auto; }
+.te-titulo::before { content: ""; width: 0.35rem; height: 1.05rem; border-radius: var(--r2); background: var(--verdete); flex: 0 0 auto; }
 .texto-editorial > .te-titulo:first-child { margin-top: 0.15rem; }
 /* Marca-texto e etiqueta de fonte. */
 .te-destaque { padding: 0.05em 0.3em; border-radius: 0.3em; background: color-mix(in srgb, var(--ped-sol) 55%, transparent); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 :root[data-tema="escuro"] .te-destaque { background: color-mix(in srgb, var(--ped-sol) 22%, transparent); color: #f2cf8a; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ped-sol) 45%, transparent); }
 .te-fonte {
   font-style: normal; font-size: 0.8em; font-weight: 600; line-height: 1.5; white-space: normal; margin: 0 0.15em;
-  padding: 0.12em 0.55em 0.12em 0.45em; border-radius: 999px; color: #7A3B22;
+  padding: 0.12em 0.55em 0.12em 0.45em; border-radius: var(--r2); color: #7A3B22;
   background: color-mix(in srgb, var(--ped-quente) 22%, var(--ped-cartao)); border: 1.5px solid color-mix(in srgb, var(--ped-quente) 60%, transparent);
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
@@ -86,7 +86,7 @@
 .texto-editorial { --te-realce: var(--lr-realce, var(--ped-marca-forte)); --te-veu: var(--lr-veu, var(--ped-marca-veu)); --te-traco: var(--lr-traco, var(--ped-traco)); --te-cartao: var(--lr-cartao, var(--ped-cartao)); --te-apoio: var(--lr-texto-2, var(--ped-texto-2)); }
 .te-nota--prova, .te-nota--banca, .te-nota--atencao, .te-nota--armadilha, .te-nota--livro { padding: 2.35rem 1rem 0.9rem; font-family: var(--fonte-texto); font-size: 0.94em; line-height: 1.6; break-inside: avoid; }
 .te-nota--prova::before, .te-nota--banca::before, .te-nota--atencao::before, .te-nota--armadilha::before, .te-nota--livro::before {
-  left: 1rem; top: 0.75rem; width: auto; height: auto; padding: 0.12rem 0.6rem; border-radius: 999px; font: 800 0.72rem/1.5 var(--fonte-texto); letter-spacing: 0.06em; text-transform: uppercase;
+  left: 1rem; top: 0.75rem; width: auto; height: auto; padding: 0.12rem 0.6rem; border-radius: var(--r2); font: 800 0.72rem/1.5 var(--fonte-texto); letter-spacing: 0.06em; text-transform: uppercase;
 }
 .te-nota--prova, .lr-pagina .te-nota--prova { background: var(--te-veu); border: 1px solid color-mix(in srgb, var(--te-realce) 40%, transparent); border-left-width: 5px; border-left-color: var(--te-realce); }
 .te-nota--prova::before { content: "Na prova"; background: var(--te-realce); color: var(--lr-sobre, var(--ped-fundo)); }
@@ -102,17 +102,17 @@
 .texto-editorial .te-nota p, .lr-pagina .texto-editorial .te-nota p { margin: 0; }
 .texto-editorial .te-nota p + p, .lr-pagina .texto-editorial .te-nota p + p { margin-top: 0.6rem; }
 .te-nota--banca > p + p { margin-top: 0.6rem; }
-.te-nota--banca > p.te-nota__atencao { padding: 0.6rem 0.75rem; border-radius: 10px; background: color-mix(in srgb, #e9b44c 22%, transparent); }
+.te-nota--banca > p.te-nota__atencao { padding: 0.6rem 0.75rem; border-radius: var(--r2); background: color-mix(in srgb, #e9b44c 22%, transparent); }
 .te-nota--banca > p.te-nota__armadilha > strong:first-child { color: #B4532A; }
 :is(.lr[data-tema=noite], :root[data-tema="escuro"] .ped-cm) .te-nota--banca > p.te-nota__armadilha > strong:first-child { color: #FFB59A; }
-.te-questao { display: inline-block; margin: 0.1rem 0.1rem; padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--te-realce) 45%, transparent); background: var(--te-cartao); color: var(--te-realce); font: 650 0.86em/1.5 var(--fonte-texto); white-space: normal; overflow-wrap: anywhere; }
+.te-questao { display: inline-block; margin: 0.1rem 0.1rem; padding: 0.1rem 0.6rem; border-radius: var(--r2); border: 1px solid color-mix(in srgb, var(--te-realce) 45%, transparent); background: var(--te-cartao); color: var(--te-realce); font: 650 0.86em/1.5 var(--fonte-texto); white-space: normal; overflow-wrap: anywhere; }
 button.te-questao { cursor: pointer; min-height: 44px; }
 button.te-questao:hover { background: var(--te-veu); }
-.te-nota__fazer { margin-top: 0.75rem; min-height: 44px; padding: 0.45rem 1.1rem; border-radius: 999px; border: 2px solid #18242e; background: #09685f; color: #fff; font: 700 0.92rem/1.2 var(--fonte-texto); cursor: pointer; }
+.te-nota__fazer { margin-top: 0.75rem; min-height: 44px; padding: 0.45rem 1.1rem; border-radius: var(--r2); border: 2px solid #18242e; background: #09685f; color: #fff; font: 700 0.92rem/1.2 var(--fonte-texto); cursor: pointer; }
 .texto-editorial p.te-legenda, .lr-pagina .texto-editorial p.te-legenda { margin: 1.2em 0 0.45em; font-family: var(--fonte-texto); font-size: 0.8em; line-height: 1.4; color: var(--te-apoio); }
 .texto-editorial p.te-legenda strong { font-weight: 700; color: inherit; }
 /* Referências de livro no fim do resumo (leitor e resumo embaixo da questão). */
-.te-referencias { margin: 2rem 0 0; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--lr-traco, var(--ped-traco)); background: var(--lr-cartao, var(--ped-cartao)); font-family: var(--fonte-texto); font-size: 0.86em; line-height: 1.5; }
+.te-referencias { margin: 2rem 0 0; padding: 1rem 1.1rem; border-radius: var(--r3); border: 1px solid var(--lr-traco, var(--ped-traco)); background: var(--lr-cartao, var(--ped-cartao)); font-family: var(--fonte-texto); font-size: 0.86em; line-height: 1.5; }
 .te-referencias__titulo { margin: 0 0 0.5rem; font: 700 1.1em/1.3 var(--fonte-titulo); }
 .te-referencias ol { margin: 0; padding-left: 1.4em; display: grid; gap: 0.35rem; }
 .te-referencias li b { font-weight: 700; }
@@ -121,7 +121,7 @@ button.te-questao:hover { background: var(--te-veu); }
 /* Figura de livro no comentário: moldura clara, legenda com a fonte. */
 .te-figura { margin: 1rem 0; padding: 0.6rem; border-radius: var(--raio-cartao, 14px); background: #fff; border: 2px solid var(--ped-traco, #d5dee1); break-inside: avoid; }
 .te-figura a { display: block; }
-.te-figura img { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 8px; }
+.te-figura img { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: var(--r2); }
 .te-figura figcaption { margin-top: 0.5rem; padding: 0 0.2rem; font: 500 0.86em/1.5 var(--fonte-texto); color: var(--ped-texto-2, #4f616c); }
 :root[data-tema="escuro"] .te-figura { border-color: var(--ped-traco); }
 :root[data-tema="escuro"] .te-figura figcaption { color: #5B4E6B; }
@@ -131,7 +131,7 @@ button.te-curta { display:none }
   .te-curta + .te-fonte { display:none }
   .texto-editorial button.te-curta, button.te-curta {
     display:inline-flex; position:relative; align-items:center; gap:4px; vertical-align:middle; max-width:100%;
-    padding:3px 7px; margin:0 .1em; border:1px solid var(--lr-traco,var(--ped-traco)); border-radius:12px;
+    padding:3px 7px; margin:0 .1em; border:1px solid var(--lr-traco,var(--ped-traco)); border-radius:var(--r3);
     background:var(--lr-veu,var(--ped-marca-veu)); color:var(--lr-tinta,var(--ped-marca-forte));
     font:650 13px/1.4 var(--fonte-texto); text-align:left; cursor:pointer;
   }
@@ -140,10 +140,10 @@ button.te-curta { display:none }
   .te-curta svg { flex:none }
 }
 .te-referencia {
-  width:min(340px,90vw); padding:20px; border-radius:18px; margin:auto; text-align:left;
+  width:min(340px,90vw); padding:20px; border-radius:var(--r3); margin:auto; text-align:left;
   border:1px solid var(--lr-traco,var(--ped-traco)); background:var(--lr-cartao,var(--ped-cartao));
   color:var(--lr-texto,var(--ped-texto)); font:16px/1.5 var(--fonte-texto); overflow-wrap:anywhere;
 }
 .te-referencia::backdrop { background:#19132880 }
 dialog.te-referencia p { margin:12px 0 }
-.te-referencia button { width:100%; min-height:44px; background:var(--lr-veu,var(--ped-marca-veu)); border:0; border-radius:12px; color:inherit }
+.te-referencia button { width:100%; min-height:44px; background:var(--lr-veu,var(--ped-marca-veu)); border:0; border-radius:var(--r3); color:inherit }

@@ -1,0 +1,5 @@
+.ox-sala .ox-ficha{text-align:center;justify-items:center}
+.ox-sala .ox-ficha [role=group]{justify-content:center}
+.ox-sala .ox-foto{display:grid;place-items:center;min-height:140px}
+.ox-sala .ox-ficha p{min-height:4.5em}
+.ox-sala .ox-grade li article{height:100%;box-sizing:border-box}
