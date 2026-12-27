@@ -230,7 +230,6 @@ main { max-width: 1180px; }
   .rodape { background: none; border-top: 1px solid var(--ped-traco); padding-top: 32px; margin-top: 0; }
   .rodape-coluna__links { font-size: .9rem; gap: 0; }
 }
-@media (min-width: 900px) { :root:root .rodape-coluna:first-of-type .rodape-coluna__links, :root:root .rodape-coluna:last-of-type .rodape-coluna__links { grid-template-columns: 1fr 1fr; column-gap: 14px; } }
 @media (max-width: 1179.9px) { :root:root .cabecalho .cabecalho__planos { background: none; color: var(--ped-texto); border: 1px solid #F0B64A; } }
 
 /* ---------- Ajustes da segunda banca ---------- */
@@ -379,3 +378,65 @@ main { max-width: 1180px; }
   .ini-ilustracao[data-viva=true] canvas { opacity: 1; } .ini-ilustracao[data-viva=true] > img { opacity: 0; }
   .ini-ilustracao-viva[data-parada=true] canvas { opacity: 0; } .ini-ilustracao-viva[data-parada=true] img { opacity: 1; }
 }
+/* Questão: seta fora da folha, avisos fora do texto. Resultado: a nota primeiro. */
+:root:root {
+  .ped-sessao button.ped-seta, .ped-gestos[data-lateral] button.ped-seta { display: none; }
+  .ped-sessao button.ped-dica { display: none; left: auto; right: calc(50% - 124px - 590px - 118px); top: calc(52% + 72px); bottom: auto; transform: none; width: 112px; white-space: normal; padding: 10px; font-size: .82rem; line-height: 1.35; background: var(--ped-cartao); border: 1px solid var(--ped-traco); box-shadow: none; }
+  .rs-topo { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 32px; box-shadow: none; }
+  .rs-topo > .rs-nota { grid-column: 1; margin: 0; padding-right: 32px; border-right: 1px solid var(--ped-traco); }
+  .rs-nota strong { display: block; font: 720 clamp(3.4rem, 7vw, 5.2rem)/.95 var(--fonte-titulo); letter-spacing: -.02em; color: var(--ped-marca-forte); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rs-nota strong span { font-size: .38em; letter-spacing: 0; color: var(--ped-texto-2); }
+  .rs-nota small { font-size: 1rem; }
+  .rs-topo .rs-turma { grid-column: 3; grid-row: 1; width: 170px; }
+  .rs-topo > .rs-topo__texto { grid-column: 2; grid-row: 1; }
+  .ox-aviso { left: auto; right: 24px; top: 16px; bottom: auto; width: min(420px, 100vw - 24px); max-height: 72px; padding: 10px 14px; overflow: hidden; border-radius: var(--mao-2); box-shadow: none; }
+  .ox-aviso > :is(img, svg, picture, .medalha) { width: 44px; height: 44px; }
+  .ox-aviso > p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .92rem; }
+  .ox-aviso > small { display: block; font-size: .8rem; }
+  .ox-aviso > p + p, .ox-aviso > progress, .ox-aviso > span:not([class]) { display: none; }
+  .ox-aviso > a { position: absolute; right: 64px; bottom: 8px; min-height: 0; font-size: .85rem; background: var(--ped-cartao); padding-left: 8px; }
+}
+@media (min-width: 1592px) and (min-height: 600px) { :root:root {
+  .ped-gestos[data-lateral] button.ped-seta { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ped-cartao); color: var(--ped-marca-forte); border: 1px solid var(--ped-traco); box-shadow: none; }
+  .ped-sessao button.ped-dica { display: block; }
+  .ped-gestos[data-lateral] .ped-seta[data-lado=esquerda] { left: calc(50% + 124px - 590px - 64px); }
+  .ped-gestos[data-lateral] .ped-seta[data-lado=direita] { right: calc(50% - 124px - 590px - 64px); }
+} }
+@media (max-width: 832px) { :root:root {
+  .rs-topo { grid-template-columns: minmax(0, 1fr) auto; }
+  .rs-topo > .rs-nota { border: 0; padding: 0; } .rs-topo .rs-turma { grid-column: 2; width: 96px; }
+  .rs-topo > .rs-topo__texto { grid-column: 1 / -1; grid-row: auto; }
+  .ox-aviso { right: 12px; top: auto; bottom: calc(var(--altura-nav-mobile, 64px) + env(safe-area-inset-bottom) + 12px); }
+  .ped-gestos .ped-cartao .ped-metadados { flex-wrap: wrap; } .ped-gestos .ped-cartao .ped-metadados > :first-child { flex: 1 0 100%; }
+} }
+:root:root {
+  :is(.passeio, .provas-sala, .tn-palco__arte, .ox-local__arte, .vd-heroi__lado, .cg-topo__cena)::before { inset: -6% 0; }
+  .rs-topo button { min-height: 44px; }
+  .rs-topo h1:is(:focus, :focus-visible) { outline: none !important; box-shadow: none; }
+}
+@media (max-width: 832px) { :root:root {
+  .rs-topo { gap: 10px; } .rs-topo > .ped-linha { grid-row: 3; } .rs-topo > .rs-topo__texto { grid-row: 2; }
+  .rs-topo > .ped-linha .ped-principal { flex: 1 0 100%; justify-content: center; } .rs-topo > .ped-linha button { flex: 1 1 40%; justify-content: center; }
+} }
+/* Revisão, cronograma, entrada e rodapé. */
+:root:root {
+  .rv-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); padding-right: 36px; }
+  .rv-nav button { flex: 0 0 auto; padding: 0 12px; }
+  .provas-atalhos { max-width: none; width: 100%; }
+  .cg-topo--form .cg-topo__sub { max-width: 60ch; } .cg-topo--form .cg-topo__texto { max-width: min(38rem, 60%); }
+  .cg-ao-vivo { top: 24px; }
+  .entrada-ped .ep-cena { align-items: start; } .entrada-ped .ped-acesso { margin-top: 0; display: grid; gap: 16px; justify-items: start; }
+  .entrada-ped .ped-acesso > p[role=status] { background: none; border: 0; padding: 0; margin: 0; line-height: 1.55; }
+  .rodape-coluna .rodape-coluna__links { grid-template-columns: 1fr; }
+}
+@media (min-width: 1000px) { :root:root .rodape-grade { grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 32px 40px; } }
+@media (max-width: 832px) { :root:root {
+  .cg-topo--form .cg-topo__texto { max-width: none; }
+  .rodape-coluna .rodape-coluna__links { grid-template-columns: 1fr 1fr; }
+} }
+:root:root {
+  .beirada { display: none; }
+  .rodape { margin-top: 64px; }
+  .entrada-ped .ped-acesso .botao { background: var(--ped-marca); color: var(--ped-sobre-marca); border-color: var(--ped-marca); }
+}
+@media (max-width: 832px) { :root:root .provas-atalhos a { min-height: 36px; } }

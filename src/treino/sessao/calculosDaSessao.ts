@@ -75,7 +75,7 @@ export function mediaAnterior(dados:Dados,criada:number|undefined,acervo:Questao
 }
 export function manchete(pct:number|null,nome:string){
   const voce=nome?", "+nome:"";
-  return pct===null?"Sessão encerrada":pct>=85?"Excelente"+voce+"!":pct>=70?"Muito bem"+voce+"!":pct>=50?"Bom treino"+voce+".":"Sessão de aprendizado"+voce+".";
+  return pct===null?"Sessão encerrada":pct>=85?"Excelente"+voce+"!":pct>=70?"Muito bem"+voce+"!":pct>=50?"Bom treino"+voce+".":"Há o que revisar"+voce+".";
 }
 
 export function csvDaSessao(r:ResultadoMontado,titulo:string,quando:string){

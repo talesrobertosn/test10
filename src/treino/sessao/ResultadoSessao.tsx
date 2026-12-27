@@ -86,13 +86,14 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
   return <article className="ped-sessao rs">
     {revisao&&<ResultadoRevisao revisao={revisao} linhas={r.linhas} registro={registro}/>}
     <section className="rs-topo">
+      {r.pct!==null&&<p className="rs-nota"><strong>{r.pontos.certas}<span> de {r.pontos.total}</span></strong><small>{r.temBloco?"itens certos":r.pontos.certas===1?"questão certa":"questões certas"} · {r.pct}%</small></p>}
       <TurmaDoResultado pct={r.pct}/>
       <div className="rs-topo__texto">
         <p className="rs-rotulo">{esgotado?"Tempo esgotado":simulado?"Simulado entregue":"Sessão concluída"} · {titulo}</p>
         <h1 ref={topo} tabIndex={-1}>{manchete(r.pct,nome)}</h1>
         {simulado&&<Comparacao linhas={r.validas.map(l=>({q:l.q,certa:l.situacao==="certa"}))}/>}
         <p>{r.pct===null?"Nenhuma resposta desta sessão tem nota. Suas respostas ficaram guardadas."
-          :<>Você acertou <b>{r.pontos.certas} de {r.pontos.total}</b>{r.temBloco?" itens corrigíveis":""} ({r.pct}%){r.temBloco?" em "+plural(r.respondidas.length,"questão respondida","questões respondidas"):""}.{" "}
+          :<>{r.temBloco?plural(r.respondidas.length,"questão respondida","questões respondidas")+". ":""}
             {r.comCerteza>0?<>{plural(r.comCerteza,"erro veio","erros vieram")} com certeza: comece por {r.comCerteza===1?"ele":"eles"}.</>
               :r.erradas.length?"Volte aos erros enquanto o raciocínio está fresco.":"Nenhum erro nas questões com nota."}
             {r.forte&&<> <b>{r.forte}</b> foi o seu ponto forte.</>}</>}
@@ -111,7 +112,8 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
         {!!marcadas.length&&<li><b>{marcadas.length}</b> para rever</li>}
       </ul>
       <div className="ped-linha rs-tela">
-        <button className="ped-principal" onClick={()=>agora.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}>Escolher próximo passo<ArrowRight aria-hidden="true"/></button>
+        {r.erradas.length>0&&<button className="ped-principal" onClick={()=>abrir(r.erradas[0].numero-1)}>Revisar os erros<ArrowRight aria-hidden="true"/></button>}
+        <button className={r.erradas.length?undefined:"ped-principal"} onClick={()=>agora.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}>Escolher próximo passo</button>
         <button onClick={()=>abrir(0)}><Eye aria-hidden="true"/>Revisar respostas</button>
       </div>
       <SaldoTreino historico={dados.historico}/>
@@ -126,7 +128,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
         {podeEscolher&&<fieldset className="rs-escolhas"><legend>Quais questões você quer refazer?</legend>
           <label><input type="radio" name="rs-escopo" checked={refazErros} onChange={()=>escolher("erros")}/> {plural(r.erradas.length,"erro","erros")}</label>
           <label><input type="radio" name="rs-escopo" checked={!refazErros} onChange={()=>escolher("incertos")}/> {plural(r.acertosIncertos.length,"acerto com dúvida ou chute","acertos com dúvida ou chute")}</label></fieldset>}
-        <button className="ped-principal" onClick={()=>reiniciar(revisaveis.map(l=>l.q.id))}><RotateCcw aria-hidden="true"/>Refazer {plural(revisaveis.length,"questão","questões")}</button>
+        <button onClick={()=>reiniciar(revisaveis.map(l=>l.q.id))}><RotateCcw aria-hidden="true"/>Refazer {plural(revisaveis.length,"questão","questões")}</button>
       </div>}
       <ErrosAposSessao acervo={acervo} dados={dados} sessao={questoes} aberto={!revisaveis.length} iniciar={iniciar}/>
       {(resumos[0]||r.fraco)&&<div className="rs-cartao rs-aprofundar">

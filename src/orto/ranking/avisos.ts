@@ -1,6 +1,6 @@
 import type {Item} from "../../treino/conquistas/album"
 
-export const DURACAO=7000,PAUSA=300000,VALIDADE=90000
+export const DURACAO=6000,PAUSA=300000,VALIDADE=90000
 const pesos={comum:1,raro:2,lendario:3}
 export function lote(itens:Item[],ids:number[]){
   return itens.filter(e=>e.ganhou&&ids.includes(e.id)).sort((a,b)=>pesos[b.nivel]-pesos[a.nivel]||b.meta-a.meta)

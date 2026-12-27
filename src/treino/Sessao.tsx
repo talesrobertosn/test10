@@ -113,7 +113,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const [desfeito, lembrar] = useState<Desfeito>();
   const [elogio, elogiar] = useState("");
   const [avisoTempo, avisar] = useState("");
-  const [dica, dicar] = useState<""|"dedo"|"teclas">("");
+  const [dica, dicar] = useState<""|"teclas">("");
 
   const {fonte}=prefs;
   const temas=simulado?"etiquetasSimulado":"etiquetas";
@@ -433,7 +433,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     let fechar=0;
     const abre=window.setTimeout(()=>{
       if(document.querySelector("dialog[open]")) return;
-      marcarVista(chaveDica);dicar(dedo?"dedo":"teclas");
+      marcarVista(chaveDica);
+      // No celular, o próprio cartão se mexe e mostra o gesto; o texto só aparece para quem tem teclado.
+      if(!dedo) dicar("teclas");
       if(dedo) espiarAtual.current();
       fechar=window.setTimeout(()=>dicar(""),3000);
     },900);
@@ -583,7 +585,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     {!avulsa&&pos>0&&<button className="ped-seta" data-lado="esquerda" aria-label="Questão anterior" title="Anterior (←)" onClick={()=>ir(pos-1)}><ChevronLeft/></button>}
     {!avulsa&&pos+1<total&&<button className="ped-seta" data-lado="direita" aria-label="Próxima questão" title="Próxima (→)" onClick={()=>ir(pos+1)}><ChevronRight/></button>}
     {completa&&aberta!=="Fim"&&<button className="ped-principal ped-concluir" onClick={concluir}>{simulado?<Flag/>:<Check/>}{simulado?"Entregar o simulado":"Concluir e ver resultado"}</button>}
-    {dica&&!aberta&&<button className="ped-dica" onClick={()=>dicar("")} aria-label="Dica. Toque para fechar">{dica==="dedo"?"Arraste a questão para o lado para trocar":<><kbd>←</kbd> <kbd>→</kbd> trocam de questão</>}</button>}
+    {dica&&!aberta&&<button className="ped-dica" onClick={()=>dicar("")} aria-label="Dica. Toque para fechar"><kbd>←</kbd> <kbd>→</kbd> trocam de questão</button>}
     {resumoFim&&<FimSessao total={total} pontos={resumoFim.temBloco?resumoFim.pontos:undefined} acertos={acertos} simulado={simulado} nome={nome} melhorTema={resumoFim.forte} oportunidade={resumoFim.fraco&&resumoFim.fraco.erradas.length>=2?resumoFim.fraco.nome:null}
       folha={simulado?questoes.map(()=>"sem-nota" as const):resumoFim.linhas.map(l=>l.situacao)} segundos={resumoFim.segundos} concluir={concluir} ler={()=>exibir(null)}/>}
     {aberta==="Conta" && <PortaoConta motivo={motivo} fechar={retomar} destino={{escolha:{id:q.id,valor:item.valor?.trim()??""},

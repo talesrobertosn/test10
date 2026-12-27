@@ -167,7 +167,13 @@ export function Formulario({questoes,dados,atual,opcoes:opcoesAtuais,ajustes,ago
           {sim.ate!==null && sim.pendentes>0 && <p className="cg-ao-vivo__total">{sim.fora>0?<>Cabem <span>{sim.cobre}%</span> das questões novas que faltam.</>:<>O plano cobre <span>todas</span> as questões novas que faltam.</>}</p>}
           <p className="cg-nota">Atrasou, o plano redistribui pelos dias que faltam. Adiantou, os próximos dias ficam mais leves.</p>
           <button type="button" className="cg-btn cg-btn--forte" onClick={salvar}>{aoCancelar?"Salvar ajustes":"Criar meu cronograma"}</button>
-        </>:<p className="cg-nota">Informe a data da prova e o cronograma aparece aqui, se formando enquanto você responde.</p>}
+        </>:<>
+          <dl className="cg-ao-vivo__lista">
+            <div><dt>Num dia de estudo</dt><dd><b>{tempo(minutos)}</b></dd></div>
+            <div><dt>Semana</dt><dd><b>{7-folgas.length}</b> {folgas.length===6?"dia":"dias"} de estudo{folgas.length>0&&<small>folga: {folgas.map(d=>SEM3[d]).join(", ")}</small>}</dd></div>
+            <div><dt>Limite do dia</dt><dd><b>{novas}</b> questões novas<small>{teto===null?"revisões até o tempo diário":"até "+teto+" revisões"}</small></dd></div>
+          </dl>
+          <p className="cg-nota">Falta a data da prova. Com ela, ou marcando que ainda não sabe, o plano fica pronto.</p></>}
       </aside>
     </div>
   </div>;

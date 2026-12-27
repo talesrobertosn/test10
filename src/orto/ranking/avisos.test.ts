@@ -6,7 +6,7 @@ const item=(id:number,valor:number,meta=100):Item=>({id,valor,meta,nome:"Exemplo
 test("desbloqueios agrupados por raridade e depois pela meta",()=>{
   const a=item(1,1,1),b=item(4,100),c={...item(2,2,2),nivel:"lendario" as const}
   expect(lote([a,b,c,item(7,0)],[1,2,4,7])).toEqual([c,b,a])
-  expect([DURACAO,VALIDADE,PAUSA]).toEqual([7000,90000,300000])
+  expect([DURACAO,VALIDADE,PAUSA]).toEqual([6000,90000,300000])
 })
 test("só avanço direto em contexto compatível, sem segredo nem conquista já ganha",()=>{
   const avaliar=(e:Item)=>proxima([item(4,85)],[e],inicial(),"questoes:1",1000,1)

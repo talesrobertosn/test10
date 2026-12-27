@@ -23,10 +23,11 @@ function livre(){
     document.querySelector('dialog[open],[role=dialog][aria-modal=true],.aviso-cookies,.ped-simulado'))return false
   const [pagina,id]=location.hash.replace(/^#\/?/,"").split("?")[0].split("/")
   if(["admin","conta","planos","emails","termos","contato","simulado-nacional","cripta","condicoes-assinatura"].includes(pagina)||pagina==="flashcards"&&id)return false
-  if(pagina==="questao")return !!document.querySelector(".ped-resultado")
+  // Com a questão na tela, nada passa na frente: o aviso espera o resultado.
+  if(pagina==="questao"||document.querySelector(".ped-cartao"))return false
   if(id&&(pagina==="sessao"||pagina==="treinar"&&!["provas","historico"].includes(id))){
-    const s=ler<{fim:boolean;limite:number;assinatura:string}|null>(chaveSessao(pagina==="sessao"?id:"prova-"+id),null)
-    return !!s&&(s.fim||(!s.limite&&!s.assinatura?.startsWith("simulado:")&&!!document.querySelector(".ped-resultado")))
+    const s=ler<{fim:boolean}|null>(chaveSessao(pagina==="sessao"?id:"prova-"+id),null)
+    return !!s?.fim
   }
   return true
 }
@@ -98,7 +99,7 @@ export function AvisosConquistas({dados,questoes}:{dados:Dados;questoes:Questao[
   return createPortal(<div role="status" aria-live="polite" aria-atomic="true">
     {aviso&&<aside className="ox-aviso" data-saindo={saindo} data-ganha={aviso.ganha}>
       <button aria-label="Dispensar aviso de conquista" onClick={()=>dispensar.current()}>×</button>
-      {aviso.ganha?<Medalha id={aviso.item.id} tamanho={72}/>:<img decoding="async" loading="lazy" src={expectativa} alt="" width="72" height="72"/>}
+      {aviso.ganha?<Medalha id={aviso.item.id} tamanho={44}/>:<img decoding="async" loading="lazy" src={expectativa} alt="" width="44" height="44"/>}
       <small>{aviso.ganha?"Conquista desbloqueada":"Próxima conquista"} · {NIVEIS[aviso.item.nivel]}</small>
       <p><strong>{aviso.item.nome}</strong></p><p>{aviso.texto}</p>
       {!aviso.ganha&&<><span>{aviso.item.valor} de {aviso.item.meta}</span><progress aria-label={aviso.item.nome} value={aviso.item.valor} max={aviso.item.meta}/></>}
