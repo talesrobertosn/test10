@@ -1,27 +1,21 @@
-# Execução: onde parou (25/12/2026)
+# Execução: estado em 27/12/2026
 
-Ordem completa: `../PROMPT-CLAUDE.md`. Nenhum commit feito ainda e nenhum remoto configurado.
+No ar em https://talesrobertosn.github.io/test10/, publicado pelo GitHub Actions a cada envio ao `main`.
 
-## Pronto
-- Importador da Biblioteca (`scripts/importador`), com o acervo em `../conteudo-local`, fora do Git.
-- Arte própria em vetor (`src/arte`), gerada por `node scripts/arte/gerar.mjs`.
-- Marca central em `src/marca.ts`; chaves de armazenamento com prefixo `anestesio:`.
-- `vite.config.ts` e `scripts/leituras.ts` alterados para ler o acervo local. Ainda não testados rodando.
+## Pronto e conferido
+- Tipos, 991 testes, montagem pública e jornada no navegador: abrir o acervo, responder bloco de V ou F, recarregar, usar sem internet, sem rolagem lateral em 390 px.
+- Acervo: 2.764 questões de 175 cadernos (148 da SBA e 27 de concursos). 1.764 têm gabarito, 969 não têm e 31 foram anuladas. Sem gabarito, a questão não pontua.
+- O acervo fica fora do Git e do site. Cada pessoa abre uma vez o arquivo `AnestesioQuestoes-acervo.anestesio`. `npm run acervo:privado` refaz o arquivo.
+- `scripts/privacidade.mjs`, também em `src/privacidade.test.ts`: falha se enunciado, figura, pacote ou livro estiver no Git, em `public` ou em `dist`.
+- Módulos do Orto ligados: ranking, ligas, banquinhos, ferramentas, conta (sem servidor), administração e servidor local de teste.
+- Identidade nova, com três rodadas de revisão de arte.
 
-## No meio: o projeto não compila
-- `programasR4.ts` virou `colecoes.ts`; `categorias.ts` agora é ME1, ME2, ME3, TEA, TSA e concursos.
-- Falta em `src/inicio/dados.ts`: importar `idDaQuestao` e devolver `sba` e `afirmativas` em `numerosDoAcervo`.
-- Falta em `src/inicio/Amostra.tsx`: importar `idDaQuestao`.
-- Trocar `Especialidades` por `Colecoes` em `inicio/Painel.tsx` e `inicio/Vitrine.tsx`, e `SeletorR4` por `SeletorColecao` em `paginas/Planos.tsx`.
-- Trocar `milQuestoes` por `maisDeQuestoes` em `src/sitePublico.ts` e reescrever os textos de pediatria.
-- Usar `idDaQuestao` em `paginas/Treinar.tsx`, `citacoes.ts`, `buscaQuestoes.ts`, `Edicoes.tsx`, `sessao/Questao.tsx` e nos scripts.
-- Gerar `src/arte/colecoes/<id>.webp` (incluir em `scripts/arte/lista.json`).
-- `Animado.tsx` ainda usa `pivos.json` e imagens que foram removidas: trocar pelo Banco em vetor.
-- Reescrever `falas.ts` e `dicasBanco.ts`.
-- `scripts/pacote.mjs` ainda espera arquivos do projeto de origem.
-
-## Depois
-1. Rodar com o acervo real, retirar o conteúdo clínico herdado e só então fazer o primeiro commit.
-2. Correção de blocos V/F na sessão e no resultado, com testes.
-3. Recursos exclusivos do Orto, identidade, conta local, jornadas, offline, paridade, documentação e lançador.
-4. Perguntar antes de qualquer envio ao GitHub: `test10` é público.
+## Aberto
+- Comentários e resumos: nenhum publicado. Dependem dos livros em `../Biblioteca/livros` (lista em `../LIVROS-DE-REFERENCIA.md`).
+- Conta, pagamento, e-mail, ranking público e ligas: a tela existe; falta servidor configurado. Sem ele, só vale o resultado do aparelho.
+- Paridade: última contagem do inventário com 17.313 eventos, 5.081 iguais, 56 adaptados, 630 movidos e 11.546 faltando ou não verificados. Não há paridade total. Lista por função em `paridade/o-que-falta.md`.
+- Testes de ponta a ponta: há falhas, a maioria do próprio teste.
+- Nota estimada, Sair da conta, Lupa e baralho do resumo: escritos, ainda sem lugar na tela.
+- Crítica de design: ordens 5, 6, 8, 11 e 14 ainda não aplicadas; 9, 10, 12 e 13 em parte.
+- Lançador do Windows: só passou no autoteste; falta abrir pelo duplo clique.
+- Retirada da Cripta e da Torre: aguarda confirmação do Tales.

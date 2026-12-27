@@ -5,12 +5,12 @@ O AnestesioQuestões herda do OrtoQuestões o DNA (função, fluxo, atalho, regr
 **A ideia.** A ficha de anestesia: folha quadriculada, campos com rótulo, linha do tempo, marcação à caneta. O desenho em nanquim com duas aguadas fica direto no papel, sem moldura.
 
 - **Base:** `src/ficha.css`, carregado por último. Cor, raio, fonte e trilho vêm das variáveis dali. Nada de cor solta.
-- **Papel:** quadrícula só no fundo da página. Onde se lê (questão, resumo, tabela), fundo liso.
+- **Papel:** a quadrícula mora só atrás dos desenhos. Todo texto, número e controle fica em fundo liso, em qualquer tela.
 - **Caixa:** borda de 1 px, canto macio pelas variáveis `--r1`, `--r2`, `--r3`, e `--mao`/`--mao-2` (irregular, de traço à mão) nas folhas e botões principais; o site não pode parecer quadrado nem dividido em caixinhas; sem sombra, sem vidro, sem degradê. Prefira linha separando campos a cartão dentro de cartão. Círculo só para rosto, medalha e ponto de gráfico.
 - **Letra:** `--fonte-titulo` (Archivo estreita, 680 a 720) em título, número e rótulo; `--fonte-texto` (Archivo normal) no resto. Rótulo em caixa normal, sem maiúsculas espaçadas. Número sempre tabular.
-- **Cor:** petróleo no trilho; verde `--ped-marca` é ação e acerto; âmbar é marcação de caneta e destaque raro (no máximo um por tela); vermelho só erro. Escuro usa as mesmas variáveis.
+- **Cor:** petróleo nos números e nas aguadas; verde `--ped-marca` é ação e acerto; âmbar é marcação de caneta e destaque raro (no máximo um por tela); vermelho só erro. Escuro usa as mesmas variáveis.
 - **Gráfico:** como a ficha de sala: pontos ou linhas finas de referência, eixo do tempo, ponto cheio e linha de 1,5 px. Nada de barra gorda arredondada.
 - **Desenho:** só raster, montado por `scripts/arte/montar.py`. Nunca SVG, emoji ou ícone decorativo grande. Um desenho por tela. O Banco aparece uma vez e não repete o banco do cenário.
-- **Layout:** trilho lateral a partir de 1180 px; barra de baixo no celular. Título à esquerda. Evite três cartões iguais em fila: use lista de campos, tabela ou linha do tempo.
-- **Movimento:** curto, só para mostrar mudança de estado. Respeite movimento reduzido.
+- **Layout:** trilho lateral claro, encostado na borda, de 248 px, a partir de 1180 px; barra de baixo no celular. Uma margem só: em toda página o título ou a folha começa no mesmo ponto. Evite três cartões iguais em fila: use lista de campos, tabela ou linha do tempo.
+- **Movimento:** as cenas nascem em nanquim e a aguada toma o papel (`src/arte/animada/aquarela.ts`); no resto, curto e só para mostrar mudança de estado. Respeite movimento reduzido e a pausa.
 - **Texto:** adulto e direto, sem emoji, sem travessão, sem slogan.
