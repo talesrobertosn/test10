@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState,type CSSProperties} from "react";
+import {useEffect,useMemo,useRef,useState,type CSSProperties} from "react";
 import {useBalao} from "../componentes/conversa";
 import {aquarela} from "../arte/animada/aquarela";
 import {usePalco} from "../arte/animada/relogio";
@@ -7,23 +7,52 @@ import {useTurma} from "../componentes/Turma";
 const imagens=import.meta.glob("./cenas/podio-*.webp",{eager:true,import:"default"}) as Record<string,string>;
 const poses=import.meta.glob("../arte/banco/heroi-*.webp",{eager:true,import:"default"}) as Record<string,string>;
 const chave="anestesio:inicio:bilhete";
-/** O desenho de cada gesto. Subir, descer e girar são movimento do mesmo desenho, em inicio.css. */
-const desenho:Record<string,string>={desconfiado:"biombo",girando:"parado",entediado:"pensa",encolhendo:"parado",dormindo:"soneca"};
+const desenhos:Record<string,string>={desconfiado:"biombo",entediado:"pensa",dormindo:"soneca"};
+const foto=(nome:string)=>poses["../arte/banco/heroi-"+nome+".webp"];
 
 function Banco(){
   const balao=useBalao();
-  const pose=balao?.ancora.matches(".ini-heroi button.palco")?balao.fala.gesto:"parado";
+  const gesto=balao?.ancora.matches(".ini-heroi button.palco")?balao.fala.gesto:"parado";
+  const banco=useRef<HTMLSpanElement>(null);
+  const voltas=useRef(new Map<string,number>());
+  // Só baixa cada pintura no primeiro uso. Enquanto carrega, conserva a pose anterior.
+  const [prontas,carregar]=useState<string[]>([]);
+  const [pose,mudar]=useState({gesto:"parado",variacao:0});
   const [bilhete,exibir]=useState(()=>{
     try{return !localStorage.getItem(chave)}catch{return true}
   });
+  const pronta=!desenhos[gesto]||prontas.includes(gesto);
+  useEffect(()=>{
+    if(gesto!=="parado")exibir(false);
+    if(!pronta)return;
+    const variacao=voltas.current.get(gesto)??0;
+    if(gesto!=="parado")voltas.current.set(gesto,(variacao+1)%3);
+    mudar(anterior=>anterior.gesto===gesto?anterior:{gesto,variacao});
+  },[gesto,pronta]);
+  useEffect(()=>{
+    const alvo=banco.current;
+    if(!alvo||typeof IntersectionObserver==="undefined")return;
+    const observar=new IntersectionObserver(([entrada])=>{
+      alvo.toggleAttribute("data-fora",!entrada.isIntersecting);
+    });
+    observar.observe(alvo);
+    return ()=>observar.disconnect();
+  },[]);
   useEffect(()=>{
     try{localStorage.setItem(chave,"lido")}catch{ /* Só nesta visita. */ }
   },[]);
-  useEffect(()=>{if(pose!=="parado")exibir(false)},[pose]);
-  return <span className="ini-banco" aria-hidden="true">
-    <span key={pose} className="ini-banco__corpo" data-gesto={pose}>{["pe","assento"].map(parte=>
-      <img key={parte} data-parte={parte} src={poses["../arte/banco/heroi-"+(desenho[pose]??"parado")+".webp"]} alt="" width={760} height={760} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>)}</span>
-    {bilhete&&pose==="parado"&&<span className="ini-bilhete">Pode tocar. Ele finge que não gosta.</span>}
+
+  return <span ref={banco} className="ini-banco" aria-hidden="true">
+    <span className="ini-banco__corpo" data-gesto={pose.gesto} data-variacao={pose.variacao}>
+      <span className="ini-banco__base" data-ativa={!desenhos[pose.gesto]}>
+        {["pe","assento"].map(parte=>
+          <img key={parte} data-parte={parte} src={foto("parado")} alt="" width={760} height={760} decoding="async" draggable={false} {...{fetchpriority:"high"}}/>)}
+      </span>
+      {Object.entries(desenhos).map(([nome,arquivo])=>(gesto===nome||prontas.includes(nome))&&
+        <img key={nome} data-parte={nome} data-ativa={nome===pose.gesto} src={foto(arquivo)} alt="" width={760} height={760}
+          decoding="async" draggable={false} onLoad={()=>carregar(lista=>[...lista,nome])}/>)}
+    </span>
+    {bilhete&&gesto==="parado"&&<span className="ini-bilhete">Pode tocar. Ele finge que não gosta.</span>}
   </span>;
 }
 
