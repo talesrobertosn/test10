@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { PainelProps, Questao, Tentativa } from "../tipos";
 import {AVISO_PROVAVEL} from "../sessao/motor";
+import { Estimativa } from "./Estimativa";
 import { chaveDados, registros, rodadas, progresso, type Rodada } from "../historico";
 import { lerPlano } from "../ritmo";
 import { calcularStreak, META_STREAK_DIARIA } from "../../estado/streak";
@@ -192,6 +193,10 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
       {!base.length&&<p role="status">{seletor?"Sem questões classificadas com gabarito nesta seleção.":"Sem questões de múltipla escolha da SBA no acervo."}</p>}
       {vazio ? <Vazio /> : !corpo ? <div className="dp-espera" aria-hidden="true" /> :
         <Corpo {...{ base, questoes, dados, d, eventos, todos, historico, linhas, indicados, mapa, streak, tentativas, hoje, agora, pessoal, comecar, seletor }} />}
+      {!vazio && <section className="dp-secao" aria-labelledby="dp-nota-titulo">
+        <h2 id="dp-nota-titulo">Nota estimada</h2>
+        <Estimativa questoes={mapa} historico={dados.historico} agora={agora} />
+      </section>}
       <footer className="dp-fim">
         <p className="dp-legenda">Seu histórico fica neste navegador e, quando você entra, na sua conta. Os dias seguem o horário de Brasília.</p>
         {pessoal && d.distintas > 0 && <button type="button" className="dp-botao dp-botao--pequeno dp-csv" onClick={() =>
