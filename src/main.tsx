@@ -12,10 +12,12 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 
+import {apagarCopiaAberta} from "./treino/acervoPrivado";
 import {prepararRetorno} from "./treino/Conta";
 import {iniciarPrecarga} from "./util/precarga";
 import {navegarSemRecarregar} from "./rota";
 
+void apagarCopiaAberta();
 prepararRetorno();
 iniciarPrecarga();
 navegarSemRecarregar();

@@ -80,7 +80,7 @@ export function ExigeConta({caminho,sobre,children}:{caminho:string;sobre:Motivo
       <li><ChartNoAxesColumn aria-hidden="true"/>Responda no celular e continue no computador, com o mesmo desempenho</li>
     </ul>
     <BotoesConta destino={{rota:caminho}}/>
-    <a className="convite-saida" href="#/treinar">Ver as questões antes</a>
+    <a className="convite-saida" href="#/">Voltar ao início</a>
   </section>;
 }
 

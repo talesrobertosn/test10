@@ -3,7 +3,7 @@ import {GRATIS} from "../treino/cota";
 
 /** Sem conta, conta grátis e assinante: a divisão por recurso. As travas estão em treino/niveis.ts. */
 const linhas:[string,...(string|boolean)[]][]=[
-  ["Ler as questões",true,true,true],
+  ["Ler as questões",false,true,true],
   ["Responder questões e consultar gabaritos e comentários disponíveis",false,GRATIS.questao+" a cada 24\u00a0horas","Sem limite"],
   ["Revisão, caderno de erros, favoritas e desempenho",false,true,true],
   ["Flashcards","Só a lista",GRATIS.flashcard+" a cada 24\u00a0horas","Sem limite"],

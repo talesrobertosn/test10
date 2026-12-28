@@ -199,7 +199,7 @@ function precargaPorRota(base:string,servidor?:string):Plugin{
 
 // Incluir só a entrada e a página inicial com suas importações estáticas.
 // As outras telas, artes e leituras são guardadas conforme o uso.
-function aplicativo():Plugin {
+function aplicativo(questoesComConta:boolean):Plugin {
   return {
     name:"aplicativo",apply:"build",enforce:"post",
     writeBundle(opcoes,bundle){
@@ -222,7 +222,7 @@ function aplicativo():Plugin {
       const codigo=readFileSync("public/anestesio-offline.js","utf8");
       const hash=createHash("sha256").update(codigo);
       for(const nome of arquivos)hash.update(readFileSync(opcoes.dir+"/"+nome));
-      const dados={versao:hash.digest("hex").slice(0,16),arquivos:[...arquivos]};
+      const dados={questoesComConta,versao:hash.digest("hex").slice(0,16),arquivos:[...arquivos]};
       writeFileSync(opcoes.dir+"/anestesio-offline.js","self.inicialAnestesio="+JSON.stringify(dados)+";\n"+codigo);
     }
   };
@@ -256,7 +256,7 @@ export default defineConfig(({mode,command}) => {
     __LIVROS_PED__: JSON.stringify(livros)
   },
   base: new URL(site).pathname,
-  plugins: [react(),leituras(conteudo),acervo(conteudo),precargaPorRota(new URL(site).pathname,conta?.url),blog(conteudo,site,livros),aplicativo(),bibliotecaLocal()],
+  plugins: [react(),leituras(conteudo),acervo(conteudo),precargaPorRota(new URL(site).pathname,conta?.url),blog(conteudo,site,livros),aplicativo(!!conta||env.VITE_SUPABASE_SOMENTE_LOGIN==="true"),bibliotecaLocal()],
   build: { outDir: conteudo.modo==="privado"?SAIDA_PRIVADA:"dist", emptyOutDir:true, sourcemap: false,
     // Do Orto: bibliotecas mudam pouco. Em arquivo próprio, continuam no cache a cada publicação do site.
     rollupOptions:{output:{manualChunks(id:string){

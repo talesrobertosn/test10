@@ -30,6 +30,7 @@ function estrategia(r){
     ["authorization","apikey","range"].some(h=>r.headers.has(h)))return;
   const url=new URL(r.url);
   const nome=url.pathname.slice(new URL(base).pathname.length);
+  if(inicial.questoesComConta&&(nome==="treino.json"||nome.startsWith("provas/")))return;
   if(url.search&&!((nome==="treino.json"||nome==="provas/indicadores.json"||/^provas\/textos\/[\w-]+\.json$/.test(nome))&&/^\?v=[0-9a-f]{20}$/.test(url.search)))return;
   // A navegação nunca é gravada. Na queda da rede, só servir o HTML estático da instalação.
   if(r.mode==="navigate"){

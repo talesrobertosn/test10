@@ -1,3 +1,4 @@
+import {somenteLogin} from "./configConta";
 import {useSyncExternalStore} from "react";
 import {autenticacao,contaPed} from "./imagens";
 
@@ -29,6 +30,9 @@ export const ultimaEntrada=()=>entrada;
 export function refletirMeta(nova?:Meta,login?:string){entrada=login;meta=nova??{};avisar()}
 export const metaDaConta=()=>meta;
 export const contaAtiva=()=>situacao==="ativa";
+/** O login simplificado também protege as provas, mesmo sem os módulos de cobrança. */
+export const questoesComConta=()=>somenteLogin||autenticacao()!==null;
+export const podeAbrirQuestoes=()=>!questoesComConta()||contaAtiva();
 /** Só responde quem entrou na conta. A tabela do que cada um pode está em niveis.ts. */
 export const exigeConta=()=>contaPed()!==null&&situacao==="visitante";
 

@@ -1,4 +1,5 @@
 import {somenteLogin} from "./configConta";
+import {podeAbrirQuestoes} from "./situacaoConta";
 import {autenticacao} from "./imagens";
 import {MARCA} from "../marca";
 /**
@@ -68,41 +69,35 @@ export async function removerAcervo(){
 }
 
 
-// O pacote público é versionado e separado dos arquivos importados pelo aluno.
+// As provas só abrem para quem tem cadastro. O pacote fica na memória desta página, nunca no cache do navegador.
 let pedido:Promise<Map<string,Linha>>|undefined;
+/** Enquanto o acesso era aberto, o navegador guardava uma cópia que abria sem conta. */
+let limpeza:Promise<unknown>|undefined;
+export function apagarCopiaAberta(){
+  try{return limpeza??=caches.delete("anestesio-questoes-publicas:"+raiz()).catch(()=>false)}catch{return}
+}
 async function equipe(){
   const config=autenticacao();
   if(!somenteLogin||!config||acervoPrivado())return;
+  await apagarCopiaAberta();
+  // Sem sessão guardada não há o que pedir, e o visitante não precisa baixar o módulo da conta.
+  try{if(!localStorage.getItem("anestesio:auth:"+new URL(config.url).hostname))return} catch{return}
   if(!pedido)pedido=(async()=>{
-    const url=config.url+"/storage/v1/object/authenticated/provas-equipe/equipe-27.anestesio";
-    const abrir=async(resposta:Response)=>{
-      if(!resposta.ok||!resposta.body)throw Error("Não foi possível abrir as provas. Confira a conexão e tente novamente.");
-      const texto=await new Response(resposta.body.pipeThrough(new DecompressionStream("gzip"))).text();
-      const {linhas}=lerPacotePrivado(texto);
-      return new Map(linhas.map(l=>[l.n,l] as const));
-    };
-    // A chave de cache contém apenas a URL da edição, sem cabeçalhos de autenticação.
-    let cache:Cache|undefined;
-    try{
-      cache=await caches.open("anestesio-questoes-publicas:"+raiz());
-      const salva=await cache.match(url);
-      if(salva)return await abrir(salva);
-    }catch{
-      // Armazenamento bloqueado ou cópia corrompida. Buscar a edição original.
-    }
-    const resposta=await fetch(url,{
-      headers:{apikey:config.chave},credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"
+    const {iniciar}=await import("./PainelConta");
+    const {data:{session}}=await iniciar(config.url,config.chave).auth.getSession();
+    if(!session){pedido=undefined;return new Map<string,Linha>()}
+    const resposta=await fetch(config.url+"/storage/v1/object/authenticated/provas-equipe/equipe-27.anestesio",{
+      headers:{apikey:config.chave,Authorization:"Bearer "+session.access_token},credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"
     });
-    const copia=cache&&resposta.ok?resposta.clone():undefined;
-    const mapa=await abrir(resposta);
-    if(cache&&copia)await cache.put(url,copia).catch(()=>{});
-    return mapa;
+    if(!resposta.ok||!resposta.body)throw Error("Não foi possível abrir as provas desta conta. Confira a conexão e entre novamente.");
+    const texto=await new Response(resposta.body.pipeThrough(new DecompressionStream("gzip"))).text();
+    return new Map(lerPacotePrivado(texto).linhas.map(l=>[l.n,l] as const));
   })().catch(e=>{pedido=undefined;throw e});
   return pedido;
 }
 
 export function figuraDaEquipe(endereco:string){
-  return Boolean(pedido)&&nomeLocal(endereco).startsWith("provas/figuras/");
+  return (Boolean(pedido)||!!acervoPrivado())&&nomeLocal(endereco).startsWith("provas/figuras/");
 }
 
 function nomeLocal(endereco:string){
@@ -113,6 +108,7 @@ function nomeLocal(endereco:string){
 
 /** Figura guardada neste aparelho, como endereço temporário. */
 export async function figuraNoAparelho(endereco:string){
+  if(!podeAbrirQuestoes())return null;
   const figura=(await equipe())?.get(nomeLocal(endereco));
   if(figura?.t==="webp")return URL.createObjectURL(new Blob([bytes(figura.d)],{type:"image/webp"}));
   if(!acervoPrivado()||!("caches" in window))return null;
@@ -122,10 +118,11 @@ export async function figuraNoAparelho(endereco:string){
 
 /** Os arquivos do acervo: primeiro os do aparelho, depois os do site. As figuras passam pelo serviço do aplicativo. */
 export async function buscarNoAcervo(endereco:string,opcoes?:RequestInit):Promise<Response>{
-  if(acervoPrivado()&&"caches" in window){
+  if(podeAbrirQuestoes()&&acervoPrivado()&&"caches" in window){
     const salvo=await caches.match(new URL(endereco,location.href).href.split("?")[0],{cacheName:nomeDoCache()}).catch(()=>undefined);
     if(salvo)return salvo;
   }
+  if(!podeAbrirQuestoes()&&pedido)return new Response(null,{status:403});
   const linha=(await equipe())?.get(nomeLocal(endereco));
   if(linha?.t==="json")return new Response(linha.d,{headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
   return fetch(endereco,opcoes);

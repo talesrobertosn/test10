@@ -50,7 +50,7 @@ function Banco(){
       </span>
       {Object.entries(desenhos).map(([nome,arquivo])=>(gesto===nome||prontas.includes(nome))&&
         <img key={nome} data-parte={nome} data-ativa={nome===pose.gesto} src={foto(arquivo)} alt="" width={760} height={760}
-          decoding="async" draggable={false} onLoad={()=>carregar(lista=>[...lista,nome])}/>)}
+          decoding="async" loading="lazy" draggable={false} onLoad={()=>carregar(lista=>[...lista,nome])}/>)}
     </span>
     {bilhete&&gesto==="parado"&&<span className="ini-bilhete">Pode tocar. Ele finge que não gosta.</span>}
   </span>;

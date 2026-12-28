@@ -1,3 +1,4 @@
+import {questoesComConta} from "../treino/situacaoConta";
 import {totalQuestoes} from "../totalQuestoes";
 import {permiteAmostraDeProva} from "./amostras";
 import {MARCA} from "../marca";
@@ -19,7 +20,7 @@ const passos=[
 /** As seções da vitrine do visitante, abaixo das ferramentas. */
 export default function Vitrine({amostra,acompanhamento}:{amostra:ReactNode;acompanhamento:ReactNode}){
   return <>
-    {totalQuestoes>0?(permiteAmostraDeProva&&amostra):<div className="ini-nivel ini-sem-acervo"><p>Abra o acervo neste navegador para começar a responder.</p><a className="botao" href="#/acervo">Abrir acervo</a></div>}
+    {questoesComConta()?null:totalQuestoes>0?(permiteAmostraDeProva&&amostra):<div className="ini-nivel ini-sem-acervo"><p>Abra o acervo neste navegador para começar a responder.</p><a className="botao" href="#/acervo">Abrir acervo</a></div>}
     <section className="ini-nivel ini-metodo" aria-labelledby="ini-metodo-titulo">
       <Cabeca id="ini-metodo-titulo" titulo="Como funciona o treino"/>
       <ol className="ini-jornada">
