@@ -13,7 +13,7 @@ import {Personagem} from "../componentes/Personagem";
 import {useTurma} from "../componentes/Turma";
 import {progresso, type Rodada} from "./historico";
 import {lerConsulta,trocarConsulta} from "../rota";
-import {daConsulta,paraConsulta} from "./filtros/consulta";
+import {daConsulta,linkTreinar,paraConsulta} from "./filtros/consulta";
 import {usarPreferenciasSessao} from "./sessao/preferencias";
 import {usarNome} from "./nome";
 import {chaveDoDia} from "../util/dia";
@@ -412,6 +412,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           <span><strong>{!total?"Ajuste os filtros":verbo+" "+(tudo?"todas":quantidade)}</strong><small>{escolha}</small></span>
         </button>
         <p className="tn-palco__links">
+          <a href={linkTreinar({tipo:"todas",estado:"todas",fora:true})}><Layers size={15} aria-hidden="true"/> Todas as questões</a>
           <a href="#/provas"><BookOpen size={15} aria-hidden="true"/> Provas</a>
           <a href="#/temas"><ChartNoAxesColumn size={15} aria-hidden="true"/> Temas que mais caem</a>
           <a href="#/cronograma"><CalendarDays size={15} aria-hidden="true"/> Cronograma</a>

@@ -28,3 +28,10 @@ describe("filtro no endereço",()=>{
     expect(linkTreinar({})).toBe("#/treinar");
   });
 });
+
+it("o atalho de todas as questões inclui outras matérias, já respondidas e itens sem gabarito",()=>{
+  const link=linkTreinar({tipo:"todas",estado:"todas",fora:true});
+  expect(daConsulta(new URLSearchParams(link.split("?")[1]))).toMatchObject({
+    tipo:"todas",estado:"todas",fora:true,chave:false,provas:[],temas:[],busca:""
+  });
+});
