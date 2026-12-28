@@ -1,3 +1,4 @@
+import {PainelEquipe} from "./PainelEquipe";
 import {useCallback,useEffect,useRef,useState} from "react";
 import {iniciar} from "../treino/PainelConta";
 import {autenticacao,contaPed} from "../treino/imagens";
@@ -26,12 +27,6 @@ export default function Admin({rota}:{rota:string[]}){
     {acesso.estado==="restrito"&&<a href="#/conta">Entrar com a conta de administrador</a>}
     <a href="#/">Voltar ao início</a>
   </main>;
-  if(!contaPed())return <main id="conteudo" tabIndex={-1} className="pn pn-porta">
-    <h1>Contas da equipe</h1>
-    <p>Cadastros: <strong>{acesso.dados.cadastros}</strong></p>
-    <p>Contas com acesso nos últimos 7 dias: <strong>{acesso.dados.recentes}</strong></p>
-    <button type="button" className="pn-botao" onClick={()=>{mostrar({estado:"carregando"});tentar(n=>n+1)}}>Atualizar</button>
-    <a href="#/">Voltar ao início</a>
-  </main>;
+  if(!contaPed())return <PainelEquipe dados={acesso.dados} atualizar={()=>{mostrar({estado:"carregando"});tentar(n=>n+1)}}/>;
   return <Casca rota={rota} dados={acesso.dados} conferir={conferir}/>;
 }
