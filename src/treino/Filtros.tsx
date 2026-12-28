@@ -40,6 +40,7 @@ const padraoDoTipo=(tipo:Tipo):Recorte=>({...padrao,tipo,chave:tipo==="objetiva"
 const chaveDoRecorte=(r:Recorte)=>JSON.stringify([r.tipo,r.estado,r.ordem,r.provas,r.temas,r.busca,r.imagem,r.chave,r.limite,r.modo,r.real||"",r.dificuldade||"",!!r.comentario,!!r.simulados,r.minutos||0,r.categoria||"",r.colecao||"",r.formato||"",!!r.fora]);
 const mesmo=(a:Recorte,b:Recorte)=>chaveDoRecorte(a)===chaveDoRecorte(b);
 /** Situações que são da pessoa. "Todas" e "Não respondidas" sozinhas mostrariam o tamanho do banco. */
+const comparaTurma=(e:Estado)=>e==="turmaErra"||e==="turmaAcertaVoceErrou";
 const pessoal=(e:Estado)=>e!=="todas"&&e!=="novas"&&e!=="turmaErra";
 const DURACOES=[[0,"Sem limite"],[60,"1 h"],[120,"2 h"],[180,"3 h"],[240,"4 h"]] as const;
 const LIMITES=[5,10,20,30,50,100];
@@ -71,13 +72,14 @@ const DESCRICAO_SITUACAO:Record<Estado,string>={
   certas:"As que você acertou na última vez que respondeu.",
   favoritas:"As que você marcou como favoritas durante as sessões.",
   revisarHoje:"As que o seu ritmo de revisão separou para hoje.",
+  turmaAcertaVoceErrou:"Você errou na última tentativa e pelo menos 80% da turma acertou de primeira.",
   turmaErra:"Menos de 50% da turma acertou de primeira. As questões com menor taxa de acerto vêm primeiro.",
   incertas:"As que você marcou como chute ou dúvida ao responder.",
   dominadas:"As que você acertou em todas as revisões programadas.",
   notas:"As que têm uma anotação sua."
 };
 const SITUACAO_CURTA:Record<Estado,string>={todas:"todas",novas:"não respondidas",erradas:"que errei",certas:"que acertei",favoritas:"favoritas",
-  revisarHoje:"revisar hoje",incertas:"chute ou dúvida",dominadas:"dominadas",notas:"com anotações",turmaErra:"que a turma mais erra"};
+  revisarHoje:"revisar hoje",incertas:"chute ou dúvida",dominadas:"dominadas",notas:"com anotações",turmaAcertaVoceErrou:"que a turma acerta e eu errei",turmaErra:"que a turma mais erra"};
 const DIFICULDADES=[["alta","Errei ou chutei"],["media","Acertei com dúvida"],["baixa","Acertei com certeza"]] as const;
 const ICONE_ATALHO:Record<Atalho["id"],LucideIcon>={turmaErra:Users,erradas:RotateCcw,revisar:CalendarCheck,ineditas:Target,favoritas:Heart,simulado:Timer,prova:Clock};
 
@@ -145,16 +147,17 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   useEffect(()=>{if(buscando) pedirTextos?.()},[buscando,pedirTextos]);
   const adiado=useDeferredValue(f);
   const contagem=useMemo(()=>contar(base,adiado),[base,adiado]);
-  const pendente=(!!f.real&&banco===undefined)||(f.estado==="turmaErra"&&turma===undefined)||digitada!==f.busca||adiado!==f||(buscando&&(busca==="parada"||busca==="baixando"));
+  const pendente=(!!f.real&&banco===undefined)||(comparaTurma(f.estado)&&turma===undefined)||digitada!==f.busca||adiado!==f||(buscando&&(busca==="parada"||busca==="baixando"));
   // Questão não respondida não tem dificuldade: nesse caso as pílulas contam (e escolhem) entre todas as respondidas.
   const porDificuldade=useMemo(()=>adiado.estado==="novas"?contar(base,{...adiado,estado:"todas"}).porDificuldade:contagem.porDificuldade,[base,adiado,contagem]);
 
   const grupo=useMemo(()=>base.filter(l=>doTipo(l.q,f)),[base,f.tipo,f.simulados,f.categoria,f.colecao,f.formato,f.fora]); // eslint-disable-line react-hooks/exhaustive-deps
   const arvore=useMemo(()=>arvoreAssuntos(grupo),[grupo]);
   const temTurma=grupo.some(l=>l.turmaErra);
+  const temComparacao=grupo.some(l=>l.turmaAcertaVoceErrou);
   useEffect(()=>{
-    if(f.estado==="turmaErra"&&turma!==undefined&&!temTurma) atualizar({estado:"todas"});
-  },[f.estado,turma,temTurma]);
+    if(turma!==undefined&&((f.estado==="turmaErra"&&!temTurma)||(f.estado==="turmaAcertaVoceErrou"&&!temComparacao))) atualizar({estado:"todas"});
+  },[f.estado,turma,temTurma,temComparacao]);
   // O endereço acompanha o filtro: dá para copiar, guardar nos favoritos do navegador e voltar. Tocar em Treinar de novo volta ao padrão.
   useEffect(()=>{trocarConsulta(paraConsulta(f,arvore))},[f,arvore]);
   // Mantenha o ouvinte durante as renderizações disparadas pela navegação.
@@ -258,7 +261,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     try{localStorage.setItem(chaveLocal,JSON.stringify(lista));guardarSalvos(lista);avisar("");return true}
     catch{avisar("O navegador bloqueou o armazenamento. Você ainda pode iniciar a sessão.");return false}
   }
-  const visiveis=salvos.filter(s=>s.f.estado!=="turmaErra"||base.some(l=>l.turmaErra&&doTipo(l.q,s.f)));
+  const visiveis=salvos.filter(s=>!comparaTurma(s.f.estado)||base.some(l=>l[s.f.estado]&&doTipo(l.q,s.f)));
   const salvoAtual=salvos.find(s=>mesmo(s.f,f));
   function aplicar(novo:Recorte){
     definir(semInexistentes(base,novo));
@@ -385,7 +388,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   </details>;
 
   const sugestoes=total===0&&!pendente?recuperar(base,f):[];
-  const situacoes=chaves(estados).filter(k=>k==="turmaErra"?temTurma:!livres||SITUACOES_LIVRES.includes(k));
+  const situacoes=chaves(estados).filter(k=>k==="turmaErra"?temTurma:k==="turmaAcertaVoceErrou"?temComparacao&&!livres:!livres||SITUACOES_LIVRES.includes(k));
   const nMais=avancados(f)+Number(!!f.real);
   const passos:Record<string,number>={prova:1,assuntos:2,situacao:3,mais:4};
   const numero=(id:string)=>passos[id]&&<span className="tn-passo" aria-hidden="true">{passos[id]}</span>;

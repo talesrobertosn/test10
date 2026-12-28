@@ -14,7 +14,7 @@ import {todasAfirmativas} from "../blocos";
 export const tipos = {todas:"Todas as provas",objetiva:"SBA • ME, TEA e TSA", discursiva:"Provas discursivas", externa:"Concursos",simulado:"Simulados autorais"};
 /** Como a questão é respondida. "afirmativas" troca cada bloco V/F pelas linhas dele, uma por tela. */
 export const formatos = {unica:"Múltipla escolha",vf:"Blocos V ou F",afirmativas:"Afirmativas avulsas",julgamento:"Certo ou errado",discursiva:"Discursivas"};
-export const estados = {todas:"Todas", novas:"Não respondidas", erradas:"Errei", certas:"Acertei", favoritas:"Favoritas", revisarHoje:"Revisar hoje",incertas:"Chute ou dúvida",dominadas:"Dominadas",notas:"Com anotações",turmaErra:"O que a turma mais erra"};
+export const estados = {todas:"Todas", novas:"Não respondidas", erradas:"Errei", certas:"Acertei", favoritas:"Favoritas", revisarHoje:"Revisar hoje",incertas:"Chute ou dúvida",dominadas:"Dominadas",notas:"Com anotações",turmaAcertaVoceErrou:"A turma acerta e eu errei",turmaErra:"O que a turma mais erra"};
 export const ordens = {mista:"Embaralhar", recente:"Mais recentes", antiga:"Mais antigas", prova:"Ordem do caderno"};
 export type Recorte = {
   tipo: keyof typeof tipos; estado: keyof typeof estados; ordem: keyof typeof ordens;
@@ -63,7 +63,8 @@ export function indexar(pais:Questao[], dados:Dados, turma?:ReadonlyMap<string,n
     const real=banco&&dadosReais(q,banco);
     return {q,faixaReal:real?faixa(real.acerto):undefined,tema:caminho(q),texto:normalizar([q.prova.nome,q.prova.banca,q.secao,...(origem?[categorias[origem].nome,...colecoesDe(q.prova).map(id=>colecoes[id])]:[]),q.id,q.tema,q.subtema,q.area,q.enunciado,...(q.alternativas??[])].join(" ")),
       dificuldade:t?.c===false || t?.confianca==="chute" ? "alta" : t?.c===true ? (t.confianca==="duvida"?"media":"baixa") : "",
-      acertoTurma,turmaErra:acertoTurma!==undefined,
+      acertoTurma,turmaErra:acertoTurma!==undefined&&acertoTurma<50,
+      turmaAcertaVoceErrou:acertoTurma!==undefined&&acertoTurma>=80&&t?.c===false,
       todas:true,grupo,novas:!t&&!(grupo&&vistos.has(grupo)),erradas:t?.c===false,certas:t?.c===true,
       revisarHoje:fila.has(q.id),dominadas:dominada(t),incertas:t?.confianca==="chute"||t?.confianca==="duvida",
       favoritas:favoritas.has(q.id),notas:!!dados.notas[q.id]?.trim(),

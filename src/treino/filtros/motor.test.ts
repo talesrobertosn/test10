@@ -166,6 +166,15 @@ describe("recuperar e validar",()=>{
   });
 });
 
+test("compara o último erro com o corte de 80% sem misturar os filtros",()=>{
+  const f=daConsulta(new URLSearchParams("situacao=turmaAcertaVoceErrou"))!;
+  expect(paraConsulta(f)).toContain("situacao=turmaAcertaVoceErrou");
+  const linhas=indexar(questoes,dados,new Map([[id(1),80],[id(2),90],[id(3),100]]));
+  expect(filtrar(linhas,f).map(l=>l.q.id)).toEqual([id(1)]);
+  expect(contar(linhas,f).porEstado.turmaErra).toBe(0);
+  expect(filtrar(indexar(questoes,dados,new Map([[id(1),79]])),f)).toEqual([]);
+});
+
 describe("O que a turma mais erra",()=>{
   test("sem agregado não há atalho",()=>{
     expect(atalhos(base).some(a=>a.id==="turmaErra")).toBe(false);

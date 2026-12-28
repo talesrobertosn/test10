@@ -1,6 +1,11 @@
 import {expect,test} from "vitest";
 import {lerMaisErradas} from "./turma";
 
+test("o agregado de comparação exige amostra e rejeita percentuais impossíveis",()=>{
+  const linhas=[ [2,2],[5,4],[5,6],[5,3] ].map(([respondentes,acertos],i)=>({id:String(i),respondentes,acertos}));
+  expect([...lerMaisErradas(linhas,true)]).toEqual([["1",80]]);
+});
+
 test("só aceita porcentagem exibida abaixo de 50% com pelo menos três pessoas",()=>{
   expect(lerMaisErradas(null).size).toBe(0);
   const linhas=[[2,0],[3,0],[3,1],[4,2],[200,99],[100,49],[5,-1],[4,"1"]];

@@ -64,13 +64,13 @@ export function usarTurma(q:Questao,letras:string,ativo:boolean):Turma|null{
 
 /** Mesmo corte do Orto e de ped_turma_acervo, sobre a porcentagem exibida. */
 export const LIMITE_TURMA_ERRA=50;
-export function lerMaisErradas(dados:unknown){
+export function lerMaisErradas(dados:unknown,incluirAcertos=false){
   const mapa=new Map<string,number>();
   if(Array.isArray(dados)) for(const linha of dados){
     if(typeof linha?.id!=="string"||!numero(linha.respondentes)||linha.respondentes<MINIMO_TURMA||
       !numero(linha.acertos)) continue;
     const acerto=pct(linha.acertos,linha.respondentes);
-    if(acerto<LIMITE_TURMA_ERRA) mapa.set(linha.id,acerto);
+    if(acerto<LIMITE_TURMA_ERRA||incluirAcertos&&acerto>=80&&linha.acertos<=linha.respondentes) mapa.set(linha.id,acerto);
   }
   return mapa;
 }
@@ -90,10 +90,10 @@ export function usarMaisErradas(){
     async function carregar(){
       const cliente=(await import("./PainelConta")).iniciar(url,chave);
       const {data,error}=await cliente.rpc("ped_turma_acervo").abortSignal(controle.signal);
-      return lerMaisErradas(error?null:data);
+      return lerMaisErradas(error?null:data,true);
     }
     carregar().then(m=>{if(vivo) definir(m)},()=>{if(vivo) definir(new Map())}).finally(()=>clearTimeout(prazo));
     return ()=>{vivo=false;clearTimeout(prazo);controle.abort()};
   },[situacao,acesso]);
-  return situacao==="visitante"||acesso==="fechado"?null:mapa;
+  return !contaPed()||situacao==="visitante"||acesso==="fechado"?null:mapa;
 }
