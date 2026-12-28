@@ -18,6 +18,7 @@ const mensagens:Record<string,string>={
   invalid_credentials:"Confira seu e-mail e sua senha ou solicite um link mágico.",
   email_not_confirmed:"Confirme o cadastro pelo e-mail ou solicite um link mágico.",
   weak_password:"Escolha uma senha mais longa, com letras, números e símbolos.",
+  email_address_not_authorized:"Neste teste, só os e-mails da equipe do projeto podem receber links. Você pode continuar sem conta.",
   email_address_invalid:"Confira o endereço de e-mail.",
   user_already_exists:"Tente entrar com sua senha ou solicite um link mágico.",
   signup_disabled:"O cadastro não está disponível agora. Se já tiver uma conta, entre com sua senha.",

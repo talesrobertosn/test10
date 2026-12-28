@@ -1,5 +1,5 @@
 import {useSyncExternalStore} from "react";
-import {contaPed} from "./imagens";
+import {autenticacao,contaPed} from "./imagens";
 
 /**
  * Quem está usando o site agora. "conferindo" é o instante entre abrir a página e a sessão guardada responder: nele
@@ -10,7 +10,7 @@ export type Situacao="conferindo"|"visitante"|"ativa";
 type Meta=Record<string,unknown>;
 
 function haSessaoGuardada(){
-  try{const conta=contaPed();return !!conta&&!!localStorage.getItem("anestesio:auth:"+new URL(conta.url).hostname)}
+  try{const conta=autenticacao();return !!conta&&!!localStorage.getItem("anestesio:auth:"+new URL(conta.url).hostname)}
   catch{return false}
 }
 let situacao:Situacao=haSessaoGuardada()?"conferindo":"visitante";

@@ -3,7 +3,7 @@ import {LogOut} from "lucide-react";
 import {contaDoEstudo} from "./historico";
 import {guardarVoltar} from "./passagem";
 import {saldoHistorico} from "./sincronia";
-import type {configurarConta} from "./configConta";
+import {somenteLogin,type configurarConta} from "./configConta";
 import type {Tentativa} from "./tipos";
 import "./sair-da-conta.css";
 
@@ -25,7 +25,7 @@ export function SairDaConta({historico}:{historico:Tentativa[]}){
   async function sair(){
     const conf=__CONTA_PED__,usuario=contaDoEstudo();
     if(ocupado||!conf) return;
-    const pergunta=usuario?perguntaAoSair(saldoHistorico(usuario,historico).pendentes):"";
+    const pergunta=usuario&&!somenteLogin?perguntaAoSair(saldoHistorico(usuario,historico).pendentes):"";
     if(pergunta&&!window.confirm(pergunta)) return;
     aguardar(true);falhar("");
     try{

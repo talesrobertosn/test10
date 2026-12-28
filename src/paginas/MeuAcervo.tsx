@@ -1,3 +1,5 @@
+import {somenteLogin} from "../treino/configConta";
+import {usarSituacao} from "../treino/situacaoConta";
 import {MARCA} from "../marca";
 import {useRef,useState} from "react";
 import {ArrowRight,FolderOpen,LockKeyhole,Trash2} from "lucide-react";
@@ -10,6 +12,7 @@ const n=(x:number)=>x.toLocaleString("pt-BR");
 export function MeuAcervo({embutido=false}:{embutido?:boolean}){
   const [atual,definir]=useState(acervoPrivado),[feito,andar]=useState<[number,number]|null>(null),[erro,avisar]=useState("");
   const entrada=useRef<HTMLInputElement>(null);
+  const situacao=usarSituacao();
   const Titulo=embutido?"h2":"h1";
   async function abrir(arquivo?:File){
     if(!arquivo)return;
@@ -24,6 +27,7 @@ export function MeuAcervo({embutido=false}:{embutido?:boolean}){
   }
   return <section className="meu-acervo">
     <div className="meu-acervo__texto">
+      {somenteLogin&&!atual&&situacao==="visitante"&&<a className="mesa-botao" href="#/conta">Entrar para abrir as provas da equipe</a>}
       <Titulo>{atual?"Seu acervo está neste aparelho":"Abra o seu acervo de provas"}</Titulo>
       {atual?<p>{n(atual.total)} questões de {n(atual.provas)} provas, abertas em {new Date(atual.quando).toLocaleDateString("pt-BR")}. Funcionam também sem internet.</p>
         :<p>O site não publica as provas. Escolha o arquivo <b>{MARCA.semAcento}-acervo.anestesio</b> uma vez em cada aparelho para treinar com elas.</p>}

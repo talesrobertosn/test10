@@ -8,3 +8,5 @@ export function configurarConta(url = "", chave = "", local = false) {
   }
   return {url: url.replace(/\/$/, ""), chave};
 }
+
+export const somenteLogin=import.meta.env?.VITE_SUPABASE_SOMENTE_LOGIN==="true" && import.meta.env.MODE!=="servidor-local";

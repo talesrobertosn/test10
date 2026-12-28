@@ -1,3 +1,5 @@
+import {somenteLogin} from "./configConta";
+import {autenticacao} from "./imagens";
 import {MARCA} from "../marca";
 /**
  * O acervo que a pessoa traz no próprio arquivo. O site publicado não leva prova nenhuma: quem tem o arquivo gerado por
@@ -65,8 +67,42 @@ export async function removerAcervo(){
   await caches.delete(nomeDoCache());
 }
 
+
+// O arquivo da equipe vive só nesta página. O cache offline é exclusivo de quem importa o próprio arquivo.
+let pedido:Promise<Map<string,Linha>>|undefined;
+async function equipe(){
+  const config=autenticacao();
+  if(!somenteLogin||!config||acervoPrivado())return;
+  try{if(!localStorage.getItem("anestesio:auth:"+new URL(config.url).hostname))return}catch{return}
+  if(!pedido)pedido=(async()=>{
+    const {iniciar}=await import("./PainelConta");
+    const {data:{session}}=await iniciar(config.url,config.chave).auth.getSession();
+    if(!session)return new Map<string,Linha>();
+    const resposta=await fetch(config.url+"/storage/v1/object/authenticated/provas-equipe/equipe-27.anestesio",{
+      headers:{apikey:config.chave,Authorization:"Bearer "+session.access_token},cache:"no-store",referrerPolicy:"no-referrer"
+    });
+    if(!resposta.ok||!resposta.body)throw Error("Não foi possível abrir as provas desta conta. Confira a conexão e entre novamente.");
+    const texto=await new Response(resposta.body.pipeThrough(new DecompressionStream("gzip"))).text();
+    const {linhas}=lerPacotePrivado(texto);
+    return new Map(linhas.map(l=>[l.n,l]));
+  })().catch(e=>{pedido=undefined;throw e});
+  return pedido;
+}
+
+export function figuraDaEquipe(endereco:string){
+  return Boolean(pedido)&&nomeLocal(endereco).startsWith("provas/figuras/");
+}
+
+function nomeLocal(endereco:string){
+  const url=new URL(endereco,location.href);
+  url.search="";
+  return url.href.startsWith(raiz())?url.href.slice(raiz().length):"";
+}
+
 /** Figura guardada neste aparelho, como endereço temporário. */
 export async function figuraNoAparelho(endereco:string){
+  const figura=(await equipe())?.get(nomeLocal(endereco));
+  if(figura?.t==="webp")return URL.createObjectURL(new Blob([bytes(figura.d)],{type:"image/webp"}));
   if(!acervoPrivado()||!("caches" in window))return null;
   const salva=await caches.match(new URL(endereco,location.href).href,{cacheName:nomeDoCache()});
   return salva?URL.createObjectURL(await salva.blob()):null;
@@ -78,5 +114,7 @@ export async function buscarNoAcervo(endereco:string,opcoes?:RequestInit):Promis
     const salvo=await caches.match(new URL(endereco,location.href).href.split("?")[0],{cacheName:nomeDoCache()}).catch(()=>undefined);
     if(salvo)return salvo;
   }
+  const linha=(await equipe())?.get(nomeLocal(endereco));
+  if(linha?.t==="json")return new Response(linha.d,{headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
   return fetch(endereco,opcoes);
 }

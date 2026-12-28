@@ -1,3 +1,5 @@
+import {SairDaConta} from "./SairDaConta";
+import {somenteLogin} from "./configConta";
 import {OpcaoMetas} from "../orto/ranking/AvisosConquistas";
 import {MARCA} from "../marca";
 import {Medal} from "lucide-react";
@@ -290,7 +292,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
     {!secao?<header className="cad-topo">
       <div><p className="cad-selo">Minha página</p><h1>Caderneta de estudos</h1>
         <p>{[perfil.nome,objetivo].filter(Boolean).join(" · ")}</p></div>
-      <div className="cad-acoes">{acao}
+      <div className="cad-acoes">{acao}{ativa&&somenteLogin&&<SairDaConta historico={dados.historico}/>}
         {admin&&<a className="botao" href="#/admin"><ChartNoAxesColumn size={18} aria-hidden="true"/> Painel do admin</a>}</div>
     </header>:<header className="cad-cabeca">
       <Pose pose="retrato" tamanho={52}/>

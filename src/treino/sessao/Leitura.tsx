@@ -1,4 +1,4 @@
-import {figuraNoAparelho} from "../acervoPrivado";
+import {figuraNoAparelho,figuraDaEquipe} from "../acervoPrivado";
 import {tabularDialogo} from "../../componentes/usarFocoModal";
 import { useLayoutEffect, useEffect, useRef, useState, type ReactNode } from "react";
 import { Highlighter, RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react";
@@ -24,7 +24,8 @@ export function Janela({titulo, fechar, children}: {titulo:string; fechar:()=>vo
 export function Figura({url:origem, indice, tamanho}: {url:string; indice:number; tamanho?:[number,number]}) {
   // As figuras do acervo pessoal chegam pelo serviço do aplicativo. Sem ele, saem direto do armazenamento do navegador.
   const [local,usarLocal]=useState("");
-  const url=local||origem;
+  const equipe=figuraDaEquipe(origem);
+  const url=local||(equipe?undefined:origem);
   useEffect(()=>()=>{if(local)URL.revokeObjectURL(local)},[local]);
   function falhou(){
     if(local)return alterar("erro");
@@ -34,6 +35,15 @@ export function Figura({url:origem, indice, tamanho}: {url:string; indice:number
   const [zoom, ampliar] = useState(1);
   const [fase,alterar]=useState<"carregando"|"pronta"|"erro">("carregando");
   const [tentativa,tentar]=useState(0);
+  useEffect(()=>{
+    if(!equipe)return;
+    let ativa=true;
+    figuraNoAparelho(origem).then(src=>{
+      if(!ativa){if(src)URL.revokeObjectURL(src);return}
+      if(src)usarLocal(src);else alterar("erro");
+    }).catch(()=>{if(ativa)alterar("erro")});
+    return ()=>{ativa=false};
+  },[equipe,origem,tentativa]);
   const titulo = "Figura " + indice;
   const pronta=fase==="pronta";
   function recarregar(){
@@ -74,7 +84,8 @@ export function Figura({url:origem, indice, tamanho}: {url:string; indice:number
 /** As figuras que o administrador pôs na questão, cada uma com a legenda de fonte. */
 export function FigurasDaQuestao({q}:{q:Questao}) {
   return <>{q.figuras?.map(f=>{
-    const url=enderecoDaFigura(f.arquivo);
+    const url=/^provas\/figuras\/[\w-]+\.(?:png|webp)$/.test(f.arquivo)
+      ?import.meta.env.BASE_URL+f.arquivo:enderecoDaFigura(f.arquivo);
     return url && <figure className="ped-figura-extra" key={f.arquivo}>
       <Figura url={url} tamanho={f.tamanho} indice={q.numero}/>
       <figcaption>{f.legenda}</figcaption>

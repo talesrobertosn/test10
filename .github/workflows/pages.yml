@@ -29,6 +29,9 @@ jobs:
         env:
           # O conteúdo publicado é sempre o público. As provas nunca passam por aqui.
           ANESTESIO_CONTEUDO: publico
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_SOMENTE_LOGIN: "true"
           ANESTESIO_URL_PUBLICA: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v5
         with:

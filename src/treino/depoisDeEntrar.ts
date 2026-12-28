@@ -1,3 +1,4 @@
+import {somenteLogin} from "./configConta";
 import {abrirRodada} from "./historico";
 import {tomarVoltar} from "./passagem";
 
@@ -6,5 +7,6 @@ export function seguirDepoisDeEntrar(){
   const destino=tomarVoltar();
   const r=destino?.rodada;
   if(r&&abrirRodada(r.ids,r.modo,r.titulo,undefined,r.minutos)) return;
-  location.replace("#"+(destino?.rota??"/minha-pagina"));
+  location.replace("#"+(destino?.rota??(somenteLogin?"/treinar":"/minha-pagina")));
+  if(somenteLogin)location.reload();
 }
