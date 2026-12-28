@@ -36,6 +36,15 @@ test("Temas homônimos são separados por área e o treino usa a última correç
   expect(paraTreino(grupos[0],"novas").map(e=>e.q.id)).toEqual(["me1-2019:001"]);
 });
 
+test("conta o bloco corrigível uma vez, sem filhas, anulados ou blocos sem chave",()=>{
+  const [bloco,filha,semChave,anulado]=[1,2,3,4].map(n=>item(2024,n));
+  for(const e of [bloco,semChave,anulado])Object.assign(e.q,{formato:"vf",gabarito:"VF*-"});
+  filha.q.pai=bloco.q.id;
+  semChave.q.gabarito="*-";
+  anulado.q.anulada=true;
+  expect(frequencia(edicoesSba([bloco,filha,semChave,anulado]),"",false).total).toEqual([bloco]);
+});
+
 test("filtra a coleção e o nível de provas conjuntas sem contar outros formatos",()=>{
   const lista=Array.from({length:5},(_,i)=>item(2024,i+1));
   for(const {q} of lista){q.prova.modalidade="me";q.nivel="ME2";q.prova.colecao="nacional"}

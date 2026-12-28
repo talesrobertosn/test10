@@ -1,3 +1,4 @@
+import {corrigirBloco,ehBloco} from "../blocos";
 import {agrupar,priorizar,type Estado} from "./metricas";
 
 import {categoriaDaQuestao} from "../categorias";
@@ -7,11 +8,11 @@ import type {Questao} from "../tipos";
 export const chaveColecao="anestesio:frequencia:colecao";
 export function daSba(q:Questao,colecao?:Colecao){
   const grupo=categoriaDaQuestao(q);
-  return q.prova.tipo==="objetiva"&&!!grupo&&grupo!=="concurso"&&!q.pai&&(q.formato??"unica")==="unica"
+  return q.prova.tipo==="objetiva"&&!!grupo&&grupo!=="concurso"&&!q.pai&&((q.formato??"unica")==="unica"||ehBloco(q))
     &&(!colecao||colecoesDe(q.prova).includes(colecao));
 }
 export const rotulada=({q}:Pick<Estado,"q">)=>!!q.tema && q.tema!=="Sem classificação" && !!q.subtema && q.subtema!=="Sem subtema";
-export const contavel=(q:Questao)=>rotulada({q})&&!!q.gabarito&&!q.anulada&&q.estado!=="anulada";
+export const contavel=(q:Questao)=>rotulada({q})&&(ehBloco(q)?corrigirBloco(q).corrigiveis>0:!!q.gabarito)&&!q.anulada&&q.estado!=="anulada";
 export function edicoesSba(itens:Estado[],colecao?:Colecao) {
   return agrupar(itens.filter(({q})=>daSba(q,colecao)),q=>q.prova.id).map(({nome,itens})=>({
     id:nome,nome:itens[0].q.prova.nome,ano:itens[0].q.prova.ano,itens,contadas:itens.filter(e=>contavel(e.q))
