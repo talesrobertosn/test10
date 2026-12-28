@@ -11,7 +11,8 @@ type Extras=ReturnType<typeof validarEstudo>;
 import {useState} from "react";
 import {acrescentar,versaoConta,vigiarConta} from "./historico";
 import type {Dados,Questao,Tentativa} from "./tipos";
-import {pontuar} from "./sessao/motor";
+import {corrigirBloco,ehBloco,linhasDoBloco,respondidos} from "./blocos";
+import {discursiva,pontuar} from "./sessao/motor";
 
 export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   const b=JSON.parse(texto);
@@ -25,9 +26,20 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
        typeof t.resposta!=="string" || !t.resposta.trim() || !Number.isFinite(t.segundos) || t.segundos<0 ||
        !["treino","simulado"].includes(t.modo) || (t.confianca!==undefined && !["seguro","chute","duvida"].includes(t.confianca))) throw Error();
     const q=mapa.get(t.id)!;
-    if(q.prova.tipo!=="discursiva" && !(q.letras??"ABCDE".slice(0,q.alternativas?.length)).split("").includes(t.resposta)) throw Error();
+    if(ehBloco(q)){
+      if(t.resposta.length!==linhasDoBloco(q)||/[^VF-]/.test(t.resposta)||!respondidos(t.resposta))throw Error();
+      const itens=corrigirBloco(q,t.resposta).itens.map((linha,i)=>{
+        const anterior=Array.isArray(t.itens)?t.itens[i]:undefined;
+        const s=anterior?.s,k=anterior?.k;
+        return {m:linha.marcada,c:linha.chave&&linha.marcada?linha.situacao==="certa":null,
+          ...(typeof s==="number"&&Number.isSafeInteger(s)&&s>=0?{s}:{}),
+          ...(k==="chute"||k==="duvida"||k==="seguro"?{k}:{})};
+      });
+      return {id:t.id,modo:t.modo,resposta:t.resposta,certa:pontuar(q,t.resposta),segundos:t.segundos,data:t.data,confianca:t.confianca,itens};
+    }
+    if(!discursiva(q) && !(q.letras??"ABCDE".slice(0,q.alternativas?.length)).split("").includes(t.resposta)) throw Error();
     return {id:t.id,modo:t.modo,resposta:t.resposta,// Na discursiva a nota é a autoavaliação: vem da cópia. Nas outras, é recalculada pelo gabarito.
-      certa:q.prova.tipo==="discursiva"&&typeof t.certa==="boolean"?t.certa:pontuar(q,t.resposta),segundos:t.segundos,data:t.data,confianca:t.confianca};
+      certa:discursiva(q)&&typeof t.certa==="boolean"?t.certa:pontuar(q,t.resposta),segundos:t.segundos,data:t.data,confianca:t.confianca};
   });
   return {historico,notas:b.notas,favoritas:b.favoritas};
 }

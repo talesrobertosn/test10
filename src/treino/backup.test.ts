@@ -87,3 +87,22 @@ test("ao unir o histórico local à cópia, preserva a resposta local em conflit
   const local=[tentativa,{...tentativa,id:"externa:1",certa:null}];
   expect(acrescentar(copiaAntiga,local).historico).toEqual(local);
 });
+
+describe("Restaurar provas de formatos mistos",()=>{
+  const restaurar=(q:Questao,resposta:string)=>importar(JSON.stringify({...copia,historico:[
+    {...tentativa,resposta,itens:[{m:"F",c:false,k:"chute",s:7}]}
+  ]}),new Map([[q.id,q]])).historico[0];
+  const bloco:Questao={...modelo,formato:"vf",gabarito:"VFVF"};
+  test("recalcula o bloco e preserva tempo e confiança por linha",()=>{
+    const t=restaurar(bloco,"VF-F");
+    expect(t.certa).toBe(false);
+    expect(t.itens?.[0]).toEqual({m:"V",c:true,k:"chute",s:7});
+    expect(t.itens?.[2]).toEqual({m:null,c:null});
+    expect(restaurar(bloco,"VFVF").certa).toBe(true);
+  });
+  test.each(["V","VFAF","----","VFVFF"])("recusa bloco inválido %s",s=>expect(()=>restaurar(bloco,s)).toThrow());
+  test("aceita texto em uma discursiva de concurso",()=>{
+    const q:Questao={...modelo,prova:{...prova,tipo:"externa"},formato:"discursiva",gabarito:null};
+    expect(restaurar(q,"Resposta livre")).toMatchObject({resposta:"Resposta livre",certa:true});
+  });
+});
