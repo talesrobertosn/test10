@@ -9,7 +9,7 @@ export const contaPed=()=>somenteLogin?null:autenticacao();
 
 /** Bucket público das imagens enviadas pelo administrador (migração edicoes_questoes). */
 export const BUCKET="anestesio-questoes";
-export const baseImagens=()=>{const conta=contaPed();return conta&&conta.url+"/storage/v1/object/public/"+BUCKET+"/"};
+export const baseImagens=()=>{const conta=autenticacao();return conta&&conta.url+"/storage/v1/object/public/"+BUCKET+"/"};
 
 const CAMINHO=/^[\w-][\w./-]*\.(?:jpe?g|png|webp)$/i;
 /**
