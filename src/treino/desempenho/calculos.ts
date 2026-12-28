@@ -49,10 +49,10 @@ export function eventosDe(tentativas: Tentativa[], questoes: Map<string, Questao
   for (const t of [...tentativas].sort((a, b) => a.data - b.data)) {
     const q = questoes.get(t.id);
     if (!q) continue;
-    const correta=estimada(q)?null:t.certa;
+    const correta=q.anulada||q.estado==="anulada"||estimada(q)?null:t.certa;
     const identidade=grupos.get(q.id)??q.id;
     const assunto=JSON.stringify([q.tema,q.subtema]);
-    const elegivel=correta!==null&&q.prova.tipo!=="discursiva"&&!!q.tema&&!!q.subtema&&
+    const elegivel=correta!==null&&q.formato!=="discursiva"&&q.prova.tipo!=="discursiva"&&!!q.tema&&!!q.subtema&&
       q.tema!==SEM_TEMA&&q.subtema!=="Sem subtema"&&q.subtema!=="Outros"&&q.tema!=="Outros temas";
     // A repetição da mesma questão não encerra a espera por uma pergunta diferente.
     const novaAposErro=elegivel&&!estudadas.has(identidade)&&(pendencias.get(assunto)??Infinity)<t.data;

@@ -189,3 +189,22 @@ test("a recomendação evita temas genéricos e limita a prévia a cinco questõ
   expect(sugestao?.linha).toBe(l);
   expect(sugestao?.questoes.map(q=>q.numero)).toEqual([2,3,4,5,6]);
 });
+
+test("anulação posterior preserva o estudo sem computar notas antigas nem gerar revisão por erro",()=>{
+  const indice=new Map(mapa);
+  indice.set(ids.a,{...mapa.get(ids.a)!,estado:"anulada"});
+  indice.set(ids.b,{...mapa.get(ids.b)!,anulada:true});
+  const eventos=eventosDe([t(ids.a,false,3),t(ids.b,true,2)],indice);
+  expect(eventos.map(e=>e.correta)).toEqual([null,null]);
+  expect(eventos.map(e=>e.segundos)).toEqual([60,60]);
+  expect(errosPendentes(porQuestao(eventos))).toEqual([]);
+});
+
+test("autoavaliação discursiva de concurso não resolve a pendência objetiva do assunto",()=>{
+  const indice=new Map(mapa);
+  const a=mapa.get(ids.a)!;
+  indice.set(ids.b,{...a,id:ids.b,numero:2,formato:"discursiva",prova:outra});
+  const eventos=eventosDe([t(ids.a,false,3),t(ids.b,true,2)],indice);
+  expect(eventos[1].correta).toBe(true);
+  expect(eventos[1].novaAposErro).toBeFalsy();
+});
