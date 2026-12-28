@@ -152,7 +152,7 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
           <button type="button" className="botao" disabled={ocupado||autorizada!==conta.id}
             onClick={()=>void sair(true)}>Conferir, sair e remover</button>
         </details>}
-      {somenteLogin?<p>Seu progresso fica neste navegador. A sincronização entre aparelhos ainda não está disponível.</p>:!copiaCompletaAtiva() && <>
+      {somenteLogin?<p>Use Progresso na nuvem para salvar seu estudo ou trazer a cópia de outro aparelho.</p>:!copiaCompletaAtiva() && <>
         <p role="status">{sincronizacao}</p>
         <button type="button" className="botao" disabled={ocupado} onClick={()=>window.dispatchEvent(new Event("anestesio:conferir-conta"))}>Sincronizar agora</button>
       </>}
@@ -163,7 +163,7 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
           : "Ainda sem confirmação do histórico neste aparelho."}</p>
       </div>}
       <TreinoVisitante key={conta.id+"-visitante"} usuario={conta.id} email={conta.email} {...props}/>
-      {!somenteLogin&&<Nuvem key={conta.id} cliente={cliente} usuario={conta.id} email={conta.email} {...props}/>}
+      {<Nuvem key={conta.id} cliente={cliente} usuario={conta.id} email={conta.email} {...props}/>}
     </> : <a className="botao principal" href="#/conta">Entrar ou criar conta</a>}
   </section>;
 }

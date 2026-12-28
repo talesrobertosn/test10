@@ -428,8 +428,8 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
           </ul>
         </section>}
         {secao==="aparelhos"&&<section className="cad-cartao">
-          <Cabeca icone={Smartphone} titulo="Este aparelho" texto="A conta fica aberta em um aparelho por vez. O treino em andamento fica neste navegador."/>
-          {ativa?<><p className="cad-nota">O desempenho e os flashcards sincronizam automaticamente. Na cópia da nuvem, você decide se deseja incluir notas e favoritas.</p>
+          <Cabeca icone={Smartphone} titulo="Este aparelho" texto="O treino em andamento fica neste navegador."/>
+          {ativa?<><p className="cad-nota">Consulte a cópia antes de mudar de aparelho. Compare as respostas, notas e favoritas antes de unir os dados.</p>
             {salvar?<div className="cad-backup"><Conta dados={dados} mapa={new Map(questoes.map(q=>[q.id,q]))} salvar={salvar}/></div>:<a href="#/desempenho">Abrir os dados do estudo</a>}</>:<EntrarNaSecao parte="aparelhos"/>}
         </section>}
         {secao==="seguranca"&&<MinhaConta parte="seguranca"/>}
