@@ -36,14 +36,15 @@ export default function Login(){
         {mensagem&&<p role="alert">{mensagem}</p>}
         {criando?
           <p>Crie a conta, responda e veja o gabarito na hora. {fraseGratis}</p>:
-          <p>{conf?"Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.":"As contas ainda não estão abertas. Enquanto isso, seu progresso fica salvo neste aparelho."}</p>}
+          <p>{conf?"Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.":"As contas ainda não estão abertas. Enquanto isso, use o banco inteiro sem conta: respostas, erros e revisões ficam neste navegador."}</p>}
+        {!conf&&!mensagem&&<a className="cd-acao" href="#/treinar"><strong>Continuar sem conta</strong></a>}
         <a href="#/temas">Ver os temas que mais caem</a>
     </Topo>
-    <div className="cd-login__form">
+    {(conf||confirmando||mensagem)&&<div className="cd-login__form">
       {confirmando?<div className="ped-acesso"><EsperaTurma compacta>Confirmando o acesso…</EsperaTurma></div>:
         ativa&&mensagem?<section className="ped-acesso"><p>Já existe uma conta aberta neste navegador.</p>
           <a href="#/minha-pagina">Abrir Minha página</a>{" · "}<a href="#/minha-pagina/dados">Conferir conta e sair</a></section>:
-        cliente?<Acesso cliente={cliente} google={google.estado==="ativo"} tentarGoogle={google.estado==="falha"?google.tentar:undefined} inicial={location.hash==="#/conta/criar"?"criar":"entrar"} aoMudarModo={mudarModo}/>:<div className="ped-acesso">{conf?<EsperaTurma compacta>Abrindo sua conta…</EsperaTurma>:<><p role="status">Dá para usar o banco inteiro sem conta. Respostas, erros e revisões ficam neste navegador.</p><a className="botao" href="#/treinar">Continuar sem conta</a></>}</div>}
-    </div>
+        cliente?<Acesso cliente={cliente} google={google.estado==="ativo"} tentarGoogle={google.estado==="falha"?google.tentar:undefined} inicial={location.hash==="#/conta/criar"?"criar":"entrar"} aoMudarModo={mudarModo}/>:<div className="ped-acesso">{conf?<EsperaTurma compacta>Abrindo sua conta…</EsperaTurma>:<><p role="status">Acesso à conta fechado por enquanto.</p><a className="botao" href="#/treinar">Continuar sem conta</a></>}</div>}
+    </div>}
   </div>;
 }

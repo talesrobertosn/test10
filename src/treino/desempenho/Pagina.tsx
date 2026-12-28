@@ -189,10 +189,9 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
             </ol>
       </aside>
 
-      {seletor&&<div className="dp-colecao">{seletor} <small>A seleção altera a frequência e a prioridade dos assuntos.</small></div>}
       {!base.length&&<p role="status">{seletor?"Sem questões classificadas com gabarito nesta seleção.":"Sem questões de múltipla escolha da SBA no acervo."}</p>}
       {vazio ? <Vazio /> : !corpo ? <div className="dp-espera" aria-hidden="true" /> :
-        <Corpo {...{ base, questoes, dados, d, eventos, todos, historico, linhas, indicados, mapa, streak, tentativas, hoje, agora, pessoal, comecar }} />}
+        <Corpo {...{ base, questoes, dados, d, eventos, todos, historico, linhas, indicados, mapa, streak, tentativas, hoje, agora, pessoal, comecar, seletor }} />}
       <footer className="dp-fim">
         <p className="dp-legenda">Seu histórico fica neste navegador e, quando você entra, na sua conta. Os dias seguem o horário de Brasília.</p>
         {pessoal && d.distintas > 0 && <button type="button" className="dp-botao dp-botao--pequeno dp-csv" onClick={() =>
@@ -205,10 +204,10 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
 type Passo = { titulo: string; texto: string; rotulo: string; acao: (() => void) | string; extra?: ReactNode };
 
 /** Tudo o que vem depois do topo, com as contas que só ele usa. */
-function Corpo({ base, questoes, d, eventos, todos, historico, linhas, indicados, mapa, streak, tentativas, hoje, agora, pessoal, comecar }: Pick<PainelProps, "questoes" | "dados"> & {
+function Corpo({ base, questoes, d, eventos, todos, historico, linhas, indicados, mapa, streak, tentativas, hoje, agora, pessoal, comecar, seletor }: Pick<PainelProps, "questoes" | "dados"> & {
   base: PainelProps["questoes"]; d: D; eventos: Evento[]; todos: Evento[]; historico: Map<string, Evento[]>; linhas: ReturnType<typeof linhasAssuntos>; indicados: ResumoIndicado[];
   mapa: Map<string, Questao>; streak: ReturnType<typeof calcularStreak>; tentativas: Tentativa[]; hoje: string; agora: number; pessoal: boolean;
-  comecar: (ids: string[], maximo?: number) => void;
+  comecar: (ids: string[], maximo?: number) => void; seletor: ReactNode;
 }) {
   const banco = usarBancoReal(pessoal);
   const medias = useMemo(() => {
@@ -259,7 +258,7 @@ function Corpo({ base, questoes, d, eventos, todos, historico, linhas, indicados
       <div className="rc__grade">
         <div className="rc__bloco">
           <span className="rc__rotulo">Meta de hoje</span>
-          <span className="rc__valor">{n(streak.hojeContagem)} <small>de {META_STREAK_DIARIA} respostas</small></span>
+          <span className="rc__valor">{n(streak.hojeContagem)} <small>{streak.hojeContagem>=META_STREAK_DIARIA?(streak.hojeContagem===1?"resposta":"respostas")+", meta de "+META_STREAK_DIARIA+" cumprida":"de "+META_STREAK_DIARIA+" respostas"}</small></span>
           <Medidor valor={(100 * Math.min(streak.hojeContagem, META_STREAK_DIARIA)) / META_STREAK_DIARIA} />
         </div>
         {pessoal && <MetaSemanal key={chaveMeta} chave={chaveMeta} tentativas={tentativas} hoje={hoje} />}
@@ -280,6 +279,7 @@ function Corpo({ base, questoes, d, eventos, todos, historico, linhas, indicados
     </Secao>
 
     <Secao id="areas" rotulo="Áreas e assuntos" Icone={Mapa} titulo="Onde estudar?">
+      {seletor&&<div className="dp-colecao">{seletor} <small>Muda a frequência e a prioridade dos assuntos.</small></div>}
       <Assuntos medias={medias} temas={linhas.temas} assuntos={linhas.assuntos} resumos={resumoPorTema} treinar={treinar} refazer={(ids) => comecar(ids)} />
       <Provas provas={provas} comecar={(ids) => comecar(ids, 10)} historico={historico} />
     </Secao>

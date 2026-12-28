@@ -448,3 +448,6 @@ main:has(.dpg) > .folha > .dpg > .dp-topo { border-radius: 0 0 var(--r3) var(--r
 .dpg .dp-periodo { flex-wrap:wrap; max-width:100%; justify-self:start; }
 .dpg .dp-agora { background:var(--ped-cartao-2); }
 .dpg .cd-placas dd { display:grid; gap:4px; }
+
+:root:root .dp-atalhos a { background: var(--ped-cartao); border: 1px solid var(--ped-traco); color: var(--ped-texto); }
+:root:root .dp-atalhos a:hover { border-color: var(--ped-marca); }

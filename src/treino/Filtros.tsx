@@ -376,14 +376,13 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
     {desfazer && <p className="tn-desfazer" role="status">{desfazer.texto} <button type="button" onClick={()=>{desfazer.voltar();definirDesfazer(null)}}>Desfazer</button></p>}
     {aviso && <p className="tn-nota" role="status">{aviso}</p>}
   </>;
-  const previa=ids.length>0 && <section className="tn-previa" aria-labelledby={"tn-previa-titulo"}>
+  const previa=ids.length>0 && <details className="tn-previa"><summary>Ver as questões da sessão</summary>
     <header>
-      <h3 id="tn-previa-titulo">Prévia da sessão</h3>
       {f.ordem==="mista" && <button type="button" className="tn-fantasma" onClick={()=>sortear(Date.now())}><RefreshCcw size={15} aria-hidden="true"/> Sortear de novo</button>}
     </header>
     <ol>{ids.slice(0,20).map(id=>{const q=mapa.get(id)!;return <li key={id}>{q.prova.nome} · nº {q.numero}{q.linha?", item "+q.linha:""} · {origemChave(q)}</li>})}</ol>
     {ids.length>20 && <p className="tn-nota">{tudo?"E todas as outras":"Mais "+qtd(ids.length-20)+" "+questoesDe(ids.length-20)}</p>}
-  </section>;
+  </details>;
 
   const sugestoes=total===0&&!pendente?recuperar(base,f):[];
   const situacoes=chaves(estados).filter(k=>k==="turmaErra"?temTurma:!livres||SITUACOES_LIVRES.includes(k));
@@ -403,6 +402,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
 
   const vistas=recentes.slice(0,4);
 
+  const celular=typeof matchMedia!=="undefined"&&matchMedia("(max-width: 42rem)").matches;
   return <div className="tn">
     <div className="tn-abertura">
       <Topo id="tn-titulo" selo="Treinar" icone={Target} cena="treinar" titulo="Montar sessão">
@@ -419,7 +419,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
         </p>
       </Topo>
       <div className="tn-interacao"><Passeio rota="treinar"/></div>
-      <details className="tn-recortes" open>
+      <details className="tn-recortes" open={!celular}>
         <summary>Atalhos rápidos <small>Comece sem montar filtros</small></summary>
         <ul>
           {prontos.map(a=>{

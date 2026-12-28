@@ -59,7 +59,7 @@ export function agruparPorAno(resultado:ReturnType<typeof catalogar>,limite:numb
 const grupoDe=(p:Prova)=>categoria(p)??p.tipo;
 // "objetiva" sobra só para a prova conjunta dos três anos, que não é de uma etapa só.
 const grupos:Record<string,string>={
-  ...Object.fromEntries(listaCategorias.map(c=>[c,categorias[c].nome])),objetiva:"Provas conjuntas",discursiva:"Discursivas",simulado:MARCA.simulados};
+  ...Object.fromEntries(listaCategorias.map(c=>[c,categorias[c].nome])),objetiva:"Provas conjuntas",discursiva:"Discursivas",simulado:"Simulados"};
 const porPagina=12;
 const chaveTipo="anestesio:provas:tipo:v1";
 const normalizar=(texto:string)=>texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -134,7 +134,7 @@ export function Provas({questoes,dados,iniciar}:PainelProps){
         <button key={t} type="button" aria-pressed={tipo===t} onClick={()=>selecionar(t)}>{n}</button>)}
     </div>
     <div className="provas-filtros" data-mais={mais}>
-      <label>Buscar prova<input type="search" placeholder="Ex. ME2 2024 ou EBSERH" value={busca}
+      <label>Buscar prova<input type="search" placeholder="Ex. ME2 2024" value={busca}
         onChange={e=>{buscar(e.target.value);mostrar(porPagina)}}/></label>
       <button type="button" className="mesa-link provas-mais" aria-expanded={mais} onClick={()=>abrirMais(!mais)}>{mais?"Ocultar filtros":"Mais filtros"}</button>
       {areas.length>1&&<label className="provas-colecao">Coleção<select value={area} onChange={e=>{especificar(e.target.value);filtrar("");escolher("");mostrar(porPagina)}}>

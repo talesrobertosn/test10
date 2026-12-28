@@ -125,3 +125,19 @@
   .tn .tn-bloco summary { font-size: 1.05rem; gap: 6px; }
   .tn .tn-bloco summary .tn-bloco__n { max-width: 42%; padding-inline: 6px; }
 }
+
+/* "Sua sessão" inteira à vista: sem barra por dentro, e a lista de questões só quando a pessoa pede. */
+@media (min-width: 64.01rem) {
+  :root:root .tn .tn-resumo { max-height: none; overflow: visible; border-radius: var(--mao); }
+  :root:root .tn-resumo .tn-resumo__comecar { position: static; }
+  :root:root .tn-resumo .tn-resumo__cartao { gap: 10px; padding: 16px 18px; }
+  :root:root .tn-resumo .tn-resumo__dados { padding-block: 8px; gap: 6px 14px; }
+}
+.tn-previa summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 650; }
+.tn .tn-previa ol { max-height: none; overflow: visible; }
+@media (max-width: 42rem) { :root:root .tn-recortes:not([open]) > summary { min-height: 56px; } }
+@media (min-width: 64.01rem) {
+  :root:root .tn-resumo .tn-resumo__acoes { flex-wrap: nowrap; gap: 2px; }
+  :root:root .tn-resumo .tn-resumo__acoes .tn-fantasma { font-size: .78rem; gap: 4px; padding-inline: 2px; }
+  :root:root .tn-resumo .tn-resumo__acoes svg { display: none; }
+}

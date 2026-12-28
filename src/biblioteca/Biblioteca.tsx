@@ -155,7 +155,8 @@ function Salao({livros}:{livros:Livro[]}){
         <Placa icone={Clock3} nome="Leitura" valor={"~"+Math.round(minutos/60)+" h"} apoio="tempo aproximado"/>
       </>}>
       {lidos>0&&<p>{lidos} {lidos===1?"lido":"lidos"} por você</p>}
-      <button type="button" className="cd-acao" onClick={irResultados}><BookOpen size={18}/><strong>Ver resumos</strong></button>
+      {livros.length?<button type="button" className="cd-acao" onClick={irResultados}><BookOpen size={18}/><strong>Ver resumos</strong></button>:
+        <><p>Os resumos estão em preparo. Cada um sai com livro, capítulo e página.</p><a className="cd-acao" href="#/temas"><strong>Ver os temas que mais caem</strong></a></>}
     </Topo>
     <div className="bb-ferramentas">
         <ConviteGuia id="biblioteca" abrir={()=>definirGuia(true)}/>
@@ -191,7 +192,7 @@ function Salao({livros}:{livros:Livro[]}){
       <p className="bb-achados" role="status"><b>{filtrados.length}</b> de {livros.length} {ativos&&<button type="button" onClick={limpar}>Limpar filtros</button>}</p>
     </div>}
 
-    {!filtrados.length&&(!busca.trim()||textos)&&<div className="bb-vazio" role="status">
+    {!filtrados.length&&(!!livros.length||!!busca.trim())&&(!busca.trim()||textos)&&<div className="bb-vazio" role="status">
       <Retrato cena="descanso" src={ambarLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
       {soBusca>0?<>
         <strong>Os filtros escondem {soBusca} {soBusca===1?"resumo":"resumos"} para “{busca.trim()}”.</strong>
