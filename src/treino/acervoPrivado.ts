@@ -68,20 +68,17 @@ export async function removerAcervo(){
 }
 
 
-// O arquivo da equipe vive só nesta página. O cache offline é exclusivo de quem importa o próprio arquivo.
+// O pacote de questões vive só nesta página. O cache offline é exclusivo de quem importa o próprio arquivo.
 let pedido:Promise<Map<string,Linha>>|undefined;
 async function equipe(){
   const config=autenticacao();
   if(!somenteLogin||!config||acervoPrivado())return;
-  try{if(!localStorage.getItem("anestesio:auth:"+new URL(config.url).hostname))return}catch{return}
   if(!pedido)pedido=(async()=>{
-    const {iniciar}=await import("./PainelConta");
-    const {data:{session}}=await iniciar(config.url,config.chave).auth.getSession();
-    if(!session)return new Map<string,Linha>();
+    // A leitura das questões é pública. Não enviar o token pessoal do aluno.
     const resposta=await fetch(config.url+"/storage/v1/object/authenticated/provas-equipe/equipe-27.anestesio",{
-      headers:{apikey:config.chave,Authorization:"Bearer "+session.access_token},cache:"no-store",referrerPolicy:"no-referrer"
+      headers:{apikey:config.chave},cache:"no-store",referrerPolicy:"no-referrer"
     });
-    if(!resposta.ok||!resposta.body)throw Error("Não foi possível abrir as provas desta conta. Confira a conexão e entre novamente.");
+    if(!resposta.ok||!resposta.body)throw Error("Não foi possível abrir as provas. Confira a conexão e tente novamente.");
     const texto=await new Response(resposta.body.pipeThrough(new DecompressionStream("gzip"))).text();
     const {linhas}=lerPacotePrivado(texto);
     return new Map(linhas.map(l=>[l.n,l]));
