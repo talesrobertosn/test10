@@ -29,11 +29,11 @@ export function Catalogo({livros,filtrados,ativos,area,busca,leituraDe,favoritos
       {continuar.map(({l,r})=><CartaoContinuar key={l.id} livro={l} leitura={r}/>)}
     </Fileira>}
 
-    <div className="bbc-filtros" role="group" aria-label="Filtrar por área" data-guia="filtros">
+    {areas.length>0&&<div className="bbc-filtros" role="group" aria-label="Filtrar por área" data-guia="filtros">
       <button type="button" className="bbc-filtro" aria-pressed={!area} onClick={()=>aoArea("")}>Tudo</button>
       {areas.map(a=><button key={a.nome} type="button" className="bbc-filtro" aria-pressed={area===a.nome} onClick={()=>aoArea(area===a.nome?"":a.nome)}>{a.nome}</button>)}
       <button type="button" className="bbc-filtro bbc-filtro--lista" onClick={aoLista}><List size={15}/> Lista e filtros</button>
-    </div>
+    </div>}
 
     {ativos?<>
       <div className="bbc-fileira__cabeca">

@@ -107,8 +107,8 @@ export function Assuntos({ medias, temas, assuntos, resumos, treinar, refazer }:
                 <span role="cell" data-rotulo="30 dias"><Tendencia v={l.tendencia} /></span>
                 <span role="cell" data-rotulo="Erros" className="ds-num">{l.pendentes.length ? <button type="button" className="as-erros" onClick={() => refazer(l.pendentes)} aria-label={`Refazer ${Math.min(20, l.pendentes.length)} de ${l.pendentes.length} erros de ${l.nome}`}>{l.pendentes.length}</button> : "0"}</span>
                 <span role="cell" className="as-acoes">
-                  <button type="button" className={"dp-botao dp-botao--pequeno" + (l.prioridade >= 20 ? " dp-botao--principal" : "")} onClick={() => treinar(l)} aria-label={`Treinar ${l.nome}`}><Target size={15} /> Treinar</button>
                   {resumo && <a className="dp-botao dp-botao--pequeno" href={"#/resumos/" + encodeURIComponent(resumo.id)} title={resumo.titulo} aria-label={`Resumo: ${resumo.titulo}`}><BookOpen size={15} /> <span>Resumo</span></a>}
+                  <button type="button" className={"dp-botao dp-botao--pequeno" + (l.prioridade >= 20 ? " dp-botao--principal" : "")} onClick={() => treinar(l)} aria-label={`Treinar ${l.nome}`}><Target size={15} /> Treinar</button>
                 </span>
               </div>
               {estaAberto && sub.map((a) => <div key={a.chave} className="as-linha as-linha--assunto" role="row">

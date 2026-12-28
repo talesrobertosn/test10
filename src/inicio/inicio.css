@@ -630,3 +630,5 @@ main .ini--vitrine~.ox-sala{display:none}
 :root:root main .ini--vitrine .colecoes-chamada img{object-fit:contain;object-position:50% 50%;height:100%;padding:16px;transform:translateX(-9%)}
 :root:root[data-tema=escuro] main .ini--vitrine .colecoes-chamada img{filter:invert(1) hue-rotate(180deg) brightness(1.25)}
 @media(max-width:832px){:root:root main .ini--vitrine>.ini-heroi{margin-top:20px}}
+@media(min-width:901px){:root:root main .ini--vitrine .ini-aberta:has(>.ini-conta) :is(.ini-cena,.ini-cena img){object-fit:contain;object-position:50% 50%}
+:root:root main .ini--vitrine .ini-aberta:has(>.ini-conta) :is(img.ini-cena,.ini-cena img){transform:translateX(-17%)}}
