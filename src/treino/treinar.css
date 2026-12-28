@@ -70,10 +70,11 @@
 .tn .tn-provas .tn-prova { flex-direction: column; justify-content: center; align-items: start; }
 .tn .tn-provas .tn-prova strong { font-size: 1rem; }
 .tn-prova .tn-prova__n { padding: 0; font-weight: 500; }
-.tn .seletor__grade { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; max-height: min(65vh, 640px); overflow-y: auto; }
+.tn .seletor__grade { display: grid; grid-auto-rows: max-content; align-content: start; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; max-height: min(65vh, 640px); overflow-y: auto; }
 .tn .tema-cartao__principal { grid-template-columns: auto minmax(0,1fr); }
 .tn .tema-cartao__estado { grid-column: 2; }
-.tn .subtemas-lista { columns: 1; }
+.tn .seletor__grade > .tema-cartao { min-width: 0; height: auto; grid-template-rows: auto auto; }
+.tn .subtemas-lista { display: grid; grid-auto-rows: max-content; grid-template-columns: minmax(0,1fr); columns: auto; }
 .tn .subtemas-lista__item label { min-height: 44px; }
 .tn .subtemas-lista__qtd:empty { display: none; }
 

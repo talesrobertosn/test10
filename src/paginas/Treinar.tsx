@@ -34,6 +34,7 @@ const Filtros=lazy(modulos.filtros);
 const Sessao=lazy(modulos.sessao);
 const Desempenho=lazy(()=>import("../treino/Desempenho").then(m=>({default:m.Desempenho})));
 import {Provas} from "./Provas";
+import {questoesComConta,usarSituacao} from "../treino/situacaoConta";
 import {MeuAcervo} from "./MeuAcervo";
 import "./Treinar.css";
 
@@ -101,6 +102,12 @@ function PaginaModelo({pagina,questoes}:{pagina:keyof typeof MODELOS;questoes:Qu
 }
 
 export function Treinar({rota}:{rota:string[]}) {
+  const situacao=usarSituacao();
+  if(questoesComConta()&&situacao!=="ativa")return <MeuAcervo/>;
+  return <TreinoAberto rota={rota}/>;
+}
+
+function TreinoAberto({rota}:{rota:string[]}) {
   const visitante=usarAcesso("painel")==="fechado", soLer=usarAcesso("responder")==="fechado";
   const cronograma=usarAcesso("cronograma");
   const [portao,abrirPortao]=useState(false);

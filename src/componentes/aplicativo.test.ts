@@ -16,8 +16,8 @@ test("o aplicativo abre na própria pasta e oferece as três rotas do aplicativo
   });
 });
 
-function servico(){
-  const self={inicialAnestesio:{versao:"teste"},registration:{scope:base},addEventListener:vi.fn()};
+function servico(questoesComConta=false){
+  const self={inicialAnestesio:{versao:"teste",questoesComConta},registration:{scope:base},addEventListener:vi.fn()};
   const fetch=vi.fn();
   const put=vi.fn();
   const caches={match:vi.fn().mockResolvedValue(undefined),open:async()=>({put})};
@@ -136,3 +136,10 @@ test.each(["treino.json?v=12345678901234567890","provas/indicadores.json?v=12345
     expect(put).not.toHaveBeenCalled();
   }
 );
+
+test("com cadastro o serviço não entrega as provas importadas nem as figuras pelo endereço",()=>{
+  const {estrategia}=servico(true);
+  for(const nome of ["treino.json","provas/indicadores.json","provas/textos/exemplo.json","provas/figuras/x.webp"])
+    expect(estrategia(pedido(nome))).toBeUndefined();
+  expect(estrategia(pedido("biblioteca.json"))).toBe("leitura");
+});

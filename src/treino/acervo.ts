@@ -2,6 +2,7 @@ import type {Prova,Questao} from "./tipos";
 import {idDaQuestao,provaDoId} from "./identidade";
 import {aplicarEdicao,carregarEdicoes,versaoDasEdicoes} from "./edicoes";
 import {MATERIA} from "../marca";
+import {podeAbrirQuestoes} from "./situacaoConta";
 import {buscarNoAcervo} from "./acervoPrivado";
 type Classificacao = Pick<Questao,"area"|"tema"|"subtema">;
 /** No índice leve, `classes` traz cada combinação de área, tema e subtema uma vez, e a questão guarda a posição dela. */
@@ -66,6 +67,7 @@ function lerBanco(endereco:string){
 
 /** As questões como estão nos arquivos, sem as edições do administrador. O editor compara com elas. */
 export function acervoOriginal(){
+  if(!podeAbrirQuestoes())return Promise.resolve<Questao[]>([]);
   return carregando ??= lerBanco(url).catch(e=>{carregando=undefined;throw e});
 }
 
@@ -76,6 +78,7 @@ function comAjustes(base:Promise<Questao[]>){
 
 /** O acervo que o site usa: os arquivos com as edições por cima. Refeito quando uma edição é salva. */
 export function acervo(){
+  if(!podeAbrirQuestoes())return Promise.resolve<Questao[]>([]);
   const versao=versaoDasEdicoes();
   if(comEdicoes?.versao!==versao){
     const questoes=comAjustes(acervoOriginal())
@@ -90,6 +93,7 @@ const lerIndice=()=>indiceLeve??=lerBanco(urlIndice).catch(e=>{indiceLeve=undefi
 let indice:typeof comEdicoes;
 /** O índice leve: tudo da questão, menos o texto. Serve aos filtros, às provas, ao cronograma e aos painéis. */
 export function indicadores(){
+  if(!podeAbrirQuestoes())return Promise.resolve<Questao[]>([]);
   const versao=versaoDasEdicoes();
   if(indice?.versao!==versao){
     const questoes=comAjustes(lerIndice())
@@ -128,6 +132,7 @@ function lerCaderno(prova:Prova){
  * acervo completo, que também está no pacote de estudo sem internet.
  */
 export async function comTexto(ids:string[]):Promise<Questao[]>{
+  if(!podeAbrirQuestoes())return [];
   if(carregando)return acervo();
   try{
     const base=await lerIndice(), pedidas=new Set(ids.map(provaDe));
@@ -153,7 +158,7 @@ const CHAVE_GUARDADO="anestesio:acervo-guardado";
 export function guardarParaSemRede(){
   type Rede={saveData?:boolean;effectiveType?:string;type?:string};
   const rede=(navigator as Navigator&{connection?:Rede}).connection;
-  if(!versao||carregando||!navigator.serviceWorker?.controller||navigator.onLine===false||
+  if(!podeAbrirQuestoes()||!versao||carregando||!navigator.serviceWorker?.controller||navigator.onLine===false||
     rede?.saveData||rede?.type==="cellular"||(rede?.effectiveType&&rede.effectiveType!=="4g"))return ()=>{};
   try{if(localStorage.getItem(CHAVE_GUARDADO)===versao)return ()=>{}}catch{return ()=>{}}
   const parar=new AbortController();

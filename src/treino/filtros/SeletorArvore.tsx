@@ -81,9 +81,9 @@ export function SeletorArvore({arvore,marcados,porArea,porAssunto,aoMudar}:{
         return <section key={no.nome} className={"tema-cartao"+(marcado?" tema-cartao--marcado":"")+(parcial?" tema-cartao--parcial":"")}
           style={{"--cor":corDaArea(no.nome)} as React.CSSProperties} aria-label={no.nome}>
           <label className="tema-cartao__principal">
-            <input type="checkbox" checked={marcado} ref={el=>{if(el) el.indeterminate=parcial}} onChange={()=>mudar(todos,!marcado)}/>
+            <input type="checkbox" checked={marcado} disabled={!q&&!marcado&&!parcial} ref={el=>{if(el) el.indeterminate=parcial}} onChange={()=>mudar(todos,!marcado)}/>
             <span className="tema-cartao__nome">{destaque(no.nome)}</span>
-            <span className="tema-cartao__estado">{marcado?"Área inteira":parcial?aqui+" de "+todos.length+" assuntos":q?todos.length+(todos.length===1?" assunto":" assuntos"):""}{!q&&<>{marcado||parcial?" · ":""}Sem questões</>}</span>
+            <span className="tema-cartao__estado">{marcado?"Área inteira":parcial?aqui+" de "+todos.length+" assuntos":q?todos.length+(todos.length===1?" assunto":" assuntos"):""}{!q&&<>{marcado||parcial?" · ":""}Sem questões neste filtro</>}</span>
           </label>
           <ul className="subtemas-lista">
             {no.filhos.map(c=>{
@@ -92,7 +92,7 @@ export function SeletorArvore({arvore,marcados,porArea,porAssunto,aoMudar}:{
                 <label title={vazio?"Sem questões com os filtros de agora":undefined}>
                   <input type="checkbox" checked={ativo} disabled={vazio} onChange={()=>mudar([c],!ativo)}/>
                   <span className="subtemas-lista__nome">{destaque(nome(no,c))}</span>
-                  <span className="subtemas-lista__qtd">{vazio?<><span className="so-leitor">sem questões agora</span><span aria-hidden="true">0</span></>:null}</span>
+                  <span className="subtemas-lista__qtd">{vazio?<><span className="so-leitor">sem questões agora</span><span aria-hidden="true">0</span></>:q.toLocaleString("pt-BR")}</span>
                 </label>
               </li>;
             })}

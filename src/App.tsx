@@ -24,8 +24,7 @@ const Treinar=lazy(carregadores.treinar);
 const BibliotecaLocal = import.meta.env.DEV ? lazy(()=>import("./biblioteca/BibliotecaLocal")) : null;
 const Animacoes = import.meta.env.DEV ? lazy(()=>import("./paginas/Animacoes")) : null;
 const Atlas3D = lazy(()=>import("./atlas3d/PaginaAtlas").then(m=>({default:m.PaginaAtlas})));
-// Páginas que só existem com conta: o visitante vê o convite, como no Orto. O resto da área de estudo abre para todos,
-// e a própria página decide o que mostra (exemplo, começo da lista ou a questão só para ler).
+// Convites específicos. O próprio Treinar protege as demais entradas do banco.
 const soComConta = { favoritas:"favoritas", erros:"erros", revisao:"revisao" } as const;
 import { AguardaConta, ExigeConta } from "./componentes/ConviteConta";
 import {rotaDePerfil} from "./treino/passosPerfil";

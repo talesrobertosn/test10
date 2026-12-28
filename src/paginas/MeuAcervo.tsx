@@ -1,5 +1,6 @@
-import {somenteLogin} from "../treino/configConta";
-import {usarSituacao} from "../treino/situacaoConta";
+import {EsperaDaRota} from "../componentes/EsperaTurma";
+import {guardarVoltar,rotaAtual} from "../treino/passagem";
+import {questoesComConta,usarSituacao} from "../treino/situacaoConta";
 import {MARCA} from "../marca";
 import {useRef,useState} from "react";
 import {ArrowRight,FolderOpen,LockKeyhole,Trash2} from "lucide-react";
@@ -25,9 +26,20 @@ export function MeuAcervo({embutido=false}:{embutido?:boolean}){
     if(!confirm("Tirar as provas deste navegador? Suas respostas e anotações continuam guardadas."))return;
     await removerAcervo();definir(null);
   }
+  if(situacao==="conferindo")return <EsperaDaRota rota={["treinar"]}/>;
+  if(questoesComConta()&&situacao==="visitante")return <section className="meu-acervo">
+    <div className="meu-acervo__texto">
+      <Titulo>Crie sua conta para abrir as questões</Titulo>
+      <p>As provas da SBA e de concursos ficam disponíveis para quem tem cadastro.</p>
+      <div className="meu-acervo__acoes">
+        <a className="mesa-botao" href="#/conta/criar" onClick={()=>guardarVoltar({rota:rotaAtual()})}>Criar conta<ArrowRight size={16} aria-hidden="true"/></a>
+        <a className="mesa-link" href="#/conta" onClick={()=>guardarVoltar({rota:rotaAtual()})}>Já tenho conta</a>
+      </div>
+    </div>
+    <div className="meu-acervo__banco" aria-hidden="true"><Animado personagem="azul" acao="aceno" tamanho={150}/></div>
+  </section>;
   return <section className="meu-acervo">
     <div className="meu-acervo__texto">
-      {somenteLogin&&!atual&&situacao==="visitante"&&<a className="mesa-botao" href="#/conta">Entrar para abrir as provas da equipe</a>}
       <Titulo>{atual?"Seu acervo está neste aparelho":"Abra o seu acervo de provas"}</Titulo>
       {atual?<p>{n(atual.total)} questões de {n(atual.provas)} provas, abertas em {new Date(atual.quando).toLocaleDateString("pt-BR")}. Funcionam também sem internet.</p>
         :<p>O site não publica as provas. Escolha o arquivo <b>{MARCA.semAcento}-acervo.anestesio</b> uma vez em cada aparelho para treinar com elas.</p>}
