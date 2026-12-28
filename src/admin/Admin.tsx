@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useRef,useState} from "react";
 import {iniciar} from "../treino/PainelConta";
-import {contaPed} from "../treino/imagens";
+import {autenticacao,contaPed} from "../treino/imagens";
 import {vigiarAcesso,type Acesso} from "./acesso";
 import {Casca} from "./Casca";
 import "./painel.css";
@@ -13,7 +13,7 @@ export default function Admin({rota}:{rota:string[]}){
   const [vez,tentar]=useState(0);
   const vigia=useRef<ReturnType<typeof vigiarAcesso>>();
   useEffect(()=>{
-    const conta=contaPed();
+    const conta=autenticacao();
     if(!conta){mostrar({estado:"indisponivel"});return}
     const cliente=iniciar(conta.url,conta.chave);
     const v=vigia.current=vigiarAcesso({auth:cliente.auth,rpc:funcao=>cliente.rpc(funcao)},mostrar);
@@ -23,6 +23,14 @@ export default function Admin({rota}:{rota:string[]}){
   if(acesso.estado!=="aberto")return <main id="conteudo" tabIndex={-1} className="pn pn-porta" aria-live="polite">
     <h1>{titulos[acesso.estado]}</h1>
     {acesso.estado==="indisponivel"&&<button type="button" className="pn-botao" onClick={()=>{mostrar({estado:"carregando"});tentar(n=>n+1)}}>Tentar novamente</button>}
+    {acesso.estado==="restrito"&&<a href="#/conta">Entrar com a conta de administrador</a>}
+    <a href="#/">Voltar ao início</a>
+  </main>;
+  if(!contaPed())return <main id="conteudo" tabIndex={-1} className="pn pn-porta">
+    <h1>Contas da equipe</h1>
+    <p>Cadastros: <strong>{acesso.dados.cadastros}</strong></p>
+    <p>Contas com acesso nos últimos 7 dias: <strong>{acesso.dados.recentes}</strong></p>
+    <button type="button" className="pn-botao" onClick={()=>{mostrar({estado:"carregando"});tentar(n=>n+1)}}>Atualizar</button>
     <a href="#/">Voltar ao início</a>
   </main>;
   return <Casca rota={rota} dados={acesso.dados} conferir={conferir}/>;
