@@ -1,3 +1,4 @@
+import {AvisoGravacao} from "../treino/AvisoGravacao";
 import {EsperaDaRota} from "../componentes/EsperaTurma";
 import {ConferirAvulsa} from "../treino/nacional/Chamada";
 const Conquistas=lazy(()=>import("../treino/Conquistas").then(m=>({default:m.Conquistas})));
@@ -228,7 +229,7 @@ export function Treinar({rota}:{rota:string[]}) {
     const titulo=unicos.every(i=>achar(i)?.prova.id===primeira.prova.id)?primeira.prova.nome:"Provas variadas";
     if(!abrirRodada(unicos,modo,titulo,revisao?montarRevisao(unicos,lerDados()):undefined,minutos))avisar(true);
   }
-  const aviso=<>{portao && <PortaoConta motivo="guardar" fechar={()=>abrirPortao(false)}/>}{falhaLocal && <p role="alert">Sem espaço para salvar neste navegador. As alterações desta tela podem ser perdidas.</p>}{!visitante && <AvisosConquistas dados={dados} questoes={questoes}/>}</>;
+  const aviso=<>{portao && <PortaoConta motivo="guardar" fechar={()=>abrirPortao(false)}/>}{falhaLocal && <AvisoGravacao key={versaoConta} dados={dados}/>}{!visitante && <AvisosConquistas dados={dados} questoes={questoes}/>}</>;
   if(atual && selecao.length && selecao.length===atual.ids.length) {
     if(selecao.some(faltaTexto)) return <EsperaDaRota rota={rota}/>;
     const tela=<>{aviso}
