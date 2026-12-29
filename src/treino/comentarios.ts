@@ -25,8 +25,9 @@ export async function carregarComentario(q:Pick<Questao,"prova"|"numero">):Promi
 export function comentarioDoAcervo(q:Questao):Comentario|null{
   const incorretas={...q.incorretas,...q.porAlternativa};
   const conceito=q.conceito||q.comentario;
-  if(!conceito && !q.correta && !q.alerta && !Object.keys(incorretas).length) return null;
-  return {alerta:q.alerta,conceito,correta:q.correta,incorretas,referencias:q.referencias};
+  if(!conceito && !q.correta && !q.alerta && !q.linhas && !Object.keys(incorretas).length) return null;
+  return {alerta:q.alerta,conceito,correta:q.correta,incorretas,referencias:q.referencias,
+    ...(q.linhas&&{linhas:q.linhas}),...(q.geradoEm&&{geradoEm:q.geradoEm}),...(q.conferido!==undefined&&{conferido:q.conferido})};
 }
 
 export type EstadoComentario="parado"|"carregando"|"pronto"|"falhou";

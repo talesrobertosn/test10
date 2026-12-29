@@ -3,22 +3,49 @@
 // Saída: public/provas/comentarios/<id da prova>.json, objeto por número da questão, só com o que o aluno vê.
 
 /** Campos que vão para o site. `pendencias` e `paginasLidas` são internos e nunca saem daqui. */
-export const CAMPOS_PUBLICOS = ["provavel", "discursiva", "respostaModelo", "itens", "alerta", "conceito", "correta", "incorretas", "referencias", "geradoEm", "conferido"];
+export const CAMPOS_PUBLICOS = ["provavel", "discursiva", "respostaModelo", "itens", "alerta", "conceito", "correta", "incorretas", "linhas", "referencias", "geradoEm", "conferido"];
 export const CAMPOS_INTERNOS = ["pendencias", "paginasLidas"];
 const CAMPOS_DA_REFERENCIA = ["livro", "edicao", "capitulo", "pagina", "url"]; // url: endereço oficial da norma lida fora dos livros
 
 /** Figuras citadas no texto ("![Fonte: ...](figuras/...)"): o publicar.mjs confere se o arquivo existe em public/. */
 const FIGURA = /!\[([^\]]*)\]\(([^)]+)\)/g;
 export function figurasDoComentario(c) {
-  const partes = [c.conceito, c.correta, c.respostaModelo, ...(Array.isArray(c.itens) ? c.itens.flatMap(i => [i?.pergunta, i?.resposta]) : []), ...Object.values(c.incorretas ?? {})].filter((t) => typeof t === "string");
+  const partes = [c.conceito, c.correta, c.respostaModelo, ...(Array.isArray(c.itens) ? c.itens.flatMap(i => [i?.pergunta, i?.resposta]) : []), ...Object.values(c.incorretas ?? {}), ...Object.values(c.linhas ?? {})].filter((t) => typeof t === "string");
   return partes.flatMap((t) => [...t.matchAll(FIGURA)].map((m) => ({ legenda: m[1].trim(), arquivo: m[2].trim() })));
 }
 
 const texto = (v) => (typeof v === "string" ? v.trim() : "");
 export const letrasDaQuestao = (q) => (q.letras ?? "ABCDEFGHIJKLMNOPQRSTUVWXYZ").slice(0, q.alternativas?.length ?? q.letras?.length ?? 0);
 
+const ehBloco = (q) => q.formato === "vf";
+/** A chave da linha i: V, F, "*" para anulada ou "" quando a banca não publicou. */
+function chaveDaLinha(q, i) {
+  const item = q.itens?.[i];
+  if (q.anulada || q.estado === "anulada" || item?.estado === "anulada") return "*";
+  const chave = item ? item.gabarito : q.gabarito?.[i];
+  return ["V", "F", "*"].includes(chave) ? chave : "";
+}
+
+/** No bloco V/F cada linha é explicada e abre com o mesmo julgamento da banca. Linha anulada não recebe julgamento.
+ * A abertura é exata, "**Verdadeira.**" ou "**Falsa.**", porque a tela a troca pelo selo. */
+function problemaDoBloco(q, c) {
+  if (["correta", "incorretas", "provavel", "discursiva", "itens", "respostaModelo"].some((k) => k in c)) return "bloco V/F com campos de outro formato";
+  const total = q.itens?.length ?? q.alternativas?.length ?? q.gabarito?.length ?? q.letras?.length ?? 0;
+  const letras = [..."abcdefghijklmnopqrstuvwxyz".slice(0, total)];
+  const linhas = c.linhas && typeof c.linhas === "object" && !Array.isArray(c.linhas) ? c.linhas : {};
+  if (!total || Object.keys(linhas).length !== total || letras.some((l) => !texto(linhas[l]))) return "bloco V/F sem explicação em todas as linhas";
+  for (const [i, letra] of letras.entries()) {
+    const chave = chaveDaLinha(q, i);
+    const dito = /^\*\*(Verdadeira|Falsa)\.\*\*/.exec(texto(linhas[letra]))?.[1];
+    if (chave === "*" && dito) return "a linha " + letra + " foi anulada e não pode ser julgada";
+    if ((chave === "V" && dito !== "Verdadeira") || (chave === "F" && dito !== "Falsa")) return "a linha " + letra + " não repete a chave da banca";
+  }
+}
+
 function problema(id, q, c) {
   if (!texto(c.conceito)) return "falta conceito";
+  if (ehBloco(q)) return problemaDoBloco(q, c);
+  if ("linhas" in c) return "explicação por linha fora de um bloco V/F";
   if (q.formato === "discursiva" || id.startsWith("discursiva-")) {
     if (c.discursiva !== true || !texto(c.respostaModelo) || !Array.isArray(c.itens) || !c.itens.length ||
         c.itens.some(i => !texto(i?.pergunta) || !texto(i?.resposta))) return "discursiva sem modelo ou com itens incompletos";
@@ -79,6 +106,11 @@ export function publicarProva(idProva, origem, questoes) {
     }
     if (letraRuim) { recusar("análise de alternativa que não existe ou que é o gabarito: " + letraRuim); continue; }
     const limpo = { conceito: texto(c.conceito), correta: texto(c.correta), incorretas, referencias: limparReferencias(c.referencias), conferido: c.conferido === true };
+    if (ehBloco(q)) {
+      delete limpo.correta;
+      delete limpo.incorretas;
+      limpo.linhas = Object.fromEntries(Object.keys(c.linhas).sort().map((l) => [l, texto(c.linhas[l])]));
+    }
     if (c.provavel) limpo.provavel = c.provavel;
     if (c.discursiva) {
       delete limpo.correta;

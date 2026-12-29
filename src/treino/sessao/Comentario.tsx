@@ -179,6 +179,8 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
 }
 
 type Ref=NonNullable<Questao["referencias"]>[number];
+/** Só endereço https vira link: a fonte vem de arquivo, não do código. */
+export const enderecoDaReferencia=(r:Ref)=>typeof r!=="string"&&r.url?.startsWith("https://")?r.url:undefined;
 const linhaDaReferencia=(r:Ref)=>typeof r==="string"?r:[r.livro,r.edicao,r.capitulo,r.pagina&&"p. "+r.pagina].filter(Boolean).join(". ");
 
 /** "Material de apoio": o resumo do tema e as referências do comentário, como no fim da questão do Orto. */
@@ -192,7 +194,7 @@ function Apoio({q,id,referencias}:{q:Questao;id:string;referencias?:Ref[]}){
     <ResumoDoTema q={q}/>
     {!!referencias?.length && <details className="ped-apoio__referencias">
       <summary>Referências · {referencias.length}</summary>
-      <ol>{referencias.map((r,i)=><li key={i}>{linhaDaReferencia(r)}</li>)}</ol>
+      <ol>{referencias.map((r,i)=><li key={i}>{enderecoDaReferencia(r)?<a href={enderecoDaReferencia(r)} target="_blank" rel="noopener noreferrer">{linhaDaReferencia(r)}</a>:linhaDaReferencia(r)}</li>)}</ol>
     </details>}
   </section>;
 }

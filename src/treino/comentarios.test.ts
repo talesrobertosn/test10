@@ -129,3 +129,9 @@ test("No bloco V/F cada linha tem explicação e repete a chave da banca",()=>{
   expect(publicar({...modelo,correta:"Y"}).erros).toHaveLength(1);
   expect(publicarProva("tea-2019",{"2019-1":{...completo,linhas}},questoes).erros).toHaveLength(1);
 });
+
+test("O comentário que vem dentro do caderno leva as linhas do bloco V/F e a conferência",()=>{
+  const q={conceito:"Aula.",linhas:{a:"**Verdadeira.** Sim."},geradoEm:"2026-12-28",conferido:false} as unknown as Questao;
+  expect(comentarioDoAcervo(q)).toMatchObject({conceito:"Aula.",linhas:{a:"**Verdadeira.** Sim."},geradoEm:"2026-12-28",conferido:false});
+  expect(comentarioDoAcervo({} as Questao)).toBeNull();
+});

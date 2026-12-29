@@ -35,6 +35,8 @@ export type Questao = {
   /** Já tem comentário publicado (posto no treino.json a partir de public/provas/comentarios). */
   comentada?:boolean;
   area:string; tema:string; subtema:string; comentario?:string; conceito?:string; alerta?:string; correta?:string; incorretas?:Record<string,string>;
+  /** Comentário que vem dentro do caderno: explicação de cada linha do bloco V/F, data e conferência. */
+  linhas?:Record<string,string>; geradoEm?:string; conferido?:boolean;
   baseadaEm?:string[];
   referencias?:(string|{livro:string;edicao?:string;capitulo?:string;pagina?:string|number;url?:string})[]; porAlternativa?:Record<string,string>;
 };
