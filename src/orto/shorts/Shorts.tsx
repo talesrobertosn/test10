@@ -18,6 +18,7 @@ import {
 import { IconeSh, SimboloShorts } from './Icones'
 import { tocarAcerto, tocarErro } from './som'
 import { registrar, sortear, textoRevisao, type AjustesShorts, type Historico, type ItemShort, type RespostaShort } from './sorteio'
+import {atalhoIgnorado} from './teclado'
 import './Shorts.css'
 
 type Slide =
@@ -308,7 +309,7 @@ export function PaginaShorts({rota}:{rota:string[]}) {
       if (zoom) { if (e.key === 'Escape') definirZoom(null); return }
       if (configAberta) { if (e.key === 'Escape') definirConfigAberta(false); return }
       if (convite !== undefined) { if (e.key === 'Escape') definirConvite(undefined); return }
-      if ((e.target as HTMLElement)?.closest?.('textarea, input')) return
+      if ((e.target as HTMLElement)?.closest?.('textarea, input') || atalhoIgnorado(e)) return
       const s = slides[atual]
       const k = e.key.toLowerCase()
       if (k === 'escape') fechar()
