@@ -12,7 +12,7 @@ const tituloDoResumo=(t:string)=>[t+": resumo de anestesiologia"+marca,t+": resu
 
 export function paginasPublicas(livros:Livro[]):Pagina[]{
   return [
-    {caminho:"",titulo:`Questões de anestesiologia para TEA e TSA | ${MARCA.nome}`,descricao:`${MARCA.slogan}. ${MARCA.promessa} Inclui ME1, ME2, ME3 e concursos.`},
+    {caminho:"",titulo:`Anestesiologia para residência, TEA e TSA | ${MARCA.nome}`,descricao:`${MARCA.slogan}. ${MARCA.promessa} Inclui ME1, ME2, ME3 e concursos.`},
     {caminho:"temas/",titulo:`Temas que mais caem nas provas | ${MARCA.nome}`,descricao:"Veja quais assuntos apareceram com mais frequência nas provas de anestesiologia e escolha o que revisar por área e período."},
     {caminho:"resumos/",titulo:`Resumos de anestesiologia | ${MARCA.nome}`,descricao:"Explore a biblioteca por área, encontre um assunto e retome a leitura dos resumos para a sua prova."},
     ...livros.map(l=>({caminho:"resumos/"+l.id+"/",nome:l.titulo,titulo:tituloDoResumo(l.titulo),
