@@ -207,7 +207,7 @@ export function resumoDoAluno(questoes:Questao[],dados:Dados,agora:number){
   return {
     plano,planoPersonalizado,rot,dia,lote,novas,pendente,revisarHoje,
     sequencia:album.sequencia,marco:album.marco,emblemas:album.emblemas,quaseLa,
-    semana,totalSemana,acertoSemana:corrigidasSemana?Math.round(acertosSemana/corrigidasSemana*100):null,
+    semana,totalSemana,acertoSemana:corrigidasSemana?Math.round(acertosSemana/corrigidasSemana*100):null,corrigidasSemana,
     diasAtivos:semana.filter(d=>d.total>0).length,maximo:Math.max(1,...semana.map(d=>d.total)),
     trilha,listaTemas,fragil,sessoes,respondidas,
     dominadas:Object.values(r).filter(x=>dominada(x)).length,
