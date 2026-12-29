@@ -1,3 +1,4 @@
+import {Preparacao} from "../inicio/Preparacao";
 import {usarMeuAcesso} from "../treino/cota";
 import {ChamadaTitulo} from "../inicio/ChamadaTitulo";
 import {FaixaAtalhos} from "../inicio/FaixaAtalhos";
@@ -85,7 +86,7 @@ export function Inicio(){
       </section>
       <AcessoRapido/>
       <ProvasPorObjetivo/>
-
+      <Preparacao/>
 
       <span ref={alvo} aria-hidden="true" style={{display:"block"}}/>
       {perto&&<Suspense fallback={reserva}><Vitrine amostra={quadroAmostra} acompanhamento={<><Acervo/><Chamada/><FaixaRanking/></>}/></Suspense>}
