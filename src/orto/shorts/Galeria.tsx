@@ -18,8 +18,8 @@ export function Galeria({imagens,fechar}:{imagens:{arquivo:string;legenda?:strin
       {estado==='carregando'&&<span className="sh-girando" role="status" aria-label="Carregando a imagem" />}
       {estado==='falhou'?<div className="sh-zoom-falha" role="alert"><p>Não foi possível carregar a imagem.</p>
         <button type="button" onClick={()=>{marcar('carregando');tentar(n=>n+1)}}>Tentar de novo</button></div>
-        :<img key={i+':'+tentativa} src={imagem.arquivo} alt={imagem.legenda||'Imagem '+(i+1)+' da questão'} style={{width:zoom*100+'%'}} width={960} height={720} decoding="async"
-          data-pronta={estado==='pronta'} onLoad={()=>marcar('pronta')} onError={()=>marcar('falhou')} onClick={()=>ampliar(zoom===1?2:1)} />}
+        :<img key={i+':'+tentativa} src={imagem.arquivo} alt={imagem.legenda||'Imagem '+(i+1)+' da questão'} style={{width:zoom*100+'%',height:zoom*100+'%'}} width={960} height={720} decoding="async" loading="lazy"
+          data-pronta={estado==='pronta'} draggable={false} onLoad={()=>marcar('pronta')} onError={()=>marcar('falhou')} onClick={()=>ampliar(zoom===1?2:1)} />}
     </div>
     <div className="sh-zoom-barra">
       {imagem.legenda&&<p>{imagem.legenda}</p>}

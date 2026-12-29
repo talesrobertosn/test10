@@ -243,7 +243,7 @@
 .ox-shorts .sh-chave input:focus-visible + i { outline: 2px solid var(--ouro); outline-offset: 2px; }
 .ox-shorts .sh-zoom { position: fixed; inset: 0; z-index: 60; background: #000; color: #fff; display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); animation: sh-k-aparece .2s; }
 .ox-shorts .sh-zoom-x { position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 14px; z-index: 2; }
-.ox-shorts .sh-zoom-area { overflow: auto; display: grid; place-items: safe center; padding-top: calc(70px + env(safe-area-inset-top)); }
+.ox-shorts .sh-zoom-area { overflow: auto; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: safe center; padding-top: calc(70px + env(safe-area-inset-top)); }
 .ox-shorts .sh-zoom-area > * { grid-area: 1 / 1; }
 .ox-shorts .sh-zoom-area img { max-width: none; height: auto; max-height: none; object-fit: contain; cursor: zoom-in; opacity: 0; }
 .ox-shorts .sh-zoom-area img[data-pronta=true] { opacity: 1; }
