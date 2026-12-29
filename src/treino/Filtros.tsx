@@ -525,7 +525,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
             <label className="tn-grupo__rotulo" htmlFor="busca-acervo">{f.tipo==="externa"?"Buscar nos cadernos":"Buscar no texto das questões"} <small>filtra a sessão pelas palavras</small></label>
             <div className="tn-busca">
               <Search size={18} aria-hidden="true"/>
-              <input id="busca-acervo" className="tn-entrada" type="search" autoComplete="off" placeholder={f.tipo==="externa"?"Instituição, ano ou banca":"Ex.: raquianestesia, sevoflurano, 2019"} value={digitada} onFocus={pedirTextos} onChange={e=>digitar(e.target.value)}/>
+              <input id="busca-acervo" className="tn-entrada" type="search" autoComplete="off" placeholder={f.tipo==="externa"?"Instituição, ano ou banca":"Ex.: raquianestesia, sevoflurano, 2019"} value={digitada} onChange={e=>digitar(e.target.value)}/>
               {digitada && <button type="button" className="tn-busca__limpar" onClick={()=>digitar("")} aria-label="Limpar as palavras do texto"><X size={16}/></button>}
             </div>
             {buscando&&(busca==="baixando"||busca==="falhou")&&<p className="tn-nota" role="status">{busca==="baixando"?"Buscando no texto das questões…":
