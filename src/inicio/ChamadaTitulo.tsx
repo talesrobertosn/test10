@@ -27,8 +27,8 @@ export function ChamadaTitulo(){
   },[recado]);
   return <>
     <div className="ini-convite">
-      <h1 id="ini-titulo">Puxe um banco.</h1>
-      <p className="ini-linha">Banco de questões de anestesiologia para ME1, ME2, ME3, TEA e&nbsp;TSA.</p>
+      {/* A frase com o assunto fica dentro do título: é por ela que a busca entende a página. */}
+      <h1 id="ini-titulo">Puxe um banco. <span className="ini-linha">Banco de questões de anestesiologia para ME1, ME2, ME3, TEA e&nbsp;TSA.</span></h1>
       <div className="acoes" role="group" aria-label="Prova de título e especialização">
         <a className="botao principal" href="#/treinar">Treinar questões <ArrowRight size={19} aria-hidden="true"/></a>
       </div>

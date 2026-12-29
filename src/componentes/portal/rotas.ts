@@ -150,7 +150,8 @@ export const LINKS_CELULAR: Destino[] = [
 
 /** Páginas públicas (scripts/busca) que o rodapé liga em todas as telas: é por elas que o Google e quem chega de fora entram. */
 export const GUIAS_PUBLICOS: [string, string][] = [
-  ...["me1","me2","me3","tea","tsa","concurso"].map((id):[string,string]=>["#/provas?categoria="+id,id==="concurso"?"Concursos":id.toUpperCase()]),
+  ["prova-tea/","Prova do TEA"],["prova-tsa/","Prova do TSA"],["tea-ou-tsa/","TEA ou TSA"],["provas-me1-me2-me3/","ME1, ME2 e ME3"],
+  ["54-pontos-anestesiologia/","Os 54 pontos"],["concurso-anestesiologista/","Concursos"],
 ];
 
 /** Rodapé: três colunas curtas, como no Orto. */

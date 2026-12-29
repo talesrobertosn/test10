@@ -2,6 +2,7 @@ import {questoesComConta} from "../treino/situacaoConta";
 import {totalQuestoes} from "../totalQuestoes";
 import {permiteAmostraDeProva} from "./amostras";
 import {MARCA} from "../marca";
+import {GUIAS_PUBLICOS} from "../componentes/portal/rotas";
 import type {ReactNode} from "react";
 import {ArrowRight} from "lucide-react";
 import {AteAProva,Cabeca} from "./Comuns";
@@ -59,6 +60,8 @@ export default function Vitrine({amostra,acompanhamento}:{amostra:ReactNode;acom
           <li><a href="#/sobre">Sobre o banco</a></li>
           <li><a href="#/creditos">Créditos</a></li>
         </ul>
+        <h3>Guias das provas</h3>
+        <ul>{GUIAS_PUBLICOS.map(([destino,rotulo])=><li key={destino}><a href={import.meta.env.BASE_URL+destino}>{rotulo}</a></li>)}</ul>
       </nav>
       </div>
     </section>

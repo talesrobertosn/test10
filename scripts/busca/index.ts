@@ -10,6 +10,7 @@ import type {Prova,Questao,EstadoChave} from "../../src/treino/tipos.ts";
 import type {Fonte} from "../conteudo.ts";
 import {objetivos} from "./objetivos.ts";
 import {cursos} from "./cursos.ts";
+import {guiasDeProva} from "./guiasDeProva.ts";
 import {escapar,pagina,link,lista,type PaginaDeBusca,type Link} from "./pagina.ts";
 export {escapar,type PaginaDeBusca};
 
@@ -106,7 +107,8 @@ function grupos<T>(itens:T[],nome:(item:T)=>string){
 
 export function paginasDeBusca(base:string,conteudo:Fonte):PaginaDeBusca[]{
   if(conteudo.modo==="privado")return [];
-  const paginas:PaginaDeBusca[]=[];
+  // Os guias valem mesmo sem provas no pacote público.
+  const paginas:PaginaDeBusca[]=guiasDeProva(base);
   const a=(c:string,n:string)=>link(base,c,n);
   const criar=pagina.bind(null,base);
   const adicionar=(...args:Parameters<typeof criar>)=>paginas.push(criar(...args));

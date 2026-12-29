@@ -31,11 +31,12 @@ export function gerar(base:string=MARCA.dominio,publicas=paginasPublicas([]),bus
     return arquivos;
   }
   publicas=disponiveis(publicas,busca);
-  const datas=new Map(conteudo?.ler<{id:string;geradoEm?:string}[]>("biblioteca.json",[]).map(l=>["resumos/"+l.id+"/",/^\d{4}-\d\d-\d\d/.exec(l.geradoEm??"")?.[0]]));
+  const datas=new Map<string,string|undefined>(conteudo?.ler<{id:string;geradoEm?:string}[]>("biblioteca.json",[]).map(l=>["resumos/"+l.id+"/",/^\d{4}-\d\d-\d\d/.exec(l.geradoEm??"")?.[0]]));
   const caminhos=new Set(publicas.map(p=>p.caminho??""));
   function emitir(p:PaginaDeBusca){
     if(caminhos.has(p.caminho))throw Error("Endereço repetido: "+p.caminho);
     caminhos.add(p.caminho);
+    if(p.data)datas.set(p.caminho,p.data);
     arquivos.set(p.caminho+"index.html",p.html);
   }
   busca.forEach(emitir);

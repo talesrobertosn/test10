@@ -17,7 +17,7 @@ export const Rodape = () => (
           <nav key={coluna.titulo} className="rodape-coluna" aria-label={coluna.titulo}>
             <p className="rodape-coluna__titulo">{coluna.titulo}</p>
             <div className="rodape-coluna__links">
-              {coluna.titulo==="Estudar"&&<><a href={import.meta.env.BASE_URL+"provas-anteriores/"}>Provas anteriores com gabarito</a><a href={import.meta.env.BASE_URL+"questoes/"}>Questões por tema</a></>}
+              {coluna.titulo==="Estudar"&&<a href={import.meta.env.BASE_URL+"temas-que-mais-caem-anestesiologia/"}>O que mais cai nas provas</a>}
               {coluna.titulo==="Projeto"&&<a href={import.meta.env.BASE_URL+"blog/"}>Blog do {MARCA.nome}</a>}
               {coluna.links.map(([destino, rotulo]) => {
                 return <a key={destino} href={linkPublico(destino.slice(1))}>{rotulo}</a>;
@@ -26,8 +26,8 @@ export const Rodape = () => (
           </nav>
         ))}
       </div>
-      <nav className="rodape-guias" aria-label="Anestesiologia por prova">
-        <p className="rodape-coluna__titulo">Anestesiologia por prova</p>
+      <nav className="rodape-guias" aria-label="Guias das provas">
+        <p className="rodape-coluna__titulo">Guias das provas</p>
         <div className="rodape-guias__links">{GUIAS_PUBLICOS.map(([destino, rotulo]) => <a key={destino} href={import.meta.env.BASE_URL+destino}>{rotulo}</a>)}</div>
       </nav>
       <div className="rodape-base">

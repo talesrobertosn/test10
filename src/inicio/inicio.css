@@ -570,7 +570,7 @@ main .ini--vitrine~.ox-sala{display:none}
 }
 .ini-convite{grid-area:1/1;align-self:center;width:55%;padding:36px 2% 36px 5%;color:var(--ped-texto);text-align:left}
 .ini-convite h1{font:740 clamp(40px,4.4vw,68px)/1 var(--fonte-titulo);letter-spacing:-.035em;color:inherit;margin:0;text-wrap:balance}
-.ini-convite .ini-linha{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.45;margin:16px 0 22px;text-wrap:pretty}
+.ini-convite .ini-linha{display:block;font:400 clamp(1rem,1.35vw,1.2rem)/1.45 var(--fonte-texto);letter-spacing:normal;margin:16px 0 22px;text-wrap:pretty}
 .ini-convite .acoes{margin:0}
 .ini-convite .botao.principal{min-height:48px;border-radius:var(--mao);padding:12px 20px}
 .ini-convite .ini-recado{margin:16px 0 0;max-width:32ch;line-height:1.4;text-wrap:pretty;font-style:italic}

@@ -34,6 +34,6 @@ test("mostra os formatos e as situações de chave",()=>{
 });
 test("separa nível, coleção, banca e tema, sem classificar outras matérias",()=>{
   expect(paginas.map(p=>p.caminho)).toEqual(expect.arrayContaining(["me2/","me2/nacional/","bancas/sba/","questoes/tema/assunto/"]));
-  expect(paginas.map(p=>p.html).join("")).not.toMatch(/Excluído|pediatr|revalida|\bTEP\b|\bR[14]\b/i);
+  expect(paginas.map(p=>p.html).join("").replaceAll("Anestesia em Pediatria","")).not.toMatch(/Excluído|pediatr|revalida|\bTEP\b|\bR[14]\b/i);
   expect(paginas.find(p=>p.caminho==="questoes/exemplo-2/")?.html).toContain("Comentário &lt;exemplo&gt;");
 });
