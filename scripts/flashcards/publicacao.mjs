@@ -1,6 +1,7 @@
 import {idDaQuestao} from "../../src/treino/identidade.ts";
 // Regras dos baralhos de flashcards (sem ler nem gravar arquivo: quem faz isso é o publicar.mjs).
-// Um baralho por subtema: public/flashcards/<area>/<subtema>.json, com os nomes de área e subtema de provas/temas.json.
+// Um baralho por resumo ou por subtema: public/flashcards/<area>/<subtema>.json. O subtema é o título de um resumo
+// publicado ou, com o acervo à mão, um nome de provas/temas.json.
 
 const texto = (v) => (typeof v === "string" ? v.trim() : "");
 export const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -26,14 +27,19 @@ const objeto = (v) => !!v && typeof v === "object" && !Array.isArray(v);
  * @returns {{erros:string[], indice:{versao:1, baralhos:object[]}}}
  */
 export function conferirBaralhos(arquivos, { classes, questoes, temFigura, biblioteca = [] }) {
-  const secoes = new Set();
+  const secoes = new Set(), ligadas = new Set(), porTitulo = new Map();
   for (const livro of biblioteca) {
-    for (const [, titulo] of livro.texto.matchAll(/^#{2,3} (.+)$/gm)) {
+    porTitulo.set(livro.titulo, livro);
+    for (const q of livro.questoes ?? []) ligadas.add(q);
+    for (const [, inteiro] of livro.texto.matchAll(/^#{2,3} (.+)$/gm)) {
+      const titulo = inteiro.replace(/\s*\{radar=[^}]*\}/, "");
       for (const tema of [livro.id, livro.titulo, ...(livro.subtemas ?? [])])
         secoes.add(slug(tema) + "#" + slug(titulo));
     }
   }
   const erros = [], baralhos = [], donos = new Map();
+  // As provas ficam fora do site público: ali, vale a questão que algum resumo publicado já liga.
+  const existe = (q) => { const id = q.replace(/^(.+)-(\d+)$/, (_, prova, numero) => idDaQuestao(prova, numero)); return questoes.has(id) || ligadas.has(id); };
   const cobrados = new Map(), conhecidos = new Set();
   for (const [id, { tema, subtema }] of Object.entries(classes)) {
     const chave = tema + "\n" + subtema;
@@ -46,7 +52,7 @@ export function conferirBaralhos(arquivos, { classes, questoes, temFigura, bibli
     const { area, subtema, cartoes } = baralho;
     if (estranhos(baralho, CAMPOS_BARALHO).length) recusar("campo desconhecido: " + estranhos(baralho, CAMPOS_BARALHO).join(", "));
     if (!texto(area) || !texto(subtema)) { recusar("falta a área ou o subtema"); continue; }
-    if (!conhecidos.has(area + "\n" + subtema)) recusar(`"${area}" com "${subtema}" não existe em provas/temas.json`);
+    if (!conhecidos.has(area + "\n" + subtema) && !porTitulo.has(subtema)) recusar(`"${area}" com "${subtema}" não existe em provas/temas.json`);
     if (caminho !== caminhoDoBaralho(area, subtema)) recusar("o arquivo deveria se chamar " + caminhoDoBaralho(area, subtema) + ".json");
     if (!Array.isArray(cartoes) || !cartoes.length) { recusar("sem cartões"); continue; }
     cartoes.forEach((c, i) => {
@@ -77,7 +83,7 @@ export function conferirBaralhos(arquivos, { classes, questoes, temFigura, bibli
         if (!texto(c.resumo)) ruim("sem questão de origem ou seção de resumo");
       }
       else for (const q of c.questoes)
-        if (typeof q !== "string" || !/-\d+$/.test(q) || !questoes.has(q.replace(/^(.+)-(\d+)$/, (_, prova, numero) => idDaQuestao(prova, numero)))) ruim("questão de origem não existe: " + q);
+        if (typeof q !== "string" || !/-\d+$/.test(q) || !existe(q)) ruim("questão de origem não existe: " + q);
       const figuras = ["frente", "verso"].flatMap((lado) => [...texto(c[lado]).matchAll(FIGURA)].map((m) => ({ legenda: m[1], arquivo: m[2] })));
       if (c.figura !== undefined) {
         if (!objeto(c.figura)) ruim("figura fora do formato");
@@ -92,7 +98,7 @@ export function conferirBaralhos(arquivos, { classes, questoes, temFigura, bibli
         if (typeof arquivo !== "string" || !ARQUIVO.test(arquivo) || arquivo.includes("..") || !temFigura(arquivo)) ruim("figura inexistente: " + arquivo);
       }
     });
-    baralhos.push({ area, subtema, caminho, cobrado: cobrados.get(area + "\n" + subtema) ?? 0, ids: cartoes.filter(objeto).map((c) => c.id) });
+    baralhos.push({ area, subtema, caminho, cobrado: cobrados.get(area + "\n" + subtema) ?? porTitulo.get(subtema)?.questoes?.length ?? 0, ids: cartoes.filter(objeto).map((c) => c.id) });
   }
   baralhos.sort((a, b) => (a.caminho < b.caminho ? -1 : 1));
   return { erros, indice: { versao: 1, baralhos } };

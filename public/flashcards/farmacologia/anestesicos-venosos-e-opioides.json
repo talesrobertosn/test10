@@ -1,0 +1,890 @@
+{
+ "area": "Farmacologia",
+ "subtema": "Anestésicos venosos e opioides",
+ "cartoes": [
+  {
+   "id": "anestesicos-venosos-e-opioides-001",
+   "frente": "Após um bólus de tiopental ou propofol, por que o paciente acorda?",
+   "verso": "==Redistribuição:== o fármaco sai do cérebro para tecidos menos irrigados, sobretudo o músculo. Ainda não foi eliminado.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "649"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-041"
+   ],
+   "resumo": "Anestésicos venosos e opioides#O bólus acaba por redistribuição"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-002",
+   "frente": "O que significa um fármaco venoso ter t½ke0 curta?",
+   "verso": "==Plasma e sítio de ação se equilibram depressa:== o efeito começa rápido e segue a bomba. Não informa quanto dura.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "641"
+   },
+   "questoes": [
+    "conc-2011-sao-jose-dos-pinhais-036"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Constante de equilíbrio com o efeito"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-003",
+   "frente": "O que mede a meia-vida sensível ao contexto?",
+   "verso": "==O tempo para a concentração plasmática cair 50% depois de desligada a infusão.== O contexto é a duração da infusão.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "788"
+   },
+   "questoes": [
+    "me1-2025-tri-03-regular-001"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Meia-vida sensível ao contexto"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-004",
+   "frente": "Num gráfico de meia-vida sensível ao contexto, qual opioide tem a curva deitada, qualquer que seja a duração?",
+   "verso": "==O remifentanil.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "711"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-044",
+    "me1-2022-tri-03-substitutiva-001",
+    "conc-2009-fhs-se-cespe-090"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Meia-vida sensível ao contexto"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-005",
+   "frente": "Num gráfico de opioides, qual curva dispara com o passar das horas?",
+   "verso": "==A do fentanil==, que passa a do sufentanil: o fármaco guardado nos tecidos volta ao sangue.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "759"
+   },
+   "questoes": [
+    "me1-2025-tri-03-regular-001",
+    "conc-2025-pm-rj-fgv-067"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Meia-vida sensível ao contexto"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-006",
+   "frente": "Em infusões de até 8 horas, qual cai mais depressa ao desligar: sufentanil ou alfentanil?",
+   "verso": "==O sufentanil.== Apesar da fama de curto, o alfentanil tem meia-vida sensível ao contexto maior.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "769"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-067",
+    "conc-2013-jc-27266-034"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Meia-vida sensível ao contexto"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-007",
+   "frente": "Qual é o principal alvo pelo qual o propofol causa hipnose?",
+   "verso": "==O receptor GABA-A (subunidade β):== potencializa o GABA e, em dose alta, abre o canal sozinho. O NMDA é secundário.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "642"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-061"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Mecanismo"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-008",
+   "frente": "A depuração do propofol é maior que o fluxo hepático. O que isso prova?",
+   "verso": "==Há metabolismo fora do fígado==, sobretudo no rim (até 30%); o pulmão pode participar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "641"
+   },
+   "questoes": [
+    "me1-2024-tri-03-substitutiva-002"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Cinética e dose"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-009",
+   "frente": "Comparado ao adulto, como mudam a depuração do propofol na criança e no idoso?",
+   "verso": "==Maior na criança e menor no idoso.== A criança precisa de mais por quilo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "641"
+   },
+   "questoes": [
+    "tea-2019-002"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Cinética e dose"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-010",
+   "frente": "Qual é a dose de indução venosa do propofol no adulto saudável?",
+   "verso": "==1,5 a 2,5 mg/kg.== Perda da consciência em cerca de 30 segundos.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 5",
+    "pagina": "540"
+   },
+   "resumo": "Anestésicos venosos e opioides#Cinética e dose"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-011",
+   "frente": "O que o propofol faz com a pressão intracraniana, a pressão intraocular e o fluxo cerebral?",
+   "verso": "==Reduz os três==, junto com o consumo de oxigênio. A perfusão cerebral pode cair se a pressão arterial despencar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "643"
+   },
+   "questoes": [
+    "me1-2022-tri-03-regular-002"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Sistema nervoso"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-012",
+   "frente": "Com propofol, que taquicardias podem sumir e atrapalhar um estudo eletrofisiológico?",
+   "verso": "==As supraventriculares.== Ele reduz o tônus simpático mais que o parassimpático, com pouca ação direta nos nós e vias acessórias.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "645"
+   },
+   "questoes": [
+    "tsa-2016-amarela-041",
+    "me1-2018-tri-02-regular-005"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Coração e pulmão"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-013",
+   "frente": "Propofol no asmático: pode?",
+   "verso": "==Pode: reduz o chiado.== Atenção às formulações com metabissulfito, que podem causar broncoconstrição.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 5",
+    "pagina": "550"
+   },
+   "questoes": [
+    "me2-2021-tri-02-substitutiva-001"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Coração e pulmão"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-014",
+   "frente": "Que bólus sub-hipnótico de propofol trata náusea no adulto?",
+   "verso": "==10 mg.== A mesma dose alivia a coceira do opioide no neuroeixo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "646"
+   },
+   "questoes": [
+    "conc-2023-fhemig-fgv-033",
+    "me1-2023-tri-03-regular-002"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Efeitos que não são hipnose"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-015",
+   "frente": "Qual é a arritmia que marca a síndrome de infusão do propofol?",
+   "verso": "==Bradicardia aguda refratária que evolui para assistolia.== Taquicardia não é o sinal típico.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "648"
+   },
+   "questoes": [
+    "me2-2023-tri-01-regular-005"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Dor na injeção, sedação longa e síndrome de infusão"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-016",
+   "frente": "Sedação prolongada com propofol: que distúrbio ácido-base e que lesão muscular apontam para a síndrome de infusão?",
+   "verso": "==Acidose metabólica e rabdomiólise==, com lipemia, fígado gorduroso e às vezes cardiomiopatia.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "648"
+   },
+   "questoes": [
+    "me2-2023-tri-01-regular-005",
+    "conc-2026-ses-to-fgv-050"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Dor na injeção, sedação longa e síndrome de infusão"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-017",
+   "frente": "Qual é o limiar clássico de infusão de propofol ligado à síndrome de infusão?",
+   "verso": "==4 mg/kg/h por 48 horas ou mais.== Há casos com poucas horas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "648"
+   },
+   "resumo": "Anestésicos venosos e opioides#Dor na injeção, sedação longa e síndrome de infusão"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-018",
+   "frente": "Por que o tiopental precipita se correr junto com Ringer lactato ou com vários bloqueadores neuromusculares?",
+   "verso": "==A solução é muito alcalina== (pH de 9 a 10) e a mistura com meio ácido precipita.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "649"
+   },
+   "resumo": "Anestésicos venosos e opioides#Barbitúricos"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-019",
+   "frente": "Em que doença metabólica os barbitúricos são contraindicados?",
+   "verso": "==Porfiria aguda intermitente.== Eles estimulam a síntese de porfirinas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "649"
+   },
+   "resumo": "Anestésicos venosos e opioides#Barbitúricos"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-020",
+   "frente": "O que o benzodiazepínico muda no canal de cloro do GABA-A?",
+   "verso": "==Aumenta a frequência de abertura.== Precisa da subunidade γ no receptor.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 5",
+    "pagina": "578"
+   },
+   "questoes": [
+    "me1-2023-tri-03-substitutiva-002"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Benzodiazepínicos"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-021",
+   "frente": "Que tipo de amnésia os benzodiazepínicos produzem?",
+   "verso": "==Anterógrada.== A memória anterior à dose é preservada.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "657"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-032"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Benzodiazepínicos"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-022",
+   "frente": "Midazolam na indução protege contra a resposta simpática à intubação?",
+   "verso": "==Não.== A pressão cai pouco, mas a resposta à intubação e à cirurgia não é bloqueada.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "657"
+   },
+   "questoes": [
+    "me1-2024-tri-03-regular-002"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Cérebro, coração e pulmão"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-023",
+   "frente": "Entre diazepam, midazolam e lorazepam, qual tem meia-vida longa com metabólito ativo de meia-vida ainda maior?",
+   "verso": "==Diazepam:== 21 a 37 horas, e o desmetildiazepam, 48 a 96 horas.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 5",
+    "pagina": "597"
+   },
+   "questoes": [
+    "conc-2022-pm-sp-fgv-041"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Cada um no seu tempo"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-024",
+   "frente": "Por que o paciente pode voltar a sedar depois de acordar com flumazenil?",
+   "verso": "==Ele dura pouco== (30 a 60 minutos), menos que a maioria dos benzodiazepínicos.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 5",
+    "pagina": "608"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-030"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Flumazenil"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-025",
+   "frente": "Que benzodiazepínico é quebrado por esterases dos tecidos em metabólito inativo?",
+   "verso": "==Remimazolam.== Acumula pouco e continua revertido pelo flumazenil.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 5",
+    "pagina": "607"
+   },
+   "questoes": [
+    "conc-2026-ses-to-fgv-034",
+    "conc-2026-ebserh-fgv-034"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Remimazolam"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-026",
+   "frente": "Qual é o principal receptor da cetamina?",
+   "verso": "==NMDA, do glutamato, que ela bloqueia.== Daí a analgesia e a anestesia dissociativa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "661"
+   },
+   "resumo": "Anestésicos venosos e opioides#Cetamina"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-027",
+   "frente": "Na anestesia com cetamina, o paciente tosse e engole. A via aérea está protegida?",
+   "verso": "==Não.== Os reflexos aparecem, mas não protegem contra aspiração.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "663"
+   },
+   "questoes": [
+    "me1-2025-tri-03-regular-002"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Cetamina"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-028",
+   "frente": "Comparada à forma R, como é o isômero S(+) da cetamina em potência e efeitos psíquicos?",
+   "verso": "==Mais potente (3 a 4 vezes) e com menos efeitos psicomiméticos.== Também sai mais depressa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "661"
+   },
+   "questoes": [
+    "conc-2013-itajai-015",
+    "me2-2021-tri-02-substitutiva-001"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Forma S(+) e cinética"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-029",
+   "frente": "Paciente em choque prolongado, sem reserva de catecolaminas, recebe cetamina e a pressão cai. Por quê?",
+   "verso": "==Depressão miocárdica direta==, que o estímulo simpático central costuma esconder.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "665"
+   },
+   "questoes": [
+    "tsa-2016-amarela-082"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Coração, pulmão, cérebro e olho"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-030",
+   "frente": "O que a cetamina faz com a pressão intraocular e, na visão do Barash, em quais situações pesa?",
+   "verso": "==Aumenta.== É relativamente contraindicada em olho aberto, glaucoma e hipertensão intracraniana.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 30",
+    "pagina": "1242"
+   },
+   "questoes": [
+    "conc-2011-sao-jose-dos-pinhais-024"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Coração, pulmão, cérebro e olho"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-031",
+   "frente": "Que classe previne melhor as reações ao despertar da cetamina?",
+   "verso": "==Benzodiazepínicos.== O risco sobe com dose acima de 2 mg/kg, idade acima de 15 anos e sexo feminino.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "664"
+   },
+   "resumo": "Anestésicos venosos e opioides#Despertar e indicações"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-032",
+   "frente": "Qual é a dose de indução da cetamina, na veia e no músculo?",
+   "verso": "==0,5 a 2 mg/kg IV ou 4 a 6 mg/kg IM.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "665"
+   },
+   "resumo": "Anestésicos venosos e opioides#Despertar e indicações"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-033",
+   "frente": "Qual é a principal vantagem do etomidato na indução do cardiopata instável?",
+   "verso": "==Estabilidade circulatória==, por preservar o sistema simpático e o barorreflexo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "668"
+   },
+   "resumo": "Anestésicos venosos e opioides#Etomidato"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-034",
+   "frente": "O que o etomidato faz com a amplitude dos potenciais evocados somatossensoriais?",
+   "verso": "==Aumenta==, ao contrário da maioria dos anestésicos.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 5",
+    "pagina": "570"
+   },
+   "questoes": [
+    "me1-2018-tri-02-regular-005"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Etomidato"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-035",
+   "frente": "Que enzima da adrenal o etomidato inibe?",
+   "verso": "==A 11β-hidroxilase==, de forma reversível e dose-dependente, mesmo com dose única. Caem cortisol e aldosterona.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "668"
+   },
+   "questoes": [
+    "nac-2023-me1-019",
+    "me1-2025-tri-03-regular-002"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Supressão adrenal"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-036",
+   "frente": "Depois de etomidato, o cortisol cai. O que se espera do ACTH?",
+   "verso": "==Elevação temporária==, por retirada do freio sobre a hipófise (dedução do mecanismo; os livros não a medem).",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "668"
+   },
+   "questoes": [
+    "nac-2018-conjunta-006"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Supressão adrenal"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-037",
+   "frente": "Que hipnótico dá mais náusea e vômito no pós-operatório que o propofol, além de mioclonia e dor na injeção?",
+   "verso": "==O etomidato.== Opioide, benzodiazepínico ou magnésio reduzem a mioclonia.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "669"
+   },
+   "questoes": [
+    "me2-2020-tri-01-regular-004"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Efeitos desagradáveis"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-038",
+   "frente": "De onde vem a sedação da dexmedetomidina?",
+   "verso": "==Do locus ceruleus, pelas vias do sono natural==, e não do GABA. O paciente acorda ao chamado.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "671"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-066"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Dexmedetomidina e alfa-2 agonistas"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-039",
+   "frente": "Carga rápida de dexmedetomidina e a pressão sobe, com bradicardia. Que receptor explica a subida?",
+   "verso": "==Alfa-2 pós-sináptico dos vasos==, que causa vasoconstrição. Depois vem a hipotensão por simpatólise.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "671"
+   },
+   "questoes": [
+    "tsa-2016-amarela-018"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Coração, respiração e rim"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-040",
+   "frente": "Que hormônio a dexmedetomidina (agonismo alfa-2) inibe, favorecendo a diurese?",
+   "verso": "==O ADH (hormônio antidiurético).==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "545"
+   },
+   "questoes": [
+    "nac-2023-me3-035"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Coração, respiração e rim"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-041",
+   "frente": "Que disfunção de órgão pede reduzir a dose de dexmedetomidina por queda da depuração?",
+   "verso": "==A hepática.== A depuração cai e a fração livre aumenta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "670"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-053"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Coração, respiração e rim"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-042",
+   "frente": "Qual receptor opioide responde principalmente pela analgesia (e também pela constipação)?",
+   "verso": "==O μ (mu).== Todos os receptores opioides são acoplados à proteína G.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "723"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-068",
+    "conc-2023-fhemig-fgv-037",
+    "conc-2012-jc-20704-031"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Opioides: receptores e efeitos"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-043",
+   "frente": "Qual polimorfismo do receptor μ se ligou a maior consumo de morfina em mulheres homozigotas?",
+   "verso": "==A118G==, a variante mais comum do gene.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "681"
+   },
+   "questoes": [
+    "conc-2026-ebserh-fgv-035"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Opioides: receptores e efeitos"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-044",
+   "frente": "Qual é a tríade da superdose de opioide?",
+   "verso": "==Miose, hipoventilação e coma.== Só a hipoxemia grave dilata as pupilas.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "738"
+   },
+   "questoes": [
+    "conc-2022-pm-sp-fgv-019"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Depressão ventilatória e outros efeitos"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-045",
+   "frente": "Que efeito digestivo do opioide quase não sofre tolerância?",
+   "verso": "==A constipação.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "735"
+   },
+   "questoes": [
+    "conc-2013-londrina-014"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Depressão ventilatória e outros efeitos"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-046",
+   "frente": "Dor que aumenta com o próprio opioide (hiperalgesia): que receptor está envolvido e que fármaco pode prevenir?",
+   "verso": "==NMDA; cetamina em dose baixa.== É mais vista com remifentanil.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "786"
+   },
+   "questoes": [
+    "conc-2012-jc-21822-024"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Tolerância e hiperalgesia"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-047",
+   "frente": "Coloque em ordem de lipossolubilidade: morfina, alfentanil, fentanil, sufentanil.",
+   "verso": "==Sufentanil > fentanil > alfentanil > morfina.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "712"
+   },
+   "questoes": [
+    "conc-2011-sao-jose-dos-pinhais-029",
+    "conc-2015-jc-50574-039"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Opioides: química e cinética"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-048",
+   "frente": "Por que o fentanil tem meia-vida de eliminação longa?",
+   "verso": "==Volume de distribuição grande==, pela alta lipossolubilidade, e não depuração baixa.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "758"
+   },
+   "questoes": [
+    "nac-2022-me1-020",
+    "me1-2026-quad-02-regular-011"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Opioides: química e cinética"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-049",
+   "frente": "Renal crônico faz depressão respiratória tardia após morfina. Que metabólito se acumulou?",
+   "verso": "==A morfina-6-glicuronídeo (M6G)==, agonista μ eliminado pelo rim.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "712"
+   },
+   "questoes": [
+    "nac-2018-conjunta-042"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Metabolismo, polimorfismo e órgãos doentes"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-050",
+   "frente": "Quem metaboliza o remifentanil?",
+   "verso": "==Esterases inespecíficas do sangue e dos tecidos==, não a pseudocolinesterase. Não depende de fígado nem rim.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "713"
+   },
+   "questoes": [
+    "conc-2011-sao-jose-dos-pinhais-027"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Remifentanil"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-051",
+   "frente": "Antes de desligar o remifentanil numa cirurgia dolorosa, o que é obrigatório planejar?",
+   "verso": "==Um opioide de ação longa==, porque não sobra analgesia.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "779"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-076"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Remifentanil"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-052",
+   "frente": "Obeso em anestesia venosa total: por qual peso calcular o remifentanil?",
+   "verso": "==Peso ideal ou magro.== A cinética é parecida em obesos e magros.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "776"
+   },
+   "questoes": [
+    "me1-2022-tri-03-substitutiva-002"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Remifentanil"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-053",
+   "frente": "Por que o remifentanil não pode ser usado no neuroeixo?",
+   "verso": "==A formulação tem glicina.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "779"
+   },
+   "questoes": [
+    "conc-2015-jc-50297-040"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Remifentanil"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-054",
+   "frente": "Usuário de inibidor da MAO recebe meperidina. Que síndrome temer?",
+   "verso": "==Síndrome serotoninérgica.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 11",
+    "pagina": "423"
+   },
+   "questoes": [
+    "nac-2018-conjunta-005"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Meperidina, tramadol, metadona e antagonistas"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-055",
+   "frente": "Que metabólito da meperidina causa convulsão, sobretudo na insuficiência renal?",
+   "verso": "==Normeperidina==, estimulante do sistema nervoso, com meia-vida longa.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "752"
+   },
+   "resumo": "Anestésicos venosos e opioides#Meperidina, tramadol, metadona e antagonistas"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-056",
+   "frente": "Além do agonismo μ fraco, como o tramadol alivia a dor?",
+   "verso": "==Inibe a recaptação de serotonina e noradrenalina.== Por isso há risco de convulsão e síndrome serotoninérgica.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "783"
+   },
+   "questoes": [
+    "nac-2018-conjunta-008"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Meperidina, tramadol, metadona e antagonistas"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-057",
+   "frente": "Que opioide agonista μ também antagoniza o NMDA e prolonga o QT?",
+   "verso": "==Metadona.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "783"
+   },
+   "questoes": [
+    "me3-2022-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Meperidina, tramadol, metadona e antagonistas"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-058",
+   "frente": "Nalbufina para depressão respiratória por morfina: que ação em cada receptor opioide?",
+   "verso": "==Antagoniza o μ e ativa parcialmente o κ:== melhora a respiração e seda.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 10",
+    "pagina": "183"
+   },
+   "questoes": [
+    "tsa-2016-amarela-096"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Agonistas-antagonistas e naloxona"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-059",
+   "frente": "O que um agonista parcial faz quando dado junto de um agonista total?",
+   "verso": "==Reduz o efeito máximo==, e pode precipitar abstinência.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 2",
+    "pagina": "135"
+   },
+   "questoes": [
+    "nac-2018-conjunta-007"
+   ],
+   "resumo": "Anestésicos venosos e opioides#Agonistas-antagonistas e naloxona"
+  },
+  {
+   "id": "anestesicos-venosos-e-opioides-060",
+   "frente": "Depois de reverter opioide com naloxona, por que continuar vigiando?",
+   "verso": "==A naloxona dura menos que muitos opioides:== a depressão respiratória pode voltar.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 10",
+    "pagina": "182"
+   },
+   "resumo": "Anestésicos venosos e opioides#Agonistas-antagonistas e naloxona"
+  }
+ ]
+}

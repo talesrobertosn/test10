@@ -138,8 +138,12 @@
   .fl-cartao__acoes .fl-acao, .fl-barra .fl-acao, .fl-lista__acoes .fl-acao { min-width: 44px; min-height: 44px; }
   .fl-barra h1 { font-size: 17px; }
   .fl-contagem { gap: 4px 16px; }
-  .fl-baralhos { --colunas: 38px 54px 46px; }
+  .fl-baralhos { --colunas: 38px 58px 50px; }
   .fl-colunas { padding-inline: 12px; align-items: end; font-size: 11px; line-height: 1.2; }
+  .fl-colunas span { padding-left: 6px; }
+  .fl-colunas span:first-child { padding-left: 0; }
+  /* A ilustração da página ocupa a metade direita do topo. */
+  .fl-cabeca > div { max-width: 48%; }
   .fl-baralhos summary { padding-inline: 12px; gap: 8px; }
   .fl-baralhos summary > a { font-size: 17px; }
   .fl-baralhos li a { padding: 6px 12px 6px 37px; }

@@ -1,0 +1,881 @@
+{
+ "area": "Farmacologia",
+ "subtema": "Transmissão e bloqueio neuromuscular",
+ "cartoes": [
+  {
+   "id": "bloqueio-neuromuscular-001",
+   "frente": "No receptor da placa, quantas subunidades alfa um agonista e um antagonista precisam ocupar?",
+   "verso": "==Agonista: as duas. Antagonista: basta uma== para impedir a abertura do canal.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "342"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#O receptor nicotínico"
+  },
+  {
+   "id": "bloqueio-neuromuscular-002",
+   "frente": "Qual íon é o principal responsável por despolarizar a placa motora quando o receptor abre?",
+   "verso": "==O sódio.== Também entra cálcio e sai potássio, mas é o sódio que despolariza.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "342"
+   },
+   "questoes": [
+    "conc-2011-sao-jose-dos-pinhais-026",
+    "tea-2019-023"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#O receptor nicotínico"
+  },
+  {
+   "id": "bloqueio-neuromuscular-003",
+   "frente": "Que proteína longa e elástica prende o filamento de miosina à linha Z?",
+   "verso": "==A titina.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "458"
+   },
+   "questoes": [
+    "nac-2023-me1-014"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Dentro da fibra: o sarcômero"
+  },
+  {
+   "id": "bloqueio-neuromuscular-004",
+   "frente": "Que subunidade distingue o receptor imaturo (fetal) do receptor adulto da placa?",
+   "verso": "==Gama, no lugar da épsilon.== Ele se espalha para fora da placa na denervação, queimadura e imobilização.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "814"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-028"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Pouco estímulo: aumentam os receptores"
+  },
+  {
+   "id": "bloqueio-neuromuscular-005",
+   "frente": "No queimado, como ficam a resposta à succinilcolina e ao adespolarizante?",
+   "verso": "==Potássio perigoso com succinilcolina e resistência ao adespolarizante==, porque há mais receptores.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "825"
+   },
+   "questoes": [
+    "nac-2018-conjunta-014",
+    "me1-2024-tri-03-regular-005"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Pouco estímulo: aumentam os receptores"
+  },
+  {
+   "id": "bloqueio-neuromuscular-006",
+   "frente": "Intoxicação por organofosforado: como respondem os bloqueadores dos dois tipos?",
+   "verso": "==Resistência à succinilcolina e grande sensibilidade ao adespolarizante==: os receptores nicotínicos diminuem.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "815"
+   },
+   "questoes": [
+    "me1-2024-tri-03-regular-005"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Estímulo demais: diminuem os receptores"
+  },
+  {
+   "id": "bloqueio-neuromuscular-007",
+   "frente": "Por que a placa que continua despolarizada pela succinilcolina deixa o músculo paralisado?",
+   "verso": "==Os canais de sódio ao redor ficam inativados== e o potencial de ação não passa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "344"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#Fase I: o bloqueio despolarizante"
+  },
+  {
+   "id": "bloqueio-neuromuscular-008",
+   "frente": "No bloqueio de fase I, como se comportam o TOF (quatro estímulos) e o tétano?",
+   "verso": "==TOF cai por igual, sem fadiga; tétano fraco, mas sustentado.== Não há potencialização pós-tetânica.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1080"
+   },
+   "questoes": [
+    "me1-2022-tri-04-substitutiva-005",
+    "conc-2010-inca-cespe-054",
+    "tsa-2016-amarela-092",
+    "tea-2018-038"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Fase I: o bloqueio despolarizante"
+  },
+  {
+   "id": "bloqueio-neuromuscular-009",
+   "frente": "Que três achados marcam o bloqueio adespolarizante (e não a fase I)?",
+   "verso": "==Fadiga, potencialização pós-tetânica e reversão por anticolinesterásico.== Não há fasciculação.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "820"
+   },
+   "questoes": [
+    "conc-2015-jc-50297-036",
+    "me1-2025-tri-03-regular-005"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#O bloqueio adespolarizante"
+  },
+  {
+   "id": "bloqueio-neuromuscular-010",
+   "frente": "Por que as respostas aumentam logo depois de um tétano no bloqueio adespolarizante?",
+   "verso": "==O cálcio acumulado no terminal libera mais acetilcolina==, que vence parte do bloqueio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "338"
+   },
+   "questoes": [
+    "nac-2022-me1-023"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#O bloqueio adespolarizante"
+  },
+  {
+   "id": "bloqueio-neuromuscular-011",
+   "frente": "Infusão prolongada de succinilcolina e o TOF passa a mostrar fadiga. Que bloqueio é esse?",
+   "verso": "==Bloqueio de fase II (duplo ou dual).== Também surge com dose alta ou enzima anormal.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "816"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-069"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Fase II: a succinilcolina muda de cara"
+  },
+  {
+   "id": "bloqueio-neuromuscular-012",
+   "frente": "Dose de succinilcolina para intubar o adulto, por via venosa?",
+   "verso": "==1 a 1,5 mg/kg==, com início em cerca de 1 minuto.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1038"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#Dose e tempo"
+  },
+  {
+   "id": "bloqueio-neuromuscular-013",
+   "frente": "Succinilcolina: o lactente precisa de mais ou menos por quilo que o adulto, e por quê?",
+   "verso": "==Mais==, porque tem mais líquido extracelular, onde a droga se distribui.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "819"
+   },
+   "questoes": [
+    "me1-2022-tri-04-regular-005"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Dose e tempo"
+  },
+  {
+   "id": "bloqueio-neuromuscular-014",
+   "frente": "Trauma em choque hemorrágico: 60 segundos depois da succinilcolina as cordas ainda se movem. Por quê?",
+   "verso": "==Débito e fluxo muscular baixos atrasam a chegada da droga.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "804"
+   },
+   "questoes": [
+    "tsa-2016-amarela-073"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Dose e tempo"
+  },
+  {
+   "id": "bloqueio-neuromuscular-015",
+   "frente": "Que enzima termina o efeito da succinilcolina e onde ela está?",
+   "verso": "==A butirilcolinesterase (colinesterase plasmática), no plasma.== Quase não há na placa.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1039"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#A enzima do plasma"
+  },
+  {
+   "id": "bloqueio-neuromuscular-016",
+   "frente": "Colírio de ecotiofato e ciclofosfamida têm que efeito sobre a succinilcolina, e por quê?",
+   "verso": "==Prolongam o bloqueio==, porque reduzem a colinesterase plasmática.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1040, 1041"
+   },
+   "questoes": [
+    "nac-2018-conjunta-032",
+    "conc-2012-jc-21822-025"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#A enzima do plasma"
+  },
+  {
+   "id": "bloqueio-neuromuscular-017",
+   "frente": "O remifentanil é hidrolisado por esterases. A deficiência de pseudocolinesterase prolonga seu efeito?",
+   "verso": "==Não.== Ele é cortado por esterases inespecíficas do sangue e dos tecidos.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "713"
+   },
+   "questoes": [
+    "conc-2026-ses-to-fgv-038"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#A enzima do plasma"
+  },
+  {
+   "id": "bloqueio-neuromuscular-018",
+   "frente": "O número de dibucaína mede o quê na colinesterase plasmática?",
+   "verso": "==A qualidade da enzima, não a quantidade.== É o percentual de inibição pela dibucaína.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1042"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#A enzima atípica e o número de dibucaína"
+  },
+  {
+   "id": "bloqueio-neuromuscular-019",
+   "frente": "Dibucaína 20 a 30: que genótipo é e quanto dura a apneia após succinilcolina?",
+   "verso": "==Homozigoto atípico; 4 a 8 horas.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1042"
+   },
+   "questoes": [
+    "nac-2023-me1-023",
+    "nac-2022-me1-037"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#A enzima atípica e o número de dibucaína"
+  },
+  {
+   "id": "bloqueio-neuromuscular-020",
+   "frente": "Apneia prolongada por enzima anormal após succinilcolina: qual é a conduta?",
+   "verso": "==Manter sedação e ventilação e monitorar até recuperar.== Plasma só para repor a enzima não é recomendado.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "819"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#A enzima atípica e o número de dibucaína"
+  },
+  {
+   "id": "bloqueio-neuromuscular-021",
+   "frente": "Quanto a succinilcolina sobe o potássio em pessoa saudável?",
+   "verso": "==Cerca de 0,5 mEq/L.== O perigo é quando há receptores espalhados pela fibra.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "818"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#Potássio e o músculo doente"
+  },
+  {
+   "id": "bloqueio-neuromuscular-022",
+   "frente": "Insuficiência renal com potássio normal contraindica a succinilcolina?",
+   "verso": "==Não.== A contraindicação é o potássio alto, não a doença renal em si.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1045"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-088"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Potássio e o músculo doente"
+  },
+  {
+   "id": "bloqueio-neuromuscular-023",
+   "frente": "Entre adespolarizantes, como a potência se relaciona com a velocidade de início?",
+   "verso": "==Quanto menos potente, mais rápido.== Há mais moléculas no plasma empurrando para a junção.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "804"
+   },
+   "questoes": [
+    "me1-2026-quad-03-regular-005",
+    "conc-2013-jc-27266-037"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Potência e velocidade"
+  },
+  {
+   "id": "bloqueio-neuromuscular-024",
+   "frente": "Para bloqueio completo no adutor do polegar, que fração mínima dos receptores precisa estar ocupada?",
+   "verso": "==Pelo menos 90%.== É a margem de segurança da junção.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "804"
+   },
+   "questoes": [
+    "conc-2026-ses-to-fgv-036"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Potência e velocidade"
+  },
+  {
+   "id": "bloqueio-neuromuscular-025",
+   "frente": "Qual é o problema do priming (dose pequena de adespolarizante antes do hipnótico)?",
+   "verso": "==Enfraquece o paciente ainda acordado==: dificuldade para engolir e respirar e risco de aspiração.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "810"
+   },
+   "questoes": [
+    "tsa-2016-amarela-088"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Encurtar a espera"
+  },
+  {
+   "id": "bloqueio-neuromuscular-026",
+   "frente": "Que dose de rocurônio se aproxima do início da succinilcolina?",
+   "verso": "==1 a 1,2 mg/kg==, ao custo de duração clínica de 50 a 70 minutos.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1052"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-057"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Os aminoesteroides"
+  },
+  {
+   "id": "bloqueio-neuromuscular-027",
+   "frente": "Que via do atracúrio e do cisatracúrio é uma quebra espontânea, sem depender de órgão?",
+   "verso": "==Eliminação de Hofmann==, mais rápida com temperatura e pH altos.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "823"
+   },
+   "questoes": [
+    "nac-2023-me1-024"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Os benzilisoquinolínios"
+  },
+  {
+   "id": "bloqueio-neuromuscular-028",
+   "frente": "Mivacúrio: por que dura pouco e em quem dura horas?",
+   "verso": "==É hidrolisado pela butirilcolinesterase==; com a enzima deficiente, o bloqueio dura horas.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "824"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-029"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Os benzilisoquinolínios"
+  },
+  {
+   "id": "bloqueio-neuromuscular-029",
+   "frente": "Qual benzilisoquinolínio quase não libera histamina?",
+   "verso": "==O cisatracúrio.== O atracúrio libera acima de 0,5 mg/kg.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "824"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#Histamina, alergia e brônquio"
+  },
+  {
+   "id": "bloqueio-neuromuscular-030",
+   "frente": "O bloqueio de qual receptor muscarínico, no terminal do vago, explica broncoespasmo por adespolarizante?",
+   "verso": "==M2.== Sem o freio, sobra acetilcolina para o M3 contrair o brônquio. A chave de uma prova já marcou M3.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "816"
+   },
+   "questoes": [
+    "tsa-2016-amarela-049"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Histamina, alergia e brônquio"
+  },
+  {
+   "id": "bloqueio-neuromuscular-031",
+   "frente": "Comparado ao adutor do polegar, como o diafragma se bloqueia e se recupera?",
+   "verso": "==Início e recuperação mais rápidos==, e precisa de dose maior (1,4 a 2 vezes).",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 43",
+    "pagina": "1357"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-055"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Cada músculo no seu tempo"
+  },
+  {
+   "id": "bloqueio-neuromuscular-032",
+   "frente": "Qual halogenado mais potencializa o bloqueio adespolarizante?",
+   "verso": "==Desflurano==, depois sevoflurano, isoflurano e halotano.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "818"
+   },
+   "questoes": [
+    "nac-2018-conjunta-013"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Anestésicos inalatórios"
+  },
+  {
+   "id": "bloqueio-neuromuscular-033",
+   "frente": "Qual classe de antibiótico clássica potencializa o bloqueio, podendo fazer a neostigmina falhar?",
+   "verso": "==Aminoglicosídeos.== Penicilinas e cefalosporinas não têm esse efeito.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "818"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#Antibióticos"
+  },
+  {
+   "id": "bloqueio-neuromuscular-034",
+   "frente": "Gestante em sulfato de magnésio: o que muda no bloqueio adespolarizante?",
+   "verso": "==É potencializado==: menos acetilcolina liberada e músculo menos excitável. A reversão com neostigmina também piora.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "819"
+   },
+   "questoes": [
+    "me1-2019-tri-04-regular-009"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Magnésio, cálcio, lítio e outros"
+  },
+  {
+   "id": "bloqueio-neuromuscular-035",
+   "frente": "Uso crônico de carbamazepina: o que acontece com o vecurônio?",
+   "verso": "==Resistência e recuperação mais rápida==: a depuração dobra. No uso agudo, o anticonvulsivante potencializa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "819"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-044",
+    "nac-2023-me1-017",
+    "nac-2022-me1-024"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Anticonvulsivantes: o tempo de uso inverte o efeito"
+  },
+  {
+   "id": "bloqueio-neuromuscular-036",
+   "frente": "Que distúrbio respiratório dificulta a reversão com anticolinesterásico no fim da anestesia?",
+   "verso": "==Hipercapnia (acidose respiratória).==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "826"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-070"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Temperatura, pH e eletrólitos"
+  },
+  {
+   "id": "bloqueio-neuromuscular-037",
+   "frente": "No idoso, o que muda na dose inicial e na duração dos aminoesteroides?",
+   "verso": "==Dose inicial quase igual; duração maior== e menos reforço. O início é mais lento.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "821"
+   },
+   "questoes": [
+    "me1-2026-quad-03-regular-006"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Idoso"
+  },
+  {
+   "id": "bloqueio-neuromuscular-038",
+   "frente": "No obeso, por qual peso dosar a succinilcolina e o rocurônio?",
+   "verso": "==Succinilcolina pelo peso real; rocurônio pelo peso ideal.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "822"
+   },
+   "questoes": [
+    "me1-2022-tri-04-regular-005"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Obeso"
+  },
+  {
+   "id": "bloqueio-neuromuscular-039",
+   "frente": "Colestase grave: que bloqueador não depende do fígado?",
+   "verso": "==Cisatracúrio (ou atracúrio)==, que mantém a depuração.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "825"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-037"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Fígado e criança"
+  },
+  {
+   "id": "bloqueio-neuromuscular-040",
+   "frente": "Na miastenia gravis, como é a resposta à succinilcolina e ao adespolarizante?",
+   "verso": "==Resistência à succinilcolina e sensibilidade extrema ao adespolarizante.== Sobram poucos receptores.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "848"
+   },
+   "questoes": [
+    "me1-2022-tri-04-regular-005"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Miastenia e Lambert-Eaton"
+  },
+  {
+   "id": "bloqueio-neuromuscular-041",
+   "frente": "Onde está o defeito na síndrome de Lambert-Eaton, e como ela responde aos bloqueadores?",
+   "verso": "==Anticorpos contra canais de cálcio do nervo; sensibilidade aos dois tipos.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "933"
+   },
+   "questoes": [
+    "me1-2023-tri-03-substitutiva-005"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Miastenia e Lambert-Eaton"
+  },
+  {
+   "id": "bloqueio-neuromuscular-042",
+   "frente": "Por que a succinilcolina é evitada na distrofia de Duchenne?",
+   "verso": "==Rabdomiólise e hipercalemia, com risco de parada.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 17",
+    "pagina": "321"
+   },
+   "questoes": [
+    "nac-2022-me3-019"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Distrofias, miotonias e canalopatias"
+  },
+  {
+   "id": "bloqueio-neuromuscular-043",
+   "frente": "Em que doença a succinilcolina causa contratura capaz de impedir ventilar e intubar?",
+   "verso": "==Distrofia miotônica.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "931"
+   },
+   "questoes": [
+    "tsa-2016-amarela-032"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Distrofias, miotonias e canalopatias"
+  },
+  {
+   "id": "bloqueio-neuromuscular-044",
+   "frente": "Qual é a frequência do TOF e o que se calcula com ele?",
+   "verso": "==4 estímulos a 2 Hz; a razão T4/T1== (quarta resposta dividida pela primeira) e a contagem.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "830"
+   },
+   "questoes": [
+    "nac-2022-me1-008"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Os padrões de estímulo"
+  },
+  {
+   "id": "bloqueio-neuromuscular-045",
+   "frente": "Com 70% dos receptores ocupados, quantas respostas aparecem no TOF?",
+   "verso": "==As quatro.== A quarta só começa a diminuir; TOF completo não quer dizer receptores livres.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "830"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-051"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#O que o TOF conta sobre os receptores"
+  },
+  {
+   "id": "bloqueio-neuromuscular-046",
+   "frente": "TOF sem nenhuma resposta: que padrão estima a profundidade do bloqueio?",
+   "verso": "==A contagem pós-tetânica (PTC).== Quanto menor a contagem, mais fundo o bloqueio.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "832"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-030",
+    "conc-2010-inca-cespe-052"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Tétano e contagem pós-tetânica"
+  },
+  {
+   "id": "bloqueio-neuromuscular-047",
+   "frente": "Qual é a vantagem da dupla salva (DBS) sobre o TOF avaliado com a mão?",
+   "verso": "==A fadiga é mais fácil de sentir==: comparam-se duas contrações. Ainda não garante 0,9.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 43",
+    "pagina": "1359"
+   },
+   "questoes": [
+    "me1-2026-quad-02-regular-001"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Dupla salva (DBS)"
+  },
+  {
+   "id": "bloqueio-neuromuscular-048",
+   "frente": "Que tipo de monitorização permite confirmar recuperação adequada antes de extubar?",
+   "verso": "==Quantitativa==, em que o monitor mede e mostra a razão. A avaliação pela mão não basta.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1071"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-061"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Onde e com que aparelho"
+  },
+  {
+   "id": "bloqueio-neuromuscular-049",
+   "frente": "Que razão TOF mínima define recuperação adequada na eletromiografia e na aceleromiografia sem normalização?",
+   "verso": "==0,9 na eletromiografia e 1,0 na aceleromiografia.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 43",
+    "pagina": "1366"
+   },
+   "questoes": [
+    "conc-2026-ebserh-fgv-047",
+    "me1-2026-quad-03-regular-004"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#O número: 0,9"
+  },
+  {
+   "id": "bloqueio-neuromuscular-050",
+   "frente": "Paciente ventila bem com TOF de 0,8 no polegar. Por que ainda não extubar?",
+   "verso": "==A faringe e o esôfago superior ainda falham==, com risco de obstrução e aspiração.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "836"
+   },
+   "questoes": [
+    "me1-2026-quad-03-regular-004",
+    "conc-2010-inca-cespe-053"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#O número: 0,9"
+  },
+  {
+   "id": "bloqueio-neuromuscular-051",
+   "frente": "Qual é o teste clínico mais exigente para bloqueio residual?",
+   "verso": "==O da espátula==: resistir à retirada do abaixador entre os dentes. Mesmo assim não garante 0,9.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "835"
+   },
+   "questoes": [
+    "conc-2013-itajai-011"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Os testes clínicos"
+  },
+  {
+   "id": "bloqueio-neuromuscular-052",
+   "frente": "Como a neostigmina reverte o bloqueio adespolarizante?",
+   "verso": "==Inibe a acetilcolinesterase==; a acetilcolina acumulada compete pelo receptor.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1059"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-056"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Anticolinesterásicos"
+  },
+  {
+   "id": "bloqueio-neuromuscular-053",
+   "frente": "Por que a neostigmina não reverte bloqueio muito profundo, mesmo com mais dose?",
+   "verso": "==Efeito teto:== com a enzima toda inibida, não sobra mais acetilcolina a ganhar.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1060"
+   },
+   "questoes": [
+    "tsa-2016-amarela-059"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Anticolinesterásicos"
+  },
+  {
+   "id": "bloqueio-neuromuscular-054",
+   "frente": "Que anticolinérgico combina melhor com a neostigmina pelo tempo de início?",
+   "verso": "==Glicopirrolato==, que causa menos taquicardia e não entra no cérebro. A atropina combina com edrofônio.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1060"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#Anticolinesterásicos"
+  },
+  {
+   "id": "bloqueio-neuromuscular-055",
+   "frente": "Que efeitos muscarínicos da neostigmina o anticolinérgico associado busca evitar?",
+   "verso": "==Bradicardia, broncoconstrição, salivação e aumento do peristaltismo.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1061"
+   },
+   "questoes": [
+    "conc-2013-ararangua-012"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Anticolinesterásicos"
+  },
+  {
+   "id": "bloqueio-neuromuscular-056",
+   "frente": "Fim de cirurgia com 2 ou 3 respostas no TOF: qual é a dose de neostigmina?",
+   "verso": "==70 mcg/kg==, e esperar ao menos 15 a 30 minutos antes de extubar, medindo a razão.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "849"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#Anticolinesterásicos"
+  },
+  {
+   "id": "bloqueio-neuromuscular-057",
+   "frente": "Quais bloqueadores o sugamadex encapsula?",
+   "verso": "==Os aminoesteroides: rocurônio, depois vecurônio, muito menos pancurônio.== Não age em succinilcolina nem cisatracúrio.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1063"
+   },
+   "questoes": [
+    "tea-2018-038"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Sugamadex"
+  },
+  {
+   "id": "bloqueio-neuromuscular-058",
+   "frente": "Sugamadex: dose com 2 respostas ou mais no TOF e com só respostas pós-tetânicas?",
+   "verso": "==2 mg/kg e 4 mg/kg.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1066"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-061"
+   ],
+   "resumo": "Transmissão e bloqueio neuromuscular#Sugamadex"
+  },
+  {
+   "id": "bloqueio-neuromuscular-059",
+   "frente": "Não intubo, não ventilo logo após rocurônio 1,2 mg/kg. Qual é a dose de sugamadex?",
+   "verso": "==16 mg/kg.== Não garante ventilação espontânea imediata: a prioridade é oxigenar.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "847"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#Sugamadex"
+  },
+  {
+   "id": "bloqueio-neuromuscular-060",
+   "frente": "Que orientação dar a quem usa anticoncepcional oral e recebeu sugamadex?",
+   "verso": "==Usar outro método por uma semana.== O efeito do anticoncepcional pode cair.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "1069"
+   },
+   "resumo": "Transmissão e bloqueio neuromuscular#Sugamadex"
+  }
+ ]
+}

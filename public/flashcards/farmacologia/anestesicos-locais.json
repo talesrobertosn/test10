@@ -1,0 +1,853 @@
+{
+ "area": "Farmacologia",
+ "subtema": "Anestésicos locais",
+ "cartoes": [
+  {
+   "id": "anestesicos-locais-001",
+   "frente": "Qual destes é éster: mepivacaína, tetracaína, prilocaína ou ropivacaína?",
+   "verso": "==Tetracaína.== Os ésteres são procaína, cloroprocaína, tetracaína e cocaína; as outras três são amidas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "875"
+   },
+   "questoes": [
+    "conc-2015-jc-50297-037",
+    "tea-2018-016"
+   ],
+   "resumo": "Anestésicos locais#Éster ou amida: a ligação decide o destino"
+  },
+  {
+   "id": "anestesicos-locais-002",
+   "frente": "Onde são quebrados os anestésicos ésteres e as amidas, como regra?",
+   "verso": "==Ésteres no plasma, pela colinesterase; amidas no fígado.== A diferença vem da ligação da cadeia intermediária.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "214"
+   },
+   "questoes": [
+    "me1-2023-tri-03-regular-004",
+    "conc-2013-itajai-014"
+   ],
+   "resumo": "Anestésicos locais#Éster ou amida: a ligação decide o destino"
+  },
+  {
+   "id": "anestesicos-locais-003",
+   "frente": "Uma amida que é inativada por esterase do plasma: qual é?",
+   "verso": "==Articaína.== Ela tem um grupo éster preso ao anel. A exceção do outro lado é a cocaína, éster com quebra no fígado.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "875"
+   },
+   "resumo": "Anestésicos locais#Éster ou amida: a ligação decide o destino"
+  },
+  {
+   "id": "anestesicos-locais-004",
+   "frente": "Por que o anestésico local vem na ampola como cloridrato?",
+   "verso": "==Porque o sal dissolve em água e fica estável.== A base neutra, que atravessa membranas, dissolve mal.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "871"
+   },
+   "questoes": [
+    "tea-2019-053"
+   ],
+   "resumo": "Anestésicos locais#Base fraca vendida como sal"
+  },
+  {
+   "id": "anestesicos-locais-005",
+   "frente": "Qual forma do anestésico atravessa a membrana e qual bloqueia principalmente o canal?",
+   "verso": "==Atravessa a base neutra; bloqueia a forma carregada.== Dentro da célula o equilíbrio entre as duas se refaz.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "866"
+   },
+   "questoes": [
+    "conc-2026-ses-to-fgv-039"
+   ],
+   "resumo": "Anestésicos locais#Carga e pKa"
+  },
+  {
+   "id": "anestesicos-locais-006",
+   "frente": "O que significa o pKa de um anestésico local?",
+   "verso": "==É o pH em que metade está neutra e metade protonada (carregada).==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "866"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-050",
+    "conc-2012-jc-20704-036"
+   ],
+   "resumo": "Anestésicos locais#Carga e pKa"
+  },
+  {
+   "id": "anestesicos-locais-007",
+   "frente": "Em volta do nervo, por que a lidocaína começa a agir antes da bupivacaína?",
+   "verso": "==Tem pKa mais baixo e, portanto, mais fração neutra no pH do tecido.== Mais base livre atravessa mais depressa.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "963, 964"
+   },
+   "questoes": [
+    "conc-2015-jc-50574-038",
+    "nac-2018-conjunta-011"
+   ],
+   "resumo": "Anestésicos locais#O pKa manda na latência, mas não sozinho"
+  },
+  {
+   "id": "anestesicos-locais-008",
+   "frente": "A cloroprocaína tem pKa alto. Por que mesmo assim começa rápido?",
+   "verso": "==Porque é pouco tóxica e pode ser usada em concentração alta (3%).== A dose e a concentração também mudam a latência.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "875"
+   },
+   "questoes": [
+    "me1-2025-tri-03-regular-004"
+   ],
+   "resumo": "Anestésicos locais#O pKa manda na latência, mas não sozinho"
+  },
+  {
+   "id": "anestesicos-locais-009",
+   "frente": "Por que o anestésico local funciona mal em tecido infectado?",
+   "verso": "==O pH baixo aumenta a fração carregada, que penetra mal.== Somam-se mais fluxo sanguíneo, edema e sensibilização.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "868"
+   },
+   "resumo": "Anestésicos locais#Tecido inflamado e bicarbonato"
+  },
+  {
+   "id": "anestesicos-locais-010",
+   "frente": "Bicarbonato na solução: o que ele faz e em quais fármacos o efeito é mínimo?",
+   "verso": "==Aumenta a fração neutra e apressa o início; quase nada em bupivacaína e ropivacaína.== O ganho é modesto e o excesso precipita.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "217"
+   },
+   "resumo": "Anestésicos locais#Tecido inflamado e bicarbonato"
+  },
+  {
+   "id": "anestesicos-locais-011",
+   "frente": "Qual propriedade físico-química mais determina a potência de um anestésico local?",
+   "verso": "==A lipossolubilidade.== A molécula precisa entrar na membrana e encaixar num bolso hidrofóbico do canal.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "875"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-049",
+    "me1-2023-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestésicos locais#Potência e duração andam com a gordura"
+  },
+  {
+   "id": "anestesicos-locais-012",
+   "frente": "Entre lidocaína, bupivacaína e tetracaína, qual a ordem crescente de lipossolubilidade?",
+   "verso": "==Lidocaína, bupivacaína, tetracaína.== A tetracaína é a mais lipossolúvel, mas não a mais ligada a proteína.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "216"
+   },
+   "resumo": "Anestésicos locais#Potência e duração andam com a gordura"
+  },
+  {
+   "id": "anestesicos-locais-013",
+   "frente": "Qual é vendida como mistura racêmica: bupivacaína, ropivacaína ou levobupivacaína?",
+   "verso": "==Bupivacaína.== A mepivacaína também é racêmica; ropivacaína e levobupivacaína são a forma S pura, menos tóxica ao coração.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "917"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-047"
+   ],
+   "resumo": "Anestésicos locais#Isômeros: a mão direita e a mão esquerda"
+  },
+  {
+   "id": "anestesicos-locais-014",
+   "frente": "Que diferença na cadeia do anel separa a ropivacaína da bupivacaína?",
+   "verso": "==Ropivacaína tem um grupo propil; a bupivacaína, butil.== A cadeia menor e a forma S somam para menor cardiotoxicidade.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "885"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-023"
+   ],
+   "resumo": "Anestésicos locais#Isômeros: a mão direita e a mão esquerda"
+  },
+  {
+   "id": "anestesicos-locais-015",
+   "frente": "O anestésico local muda o potencial de repouso do nervo?",
+   "verso": "==Quase não.== Ele impede a abertura do canal de sódio: a despolarização não alcança o limiar e o impulso não se propaga.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "918"
+   },
+   "questoes": [
+    "me1-2024-tri-03-regular-004"
+   ],
+   "resumo": "Anestésicos locais#O canal de sódio"
+  },
+  {
+   "id": "anestesicos-locais-016",
+   "frente": "Na subunidade alfa do canal de sódio, quantos domínios há e quantos segmentos em cada um?",
+   "verso": "==Quatro domínios com seis segmentos transmembrana cada.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "873"
+   },
+   "questoes": [
+    "me1-2024-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestésicos locais#A arquitetura do canal"
+  },
+  {
+   "id": "anestesicos-locais-017",
+   "frente": "No canal de sódio, qual segmento é o sensor de voltagem e qual estrutura faz a inativação rápida?",
+   "verso": "==S4 sente a voltagem; a alça entre os domínios 3 e 4 inativa.== A alça tampa o canal por dentro.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "873"
+   },
+   "resumo": "Anestésicos locais#A arquitetura do canal"
+  },
+  {
+   "id": "anestesicos-locais-018",
+   "frente": "Em que parte do canal de sódio o anestésico local se liga?",
+   "verso": "==No vestíbulo interno, em resíduos dos segmentos S6.== O acesso é pelo lado de dentro da membrana.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "873"
+   },
+   "questoes": [
+    "me1-2025-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestésicos locais#A arquitetura do canal"
+  },
+  {
+   "id": "anestesicos-locais-019",
+   "frente": "A quais estados do canal de sódio o anestésico local se liga com mais força?",
+   "verso": "==Aberto e inativado, mais que ao repouso.== Por isso o disparo repetido aumenta o bloqueio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "872"
+   },
+   "questoes": [
+    "conc-2013-londrina-003"
+   ],
+   "resumo": "Anestésicos locais#Três estados e a afinidade de cada um"
+  },
+  {
+   "id": "anestesicos-locais-020",
+   "frente": "Bloqueio fásico (dependente de uso): o que acontece quando o nervo para de ser estimulado?",
+   "verso": "==Desfaz-se, e a corrente volta ao nível do bloqueio tônico.== É reversível.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "872"
+   },
+   "resumo": "Anestésicos locais#Três estados e a afinidade de cada um"
+  },
+  {
+   "id": "anestesicos-locais-021",
+   "frente": "No bloqueio de um nervo, o que governa o início e o fim: a ligação ao canal ou a difusão?",
+   "verso": "==A difusão para dentro e para fora do nervo.== O perineuro é a principal barreira; o canal em si é bloqueado depressa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "875"
+   },
+   "resumo": "Anestésicos locais#Do canal ao nervo"
+  },
+  {
+   "id": "anestesicos-locais-022",
+   "frente": "Que nome se dá à menor concentração que bloqueia a condução, parecida com a CAM dos inalatórios?",
+   "verso": "==Cm, concentração mínima.== Ela cai com pH mais alto e com estimulação em alta frequência.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "923"
+   },
+   "questoes": [
+    "me1-2026-quad-03-regular-002"
+   ],
+   "resumo": "Anestésicos locais#Concentração, volume e comprimento"
+  },
+  {
+   "id": "anestesicos-locais-023",
+   "frente": "Por que o comprimento de nervo banhado importa numa fibra mielinizada?",
+   "verso": "==Porque o impulso consegue saltar um nó de Ranvier bloqueado.== São precisos pelo menos dois, de preferência três, nós seguidos.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "923"
+   },
+   "questoes": [
+    "me1-2025-tri-03-regular-004"
+   ],
+   "resumo": "Anestésicos locais#Concentração, volume e comprimento"
+  },
+  {
+   "id": "anestesicos-locais-024",
+   "frente": "A primeira dor, aguda e bem localizada, viaja por qual fibra? E a segunda, lenta e difusa?",
+   "verso": "==Primeira pela A delta; segunda pela C.== A C não tem mielina.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "211"
+   },
+   "questoes": [
+    "conc-2015-monte-alegre-029"
+   ],
+   "resumo": "Anestésicos locais#A ordem em que o bloqueio aparece"
+  },
+  {
+   "id": "anestesicos-locais-025",
+   "frente": "Por que o nervo do lactente se bloqueia com solução mais diluída que o do adulto?",
+   "verso": "==Mielinização incompleta.== O fármaco penetra com mais facilidade, começa mais rápido e dura menos.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 76",
+    "pagina": "2369"
+   },
+   "questoes": [
+    "conc-2013-ararangua-029"
+   ],
+   "resumo": "Anestésicos locais#Lactente: pouca mielina"
+  },
+  {
+   "id": "anestesicos-locais-026",
+   "frente": "Quantos microgramas por mL tem a adrenalina a 1:200.000?",
+   "verso": "==5 µg/mL.== É 1 g em 200.000 mL.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "876"
+   },
+   "questoes": [
+    "me1-2022-tri-03-regular-004"
+   ],
+   "resumo": "Anestésicos locais#Adrenalina"
+  },
+  {
+   "id": "anestesicos-locais-027",
+   "frente": "Preparar 20 mL de bupivacaína com adrenalina 1:200.000, usando ampola de 1 mg em 1 mL: quanto aspirar da ampola?",
+   "verso": "==0,1 mL.== São 100 µg: 20 mL vezes 5 µg/mL.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "876"
+   },
+   "questoes": [
+    "conc-2008-gravata-011",
+    "nac-2022-me1-022"
+   ],
+   "resumo": "Anestésicos locais#Adrenalina"
+  },
+  {
+   "id": "anestesicos-locais-028",
+   "frente": "A adrenalina prolonga muito mais o bloqueio da lidocaína ou o da bupivacaína?",
+   "verso": "==O da lidocaína (pelo menos 50%).== Na bupivacaína o ganho é pouco ou nada relevante; o tempo de início quase não muda.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "217"
+   },
+   "resumo": "Anestésicos locais#Adrenalina"
+  },
+  {
+   "id": "anestesicos-locais-029",
+   "frente": "Para prolongar um bloqueio de nervo periférico, qual adjuvante o Miller considera o mais eficaz com poucos efeitos adversos?",
+   "verso": "==Dexametasona.== Ganho de 2 a 3 horas com anestésico médio e até 10 horas com o longo, na veia ou junto do nervo (uso fora de bula).",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "877"
+   },
+   "questoes": [
+    "nac-2023-me1-022"
+   ],
+   "resumo": "Anestésicos locais#Dexametasona, o mais eficaz"
+  },
+  {
+   "id": "anestesicos-locais-030",
+   "frente": "Misturar lidocaína com bupivacaína: como somar o risco de toxicidade?",
+   "verso": "==A toxicidade é aditiva.== Não se usa a dose máxima de cada uma como se fossem independentes.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "877"
+   },
+   "questoes": [
+    "conc-2013-ararangua-009"
+   ],
+   "resumo": "Anestésicos locais#Bicarbonato, opioides e misturas"
+  },
+  {
+   "id": "anestesicos-locais-031",
+   "frente": "Qual local de injeção dá a absorção sistêmica mais rápida: intrapleural, intercostal, peridural ou plexo braquial?",
+   "verso": "==Intrapleural.== Logo depois vêm intercostal, caudal, peridural e plexo; o subcutâneo fica no fim.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "218"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-035"
+   ],
+   "resumo": "Anestésicos locais#A escada dos locais"
+  },
+  {
+   "id": "anestesicos-locais-032",
+   "frente": "Sem intercostal nem intrapleural na lista, qual local dá o maior pico plasmático: caudal, peridural lombar ou plexo braquial?",
+   "verso": "==Caudal.== A concentração no sangue acompanha a vascularização do local.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "882"
+   },
+   "questoes": [
+    "conc-2011-sao-jose-dos-pinhais-032",
+    "conc-2012-jc-21822-043",
+    "conc-2013-londrina-004"
+   ],
+   "resumo": "Anestésicos locais#A escada dos locais"
+  },
+  {
+   "id": "anestesicos-locais-033",
+   "frente": "A que proteína do plasma o anestésico local se liga principalmente, e que fração é a tóxica?",
+   "verso": "==Alfa 1 glicoproteína ácida (e albumina); a fração livre é a que intoxica.== Cirrose, gravidez, período neonatal e pH baixo reduzem a ligação.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "219"
+   },
+   "resumo": "Anestésicos locais#A fração livre é a que intoxica"
+  },
+  {
+   "id": "anestesicos-locais-034",
+   "frente": "Entre os ésteres, qual é hidrolisado mais depressa e qual mais devagar: cloroprocaína, procaína, tetracaína?",
+   "verso": "==Cloroprocaína mais depressa; tetracaína mais devagar.== A hidrólise é pela pseudocolinesterase do plasma.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "933"
+   },
+   "resumo": "Anestésicos locais#Onde cada classe é quebrada"
+  },
+  {
+   "id": "anestesicos-locais-035",
+   "frente": "Entre lidocaína, ropivacaína e bupivacaína, qual tem a maior meia-vida de eliminação?",
+   "verso": "==Bupivacaína, 210 minutos na tabela do Stoelting.== Lidocaína fica em 96.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "916, 917"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-071",
+    "conc-2022-pm-sp-fgv-040"
+   ],
+   "resumo": "Anestésicos locais#Onde cada classe é quebrada"
+  },
+  {
+   "id": "anestesicos-locais-036",
+   "frente": "Qual disfunção altera mais a eliminação da lidocaína: a do rim ou a do fígado e do coração?",
+   "verso": "==Fígado e coração.== Na doença hepática a meia-vida foi de 1,5 para 5 horas; o rim tem pouco efeito sobre o fármaco-mãe.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "883"
+   },
+   "resumo": "Anestésicos locais#Doença do paciente"
+  },
+  {
+   "id": "anestesicos-locais-037",
+   "frente": "Bloqueio em gestante: a dose de anestésico local deve ser maior, igual ou menor?",
+   "verso": "==Menor, em qualquer fase da gravidez (Miller).== A progesterona aumenta a sensibilidade do nervo e o bloqueio neuroaxial se espalha mais.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "877"
+   },
+   "resumo": "Anestésicos locais#Gestante"
+  },
+  {
+   "id": "anestesicos-locais-038",
+   "frente": "Qual amida tem a menor toxicidade sistêmica, mas traz o problema da meta-hemoglobina?",
+   "verso": "==Prilocaína.== Tem depuração alta.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "223"
+   },
+   "resumo": "Anestésicos locais#Amidas"
+  },
+  {
+   "id": "anestesicos-locais-039",
+   "frente": "Qual é o efeito da cocaína sobre a noradrenalina que explica vasoconstrição e taquicardia?",
+   "verso": "==Bloqueia a recaptação no terminal simpático.== Sobra transmissor na fenda. É o único anestésico local que contrai vasos em qualquer concentração.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "224"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-059",
+    "conc-2010-ministerio-da-saude-cespe-057"
+   ],
+   "resumo": "Anestésicos locais#Cocaína"
+  },
+  {
+   "id": "anestesicos-locais-040",
+   "frente": "Intoxicação por cocaína com dor torácica: que classe pode agravar o espasmo coronariano?",
+   "verso": "==Betabloqueador.== Benzodiazepínico ajuda na dor e na convulsão, e nitroglicerina trata a isquemia.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "984, 985"
+   },
+   "resumo": "Anestésicos locais#Cocaína"
+  },
+  {
+   "id": "anestesicos-locais-041",
+   "frente": "No bloqueio de Bier (anestesia regional intravenosa), qual anestésico é contraindicado pela cardiotoxicidade?",
+   "verso": "==Bupivacaína.== Quando o garrote solta, o fármaco chega ao coração; usa-se lidocaína sem adrenalina.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "967"
+   },
+   "questoes": [
+    "conc-2010-cabo-de-santo-agostinho-040",
+    "me2-2026-quad-03-regular-014"
+   ],
+   "resumo": "Anestésicos locais#Regional intravenosa"
+  },
+  {
+   "id": "anestesicos-locais-042",
+   "frente": "Adulto de 70 kg, bloqueio periférico grande: qual a dose máxima de bupivacaína sem e com adrenalina (Miller)?",
+   "verso": "==175 mg sem e 225 mg com adrenalina.== Reduza em paciente de risco e no interescalênico; bloqueios somados dividem o teto.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "879"
+   },
+   "resumo": "Anestésicos locais#Quanto dar"
+  },
+  {
+   "id": "anestesicos-locais-043",
+   "frente": "Adulto de 70 kg, bloqueio periférico grande: qual a dose máxima de lidocaína sem e com adrenalina (Miller)?",
+   "verso": "==350 mg sem e 500 mg com adrenalina.== O número é teto de referência, não garantia: local e paciente mudam o risco.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "879"
+   },
+   "resumo": "Anestésicos locais#Quanto dar"
+  },
+  {
+   "id": "anestesicos-locais-044",
+   "frente": "Lipoaspiração com solução tumescente de lidocaína: quando o pico plasmático pode ocorrer?",
+   "verso": "==Muitas horas depois, até 20 horas.== A adrenalina sobe mais cedo; a vigilância precisa ir além da sala.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "882"
+   },
+   "questoes": [
+    "nac-2018-conjunta-088"
+   ],
+   "resumo": "Anestésicos locais#Tumescente"
+  },
+  {
+   "id": "anestesicos-locais-045",
+   "frente": "Intoxicação sistêmica: por que há excitação e convulsão antes da depressão do sistema nervoso?",
+   "verso": "==Os neurônios inibitórios do córtex são bloqueados primeiro.== Os excitatórios ficam sem freio e só depois se calam.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "220"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-048"
+   ],
+   "resumo": "Anestésicos locais#O cérebro avisa primeiro, em geral"
+  },
+  {
+   "id": "anestesicos-locais-046",
+   "frente": "A sequência clássica da intoxicação (sintomas neurológicos, convulsão, depressão) aparece sempre?",
+   "verso": "==Não, só em cerca de 60% dos casos.== Paciente sedado pode ir direto à depressão.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "884"
+   },
+   "resumo": "Anestésicos locais#O cérebro avisa primeiro, em geral"
+  },
+  {
+   "id": "anestesicos-locais-047",
+   "frente": "Por que a acidose com CO₂ alto piora a intoxicação do cérebro?",
+   "verso": "==Prende o fármaco no neurônio e aumenta a fração livre.== O CO₂ ainda dilata vasos cerebrais e entrega mais anestésico.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "884"
+   },
+   "questoes": [
+    "me1-2026-quad-03-regular-003",
+    "tsa-2016-amarela-014",
+    "conc-2009-jc-12591-024"
+   ],
+   "resumo": "Anestésicos locais#O que baixa o limiar do cérebro"
+  },
+  {
+   "id": "anestesicos-locais-048",
+   "frente": "Por que a bupivacaína é mais arritmogênica que a lidocaína?",
+   "verso": "==Solta-se devagar do canal cardíaco na diástole, e o bloqueio se acumula a cada batimento.== A taquicardia piora.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "220"
+   },
+   "questoes": [
+    "me1-2026-quad-03-regular-001",
+    "conc-2013-londrina-022"
+   ],
+   "resumo": "Anestésicos locais#Por que a bupivacaína é diferente"
+  },
+  {
+   "id": "anestesicos-locais-049",
+   "frente": "A razão entre a dose do colapso circulatório e a da convulsão é maior ou menor na bupivacaína que na lidocaína?",
+   "verso": "==Menor na bupivacaína.== Há menos folga entre o sinal neurológico e o colapso.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "885"
+   },
+   "questoes": [
+    "me1-2022-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestésicos locais#Comparando a cardiotoxicidade"
+  },
+  {
+   "id": "anestesicos-locais-050",
+   "frente": "Convulsão logo após um bloqueio, com pulso presente: depois de parar a injeção e pedir ajuda, o que vem a seguir?",
+   "verso": "==Via aérea, oxigênio e ventilação.== Hipóxia, hipercapnia e acidose agravam a toxicidade.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "877"
+   },
+   "questoes": [
+    "conc-2023-fhemig-fgv-046",
+    "nac-2018-conjunta-012"
+   ],
+   "resumo": "Anestésicos locais#Primeiros minutos"
+  },
+  {
+   "id": "anestesicos-locais-051",
+   "frente": "Convulsão por anestésico local que persiste apesar da ventilação: qual classe o Barash prefere?",
+   "verso": "==Benzodiazepínico.== Propofol e tiopental em dose alta deprimem o coração.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "878"
+   },
+   "resumo": "Anestésicos locais#Primeiros minutos"
+  },
+  {
+   "id": "anestesicos-locais-052",
+   "frente": "Qual a dose em bolus da emulsão lipídica a 20% no adulto com intoxicação grave?",
+   "verso": "==1,5 mL/kg.== São cerca de 100 mL no adulto.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "885"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-037",
+    "tea-2018-041",
+    "me1-2019-tri-04-regular-008",
+    "me1-2020-tri-03-regular-004"
+   ],
+   "resumo": "Anestésicos locais#A emulsão lipídica"
+  },
+  {
+   "id": "anestesicos-locais-053",
+   "frente": "Depois do bolus de lipídio a 20%, qual a taxa de infusão inicial?",
+   "verso": "==0,25 mL/kg/min.== A unidade é mililitro por quilo, por minuto.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "885"
+   },
+   "resumo": "Anestésicos locais#A emulsão lipídica"
+  },
+  {
+   "id": "anestesicos-locais-054",
+   "frente": "Qual é a principal explicação para o efeito da emulsão lipídica?",
+   "verso": "==Sumidouro lipídico: as gotas puxam o anestésico lipossolúvel para fora do coração.== Há também apoio de energia e efeito cardiotônico.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "221"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-070",
+    "conc-2022-manaus-fgv-049"
+   ],
+   "resumo": "Anestésicos locais#A emulsão lipídica"
+  },
+  {
+   "id": "anestesicos-locais-055",
+   "frente": "Parada por anestésico local: qual a dose inicial de adrenalina?",
+   "verso": "==Pequena: 10 a 100 µg.== O alvo é manter a perfusão coronariana e lavar o anestésico do miocárdio.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "221"
+   },
+   "resumo": "Anestésicos locais#O que muda em relação à parada comum"
+  },
+  {
+   "id": "anestesicos-locais-056",
+   "frente": "Arritmia ventricular por bupivacaína: amiodarona ou lidocaína? E vasopressina?",
+   "verso": "==Amiodarona; não usar vasopressina.== Lidocaína é mais um anestésico local. Sem resposta, circulação extracorpórea.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "221"
+   },
+   "resumo": "Anestésicos locais#O que muda em relação à parada comum"
+  },
+  {
+   "id": "anestesicos-locais-057",
+   "frente": "Por que a alergia é mais comum com ésteres que com amidas?",
+   "verso": "==Vários ésteres viram PABA, um alérgeno.== Em frasco de amida, o conservante metilparabeno também pode dar reação.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "886"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-033"
+   ],
+   "resumo": "Anestésicos locais#Alergia"
+  },
+  {
+   "id": "anestesicos-locais-058",
+   "frente": "Dor nas nádegas e pernas horas depois de uma raqui que resolveu bem, exame normal: qual anestésico é o principal associado?",
+   "verso": "==Lidocaína.== São os sintomas neurológicos transitórios; diluir não resolve e anti-inflamatório ajuda.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "887"
+   },
+   "resumo": "Anestésicos locais#Nervo e músculo"
+  },
+  {
+   "id": "anestesicos-locais-059",
+   "frente": "Qual metabólito da prilocaína causa meta-hemoglobinemia, e que anestésico tópico também causa?",
+   "verso": "==Orto-toluidina; a benzocaína também causa.== A confirmação é por co-oximetria.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 12",
+    "pagina": "218"
+   },
+   "resumo": "Anestésicos locais#Meta-hemoglobinemia"
+  },
+  {
+   "id": "anestesicos-locais-060",
+   "frente": "Tratamento da meta-hemoglobinemia: qual fármaco e dose?",
+   "verso": "==Azul de metileno, 1 a 2 mg/kg IV em 5 minutos.== O total não deve passar de 7 a 8 mg/kg.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "955"
+   },
+   "resumo": "Anestésicos locais#Meta-hemoglobinemia"
+  }
+ ]
+}
