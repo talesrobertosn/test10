@@ -19,6 +19,7 @@ import { IconeSh, SimboloShorts } from './Icones'
 import { tocarAcerto, tocarErro } from './som'
 import { registrar, sortear, textoRevisao, type AjustesShorts, type Historico, type ItemShort, type RespostaShort } from './sorteio'
 import {atalhoIgnorado} from './teclado'
+import {Galeria} from './Galeria'
 import './Shorts.css'
 
 type Slide =
@@ -56,7 +57,7 @@ export function PaginaShorts({rota}:{rota:string[]}) {
   const [meusCoracoes, definirMeusCoracoes] = useState<Set<string>>(() => new Set(lerCoracoes()))
   const [, definirVersaoTotais] = useState(0)
   const [configAberta, definirConfigAberta] = useState(false)
-  const [zoom, definirZoom] = useState<string | null>(null)
+  const [zoom, definirZoom] = useState<Questao['imagens'] | null>(null)
   
   const [convite, definirConvite] = useState<string | null | undefined>(undefined)
   const [aviso, definirAviso] = useState<string | null>(null)
@@ -350,7 +351,7 @@ export function PaginaShorts({rota}:{rota:string[]}) {
                 estouro={estouro?.chave === s.chave ? estouro : null}
                 aoFavoritar={() => { if(!logado){definirConvite(s.item.id);return} try{alternarFavorito(s.item.id)}catch(e){avisar((e as Error).message);return}  avisar(favoritos.includes(s.item.id) ? 'Tirada das Favoritas' : 'Salva nas suas Favoritas') }}
                 aoCompartilhar={() => q && compartilhar(q)} aoProxima={() => { pausarAuto(); ir(1) }} aoPausar={pausarAuto}
-                aoAmpliar={(src) => definirZoom(src)} aoAvisar={avisar}
+                aoAmpliar={(imagens) => {pausarAuto(); definirZoom(imagens)}} aoAvisar={avisar}
               />
             )
           }
@@ -398,12 +399,7 @@ export function PaginaShorts({rota}:{rota:string[]}) {
 
       {convite !== undefined && <ConviteConta id={convite} aoFechar={() => definirConvite(undefined)} />}
       {configAberta && <Ajustes inicial={ajustes} aoFechar={() => definirConfigAberta(false)} aoAplicar={aplicarAjustes} />}
-      {zoom && (
-        <div className="sh-zoom" role="dialog" aria-label="Imagem ampliada">
-          <button type="button" className="sh-pl-x sh-zoom-x" onClick={() => definirZoom(null)} aria-label="Fechar a imagem"><IconeSh nome="x" /></button>
-          <ZoomImagem src={zoom} />
-        </div>
-      )}
+      {zoom && <Galeria imagens={zoom} fechar={() => definirZoom(null)} />}
       <div className={aviso ? 'sh-aviso sh-visivel' : 'sh-aviso'} role="status" aria-live="polite">{aviso}</div>
     </div></div>
   )
@@ -438,7 +434,7 @@ interface PropsSlide {
   aoCompartilhar: () => void
   aoProxima: () => void
   aoPausar: () => void
-  aoAmpliar: (src: string) => void
+  aoAmpliar: (imagens: Questao['imagens']) => void
   aoAvisar: (t: string) => void
 }
 
@@ -487,8 +483,7 @@ function SlideQuestao(p: PropsSlide) {
       return
     }
     ultimoToque.current = agora
-    const img = q?.imagens[0]
-    toqueT.current = setTimeout(() => { if (img) p.aoAmpliar(urlImagem(img.arquivo)) }, 300)
+    toqueT.current = setTimeout(() => { if (q?.imagens.length) p.aoAmpliar(q.imagens) }, 300)
   }
 
   const aberta = p.gaveta !== 'fechada'
@@ -504,7 +499,7 @@ function SlideQuestao(p: PropsSlide) {
             <div className="sh-midia" ref={midia} onClick={tocarMidia}>
               <span className="sh-midia-fundo" style={{ backgroundImage: `url("${urlImagem(img.arquivo)}")` }} />
               {p.perto && <img width={960} height={720} decoding="async" loading="lazy" src={urlImagem(img.arquivo)} alt="Imagem da questão" draggable={false} />}
-              <span className="sh-zoom-dica"><IconeSh nome="lupa" /> Toque para ampliar</span>
+              <button type="button" className="sh-zoom-dica" onClick={(e) => { e.stopPropagation(); if (q) p.aoAmpliar(q.imagens) }}><IconeSh nome="lupa" /> Ampliar</button>
               {q && q.imagens.length > 1 && <span className="sh-mais-imagens">+{q.imagens.length - 1}</span>}
             </div>
           ) : (
@@ -679,17 +674,6 @@ function AnelAuto({ desde }: { desde: number }) {
   const atraso = Math.max(0, desde - Date.now())
   return (
     <span className="sh-contagem" aria-label="Passando sozinha" style={{animationDelay:atraso+"ms",animationDuration:PASSAR_EM+"ms"}}/>
-  )
-}
-
-/* ---------- zoom ---------- */
-function ZoomImagem({ src }: { src: string }) {
-  const [perto, definirPerto] = useState(false)
-  return (
-    <div className={`sh-zoom-area${perto ? ' sh-perto' : ''}`} onClick={() => definirPerto((x) => !x)}>
-      <img width={960} height={720} decoding="async" loading="lazy" src={src} alt="Imagem da questão ampliada" />
-      <p className="sh-zoom-dica-texto">{perto ? 'Toque para afastar' : 'Toque para aproximar'}</p>
-    </div>
   )
 }
 
