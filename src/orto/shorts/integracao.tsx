@@ -67,7 +67,6 @@ export async function carregarQuestoes(ids?:string[]){
   const {todas,porId,porPai}=indice
   return ids?ids.flatMap(id=>porId.get(id)??porPai.get(id)??[]):todas
 }
-export const urlImagem=(url:string)=>url
 function salvar(mudar:(d:Dados)=>Dados){
   const antes=lerDados(),dados=mudar(antes)
   if(!gravar(chaveDados,dados))throw Error('Sem espaço para salvar neste navegador.')

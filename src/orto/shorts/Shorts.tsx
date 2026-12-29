@@ -9,7 +9,9 @@ import {Comentario} from '../../treino/sessao/Comentario'
 import {RelatarErro} from '../../treino/sessao/RelatarErro'
 import {usarComentario} from '../../treino/comentarios'
 import {letraExibida,letraGuardada,lembrarPosicao,ordemParaRevisao} from '../../treino/sessao/ordemAlternativas'
-import {Banco,tentativa,href,navegar,usarFavoritos,urlImagem,carregarQuestoes,responderNoTreino,chaveDe,type Letra,type Questao} from './integracao'
+import {Banco,tentativa,href,navegar,usarFavoritos,carregarQuestoes,responderNoTreino,chaveDe,type Letra,type Questao} from './integracao'
+import {figuraDaEquipe} from '../../treino/acervoPrivado'
+import {usarFigura} from '../../treino/sessao/usarFigura'
 import {
   CHAVE_VOLTA, anotarVista, alternarCoracao, carregarIndiceShorts, carregarTotaisCoracoes, definirTotalCoracoes, enviarResposta,
   gravarAjustes, gravarHistorico, lerAjustes, lerCoracoes, lerHistorico, lerSaldo, 
@@ -156,7 +158,8 @@ export function PaginaShorts({rota}:{rota:string[]}) {
     for (const s of slides.slice(atual + 1, atual + 3)) {
       if (s.tipo !== 'questao') continue
       const q = questoes[s.item.id]
-      if (q?.imagens[0]) new Image().src = urlImagem(q.imagens[0].arquivo)
+      const arquivo = q?.imagens[0]?.arquivo
+      if (arquivo && !figuraDaEquipe(arquivo)) new Image().src = arquivo
     }
   }, [atual, slides, questoes])
 
@@ -489,6 +492,7 @@ function SlideQuestao(p: PropsSlide) {
   const aberta = p.gaveta !== 'fechada'
   const esconderAcoes = aberta && typeof window !== 'undefined' && window.innerWidth <= 760
   const img = q?.imagens[0] ?? null
+  const figura = usarFigura(p.perto ? img?.arquivo : null)
   const revisao = slide.revisao
 
   return (
@@ -497,8 +501,9 @@ function SlideQuestao(p: PropsSlide) {
         <div className="sh-coluna" ref={coluna}>
           {img ? (
             <div className="sh-midia" ref={midia} onClick={tocarMidia}>
-              <span className="sh-midia-fundo" style={{ backgroundImage: `url("${urlImagem(img.arquivo)}")` }} />
-              {p.perto && <img width={960} height={720} decoding="async" loading="lazy" src={urlImagem(img.arquivo)} alt="Imagem da questão" draggable={false} />}
+              <span className="sh-midia-fundo" style={figura.src ? { backgroundImage: `url("${figura.src}")` } : undefined} />
+              {figura.src && <img width={960} height={720} decoding="async" loading="lazy" src={figura.src} alt="Imagem da questão" draggable={false} onError={figura.aoFalhar} />}
+              {figura.falhou && <p className="sh-midia-falha" role="status">Imagem indisponível. Toque em Ampliar para tentar de novo.</p>}
               <button type="button" className="sh-zoom-dica" onClick={(e) => { e.stopPropagation(); if (q) p.aoAmpliar(q.imagens) }}><IconeSh nome="lupa" /> Ampliar</button>
               {q && q.imagens.length > 1 && <span className="sh-mais-imagens">+{q.imagens.length - 1}</span>}
             </div>
@@ -633,7 +638,7 @@ function Gaveta(p: PropsSlide & { questao: Questao; feito: Feito }) {
 
   const prox = p.proxima
   const qp = p.questaoProxima
-  const miniatura = qp ? (qp.imagens[0] ? urlImagem(qp.imagens[0].arquivo) : null) : null
+  const { src: miniatura } = usarFigura(qp?.imagens[0]?.arquivo)
 
   return (
     <div ref={ref} className="sh-gaveta" data-estado={g} aria-label="Comentário" onPointerDownCapture={p.aoPausar}>

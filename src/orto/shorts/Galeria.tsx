@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import {usarFocoModal} from '../../componentes/usarFocoModal'
+import {usarFigura} from '../../treino/sessao/usarFigura'
 import {IconeSh} from './Icones'
 
 /** As imagens da questão em tela cheia, uma por vez, com zoom por botões e nova tentativa por imagem. */
@@ -10,16 +11,18 @@ export function Galeria({imagens,fechar}:{imagens:{arquivo:string;legenda?:strin
   const [estado,marcar]=useState<'carregando'|'pronta'|'falhou'>('carregando')
   const [tentativa,tentar]=useState(0)
   const total=imagens.length,imagem=imagens[i]
+  const figura=usarFigura(imagem.arquivo,tentativa)
+  const falhou=estado==='falhou'||figura.falhou
   const trocar=(n:number)=>{if(n<0||n>=total)return;ir(n);ampliar(1);marcar('carregando')}
   return <div className="sh-zoom" ref={caixa} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Imagem ampliada"
     onKeyDown={e=>{if(e.key==='ArrowLeft'&&zoom===1)trocar(i-1);else if(e.key==='ArrowRight'&&zoom===1)trocar(i+1)}}>
     <button type="button" className="sh-pl-x sh-zoom-x" onClick={fechar} aria-label="Fechar a imagem"><IconeSh nome="x" /></button>
     <div className="sh-zoom-area" tabIndex={0}>
-      {estado==='carregando'&&<span className="sh-girando" role="status" aria-label="Carregando a imagem" />}
-      {estado==='falhou'?<div className="sh-zoom-falha" role="alert"><p>Não foi possível carregar a imagem.</p>
+      {estado==='carregando'&&!falhou&&<span className="sh-girando" role="status" aria-label="Carregando a imagem" />}
+      {falhou?<div className="sh-zoom-falha" role="alert"><p>Não foi possível carregar a imagem.</p>
         <button type="button" onClick={()=>{marcar('carregando');tentar(n=>n+1)}}>Tentar de novo</button></div>
-        :<img key={i+':'+tentativa} src={imagem.arquivo} alt={imagem.legenda||'Imagem '+(i+1)+' da questão'} style={{width:zoom*100+'%',height:zoom*100+'%'}} width={960} height={720} decoding="async" loading="lazy"
-          data-pronta={estado==='pronta'} draggable={false} onLoad={()=>marcar('pronta')} onError={()=>marcar('falhou')} onClick={()=>ampliar(zoom===1?2:1)} />}
+        :figura.src&&<img key={i+':'+tentativa+':'+figura.src} src={figura.src} alt={imagem.legenda||'Imagem '+(i+1)+' da questão'} style={{width:zoom*100+'%',height:zoom*100+'%'}} width={960} height={720} decoding="async" loading="lazy"
+          data-pronta={estado==='pronta'} draggable={false} onLoad={()=>marcar('pronta')} onError={()=>{figura.aoFalhar();if(figura.src!==imagem.arquivo)marcar('falhou')}} onClick={()=>ampliar(zoom===1?2:1)} />}
     </div>
     <div className="sh-zoom-barra">
       {imagem.legenda&&<p>{imagem.legenda}</p>}
