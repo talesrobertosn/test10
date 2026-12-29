@@ -1,0 +1,835 @@
+{
+ "area": "Técnica e equipamento",
+ "subtema": "Bloqueios regionais",
+ "cartoes": [
+  {
+   "id": "bloqueios-regionais-001",
+   "frente": "Para um nervo raso, como o plexo no interescalênico, que tipo de transdutor usar?",
+   "verso": "==Linear, de alta frequência.== Regra: a frequência mais alta que ainda alcance o alvo. Alvo fundo pede o curvo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1451"
+   },
+   "questoes": [
+    "nac-2023-me2-013",
+    "conc-2023-fhemig-fgv-039",
+    "conc-2024-ses-mt-fgv-062"
+   ],
+   "resumo": "Bloqueios regionais#Frequência: detalhe ou profundidade"
+  },
+  {
+   "id": "bloqueios-regionais-002",
+   "frente": "O nervo some da tela quando você inclina o transdutor poucos graus. Que nome tem esse fenômeno?",
+   "verso": "==Anisotropia.== O brilho depende do ângulo do feixe: incline de volta antes de procurar em outro lugar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1453"
+   },
+   "questoes": [
+    "me2-2020-tri-01-regular-002"
+   ],
+   "resumo": "Bloqueios regionais#O nervo aparece, some e reaparece"
+  },
+  {
+   "id": "bloqueios-regionais-003",
+   "frente": "Que manobra com o transdutor confirma que uma estrutura escura é uma veia?",
+   "verso": "==Compressão.== A veia se achata. O balanço, por outro lado, ajuda a ver a agulha em espaço curto.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1453"
+   },
+   "questoes": [
+    "conc-2026-ebserh-fgv-059"
+   ],
+   "resumo": "Bloqueios regionais#O nervo aparece, some e reaparece"
+  },
+  {
+   "id": "bloqueios-regionais-004",
+   "frente": "O ultrassom comprovadamente reduz a lesão de nervo em humanos, comparado a outras técnicas de localização?",
+   "verso": "==Não há essa prova.== Pode ajudar a detectar injeção dentro do nervo, mas não garante proteção.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1476"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-101"
+   ],
+   "resumo": "Bloqueios regionais#Ver melhor não é prova de lesar menos"
+  },
+  {
+   "id": "bloqueios-regionais-005",
+   "frente": "Neuroestimulador: a resposta motora persiste com 0,1 a 0,2 mA. O que isso sugere e o que fazer?",
+   "verso": "==A agulha pode estar dentro do nervo: recue.== O alvo de proximidade é 0,3 a 0,5 mA.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1414"
+   },
+   "questoes": [
+    "me2-2019-tri-04-regular-002"
+   ],
+   "resumo": "Bloqueios regionais#Quanto menos corrente, mais perto"
+  },
+  {
+   "id": "bloqueios-regionais-006",
+   "frente": "O limiar de \"menos de 0,5 mA\" para proximidade do nervo vale com qual duração de pulso?",
+   "verso": "==0,1 ms, a usual.== Com pulso mais longo, o nervo responde de mais longe e o limiar perde o sentido.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1451"
+   },
+   "questoes": [
+    "me2-2025-tri-02-substitutiva-001",
+    "me2-2020-tri-01-regular-002"
+   ],
+   "resumo": "Bloqueios regionais#Quanto menos corrente, mais perto"
+  },
+  {
+   "id": "bloqueios-regionais-007",
+   "frente": "Na estimulação, adução do polegar indica qual nervo?",
+   "verso": "==Ulnar.== É o mesmo gesto vigiado no monitor de relaxamento neuromuscular, e não é do mediano.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 19",
+    "pagina": "362"
+   },
+   "questoes": [
+    "me2-2022-tri-02-substitutiva-002"
+   ],
+   "resumo": "Bloqueios regionais#Cada nervo tem um gesto"
+  },
+  {
+   "id": "bloqueios-regionais-008",
+   "frente": "Bloqueio femoral com estimulador: só o sartório contrai. Que resposta você quer ver?",
+   "verso": "==A patela subir (quadríceps).== Só sartório indica agulha rasa e medial.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1469"
+   },
+   "questoes": [
+    "nac-2018-conjunta-072"
+   ],
+   "resumo": "Bloqueios regionais#Cada nervo tem um gesto"
+  },
+  {
+   "id": "bloqueios-regionais-009",
+   "frente": "No ciático, pé que desce ou vira para dentro indica qual componente?",
+   "verso": "==Tibial.== Pé que sobe ou vira para fora é fibular comum.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1477"
+   },
+   "resumo": "Bloqueios regionais#Cada nervo tem um gesto"
+  },
+  {
+   "id": "bloqueios-regionais-010",
+   "frente": "O plexo braquial é formado pelos ramos de quais raízes, e de que lado delas?",
+   "verso": "==Ramos anteriores de C5 a T1.== Pode haver contribuição de C4 ou de T2.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1458"
+   },
+   "questoes": [
+    "conc-2015-jc-50297-044",
+    "conc-2010-inca-cespe-077",
+    "tea-2019-033"
+   ],
+   "resumo": "Bloqueios regionais#O plexo braquial, fio por fio"
+  },
+  {
+   "id": "bloqueios-regionais-011",
+   "frente": "Quais dois nervos saem do fascículo posterior do plexo braquial?",
+   "verso": "==Radial e axilar.== Do lateral saem musculocutâneo e parte do mediano; do medial, ulnar e a outra parte.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1427"
+   },
+   "questoes": [
+    "me2-2025-tri-02-regular-001"
+   ],
+   "resumo": "Bloqueios regionais#De onde sai cada nervo"
+  },
+  {
+   "id": "bloqueios-regionais-012",
+   "frente": "Qual nervo do braço se forma com contribuição de dois fascículos?",
+   "verso": "==Mediano.== Recebe do fascículo lateral e do medial.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1427"
+   },
+   "questoes": [
+    "me2-2022-tri-02-substitutiva-002"
+   ],
+   "resumo": "Bloqueios regionais#De onde sai cada nervo"
+  },
+  {
+   "id": "bloqueios-regionais-013",
+   "frente": "Interescalênico feito e o dedo mínimo continua sensível. Qual tronco foi poupado?",
+   "verso": "==O inferior (C8 e T1).== O ulnar é o nervo que mais escapa; o interescalênico é bloqueio de ombro.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1459"
+   },
+   "questoes": [
+    "nac-2018-conjunta-076",
+    "me2-2026-quad-02-regular-003"
+   ],
+   "resumo": "Bloqueios regionais#O que ele pega e o que ele deixa"
+  },
+  {
+   "id": "bloqueios-regionais-014",
+   "frente": "Ombro com interescalênico: dói a pele do alto do ombro, na incisão. Que nervo faltou e de onde ele vem?",
+   "verso": "==Supraclavicular, do plexo cervical (C4).== Não faz parte do plexo braquial.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 21",
+    "pagina": "399"
+   },
+   "questoes": [
+    "nac-2022-me2-012"
+   ],
+   "resumo": "Bloqueios regionais#O que ele pega e o que ele deixa"
+  },
+  {
+   "id": "bloqueios-regionais-015",
+   "frente": "No interescalênico clássico, em C6, qual a chance de paralisar o diafragma do mesmo lado?",
+   "verso": "==Praticamente certa: é considerada inevitável.== O frênico passa ao lado. Volume baixo reduz, mas com números muito variáveis.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1460"
+   },
+   "questoes": [
+    "me2-2021-tri-02-substitutiva-002",
+    "me2-2018-tri-01-regular-006",
+    "me2-2022-tri-02-regular-005"
+   ],
+   "resumo": "Bloqueios regionais#O diafragma"
+  },
+  {
+   "id": "bloqueios-regionais-016",
+   "frente": "Paciente com doença pulmonar grave vai operar o ombro. Que bloqueio alternativo poupa melhor o frênico?",
+   "verso": "==Supraescapular.== É o principal nervo sensitivo do ombro.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1461"
+   },
+   "questoes": [
+    "me2-2023-tri-02-substitutiva-001"
+   ],
+   "resumo": "Bloqueios regionais#O diafragma"
+  },
+  {
+   "id": "bloqueios-regionais-017",
+   "frente": "Após interescalênico: pálpebra caída e pupila pequena do mesmo lado. O que é e o que fazer?",
+   "verso": "==Síndrome de Horner, por bloqueio do simpático.== Em geral basta tranquilizar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1461"
+   },
+   "resumo": "Bloqueios regionais#Pálpebra caída, voz rouca e desmaio"
+  },
+  {
+   "id": "bloqueios-regionais-018",
+   "frente": "Após interescalênico, o paciente fica rouco. Qual nervo foi atingido?",
+   "verso": "==Laríngeo recorrente.== Ocorre em 10% a 20%.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 21",
+    "pagina": "399"
+   },
+   "resumo": "Bloqueios regionais#Pálpebra caída, voz rouca e desmaio"
+  },
+  {
+   "id": "bloqueios-regionais-019",
+   "frente": "Cirurgia de ombro, sentado, acordado: queda súbita de pressão e pulso. Qual o reflexo?",
+   "verso": "==Bezold-Jarisch.== Pouco sangue volta ao coração, o ventrículo dispara o reflexo e o vago assume.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1460"
+   },
+   "questoes": [
+    "me2-2023-tri-02-regular-001"
+   ],
+   "resumo": "Bloqueios regionais#Pálpebra caída, voz rouca e desmaio"
+  },
+  {
+   "id": "bloqueios-regionais-020",
+   "frente": "Supraclavicular ao ultrassom: qual estrutura pulsátil se procura primeiro, e onde fica o plexo?",
+   "verso": "==Artéria subclávia; o plexo fica ao lado e um pouco acima, como um cacho de uvas.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1444"
+   },
+   "questoes": [
+    "me2-2024-tri-02-regular-001",
+    "me2-2024-tri-02-substitutiva-001",
+    "nac-2022-me2-010"
+   ],
+   "resumo": "Bloqueios regionais#Como ler a tela"
+  },
+  {
+   "id": "bloqueios-regionais-021",
+   "frente": "No supraclavicular, qual estrutura abaixo do plexo protege contra perfurar o pulmão?",
+   "verso": "==A primeira costela.== Linha branca com sombra; fora dela, a linha que desliza com a respiração é a pleura.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1461"
+   },
+   "questoes": [
+    "me2-2022-tri-02-substitutiva-005"
+   ],
+   "resumo": "Bloqueios regionais#Como ler a tela"
+  },
+  {
+   "id": "bloqueios-regionais-022",
+   "frente": "Pneumotórax após supraclavicular: os sintomas aparecem na hora? Pede radiografia de rotina?",
+   "verso": "==Podem demorar até 24 horas; radiografia de rotina não se justifica.== O que protege é orientar na alta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1461"
+   },
+   "resumo": "Bloqueios regionais#O pulmão, de novo"
+  },
+  {
+   "id": "bloqueios-regionais-023",
+   "frente": "Na recuperação, após bloqueio acima da clavícula: saturação baixa e agitação. Que duas causas do bloqueio investigar?",
+   "verso": "==Pneumotórax e paralisia do diafragma.== O ultrassom do pulmão ajuda a decidir.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1461"
+   },
+   "questoes": [
+    "nac-2022-me1-030"
+   ],
+   "resumo": "Bloqueios regionais#O pulmão, de novo"
+  },
+  {
+   "id": "bloqueios-regionais-024",
+   "frente": "Bloqueio do braço perfeito, mas o garrote dói na face medial. Qual nervo falta?",
+   "verso": "==Intercostobraquial (T2).== Não é do plexo; resolve-se com infiltração sob a pele na face medial do braço.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1463"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-064",
+    "conc-2013-itajai-006"
+   ],
+   "resumo": "Bloqueios regionais#O garrote que ainda incomoda"
+  },
+  {
+   "id": "bloqueios-regionais-025",
+   "frente": "Infraclavicular: em que posição em relação à artéria axilar se deposita o anestésico?",
+   "verso": "==Atrás da artéria.== Dali alcança os três fascículos, que ficam abaixo dos dois peitorais.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1463"
+   },
+   "questoes": [
+    "nac-2018-conjunta-052"
+   ],
+   "resumo": "Bloqueios regionais#Infraclavicular: o melhor lugar para um cateter"
+  },
+  {
+   "id": "bloqueios-regionais-026",
+   "frente": "Para cateter contínuo no braço, o que o infraclavicular tem de vantagem sobre o axilar?",
+   "verso": "==Desloca-se menos e tolera melhor o garrote.== A desvantagem é a profundidade, que dificulta ver a agulha.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1463"
+   },
+   "questoes": [
+    "nac-2023-me3-010"
+   ],
+   "resumo": "Bloqueios regionais#Infraclavicular: o melhor lugar para um cateter"
+  },
+  {
+   "id": "bloqueios-regionais-027",
+   "frente": "No bloqueio axilar, qual nervo terminal costuma escapar por já estar longe da artéria?",
+   "verso": "==Musculocutâneo, junto ao coracobraquial.== Os outros três (mediano, ulnar, radial) ficam colados à artéria.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1463"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-047"
+   ],
+   "resumo": "Bloqueios regionais#Axilar: três em volta e um que fugiu"
+  },
+  {
+   "id": "bloqueios-regionais-028",
+   "frente": "Axilar em que o musculocutâneo falhou: o que o paciente ainda faz e onde ainda sente?",
+   "verso": "==Ainda dobra o cotovelo e sente a face lateral do antebraço.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1428"
+   },
+   "questoes": [
+    "tsa-2016-amarela-074"
+   ],
+   "resumo": "Bloqueios regionais#Axilar: três em volta e um que fugiu"
+  },
+  {
+   "id": "bloqueios-regionais-029",
+   "frente": "No bloqueio de Bier, de onde vêm a eficácia e a segurança?",
+   "verso": "==Eficácia: interrupção do fluxo pelo garrote. Segurança: soltura cuidadosa.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 29",
+    "pagina": "878"
+   },
+   "questoes": [
+    "conc-2026-ses-to-fgv-043"
+   ],
+   "resumo": "Bloqueios regionais#Bier: o garrote é a técnica"
+  },
+  {
+   "id": "bloqueios-regionais-030",
+   "frente": "Qual anestésico e com ou sem adrenalina se usa no Bier de membro superior?",
+   "verso": "==Lidocaína a 0,5%, sem adrenalina.== Bupivacaína não: já houve intoxicação grave.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1474"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-046",
+    "conc-2026-ebserh-fgv-033"
+   ],
+   "resumo": "Bloqueios regionais#Os números que caem"
+  },
+  {
+   "id": "bloqueios-regionais-031",
+   "frente": "Bier com garrote no braço: a que pressão se infla o manguito?",
+   "verso": "==250 mmHg, ou 100 mmHg acima da sistólica.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1474"
+   },
+   "resumo": "Bloqueios regionais#Os números que caem"
+  },
+  {
+   "id": "bloqueios-regionais-032",
+   "frente": "A cirurgia acabou em 10 minutos sob Bier com lidocaína. Pode soltar o garrote?",
+   "verso": "==Não: espere pelo menos 20 a 25 minutos.== Soltar cedo despeja o anestésico na circulação.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1474"
+   },
+   "resumo": "Bloqueios regionais#Os números que caem"
+  },
+  {
+   "id": "bloqueios-regionais-033",
+   "frente": "Garrote duplo no Bier: quando o de cima dói, qual a sequência correta?",
+   "verso": "==Inflar o de baixo e só então soltar o de cima.== O de baixo já está sobre pele anestesiada.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1454"
+   },
+   "questoes": [
+    "nac-2022-me2-013"
+   ],
+   "resumo": "Bloqueios regionais#Os números que caem"
+  },
+  {
+   "id": "bloqueios-regionais-034",
+   "frente": "Idoso diabético com neuropatia vai operar o pé. O Bier é boa escolha?",
+   "verso": "==Não.== Garrote prolongado se associa a lesão de nervo, e isquemia ou infecção do membro também contraindicam.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1475"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-079"
+   ],
+   "resumo": "Bloqueios regionais#Quando não fazer"
+  },
+  {
+   "id": "bloqueios-regionais-035",
+   "frente": "Após bloqueio da fáscia ilíaca, sobra dor no quadril. Qual nervo provavelmente não foi alcançado?",
+   "verso": "==Obturador, que sai pela borda medial do psoas.== Femoral e cutâneo lateral estão sob a fáscia.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1432, 1466"
+   },
+   "questoes": [
+    "me2-2026-quad-02-regular-002",
+    "me2-2026-quad-03-regular-006"
+   ],
+   "resumo": "Bloqueios regionais#Fáscia ilíaca: dois sim, um talvez"
+  },
+  {
+   "id": "bloqueios-regionais-036",
+   "frente": "Na virilha, qual a ordem de fora para dentro entre veia, artéria e nervo femoral?",
+   "verso": "==Nervo, artéria, veia.== O nervo está 1 a 2 cm ao lado da artéria.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 21",
+    "pagina": "405"
+   },
+   "resumo": "Bloqueios regionais#Femoral: a patela precisa subir"
+  },
+  {
+   "id": "bloqueios-regionais-037",
+   "frente": "Qual nervo, puramente sensitivo, entra na coxa perto da espinha ilíaca e inerva a pele lateral?",
+   "verso": "==Cutâneo lateral da coxa.== Se a coxa enfraquecer, o anestésico alcançou o femoral.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1471"
+   },
+   "questoes": [
+    "nac-2023-me2-012"
+   ],
+   "resumo": "Bloqueios regionais#Cutâneo lateral da coxa: só pele"
+  },
+  {
+   "id": "bloqueios-regionais-038",
+   "frente": "Ferida no maléolo medial: qual nervo dá a sensibilidade ali?",
+   "verso": "==Safeno, ramo sensitivo do femoral.== Abaixo do joelho o resto é ciático; o sural cuida da borda de fora.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1469"
+   },
+   "questoes": [
+    "nac-2022-me2-011",
+    "nac-2023-me2-037",
+    "tea-2018-040"
+   ],
+   "resumo": "Bloqueios regionais#Quem é o safeno"
+  },
+  {
+   "id": "bloqueios-regionais-039",
+   "frente": "Canal dos adutores ao ultrassom: qual músculo forma o teto?",
+   "verso": "==O sartório.== Vasto medial fica do lado de fora e os adutores do lado de dentro, com a artéria femoral no meio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1469, 1470"
+   },
+   "questoes": [
+    "me2-2023-tri-02-regular-002"
+   ],
+   "resumo": "Bloqueios regionais#Como achar o canal na tela"
+  },
+  {
+   "id": "bloqueios-regionais-040",
+   "frente": "Na prótese de joelho, por que preferir o canal dos adutores ao bloqueio femoral?",
+   "verso": "==Analgesia parecida com menos fraqueza do quadríceps.== Usa 10 a 15 mL; mais que isso pode atingir o femoral.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1469, 1470"
+   },
+   "questoes": [
+    "me2-2023-tri-02-substitutiva-002"
+   ],
+   "resumo": "Bloqueios regionais#Menos fraqueza, e não força intacta"
+  },
+  {
+   "id": "bloqueios-regionais-041",
+   "frente": "Foto da frente da coxa e nervo largo a mais de 6 cm, junto ao fêmur: qual é e qual a abordagem?",
+   "verso": "==Ciático, via anterior.== Serve a quem não consegue virar; o femoral, ao contrário, é raso.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1478"
+   },
+   "questoes": [
+    "nac-2023-me2-010"
+   ],
+   "resumo": "Bloqueios regionais#Alto ou baixo?"
+  },
+  {
+   "id": "bloqueios-regionais-042",
+   "frente": "Na fossa poplítea, quem é medial e quem é lateral: tibial e fibular comum?",
+   "verso": "==Tibial medial, fibular comum lateral.== O fibular fica junto ao bíceps femoral, do lado de fora.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1431"
+   },
+   "questoes": [
+    "me2-2024-tri-02-regular-002",
+    "nac-2018-conjunta-053",
+    "me2-2025-tri-02-regular-002"
+   ],
+   "resumo": "Bloqueios regionais#A fossa poplítea"
+  },
+  {
+   "id": "bloqueios-regionais-043",
+   "frente": "Depois de prótese de joelho com bloqueio femoral, o paciente sente dor atrás. Que nervo é responsável?",
+   "verso": "==Ciático.== A frente está coberta; a parte de trás não.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 51",
+    "pagina": "2171"
+   },
+   "questoes": [
+    "tsa-2016-amarela-008"
+   ],
+   "resumo": "Bloqueios regionais#A dor de trás do joelho"
+  },
+  {
+   "id": "bloqueios-regionais-044",
+   "frente": "Para tratar a dor atrás do joelho sem causar pé caído, que bloqueio fazer?",
+   "verso": "==Seletivo do tibial.== Analgesia parecida, sem esconder lesão do fibular nem aumentar queda.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 51",
+    "pagina": "2171"
+   },
+   "questoes": [
+    "me2-2025-tri-02-substitutiva-002"
+   ],
+   "resumo": "Bloqueios regionais#A dor de trás do joelho"
+  },
+  {
+   "id": "bloqueios-regionais-045",
+   "frente": "Dos cinco nervos do tornozelo, qual NÃO vem do ciático?",
+   "verso": "==O safeno, ramo do femoral.== Os outros quatro são tibial, fibular profundo, fibular superficial e sural.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1472"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-078"
+   ],
+   "resumo": "Bloqueios regionais#O tornozelo: cinco nervos"
+  },
+  {
+   "id": "bloqueios-regionais-046",
+   "frente": "Que nervo cobre a planta e a maior parte do calcanhar?",
+   "verso": "==Tibial.== A parte lateral do calcanhar recebe do sural.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1472"
+   },
+   "questoes": [
+    "conc-2013-ararangua-017",
+    "conc-2009-jc-12591-036"
+   ],
+   "resumo": "Bloqueios regionais#O tornozelo: cinco nervos"
+  },
+  {
+   "id": "bloqueios-regionais-047",
+   "frente": "Sensibilidade entre o 1º e o 2º dedos do pé: qual nervo?",
+   "verso": "==Fibular profundo.== Corre fundo, ao lado da artéria.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1433"
+   },
+   "resumo": "Bloqueios regionais#O tornozelo: cinco nervos"
+  },
+  {
+   "id": "bloqueios-regionais-048",
+   "frente": "No bloqueio TAP, entre quais músculos se injeta o anestésico?",
+   "verso": "==Entre o oblíquo interno e o transverso do abdome.== Ali correm ramos anteriores de T7 a L1.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 21",
+    "pagina": "405"
+   },
+   "questoes": [
+    "me2-2022-tri-02-regular-002"
+   ],
+   "resumo": "Bloqueios regionais#TAP: a parede dorme, a víscera não"
+  },
+  {
+   "id": "bloqueios-regionais-049",
+   "frente": "Cirurgia abdominal com TAP bilateral: que tipo de dor continua sem cobertura?",
+   "verso": "==A dor visceral, em cólica e mal localizada.== O TAP trata a parede, e cada lado cobre só o seu.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 55",
+    "pagina": "2377"
+   },
+   "questoes": [
+    "me2-2025-tri-02-regular-002"
+   ],
+   "resumo": "Bloqueios regionais#TAP: a parede dorme, a víscera não"
+  },
+  {
+   "id": "bloqueios-regionais-050",
+   "frente": "No paravertebral guiado por ultrassom, o que mostra que o líquido está no espaço certo?",
+   "verso": "==A pleura é empurrada para baixo.== O bloqueio pega nervo espinal e simpático de um lado.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1465"
+   },
+   "questoes": [
+    "me2-2025-tri-02-substitutiva-001"
+   ],
+   "resumo": "Bloqueios regionais#Paravertebral: a pleura que desce"
+  },
+  {
+   "id": "bloqueios-regionais-051",
+   "frente": "Nódulo na parte alta da mama dói apesar de intercostais bem feitos. De onde vem essa sensibilidade?",
+   "verso": "==Dos nervos supraclaviculares, do plexo cervical.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 46",
+    "pagina": "1458"
+   },
+   "questoes": [
+    "conc-2022-pm-sp-fgv-047"
+   ],
+   "resumo": "Bloqueios regionais#A mama e a fronteira do pescoço"
+  },
+  {
+   "id": "bloqueios-regionais-052",
+   "frente": "Por qual forame sai o V3, mandibular, e o que ele tem que V1 e V2 não têm?",
+   "verso": "==Forame oval; função motora (mastigação).== A agulha no gânglio de Gasser passa por ele.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1421"
+   },
+   "questoes": [
+    "me2-2026-quad-02-regular-001",
+    "me2-2024-tri-02-substitutiva-002"
+   ],
+   "resumo": "Bloqueios regionais#O trigêmeo e suas três portas"
+  },
+  {
+   "id": "bloqueios-regionais-053",
+   "frente": "Do plexo cervical superficial, qual ramo sobe para a orelha e o ângulo da mandíbula?",
+   "verso": "==Auricular maior.== Os ramos surgem no meio da borda posterior do esternocleidomastóideo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 76",
+    "pagina": "2414"
+   },
+   "questoes": [
+    "nac-2023-me2-011"
+   ],
+   "resumo": "Bloqueios regionais#Plexo cervical superficial"
+  },
+  {
+   "id": "bloqueios-regionais-054",
+   "frente": "Bloqueio do gânglio estrelado: que sinal confirma que o anestésico chegou?",
+   "verso": "==Síndrome de Horner (ptose e miose).== O gânglio é simpático, na base do pescoço.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 76",
+    "pagina": "2416"
+   },
+   "resumo": "Bloqueios regionais#Gânglio estrelado"
+  },
+  {
+   "id": "bloqueios-regionais-055",
+   "frente": "Bloqueio sem intercorrências e convulsão cerca de 30 minutos depois: qual o mecanismo mais provável?",
+   "verso": "==Absorção sistêmica lenta.== Injeção na artéria convulsiona em segundos; no líquor, aparece em poucos minutos.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1442"
+   },
+   "questoes": [
+    "me1-2020-tri-03-regular-002"
+   ],
+   "resumo": "Bloqueios regionais#O relógio ajuda a separar"
+  },
+  {
+   "id": "bloqueios-regionais-056",
+   "frente": "Paciente anticoagulado precisa de bloqueio: o que pesa na decisão entre um superficial e um profundo?",
+   "verso": "==Poder ver e comprimir um sangramento.== Bloqueio superficial pode ser adequado; o plexo lombar, profundo, deve ser evitado.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 51",
+    "pagina": "2158"
+   },
+   "resumo": "Bloqueios regionais#Anticoagulado: fundo é diferente de raso"
+  }
+ ]
+}

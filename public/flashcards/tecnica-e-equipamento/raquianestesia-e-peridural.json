@@ -1,0 +1,878 @@
+{
+ "area": "Técnica e equipamento",
+ "subtema": "Raquianestesia e peridural",
+ "cartoes": [
+  {
+   "id": "raquianestesia-e-peridural-001",
+   "frente": "Raqui pela linha mediana: depois da pele e do subcutâneo, quais três ligamentos a agulha cruza, em ordem?",
+   "verso": "==Supraespinhoso, interespinhoso e amarelo.== Depois vêm o espaço peridural, a dura e a aracnoide.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1429"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-033"
+   ],
+   "resumo": "Raquianestesia e peridural#As camadas, de fora para dentro"
+  },
+  {
+   "id": "raquianestesia-e-peridural-002",
+   "frente": "Qual meninge a agulha de raqui bem posicionada NÃO atravessa?",
+   "verso": "==A pia-máter.== Ela fica colada à medula, e o líquor está entre ela e a aracnoide.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1414"
+   },
+   "questoes": [
+    "me1-2026-quad-03-regular-010"
+   ],
+   "resumo": "Raquianestesia e peridural#As camadas, de fora para dentro"
+  },
+  {
+   "id": "raquianestesia-e-peridural-003",
+   "frente": "Qual membrana é a principal barreira à passagem de fármacos do espaço peridural para o líquor?",
+   "verso": "==A aracnoide.== Fina e sem vasos, responde por cerca de 90% da resistência. A dura é mais grossa, mas barra menos.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1414"
+   },
+   "resumo": "Raquianestesia e peridural#As camadas, de fora para dentro"
+  },
+  {
+   "id": "raquianestesia-e-peridural-004",
+   "frente": "Até que nível vertebral vai a medula no lactente e no adulto?",
+   "verso": "==L3 no lactente e borda inferior de L1 no adulto.== O canal ósseo cresce mais que o sistema nervoso.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1414"
+   },
+   "questoes": [
+    "conc-2026-ebserh-fgv-049"
+   ],
+   "resumo": "Raquianestesia e peridural#Onde a medula termina"
+  },
+  {
+   "id": "raquianestesia-e-peridural-005",
+   "frente": "No adulto, o que termina em S2: a medula ou o saco dural?",
+   "verso": "==O saco dural.== A medula acaba bem antes, por volta de L1. Nas crianças o saco vai mais baixo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1415"
+   },
+   "resumo": "Raquianestesia e peridural#Onde a medula termina"
+  },
+  {
+   "id": "raquianestesia-e-peridural-006",
+   "frente": "Quantas artérias espinhais anteriores e posteriores irrigam a medula, e que parte a anterior nutre?",
+   "verso": "==Uma anterior e duas posteriores.== A anterior, sozinha, alimenta os dois terços da frente.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1415"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-102"
+   ],
+   "resumo": "Raquianestesia e peridural#O sangue da medula"
+  },
+  {
+   "id": "raquianestesia-e-peridural-007",
+   "frente": "Qual tipo de fibra nervosa é bloqueado primeiro na raqui?",
+   "verso": "==Fibras B, as simpáticas pré-ganglionares.== Caem antes das C, apesar de terem um pouco de mielina.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "924"
+   },
+   "questoes": [
+    "me1-2022-tri-04-substitutiva-002"
+   ],
+   "resumo": "Raquianestesia e peridural#Quem cai primeiro: o bloqueio diferencial"
+  },
+  {
+   "id": "raquianestesia-e-peridural-008",
+   "frente": "Bloqueio regredindo: entre movimento, tato, picada e frio, o que volta primeiro e o que volta por último?",
+   "verso": "==Volta primeiro o movimento e por último o frio.== A motora é a mais resistente; o caminho completo é movimento, tato, picada e frio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1417"
+   },
+   "resumo": "Raquianestesia e peridural#Quem cai primeiro: o bloqueio diferencial"
+  },
+  {
+   "id": "raquianestesia-e-peridural-009",
+   "frente": "Por que a peridural lombar pode falhar numa cirurgia de tornozelo?",
+   "verso": "==Porque S1 é uma raiz grande e resiste ao bloqueio.== O tornozelo depende dela.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 35",
+    "pagina": "1388"
+   },
+   "resumo": "Raquianestesia e peridural#Quem cai primeiro: o bloqueio diferencial"
+  },
+  {
+   "id": "raquianestesia-e-peridural-010",
+   "frente": "De quais segmentos saem as fibras simpáticas que aceleram o coração?",
+   "verso": "==De T1 a T4.== Bloqueio nessa faixa favorece bradicardia; as fibras que contraem os vasos saem de T1 a L2.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1418"
+   },
+   "questoes": [
+    "conc-2012-jc-20704-032"
+   ],
+   "resumo": "Raquianestesia e peridural#Coração e vasos"
+  },
+  {
+   "id": "raquianestesia-e-peridural-011",
+   "frente": "Na raqui, onde costuma estar o nível do bloqueio simpático em relação ao sensitivo?",
+   "verso": "==Acima: dois a seis segmentos.== Por isso um nível torácico alto já pode ser uma simpatectomia quase completa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1418"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-064"
+   ],
+   "resumo": "Raquianestesia e peridural#Coração e vasos"
+  },
+  {
+   "id": "raquianestesia-e-peridural-012",
+   "frente": "Raqui causa hipotensão: o que pesa mais, a dilatação das veias ou a das artérias?",
+   "verso": "==A das veias.== Guardam cerca de 75% do sangue e mantêm pouco tônus próprio; o retorno venoso cai.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1418"
+   },
+   "questoes": [
+    "me1-2025-tri-04-substitutiva-002"
+   ],
+   "resumo": "Raquianestesia e peridural#Coração e vasos"
+  },
+  {
+   "id": "raquianestesia-e-peridural-013",
+   "frente": "Raqui alta em hipovolêmico: o ventrículo quase vazio dispara bradicardia e colapso. Que reflexo é esse?",
+   "verso": "==Bezold-Jarisch.== O barorreflexo faria o contrário: tentaria acelerar o coração e contrair os vasos.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1418"
+   },
+   "resumo": "Raquianestesia e peridural#Coração e vasos"
+  },
+  {
+   "id": "raquianestesia-e-peridural-014",
+   "frente": "Raqui ou peridural em pulmão sadio: a queda discreta da capacidade vital vem de qual volume?",
+   "verso": "==Volume de reserva expiratório.== Os músculos do abdome enfraquecem; o diafragma segue funcionando bem.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1419"
+   },
+   "questoes": [
+    "me1-2024-tri-04-regular-002"
+   ],
+   "resumo": "Raquianestesia e peridural#Respiração"
+  },
+  {
+   "id": "raquianestesia-e-peridural-015",
+   "frente": "Parada respiratória durante uma raqui: qual é a causa habitual?",
+   "verso": "==Hipoperfusão do centro respiratório no tronco cerebral.== Costuma melhorar quando a pressão volta, o que aponta para falta de fluxo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1419"
+   },
+   "resumo": "Raquianestesia e peridural#Respiração"
+  },
+  {
+   "id": "raquianestesia-e-peridural-016",
+   "frente": "Peridural torácica: o que acontece com o intestino?",
+   "verso": "==Fica contraído, com mais peristaltismo.== O simpático (T6 a L1) sai de cena e o vago age sozinho.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1419"
+   },
+   "questoes": [
+    "tsa-2016-amarela-083"
+   ],
+   "resumo": "Raquianestesia e peridural#Intestino, fígado, rim, bexiga e temperatura"
+  },
+  {
+   "id": "raquianestesia-e-peridural-017",
+   "frente": "Raqui: o fluxo sanguíneo de qual órgão cai em paralelo com a pressão arterial média, o fígado ou o rim?",
+   "verso": "==O do fígado.== O rim se autorregula numa faixa ampla de pressão, e a queda do seu fluxo tem pouca importância.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1419"
+   },
+   "questoes": [
+    "me1-2023-tri-04-regular-002"
+   ],
+   "resumo": "Raquianestesia e peridural#Intestino, fígado, rim, bexiga e temperatura"
+  },
+  {
+   "id": "raquianestesia-e-peridural-018",
+   "frente": "Absolutas no Miller: além de recusa, infecção no local e alergia aos fármacos, quais são as outras duas?",
+   "verso": "==Incapacidade de ficar parado e hipertensão intracraniana.== A maioria das demais situações é relativa e pesada caso a caso.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1420"
+   },
+   "questoes": [
+    "conc-2015-jc-50574-042",
+    "conc-2013-ararangua-020",
+    "conc-2013-jc-27266-044",
+    "tea-2018-004"
+   ],
+   "resumo": "Raquianestesia e peridural#Absolutas"
+  },
+  {
+   "id": "raquianestesia-e-peridural-019",
+   "frente": "Estenose aórtica grave: é contraindicação absoluta ou relativa ao neuroeixo, segundo o Miller?",
+   "verso": "==Relativa.== O risco é a queda brusca da resistência vascular; se indicado, prefira cateter com doses pequenas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1421"
+   },
+   "questoes": [
+    "me1-2022-tri-04-regular-002"
+   ],
+   "resumo": "Raquianestesia e peridural#Relativas"
+  },
+  {
+   "id": "raquianestesia-e-peridural-020",
+   "frente": "Paciente usa só AAS. Quanto tempo esperar antes da raqui?",
+   "verso": "==Nenhum: pode puncionar.== O cuidado aparece quando há outro antitrombótico somado.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1422"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-040",
+    "tea-2019-004"
+   ],
+   "resumo": "Raquianestesia e peridural#Antitrombóticos e o neuroeixo"
+  },
+  {
+   "id": "raquianestesia-e-peridural-021",
+   "frente": "Enoxaparina em dose profilática: quanto esperar após a última dose para puncionar o neuroeixo (ASRA 2018)?",
+   "verso": "==12 horas.== Se usou heparina de baixo peso por mais de 4 dias, confira as plaquetas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1422"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-081"
+   ],
+   "resumo": "Raquianestesia e peridural#Antitrombóticos e o neuroeixo"
+  },
+  {
+   "id": "raquianestesia-e-peridural-022",
+   "frente": "Enoxaparina em dose terapêutica, para trombose: quanto esperar para a punção (ASRA 2018)?",
+   "verso": "==24 horas.== O que define é a dose, não a frequência das aplicações.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1422"
+   },
+   "questoes": [
+    "nac-2018-conjunta-045"
+   ],
+   "resumo": "Raquianestesia e peridural#Antitrombóticos e o neuroeixo"
+  },
+  {
+   "id": "raquianestesia-e-peridural-023",
+   "frente": "Clopidogrel: quantos dias de suspensão antes de uma punção no neuroeixo (ASRA 2018)?",
+   "verso": "==5 a 7 dias.== A ticlopidina pede 10 dias.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1422"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-071"
+   ],
+   "resumo": "Raquianestesia e peridural#Antitrombóticos e o neuroeixo"
+  },
+  {
+   "id": "raquianestesia-e-peridural-024",
+   "frente": "Varfarina: que INR se exige para puncionar ou retirar o cateter peridural?",
+   "verso": "==INR abaixo de 1,5.== Antes da punção, a droga costuma ficar suspensa por cerca de 5 dias.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1422"
+   },
+   "resumo": "Raquianestesia e peridural#Antitrombóticos e o neuroeixo"
+  },
+  {
+   "id": "raquianestesia-e-peridural-025",
+   "frente": "Cateter peridural e heparina de baixo peso: em qual esquema profilático ele pode ficar, uma ou duas vezes ao dia?",
+   "verso": "==Uma vez ao dia, retirando 12 horas após a dose.== Duas vezes ao dia ou dose terapêutica: evite cateter.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1422"
+   },
+   "questoes": [
+    "me1-2022-tri-04-substitutiva-002"
+   ],
+   "resumo": "Raquianestesia e peridural#Antitrombóticos e o neuroeixo"
+  },
+  {
+   "id": "raquianestesia-e-peridural-026",
+   "frente": "Na via paramediana, quais ligamentos a agulha evita e qual é o primeiro que encontra?",
+   "verso": "==Desvia do supraespinhoso e do interespinhoso e encontra o amarelo.== Útil em quem não consegue curvar as costas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1431"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-056"
+   ],
+   "resumo": "Raquianestesia e peridural#Posição e via"
+  },
+  {
+   "id": "raquianestesia-e-peridural-027",
+   "frente": "Qual agulha de raqui é cortante: Quincke, Whitacre ou Sprotte?",
+   "verso": "==Quincke.== Whitacre e Sprotte têm ponta de lápis, que dá menos cefaleia.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1428"
+   },
+   "questoes": [
+    "conc-2015-monte-alegre-028"
+   ],
+   "resumo": "Raquianestesia e peridural#Agulhas"
+  },
+  {
+   "id": "raquianestesia-e-peridural-028",
+   "frente": "Entre agulhas 22G e 29G, qual dá menos cefaleia pós-punção e qual o preço disso?",
+   "verso": "==A 29G, a mais fina, ao custo de pior sensibilidade na mão e mais falha.== Ponta de lápis de 25 a 27G costuma ser o equilíbrio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1428"
+   },
+   "questoes": [
+    "conc-2011-sao-jose-dos-pinhais-039"
+   ],
+   "resumo": "Raquianestesia e peridural#Agulhas"
+  },
+  {
+   "id": "raquianestesia-e-peridural-029",
+   "frente": "O que é baricidade de uma solução anestésica?",
+   "verso": "==A densidade da solução dividida pela densidade do líquor, a 37 °C.== Densidade, sozinha, é massa por volume.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1423"
+   },
+   "questoes": [
+    "me1-2021-tri-04-substitutiva-003",
+    "me1-2026-quad-03-regular-011"
+   ],
+   "resumo": "Raquianestesia e peridural#Densidade e baricidade"
+  },
+  {
+   "id": "raquianestesia-e-peridural-030",
+   "frente": "Quais os dois fatores que mais pesam na altura do bloqueio da raqui (Miller)?",
+   "verso": "==Dose e baricidade.== Depois vêm a posição nos primeiros minutos e o volume de líquor.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1423, 1424"
+   },
+   "questoes": [
+    "conc-2015-jc-50297-045",
+    "conc-2026-ses-to-fgv-045",
+    "tea-2019-013"
+   ],
+   "resumo": "Raquianestesia e peridural#Densidade e baricidade"
+  },
+  {
+   "id": "raquianestesia-e-peridural-031",
+   "frente": "O que se acrescenta à solução para torná-la hiperbárica, e o que a torna hipobárica?",
+   "verso": "==Glicose para hiperbárica; água estéril para hipobárica.== A hiperbárica desce com a gravidade e a hipobárica sobe.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1423"
+   },
+   "questoes": [
+    "nac-2018-conjunta-019"
+   ],
+   "resumo": "Raquianestesia e peridural#Densidade e baricidade"
+  },
+  {
+   "id": "raquianestesia-e-peridural-032",
+   "frente": "Raqui hiperbárica em L3-L4 e paciente em decúbito dorsal: para que curva da coluna o anestésico escorre?",
+   "verso": "==Para a cifose torácica.== Sai do alto da lordose lombar e leva o bloqueio ao meio do tórax.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1423"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-079"
+   ],
+   "resumo": "Raquianestesia e peridural#Dose, paciente, posição e agulha"
+  },
+  {
+   "id": "raquianestesia-e-peridural-033",
+   "frente": "Idoso ou gestante na raqui: o nível tende a subir mais ou menos, e que variável do líquor ajuda a explicar?",
+   "verso": "==Sobe mais; menor volume de líquor leva a bloqueio mais alto.== Peso e altura pesam pouco.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1424"
+   },
+   "questoes": [
+    "tea-2018-004"
+   ],
+   "resumo": "Raquianestesia e peridural#Dose, paciente, posição e agulha"
+  },
+  {
+   "id": "raquianestesia-e-peridural-034",
+   "frente": "Raqui para cesárea: qual o nível sensitivo necessário?",
+   "verso": "==T4.== A pele é baixa, mas o peritônio manipulado é inervado até bem mais alto.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1423"
+   },
+   "questoes": [
+    "conc-2011-sao-jose-dos-pinhais-040"
+   ],
+   "resumo": "Raquianestesia e peridural#Qual nível cada cirurgia pede"
+  },
+  {
+   "id": "raquianestesia-e-peridural-035",
+   "frente": "Ressecção transuretral de próstata e cirurgia de quadril pedem qual nível sensitivo?",
+   "verso": "==T10, as duas.== Pé e tornozelo pedem L2; abdome superior, T4.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1423"
+   },
+   "resumo": "Raquianestesia e peridural#Qual nível cada cirurgia pede"
+  },
+  {
+   "id": "raquianestesia-e-peridural-036",
+   "frente": "Primeiro estágio do trabalho de parto: quais dermátomos a analgesia precisa cobrir?",
+   "verso": "==T10 a L1.== No segundo estágio somam-se as fibras sacrais.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 31",
+    "pagina": "583"
+   },
+   "questoes": [
+    "conc-2013-ararangua-021"
+   ],
+   "resumo": "Raquianestesia e peridural#Qual nível cada cirurgia pede"
+  },
+  {
+   "id": "raquianestesia-e-peridural-037",
+   "frente": "Por que a morfina intratecal pode deprimir a respiração horas depois e o fentanil não?",
+   "verso": "==Por ser hidrofílica, fica no líquor e sobe devagar até o encéfalo.== O fentanil, lipofílico, age rápido e se espalha pouco.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1426, 1427"
+   },
+   "resumo": "Raquianestesia e peridural#Opioides no neuroeixo"
+  },
+  {
+   "id": "raquianestesia-e-peridural-038",
+   "frente": "Qual é o efeito colateral mais frequente do opioide intratecal?",
+   "verso": "==Prurido.== Parece central, não histamínico, e responde a naloxona, nalbufina ou ondansetrona.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1444"
+   },
+   "questoes": [
+    "conc-2015-jc-50574-049"
+   ],
+   "resumo": "Raquianestesia e peridural#Opioides no neuroeixo"
+  },
+  {
+   "id": "raquianestesia-e-peridural-039",
+   "frente": "Superdose acidental de morfina na raqui, já revertida com bolus de naloxona. Por que não basta?",
+   "verso": "==A ação da naloxona é curta.== Repita doses ou instale infusão contínua e mantenha a vigilância.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "793"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-027"
+   ],
+   "resumo": "Raquianestesia e peridural#Opioides no neuroeixo"
+  },
+  {
+   "id": "raquianestesia-e-peridural-040",
+   "frente": "Clonidina intratecal: além de somar analgesia, o que faz com o bloqueio do anestésico local?",
+   "verso": "==Prolonga o bloqueio sensitivo e o motor.== É agonista alfa-2 e pode dar hipotensão e sedação.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1427"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-045",
+    "conc-2022-pm-sp-fgv-042"
+   ],
+   "resumo": "Raquianestesia e peridural#Clonidina, vasoconstritores e outros"
+  },
+  {
+   "id": "raquianestesia-e-peridural-041",
+   "frente": "O ângulo inferior da escápula marca qual vértebra?",
+   "verso": "==T7.== A raiz da espinha da escápula fica em T3, e a vértebra proeminente é C7.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1435"
+   },
+   "questoes": [
+    "me1-2022-tri-04-regular-002"
+   ],
+   "resumo": "Raquianestesia e peridural#Achar o espaço, passar o cateter, testar"
+  },
+  {
+   "id": "raquianestesia-e-peridural-042",
+   "frente": "Dose teste peridural com adrenalina: que resposta indica cateter dentro de uma veia (Miller)?",
+   "verso": "==Frequência sobe mais de 10 bpm ou sistólica mais de 15 mmHg.== Betabloqueador, anestesia geral e idade podem mascarar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1438"
+   },
+   "resumo": "Raquianestesia e peridural#Achar o espaço, passar o cateter, testar"
+  },
+  {
+   "id": "raquianestesia-e-peridural-043",
+   "frente": "Após a dose teste, o paciente sente logo calor, formigamento e bloqueio nas pernas. Onde está o cateter?",
+   "verso": "==No espaço subaracnoide.== O anestésico foi para o líquor; não injete a dose peridural por ali.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 35",
+    "pagina": "1390"
+   },
+   "resumo": "Raquianestesia e peridural#Achar o espaço, passar o cateter, testar"
+  },
+  {
+   "id": "raquianestesia-e-peridural-044",
+   "frente": "Na peridural, qual é o principal fator do procedimento para definir os dermátomos bloqueados?",
+   "verso": "==O nível da punção.== O bloqueio é em faixa: lombar espalha mais para cima, torácica alta mais para baixo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1432"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-058",
+    "nac-2018-conjunta-018"
+   ],
+   "resumo": "Raquianestesia e peridural#O que faz o anestésico se espalhar"
+  },
+  {
+   "id": "raquianestesia-e-peridural-045",
+   "frente": "Idoso com disfunção renal precisa de opioide peridural: entre morfina, meperidina e fentanil, qual escolher?",
+   "verso": "==Fentanil, cujo metabólito principal é inativo.== A morfina acumula M6G e a meperidina, normeperidina.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "789"
+   },
+   "questoes": [
+    "nac-2023-me2-016"
+   ],
+   "resumo": "Raquianestesia e peridural#Anestésicos, aditivos e opioides peridurais"
+  },
+  {
+   "id": "raquianestesia-e-peridural-046",
+   "frente": "Por que o opioide lipossolúvel peridural deixa menos droga chegar ao líquor que a morfina?",
+   "verso": "==Fica preso na gordura peridural e passa para o sangue.== Os hidrossolúveis deixam mais droga para atravessar as meninges.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1434"
+   },
+   "questoes": [
+    "conc-2015-monte-alegre-027"
+   ],
+   "resumo": "Raquianestesia e peridural#Anestésicos, aditivos e opioides peridurais"
+  },
+  {
+   "id": "raquianestesia-e-peridural-047",
+   "frente": "Na raqui-peridural combinada, o nível está baixo. Injetar só salina pelo cateter peridural faz o quê?",
+   "verso": "==Sobe o nível.== O volume comprime o saco dural e empurra o líquor: é a extensão de volume peridural.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1438"
+   },
+   "questoes": [
+    "nac-2022-me1-039",
+    "nac-2023-me1-039"
+   ],
+   "resumo": "Raquianestesia e peridural#Raqui com peridural"
+  },
+  {
+   "id": "raquianestesia-e-peridural-048",
+   "frente": "Jovem hígido sob raqui: qual achado no monitor deve ser tratado como aviso de parada iminente?",
+   "verso": "==Frequência cardíaca em queda.== Trate cedo; na parada, não atrase a adrenalina.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 35",
+    "pagina": "1398"
+   },
+   "questoes": [
+    "tsa-2016-amarela-001"
+   ],
+   "resumo": "Raquianestesia e peridural#Hipotensão, bradicardia e parada"
+  },
+  {
+   "id": "raquianestesia-e-peridural-049",
+   "frente": "Cateter peridural: 15 a 30 minutos após a dose surge nível alto demais, com pouco bloqueio motor. Onde ele está?",
+   "verso": "==No espaço subdural.== No líquor, o efeito aparece em poucos minutos.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1445"
+   },
+   "resumo": "Raquianestesia e peridural#Bloqueio alto, subdural e injeção na veia"
+  },
+  {
+   "id": "raquianestesia-e-peridural-050",
+   "frente": "Sob raqui, a mão enfraquece e a voz vira sussurro. O que isso indica?",
+   "verso": "==Bloqueio cervical, chegando ao diafragma (C3 a C5).== Ventile cedo, intube se preciso e sustente a circulação.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 35",
+    "pagina": "1398"
+   },
+   "resumo": "Raquianestesia e peridural#Bloqueio alto, subdural e injeção na veia"
+  },
+  {
+   "id": "raquianestesia-e-peridural-051",
+   "frente": "Gestante convulsiona logo após um bolus rápido pelo cateter peridural. Para onde foi o anestésico?",
+   "verso": "==Para o sangue, pelo plexo venoso peridural.== Pare a injeção, dê oxigênio e emulsão lipídica.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1444"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-041"
+   ],
+   "resumo": "Raquianestesia e peridural#Bloqueio alto, subdural e injeção na veia"
+  },
+  {
+   "id": "raquianestesia-e-peridural-052",
+   "frente": "Que característica da cefaleia separa a pós-punção da dura das outras dores de cabeça após raqui?",
+   "verso": "==É postural: piora sentado ou em pé e melhora deitado.== Vem da perda de líquor.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1441"
+   },
+   "questoes": [
+    "conc-2012-jc-21822-045",
+    "conc-2011-sao-jose-dos-pinhais-033",
+    "conc-2015-monte-alegre-024"
+   ],
+   "resumo": "Raquianestesia e peridural#Cefaleia pós-punção da dura"
+  },
+  {
+   "id": "raquianestesia-e-peridural-053",
+   "frente": "Visão dupla depois de uma raqui: qual par craniano é o mais atingido?",
+   "verso": "==O abducente (sexto par).== A fraqueza do reto lateral desvia o olho para dentro.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 31",
+    "pagina": "599"
+   },
+   "questoes": [
+    "conc-2008-gravata-010"
+   ],
+   "resumo": "Raquianestesia e peridural#Cefaleia pós-punção da dura"
+  },
+  {
+   "id": "raquianestesia-e-peridural-054",
+   "frente": "Com agulha cortante, como orientar o bisel para reduzir a cefaleia pós-punção?",
+   "verso": "==Paralelo ao eixo da coluna.== O risco cai a menos da metade.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 35",
+    "pagina": "1396"
+   },
+   "questoes": [
+    "tsa-2016-amarela-098"
+   ],
+   "resumo": "Raquianestesia e peridural#Cefaleia pós-punção da dura"
+  },
+  {
+   "id": "raquianestesia-e-peridural-055",
+   "frente": "Cefaleia pós-punção que não cede ao tratamento conservador: qual é o tratamento definitivo e o volume usual?",
+   "verso": "==Tampão sanguíneo peridural, cerca de 20 mL de sangue do próprio paciente.== Dor lombar é a queixa comum depois.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 35",
+    "pagina": "1397"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-080"
+   ],
+   "resumo": "Raquianestesia e peridural#Cefaleia pós-punção da dura"
+  },
+  {
+   "id": "raquianestesia-e-peridural-056",
+   "frente": "Um dia após raqui sem intercorrências: dor nas nádegas e pernas, exame normal. Diagnóstico?",
+   "verso": "==Sintomas neurológicos transitórios.== Somem em até uma semana; anti-inflamatório é a primeira escolha.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1442"
+   },
+   "questoes": [
+    "conc-2013-londrina-020"
+   ],
+   "resumo": "Raquianestesia e peridural#Sintomas neurológicos transitórios"
+  },
+  {
+   "id": "raquianestesia-e-peridural-057",
+   "frente": "Quais são os dois grandes fatores de risco para sintomas neurológicos transitórios?",
+   "verso": "==Lidocaína intratecal e posição de litotomia.== A bupivacaína quase nunca causa.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 35",
+    "pagina": "1402"
+   },
+   "questoes": [
+    "conc-2013-londrina-006",
+    "conc-2025-ebserh-fgv-055"
+   ],
+   "resumo": "Raquianestesia e peridural#Sintomas neurológicos transitórios"
+  },
+  {
+   "id": "raquianestesia-e-peridural-058",
+   "frente": "Peridural há horas e o paciente não move as pernas, além do tempo esperado. Qual a hipótese e o exame?",
+   "verso": "==Hematoma no canal: ressonância com urgência.== Outros sinais são dor lombar irradiada e alteração de bexiga ou intestino.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1440"
+   },
+   "questoes": [
+    "me1-2023-tri-04-substitutiva-002",
+    "tea-2019-004"
+   ],
+   "resumo": "Raquianestesia e peridural#Hematoma e abscesso"
+  },
+  {
+   "id": "raquianestesia-e-peridural-059",
+   "frente": "Hematoma peridural com compressão medular: até quando descomprimir para ter mais chance de recuperação?",
+   "verso": "==Até 8 a 12 horas do início dos sintomas.== Passado o prazo, ainda se opera: a recuperação pode ser completa.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 35",
+    "pagina": "1400"
+   },
+   "resumo": "Raquianestesia e peridural#Hematoma e abscesso"
+  },
+  {
+   "id": "raquianestesia-e-peridural-060",
+   "frente": "O que o microcateter na raqui e uma dose grande de anestésico concentrado podem causar nas raízes?",
+   "verso": "==Síndrome da cauda equina.== A droga fica parada nas raízes lombossacras, e o déficit em geral é permanente.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1440"
+   },
+   "questoes": [
+    "me1-2025-tri-04-regular-002"
+   ],
+   "resumo": "Raquianestesia e peridural#Lesão neurológica, cauda equina, aracnoidite e isquemia"
+  }
+ ]
+}

@@ -1,0 +1,859 @@
+{
+ "area": "Técnica e equipamento",
+ "subtema": "Controle da via aérea",
+ "cartoes": [
+  {
+   "id": "via-aerea-001",
+   "frente": "Por qual meato nasal devem passar sondas e tubos?",
+   "verso": "==Pelo meato inferior==, entre a concha inferior e o assoalho. Mais acima há risco de arrancar uma concha.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1376"
+   },
+   "questoes": [
+    "me1-2023-tri-01-substitutiva-005"
+   ],
+   "resumo": "Controle da via aérea#Anatomia que vira pergunta"
+  },
+  {
+   "id": "via-aerea-002",
+   "frente": "Na anestesia, por que puxar a mandíbula para a frente desobstrui a via aérea?",
+   "verso": "==A língua se prende à mandíbula pelo genioglosso== e vem junto, saindo da frente da faringe.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1377"
+   },
+   "questoes": [
+    "me1-2026-quad-01-regular-012"
+   ],
+   "resumo": "Controle da via aérea#Anatomia que vira pergunta"
+  },
+  {
+   "id": "via-aerea-003",
+   "frente": "Qual é o único anel cartilaginoso completo da via aérea, e em que nível fica no adulto?",
+   "verso": "==A cricoide, na altura de C6.== Ela marca o limite inferior da laringe.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1378"
+   },
+   "questoes": [
+    "nac-2023-me1-033"
+   ],
+   "resumo": "Controle da via aérea#Laringe: nove cartilagens"
+  },
+  {
+   "id": "via-aerea-004",
+   "frente": "Qual músculo intrínseco da laringe não é movido pelo nervo laríngeo recorrente?",
+   "verso": "==O cricotireóideo==, que é do ramo externo do laríngeo superior.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1145"
+   },
+   "resumo": "Controle da via aérea#Nervos: quem sente e quem mexe"
+  },
+  {
+   "id": "via-aerea-005",
+   "frente": "Que nervo leva a sensibilidade da valécula e do terço posterior da língua?",
+   "verso": "==O glossofaríngeo (IX).== Ele também é a via de entrada do reflexo de vômito.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1384"
+   },
+   "questoes": [
+    "nac-2023-me1-005"
+   ],
+   "resumo": "Controle da via aérea#Nervos: quem sente e quem mexe"
+  },
+  {
+   "id": "via-aerea-006",
+   "frente": "Lesão completa do laríngeo recorrente direito: como ficam as cordas vocais na laringoscopia?",
+   "verso": "==Direita parada perto da linha média e esquerda abduzindo.== A corda lesada perde a abdução; a sadia abre normalmente.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 70",
+    "pagina": "2211"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-053"
+   ],
+   "resumo": "Controle da via aérea#Nervos: quem sente e quem mexe"
+  },
+  {
+   "id": "via-aerea-007",
+   "frente": "Por que a lesão dos dois nervos laríngeos recorrentes é uma emergência?",
+   "verso": "==As duas cordas ficam aduzidas e a glote fecha==, com estridor e obstrução que pedem intubação imediata.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 32",
+    "pagina": "1016"
+   },
+   "resumo": "Controle da via aérea#Nervos: quem sente e quem mexe"
+  },
+  {
+   "id": "via-aerea-008",
+   "frente": "Qual é o ponto funcionalmente mais estreito da via aérea do lactente?",
+   "verso": "==O anel cricóideo.== A fenda glótica pode até medir menos, mas cede; a cricoide não.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1766"
+   },
+   "questoes": [
+    "nac-2022-me1-033"
+   ],
+   "resumo": "Controle da via aérea#A criança não é um adulto pequeno"
+  },
+  {
+   "id": "via-aerea-009",
+   "frente": "O que o teste de Mallampati estima?",
+   "verso": "==O tamanho da língua em relação à cavidade oral==, ou seja, quanto a base da língua ocupa da orofaringe.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1379"
+   },
+   "questoes": [
+    "conc-2013-londrina-010"
+   ],
+   "resumo": "Controle da via aérea#Mallampati"
+  },
+  {
+   "id": "via-aerea-010",
+   "frente": "Em que condições se examina o Mallampati (posição, cabeça e voz)?",
+   "verso": "==Sentado, cabeça neutra, boca aberta, língua para fora e sem fonação.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1379"
+   },
+   "questoes": [
+    "me1-2022-tri-01-regular-005"
+   ],
+   "resumo": "Controle da via aérea#Mallampati"
+  },
+  {
+   "id": "via-aerea-011",
+   "frente": "Na figura do Mallampati, que é a versão que as bancas costumam cobrar, o que se vê na classe III?",
+   "verso": "==Palato mole e base da úvula.== O texto corrido do Miller diverge e deixa só o palato mole na III.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "925"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-022",
+    "conc-2026-ses-to-fgv-032"
+   ],
+   "resumo": "Controle da via aérea#Mallampati"
+  },
+  {
+   "id": "via-aerea-012",
+   "frente": "No adulto, abaixo de que distância entre os incisivos se suspeita de intubação difícil?",
+   "verso": "==Menor que 3 cm== (cerca de 2 dedos). Alguns estudos usam 4 ou 4,5 cm.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1379"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-024"
+   ],
+   "resumo": "Controle da via aérea#As outras medidas"
+  },
+  {
+   "id": "via-aerea-013",
+   "frente": "Que distância tireomentoniana indica pouco espaço mandibular?",
+   "verso": "==Menor que 6,5 cm== (3 dedos) no Miller; o Fundamentos usa 6 cm.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1379"
+   },
+   "resumo": "Controle da via aérea#As outras medidas"
+  },
+  {
+   "id": "via-aerea-014",
+   "frente": "Comparada ao Mallampati, que vantagem tem a manobra de morder o lábio superior?",
+   "verso": "==Mais especificidade e menos variação entre observadores.== Não conseguir morder o lábio de cima se associa a laringoscopia difícil.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1380"
+   },
+   "questoes": [
+    "me1-2026-quad-01-regular-011"
+   ],
+   "resumo": "Controle da via aérea#As outras medidas"
+  },
+  {
+   "id": "via-aerea-015",
+   "frente": "Obeso com pescoço muito largo: o que prediz melhor a intubação difícil, o pescoço ou o IMC?",
+   "verso": "==A circunferência do pescoço.== Acima de 43 cm já se associa a dificuldade.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1379"
+   },
+   "questoes": [
+    "me1-2026-quad-01-regular-011"
+   ],
+   "resumo": "Controle da via aérea#As outras medidas"
+  },
+  {
+   "id": "via-aerea-016",
+   "frente": "Diabético de longa data não consegue juntar as palmas das mãos (sinal da prece). O que preocupa na via aérea?",
+   "verso": "==Limitação da extensão cervical.== A mesma rigidez pode atingir a articulação atlanto-occipital.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "905"
+   },
+   "questoes": [
+    "nac-2018-conjunta-024"
+   ],
+   "resumo": "Controle da via aérea#As outras medidas"
+  },
+  {
+   "id": "via-aerea-017",
+   "frente": "No exame da boca, que aspecto dos incisivos superiores e do palato sugere laringoscopia difícil?",
+   "verso": "==Incisivos superiores longos (ou sobremordida) e palato alto e arqueado.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1396"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-059"
+   ],
+   "resumo": "Controle da via aérea#As outras medidas"
+  },
+  {
+   "id": "via-aerea-018",
+   "frente": "Quais são os cinco preditores de Langeron para ventilação difícil sob máscara?",
+   "verso": "==Barba, sem dentes, ronco, idade acima de 55 e IMC acima de 26.== Dois ou mais indicam alta probabilidade.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1150"
+   },
+   "questoes": [
+    "me1-2021-tri-01-regular-005",
+    "conc-2023-fhemig-fgv-035",
+    "me1-2026-quad-01-regular-010"
+   ],
+   "resumo": "Controle da via aérea#Máscara difícil é outra pergunta"
+  },
+  {
+   "id": "via-aerea-019",
+   "frente": "Paciente tratado de câncer de laringe com radioterapia, boca e pescoço de aparência boa. O que a radiação cervical prediz?",
+   "verso": "==Ventilação difícil ou até impossível sob máscara.== Os tecidos ficam duros e sangram; o exame externo não tranquiliza.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 70",
+    "pagina": "2212"
+   },
+   "questoes": [
+    "me1-2020-tri-01-regular-002"
+   ],
+   "resumo": "Controle da via aérea#Máscara difícil é outra pergunta"
+  },
+  {
+   "id": "via-aerea-020",
+   "frente": "Quais dois movimentos formam a posição olfativa (do cheirador)?",
+   "verso": "==Flexão do pescoço sobre o tórax e extensão da cabeça== na articulação atlanto-occipital.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1393"
+   },
+   "resumo": "Controle da via aérea#Posição e pré-oxigenação"
+  },
+  {
+   "id": "via-aerea-021",
+   "frente": "Na pré-oxigenação, qual volume pulmonar serve de reserva de oxigênio para a apneia?",
+   "verso": "==A capacidade residual funcional==, o que sobra no fim da expiração. Ali o nitrogênio é trocado por oxigênio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1380"
+   },
+   "questoes": [
+    "me1-2024-tri-01-regular-005"
+   ],
+   "resumo": "Controle da via aérea#Pré-oxigenar é trocar nitrogênio por oxigênio"
+  },
+  {
+   "id": "via-aerea-022",
+   "frente": "Que valor de oxigênio expirado indica pré-oxigenação adequada?",
+   "verso": "==Acima de 90%==, com O2 a 100%, 10 a 12 L/min (sem reinalação) e máscara sem vazamento.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1380"
+   },
+   "questoes": [
+    "me1-2025-tri-01-regular-005"
+   ],
+   "resumo": "Controle da via aérea#Pré-oxigenar é trocar nitrogênio por oxigênio"
+  },
+  {
+   "id": "via-aerea-023",
+   "frente": "Para pré-oxigenar, o que é melhor: 4 capacidades vitais em 30 s ou volume corrente por 3 minutos?",
+   "verso": "==Volume corrente por 3 minutos.== As 4 capacidades vitais rendem menos; 8 em 60 s são mais eficazes que as 4.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1380"
+   },
+   "questoes": [
+    "me1-2025-tri-01-regular-005"
+   ],
+   "resumo": "Controle da via aérea#Pré-oxigenar é trocar nitrogênio por oxigênio"
+  },
+  {
+   "id": "via-aerea-024",
+   "frente": "Adulto saudável respirando ar ambiente entra em apneia. Em quanto tempo a saturação cai abaixo de 90%?",
+   "verso": "==Cerca de 1 a 2 minutos.== Bem pré-oxigenado, pode aguentar ao menos 8 minutos.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1151"
+   },
+   "questoes": [
+    "me1-2024-tri-01-regular-005"
+   ],
+   "resumo": "Controle da via aérea#Pré-oxigenar é trocar nitrogênio por oxigênio"
+  },
+  {
+   "id": "via-aerea-025",
+   "frente": "Ao ventilar sob máscara, abaixo de que pressão de pico se deve trabalhar para não insuflar o estômago?",
+   "verso": "==Abaixo de 20 cmH2O.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1388"
+   },
+   "resumo": "Controle da via aérea#Ventilação sob máscara e cânulas"
+  },
+  {
+   "id": "via-aerea-026",
+   "frente": "Paciente ainda consciente ou em plano superficial precisa de cânula. Oral ou nasal, e por quê?",
+   "verso": "==Nasal, porque estimula menos.== A oral pode causar tosse, vômito e laringoespasmo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1388"
+   },
+   "questoes": [
+    "me1-2023-tri-01-substitutiva-005"
+   ],
+   "resumo": "Controle da via aérea#Cânulas oral e nasal"
+  },
+  {
+   "id": "via-aerea-027",
+   "frente": "Qual é o alvo de pressão no balonete da máscara laríngea?",
+   "verso": "==40 a 60 cmH2O.== Acima de 60 há lesão de mucosa e nervos; a banca já aceitou a faixa de 20 a 60.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1390"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-037"
+   ],
+   "resumo": "Controle da via aérea#Máscara laríngea clássica"
+  },
+  {
+   "id": "via-aerea-028",
+   "frente": "Máscara laríngea recém-inserida não ventila. Qual é a causa comum?",
+   "verso": "==Epiglote dobrada.== Puxe 2 a 4 cm e reintroduza sem desinflar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1390"
+   },
+   "resumo": "Controle da via aérea#Máscara laríngea clássica"
+  },
+  {
+   "id": "via-aerea-029",
+   "frente": "Comparado ao tubo traqueal, o que o supraglótico faz com o laringoespasmo ao despertar e com a proteção contra aspiração?",
+   "verso": "==Menos laringoespasmo ao despertar, porém protege menos contra aspiração.== Ele fica acima das cordas vocais.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1154"
+   },
+   "questoes": [
+    "me1-2024-tri-01-substitutiva-005"
+   ],
+   "resumo": "Controle da via aérea#Máscara laríngea clássica"
+  },
+  {
+   "id": "via-aerea-030",
+   "frente": "Em que momento retirar a máscara laríngea?",
+   "verso": "==Em plano profundo ou já acordado, abrindo a boca ao comando.== No meio termo há tosse e laringoespasmo.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1157"
+   },
+   "resumo": "Controle da via aérea#Retirada, complicações e contraindicações"
+  },
+  {
+   "id": "via-aerea-031",
+   "frente": "Estômago cheio contraindica o supraglótico eletivo. E no resgate de quem não ventila?",
+   "verso": "==Pode usar.== Quando a prioridade é oxigenar, o uso é aceitável apesar do risco de aspiração.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1157"
+   },
+   "resumo": "Controle da via aérea#Retirada, complicações e contraindicações"
+  },
+  {
+   "id": "via-aerea-032",
+   "frente": "Onde fica a ponta da lâmina curva (Macintosh) e da reta (Miller)?",
+   "verso": "==Curva: na valécula. Reta: por baixo da epiglote, comprimindo-a.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1162"
+   },
+   "resumo": "Controle da via aérea#Lâminas e manobra"
+  },
+  {
+   "id": "via-aerea-033",
+   "frente": "Como se faz a manobra BURP e em que cartilagem (segundo Miller e Barash)?",
+   "verso": "==Pressão para trás, para cima e para a direita na tireoide.== Melhora a visão da glote; não é a pressão cricoide.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1396"
+   },
+   "questoes": [
+    "me1-2023-tri-01-regular-005",
+    "me1-2021-tri-01-substitutiva-005"
+   ],
+   "resumo": "Controle da via aérea#Lâminas e manobra"
+  },
+  {
+   "id": "via-aerea-034",
+   "frente": "Laringoscopia: só se veem as aritenoides e a epiglote, sem cordas. Que grau de Cormack modificado?",
+   "verso": "==2B.== A falha de intubação já é bem mais frequente que no 2A.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1396"
+   },
+   "questoes": [
+    "me1-2021-tri-01-substitutiva-005"
+   ],
+   "resumo": "Controle da via aérea#Cormack e Lehane"
+  },
+  {
+   "id": "via-aerea-035",
+   "frente": "No Cormack 3, o que separa o 3a do 3b?",
+   "verso": "==A mobilidade da epiglote:== no 3a ela se deixa levantar (reposição ou bougie); no 3b não se mexe.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1163"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-045",
+    "me1-2018-tri-01-regular-005"
+   ],
+   "resumo": "Controle da via aérea#Cormack e Lehane"
+  },
+  {
+   "id": "via-aerea-036",
+   "frente": "Na laringoscopia só se veem palato mole e úvula, nada de epiglote. Que grau de Cormack?",
+   "verso": "==Grau 4.== É preciso um método alternativo. Não confunda com Mallampati, que é exame da boca.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1163"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-045"
+   ],
+   "resumo": "Controle da via aérea#Cormack e Lehane"
+  },
+  {
+   "id": "via-aerea-037",
+   "frente": "Em que profundidade, nos dentes, costuma ficar o tubo oral na mulher e no homem adultos?",
+   "verso": "==Cerca de 21 cm na mulher e 23 cm no homem.== O balonete passa pelo menos 2 cm além da glote.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1163"
+   },
+   "resumo": "Controle da via aérea#Profundidade, tamanho e balonete"
+  },
+  {
+   "id": "via-aerea-038",
+   "frente": "Qual é o limite de pressão no balonete do tubo traqueal?",
+   "verso": "==Abaixo de 25 cmH2O==, com o menor volume que vede. Excesso lesa a mucosa e o recorrente.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1392"
+   },
+   "resumo": "Controle da via aérea#Profundidade, tamanho e balonete"
+  },
+  {
+   "id": "via-aerea-039",
+   "frente": "No tubo para cirurgia a laser, para que encher o balonete com soro e azul de metileno?",
+   "verso": "==Para denunciar o furo do balonete pelo laser.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 5",
+    "pagina": "232"
+   },
+   "questoes": [
+    "me1-2025-tri-01-substitutiva-005"
+   ],
+   "resumo": "Controle da via aérea#Tubos e situações da sala"
+  },
+  {
+   "id": "via-aerea-040",
+   "frente": "Em que fraturas a intubação nasal é relativamente contraindicada?",
+   "verso": "==Fratura de maxila ou de base do crânio.== O tubo pode entrar no crânio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1393"
+   },
+   "questoes": [
+    "nac-2022-me1-033"
+   ],
+   "resumo": "Controle da via aérea#Intubação nasal"
+  },
+  {
+   "id": "via-aerea-041",
+   "frente": "Que estrutura, no teto do nariz, o tubo nasal pode lesar se for dirigido para cima?",
+   "verso": "==A lâmina cribriforme do etmoide==; quebrada, há comunicação com o crânio. Por isso o tubo segue pelo assoalho.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1376"
+   },
+   "questoes": [
+    "nac-2022-me1-005"
+   ],
+   "resumo": "Controle da via aérea#Intubação nasal"
+  },
+  {
+   "id": "via-aerea-042",
+   "frente": "Qual é o sinal mais objetivo de que o tubo está na traqueia?",
+   "verso": "==Capnografia com curva normal por pelo menos três ciclos.== A oximetria demora a cair.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1398"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-031",
+    "conc-2025-pm-rj-fgv-075"
+   ],
+   "resumo": "Controle da via aérea#Confirmar que está na traqueia"
+  },
+  {
+   "id": "via-aerea-043",
+   "frente": "Após intubar: hipoxemia, pressão alta na via aérea e murmúrio ausente à esquerda. Causa mais provável?",
+   "verso": "==Intubação seletiva (endobrônquica) à direita.== O brônquio direito é mais vertical; recue o tubo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1398"
+   },
+   "resumo": "Controle da via aérea#Confirmar que está na traqueia"
+  },
+  {
+   "id": "via-aerea-044",
+   "frente": "Na sequência rápida, que intervalo se quer encurtar ao máximo?",
+   "verso": "==O que vai da perda da consciência até o balonete inflado.== Classicamente sem pressão positiva antes de intubar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1382"
+   },
+   "questoes": [
+    "me1-2023-tri-01-regular-005"
+   ],
+   "resumo": "Controle da via aérea#Estômago cheio e sequência rápida"
+  },
+  {
+   "id": "via-aerea-045",
+   "frente": "Que força de pressão cricoide o Miller recomenda, acordado e inconsciente?",
+   "verso": "==10 N acordado e 30 N após a perda da consciência.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1382"
+   },
+   "resumo": "Controle da via aérea#Estômago cheio e sequência rápida"
+  },
+  {
+   "id": "via-aerea-046",
+   "frente": "Na sequência rápida, a pressão cricoide está atrapalhando a visão da glote. O que fazer?",
+   "verso": "==Soltar a pressão.== Ela pode piorar a visão e obstruir a via aérea.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1383"
+   },
+   "resumo": "Controle da via aérea#Estômago cheio e sequência rápida"
+  },
+  {
+   "id": "via-aerea-047",
+   "frente": "Doses para sequência rápida no adulto: succinilcolina IV e, se ela não puder, rocurônio IV?",
+   "verso": "==Succinilcolina 1 a 1,5 mg/kg; rocurônio 1,0 a 1,2 mg/kg.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1382, 1383"
+   },
+   "resumo": "Controle da via aérea#Estômago cheio e sequência rápida"
+  },
+  {
+   "id": "via-aerea-048",
+   "frente": "Por que a pressão cricoide é má ideia no divertículo de Zenker?",
+   "verso": "==A bolsa costuma ficar acima da cricoide==: a pressão não protege e pode espremer o conteúdo para a faringe.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 53",
+    "pagina": "1696"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-069"
+   ],
+   "resumo": "Controle da via aérea#Quando a pressão cricoide é má ideia: Zenker"
+  },
+  {
+   "id": "via-aerea-049",
+   "frente": "Primeira tentativa de intubação falhou após a indução. O que o algoritmo manda considerar?",
+   "verso": "==Chamar ajuda, voltar à ventilação espontânea e acordar o paciente.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1375"
+   },
+   "questoes": [
+    "me1-2019-tri-04-regular-002"
+   ],
+   "resumo": "Controle da via aérea#A escada depois da indução"
+  },
+  {
+   "id": "via-aerea-050",
+   "frente": "Não intubou e a ventilação sob máscara é inadequada. Próximo passo?",
+   "verso": "==Colocar um supraglótico.== Só se ele também não ventilar vai-se ao acesso invasivo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1375"
+   },
+   "questoes": [
+    "nac-2018-conjunta-025",
+    "me1-2019-tri-04-regular-002"
+   ],
+   "resumo": "Controle da via aérea#A escada depois da indução"
+  },
+  {
+   "id": "via-aerea-051",
+   "frente": "Cirurgia eletiva: a intubação falhou, mas a máscara ventila bem. Que saídas existem além de insistir na laringoscopia?",
+   "verso": "==Intubar através de um supraglótico, operar com ele em caso escolhido ou acordar e remarcar.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 20",
+    "pagina": "387"
+   },
+   "questoes": [
+    "tea-2018-036"
+   ],
+   "resumo": "Controle da via aérea#A escada depois da indução"
+  },
+  {
+   "id": "via-aerea-052",
+   "frente": "No Vortex, o que manda partir para a via aérea cirúrgica?",
+   "verso": "==Falha da melhor tentativa nas três vias: máscara, supraglótico e tubo== (até três tentativas em cada).",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1374"
+   },
+   "resumo": "Controle da via aérea#Vortex"
+  },
+  {
+   "id": "via-aerea-053",
+   "frente": "Criança de 4 anos, não intubo e não oxigeno. Qual é o acesso pelo pescoço?",
+   "verso": "==Punção com agulha e ventilação a jato.== A cricotireoidostomia é contraindicada antes dos 6 anos.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1406"
+   },
+   "resumo": "Controle da via aérea#Não intubo, não oxigeno"
+  },
+  {
+   "id": "via-aerea-054",
+   "frente": "Adulto em não intubo, não oxigeno: por que a intubação retrógrada não serve?",
+   "verso": "==Demora alguns minutos.== Na emergência sem ventilação ela é contraindicada; vá à cricotireoidostomia.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1402"
+   },
+   "questoes": [
+    "conc-2012-jc-21822-033"
+   ],
+   "resumo": "Controle da via aérea#Não intubo, não oxigeno"
+  },
+  {
+   "id": "via-aerea-055",
+   "frente": "Intubação acordado com alto risco de refluxo: que bloqueio complementa o tópico preservando os reflexos da laringe?",
+   "verso": "==Glossofaríngeo.== Raciocínio anatômico: abole o reflexo de vômito sem bloquear os nervos laríngeos, que protegem contra a aspiração.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 70",
+    "pagina": "2211"
+   },
+   "questoes": [
+    "tsa-2016-amarela-026"
+   ],
+   "resumo": "Controle da via aérea#Anestesiar a via aérea"
+  },
+  {
+   "id": "via-aerea-056",
+   "frente": "Cesárea de emergência materna, duas falhas de intubação, máscara laríngea ventilando bem. O que fazer?",
+   "verso": "==Prosseguir a cirurgia com o supraglótico.== Se não houver estabilização rápida provável após o parto, obtenha via definitiva.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2024"
+   },
+   "questoes": [
+    "nac-2018-conjunta-026"
+   ],
+   "resumo": "Controle da via aérea#Situações especiais"
+  },
+  {
+   "id": "via-aerea-057",
+   "frente": "Laringe fraturada, paciente lúcido, com dispneia e enfisema cervical. Como obter a via aérea?",
+   "verso": "==Acordado, com fibroscópio (ou traqueostomia acordado).== A lesão da laringe impede a cricotireoidostomia.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 53",
+    "pagina": "2234"
+   },
+   "questoes": [
+    "nac-2022-me2-020"
+   ],
+   "resumo": "Controle da via aérea#Trauma de face e de laringe"
+  },
+  {
+   "id": "via-aerea-058",
+   "frente": "Coluna cervical não liberada, intubação após indução: o que fazer com o pescoço e o colar?",
+   "verso": "==Estabilização manual em linha, sem tração, e retirar a parte da frente do colar== para abrir a boca.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 66",
+    "pagina": "2123"
+   },
+   "questoes": [
+    "tea-2019-047"
+   ],
+   "resumo": "Controle da via aérea#Coluna cervical"
+  },
+  {
+   "id": "via-aerea-059",
+   "frente": "Paciente com estridor e ventilação insatisfatória: qual é a primeira decisão?",
+   "verso": "==Se é preciso intubar ou abordar cirurgicamente agora.== Heliox e alto fluxo nasal só ganham tempo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 70",
+    "pagina": "2210"
+   },
+   "questoes": [
+    "conc-2026-ses-to-fgv-059"
+   ],
+   "resumo": "Controle da via aérea#Estridor e obstrução alta"
+  },
+  {
+   "id": "via-aerea-060",
+   "frente": "Na extubação, qual plano anestésico evitar e por quê?",
+   "verso": "==O plano intermediário==, que favorece laringoespasmo. Planeje também a reintubação e reverta o bloqueio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1408"
+   },
+   "resumo": "Controle da via aérea#Extubação"
+  }
+ ]
+}
