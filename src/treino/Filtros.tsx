@@ -93,9 +93,9 @@ function fraseTreinar(respondidas:number,acerto:number|null,revisar:number,nome:
 
 type Props=PainelProps & {recentes?:Rodada[]; diaria?:Questao; destino?:(r:Rodada)=>string;
   /** O texto das provas, que a busca por palavras precisa, desce só quando alguém busca. */
-  busca?:"parada"|"baixando"|"pronta"|"falhou"; pedirTextos?:()=>void};
+  busca?:"parada"|"baixando"|"pronta"|"falhou"; pedirTextos?:()=>void; tentarDiaria?:()=>void};
 
-export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"#/treinar",busca="pronta",pedirTextos}:Props){
+export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"#/treinar",busca="pronta",pedirTextos,tentarDiaria}:Props){
   const {guia}=useTurma();
   const turma=usarMaisErradas();
   const [atalhoReal,treinarDificeis]=useState(false);
@@ -641,7 +641,10 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
           <h2 className="tn-rotulo" id="tn-dia-titulo"><Sparkles size={15} aria-hidden="true"/> Questão do dia</h2>
           <span className="tn-area" style={{"--cor":corDaArea(diaria.tema)} as React.CSSProperties}><i aria-hidden="true"/>{diaria.tema}</span>
         </header>
-        {diaria.enunciado?<p className="tn-dia__texto">{diaria.enunciado}</p>:<div className="tn-dia__texto tn-dia__texto--espera" aria-hidden="true"><i/><i/><i/><i/></div>}
+        {diaria.enunciado?<p className="tn-dia__texto">{diaria.enunciado}</p>:tentarDiaria?<div>
+          <p className="tn-nota" role="alert">O enunciado não carregou.</p>
+          <button type="button" className="tn-fantasma" onClick={tentarDiaria}>Tentar de novo</button>
+        </div>:<div role="status"><span className="so-leitor">Carregando a questão do dia</span><div className="tn-dia__texto tn-dia__texto--espera" aria-hidden="true"><i/><i/><i/><i/></div></div>}
         {feitaHoje && <p className="tn-dia__feita" data-certa={feitaHoje.certa??undefined} role="status">{feitaHoje.certa?<><Check size={16} aria-hidden="true"/> Você acertou a de hoje.</>:feitaHoje.certa===false?<><X size={16} aria-hidden="true"/> Hoje não foi. Amanhã tem outra.</>:"Você já respondeu a de hoje."}</p>}
         <div className="tn-dia__pe">
           <small>{diaria.prova.nome} · nº {diaria.numero} · a mesma para todo mundo hoje</small>

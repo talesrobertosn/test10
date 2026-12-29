@@ -176,12 +176,19 @@ function TreinoAberto({rota}:{rota:string[]}) {
   const hoje = usarDiaAtual();
   const doDia = useMemo(()=>pagina==="treinar"&&!id?escolherQuestaoDoDia(questoes,hoje):undefined,[questoes,hoje,pagina,id]);
   const [completa,completar]=useState<Questao>();
+  const [semTextoDoDia,falharDia]=useState("");
+  const [vezDoDia,repetirDia]=useState(0);
   useEffect(()=>{
     if(!doDia||doDia.enunciado)return;
     let ativo=true;
-    comTexto([doDia.id]).then(lista=>{if(ativo)completar(lista.find(q=>q.id===doDia.id))}).catch(()=>{});
+    falharDia("");
+    comTexto([doDia.id]).then(lista=>{
+      if(!ativo)return;
+      const q=lista.find(q=>q.id===doDia.id);
+      if(q?.enunciado)completar(q);else falharDia(doDia.id);
+    }).catch(()=>{if(ativo)falharDia(doDia.id)});
     return ()=>{ativo=false};
-  },[doDia]);
+  },[doDia,vezDoDia]);
   const diaria=doDia&&completa?.id===doDia.id?completa:doDia;
   const atual = useMemo(():Rodada|undefined=>{
     if(pagina==="sessao") return sessoes.find(r=>r.chave===id);
@@ -269,7 +276,7 @@ function TreinoAberto({rota}:{rota:string[]}) {
        <div><a className="mesa-botao" href="#/treinar">Montar uma sessão <ArrowRight size={16} aria-hidden="true"/></a><a className="mesa-link" href="#/treinar/historico">Ver as sessões guardadas</a></div>
      </div> :
      id==="historico" ? <Historico recentes={recentes}/> :
-     <Filtros questoes={cadernos} dados={dados} iniciar={iniciar} recentes={recentes} diaria={diaria} destino={destino} busca={busca} pedirTextos={pedirTextos}/>}
+     <Filtros questoes={cadernos} dados={dados} iniciar={iniciar} recentes={recentes} diaria={diaria} tentarDiaria={diaria&&semTextoDoDia===diaria.id?()=>repetirDia(n=>n+1):undefined} destino={destino} busca={busca} pedirTextos={pedirTextos}/>}
      <p className="mesa-nota">Provas históricas para estudo. As recomendações podem ter mudado.</p>
   </>;
 }
