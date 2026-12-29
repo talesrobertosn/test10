@@ -1,5 +1,5 @@
 import {expect,test} from "vitest"
-import {classificar,diferentes,recorde} from "./regras"
+import {classificar,diferentes,recorde,melhoresDias} from "./regras"
 import {parametros} from "./turno"
 import {idDaQuestao} from "../../treino/identidade"
 
@@ -29,4 +29,11 @@ test("uma por identificador, só corrigidas e com limite móvel de sete dias",()
   const h=[evento(1,1,true),evento(2,agora,false),evento(2,agora,true),evento(3,agora,null),evento(4,agora+1,true)]
   expect(diferentes(h,true,agora)).toBe(1)
   expect(diferentes(h,false,agora)).toBe(2)
+})
+test("ranking pessoal usa a última correção de cada dia e ignora lançamentos futuros",()=>{
+  const agora=new Date(2026,10,20,12).getTime()
+  const evento=(n:number,data:number,certa:boolean)=>({id:idDaQuestao("exemplo",n),certa,data,resposta:"",segundos:0,modo:"treino" as const})
+  const h=[evento(1,agora,false),evento(1,agora-1,true),evento(2,agora+1,true),evento(1,agora-9*86400000,true)]
+  expect(melhoresDias(h,true,agora)).toMatchObject([{total:1,acertos:0}])
+  expect(melhoresDias(h,false,agora)).toMatchObject([{total:1,acertos:1},{total:1,acertos:0}])
 })

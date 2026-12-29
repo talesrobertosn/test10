@@ -5,37 +5,19 @@ import {MARCA} from "../marca";
 import {GUIAS_PUBLICOS} from "../componentes/portal/rotas";
 import type {ReactNode} from "react";
 import {ArrowRight} from "lucide-react";
-import {AteAProva,Cabeca} from "./Comuns";
+import {AteAProva} from "./Comuns";
 import {Estante} from "./Estante";
-import {Quadros} from "./Quadros";
+
 import {Colecoes} from "./Colecoes";
 import {FaixaNovidades} from "./FaixaNovidades";
-
-const passos=[
-  {titulo:"Escolha a prova",texto:"ME1, ME2, ME3, TEA, TSA e concursos."},
-  {titulo:"Revisão no dia certo",texto:"Errou, a questão volta logo. Acertou com certeza, só bem mais tarde."},
-  {titulo:"Cronograma até a prova",texto:"A lista de cada dia, com as suas folgas e o tempo que você tem."},
-  {titulo:"Seu desempenho por tema",texto:"Onde você acerta, onde erra e o que treinar a seguir."},
-];
 
 /** As seções da vitrine do visitante, abaixo das ferramentas. */
 export default function Vitrine({amostra,acompanhamento}:{amostra:ReactNode;acompanhamento:ReactNode}){
   return <>
     {questoesComConta()?null:totalQuestoes>0?(permiteAmostraDeProva&&amostra):<div className="ini-nivel ini-sem-acervo"><p>Abra o acervo neste navegador para começar a responder.</p><a className="botao" href="#/acervo">Abrir acervo</a></div>}
-    <section className="ini-nivel ini-metodo" aria-labelledby="ini-metodo-titulo">
-      <Cabeca id="ini-metodo-titulo" titulo="Como funciona o treino"/>
-      <ol className="ini-jornada">
-        {passos.map((p,i)=><li key={p.titulo}>
-          <span className="ini-jornada__marco" aria-hidden="true"><b>{i+1}</b></span>
-          <h3>{p.titulo}</h3>
-          <p>{p.texto}</p>
-        </li>)}
-      </ol>
-    </section>
-
     {acompanhamento}
     <Estante/>
-    <Quadros compacto/>
+
     <Colecoes/>
     <AteAProva/>
     <FaixaNovidades compacto/>

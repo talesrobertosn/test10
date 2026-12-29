@@ -2,7 +2,7 @@ import {priorizar,type Estado} from "../desempenho/metricas";
 import {edicoesSba} from "../desempenho/frequencia";
 
 /**
- * Temas que mais caem nas provas: tudo aqui é contagem das objetivas da SBA que já têm
+ * Temas que mais caem nas provas: tudo aqui é contagem das questões originais que já têm
  * tema e subtema no acervo. Nada é previsão. O ranking muda sozinho quando a
  * classificação cresce.
  */
@@ -83,7 +83,7 @@ export function montarRanking(recorte:Edicao[]):Ranking {
       const nivel=empate?nivelAnterior:(4-Math.min(3,Math.floor(i*4/ordenados.length))) as Nivel;
       nivelAnterior=nivel;
       return {chave:nome+"\n"+sub,nome:sub,area:nome,itens:lista,n:lista.length,pct:umaCasa(100*lista.length/base),
-        presenca:anos.size,ultimoAno:Math.max(...anos),nivel,lugar:i+1,
+        presenca:new Set(lista.map(e=>e.q.prova.id)).size,ultimoAno:Math.max(...anos),nivel,lugar:i+1,
         tendencia:tendencia(lista,recentes,totalRecentes,totalAnteriores)};
     });
     const porEdicao=edicoes.map(ed=>{

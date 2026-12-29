@@ -103,7 +103,7 @@ export default function Planos(){
   return <div className="vd cd-coluna" ref={raiz}>
     <Abertura alvo={topo} nome={nome} venda={venda}/>
     <section className="vd-secao" aria-labelledby="vd-periodos">
-      <Cabeca id="vd-periodos" sobre="Assinatura" titulo="O que vem no plano">Mensal, semestral e anual incluem os mesmos recursos. O que muda é a duração e o valor do período.</Cabeca>
+      <Cabeca id="vd-periodos" sobre="Assinatura" titulo="O que vem no plano">Preço baixo, sem adicional noturno. Pelo menos aqui o plantão não encarece depois das dez. Mensal, semestral e anual dão acesso aos mesmos recursos.</Cabeca>
       <div className="vd-heroi__planos vd-periodos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
         {(!venda.compra.assinatura?.ativa||venda.compra.assinatura.renovar)&&<CartoesPlanos aberta={vendasAbertas} local="topo" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
         {!vendasAbertas&&<p className="vd-abertura--faixa"><LockKeyhole size={18} aria-hidden="true"/><span><strong>As assinaturas ainda não abriram.</strong> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}

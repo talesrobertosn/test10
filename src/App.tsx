@@ -9,6 +9,11 @@ const Exantemas=lazy(carregadores.exantemas);
 const Investiga=lazy(carregadores.investiga);
 const AvisoSite=lazy(()=>import("./admin/AvisoSite"));
 const AvisoLimite=lazy(()=>import("./componentes/AvisoLimite"));
+import {questoesComConta,usarSituacao} from "./treino/situacaoConta";
+function AcessoQuestoes({children}:{children:React.ReactNode}){
+  const situacao=usarSituacao();
+  return questoesComConta()&&situacao!=="ativa"?<MeuAcervo/>:<>{children}</>;
+}
 const Nacional=lazy(carregadores.nacional);
 const Admin=lazy(()=>import("./admin/Admin"));
 const Flashcards=lazy(carregadores.flashcards);
@@ -74,8 +79,8 @@ const pagina = (rota: string[]) => {
   if(ferramenta)return ferramenta;
   if(primeiro==="exantemas")return <AguardaConta><Exantemas id={segundo}/></AguardaConta>;
   if(primeiro==="investiga")return <AguardaConta><Investiga/></AguardaConta>;
-  if(primeiro==="simulado-nacional")return <AguardaConta><Nacional edicao={segundo??lerConsulta().get("edicao")}/></AguardaConta>;
-  if(primeiro==="shorts")return <AguardaConta><Shorts rota={rota}/></AguardaConta>;
+  if(primeiro==="simulado-nacional")return <AguardaConta><AcessoQuestoes><Nacional edicao={segundo??lerConsulta().get("edicao")}/></AcessoQuestoes></AguardaConta>;
+  if(primeiro==="shorts")return <AguardaConta><AcessoQuestoes><Shorts rota={rota}/></AcessoQuestoes></AguardaConta>;
   if(primeiro==="videos")return <AguardaConta><Videoaulas rota={rota}/></AguardaConta>;
   if(primeiro==="cripta")return <AguardaConta><Cripta rota={rota}/></AguardaConta>;
   if(primeiro==="flashcards")return <Flashcards rota={rota}/>;

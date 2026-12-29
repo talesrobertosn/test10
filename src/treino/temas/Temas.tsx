@@ -12,7 +12,8 @@ import {useTurma} from "../../componentes/Turma";
 import {EmblemaArea} from "./EmblemaArea";
 import {Objeto} from "../../componentes/Objeto";
 import type {Estado} from "../desempenho/metricas";
-import {edicoesSba} from "../desempenho/frequencia";
+import {edicoesPorProva} from "./edicoes";
+import {categorias,comColecao,ehCategoria,listaCategorias,categoriaDaQuestao} from "../categorias";
 import {gravar,ler} from "../historico";
 import {corDaArea,ehArea,indiceDeResumos,semAcento} from "./areas";
 import {PERIODOS,QUESTOES_POR_TREINO,marca,montarRanking,paraTreinar,prioridade,recortar,
@@ -86,7 +87,7 @@ function AoLongoDasEdicoes({area,edicoes}:{area:Area;edicoes:{id:string;itens:Es
         {tabela?<ChartNoAxesColumn size={15}/>:<Table2 size={15}/>}{tabela?"Ver gráfico":"Ver tabela"}</button>
     </div>
     {tabela?<div className="tq-rolagem"><table className="tq-tabela">
-      <caption className="tq-leitor">Presença de {area.nome} em cada edição da SBA</caption>
+      <caption className="tq-leitor">Presença de {area.nome} em cada edição</caption>
       <thead><tr><th scope="col">Edição</th><th scope="col">Presença</th></tr></thead>
       <tbody>{pontos.map(x=><tr key={x.id}><th scope="row">{x.nome}</th><td>{nivel(x.pct)}</td></tr>)}</tbody>
     </table></div>:<>
@@ -106,12 +107,20 @@ function AoLongoDasEdicoes({area,edicoes}:{area:Area;edicoes:{id:string;itens:Es
 }
 
 export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>void}) {
-  const {colecao,seletor}=usarColecao(useMemo(()=>itens.map(e=>e.q),[itens]));
-  const edicoes=useMemo(()=>edicoesSba(itens,colecao),[itens,colecao]);
+  const [grupo,mudarGrupo]=useState("");
+  const categoria=ehCategoria(grupo)?grupo:undefined;
+  const baseGrupo=useMemo(()=>itens.map(e=>e.q).filter(q=>!categoria||categoriaDaQuestao(q)===categoria),[itens,categoria]);
+  const filtro=usarColecao(baseGrupo,false);
+  const colecao=comColecao(categoria)?filtro.colecao:undefined;
+  const edicoes=useMemo(()=>edicoesPorProva(itens,categoria,colecao),[itens,categoria,colecao]);
   const {escuro}=useTurma();
   const [salvo,salvar]=useState(()=>ler<string>(CHAVE_PERIODO,"todas"));
   const periodo=recortar(edicoes,salvo).length?salvo:"todas";
   const escolherPeriodo=(v:string)=>{salvar(v);gravar(CHAVE_PERIODO,v)};
+  const seletor=<><label>Prova <select aria-label="Filtrar por prova" style={{minHeight:44,maxWidth:"100%"}} value={grupo} onChange={e=>{mudarGrupo(e.target.value);escolherPeriodo("todas")}}>
+    <option value="">Todas as provas</option>
+    {listaCategorias.map(c=><option key={c} value={c}>{categorias[c].curto}</option>)}
+  </select></label>{comColecao(categoria)&&filtro.seletor}</>;
   const [soComentadas,limitar]=useState(()=>ler<boolean>(CHAVE_COMENTADAS,false)===true);
   const ranking=useMemo(()=>montarRanking(recortar(edicoes,periodo)),[edicoes,periodo]);
   const {leituras,assuntos,controle,derruba}=usarDificuldade(ranking.assuntos);
@@ -124,10 +133,10 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const fezAlgo=useMemo(()=>ranking.assuntos.some(a=>marcas.get(a.chave)!.feitas>0),[ranking,marcas]);
 
   const semTemas=edicoes.filter(e=>!e.contadas.length).sort((a,b)=>a.ano-b.ano);
-  const avisoRecentes=semTemas.length>0&&<>As edições {listar(semTemas.map(e=>e.nome))} ainda não têm questões classificadas com gabarito e ficam fora de qualquer período.</>;
+  const avisoRecentes=semTemas.length>0&&<>As edições {listar(semTemas.map(e=>e.nome))} ainda não têm questões classificadas e ficam fora de qualquer período.</>;
 
   if(!ranking.base) return <section className="tq"><Topo id="tq-titulo" cena="temas" selo="Temas que mais caem" icone={Frequencia} titulo="Ainda não há questões com tema para contar">
-      <p>{edicoes.length?"Nenhuma questão classificada com gabarito nesta seleção.":"Não há questões de múltipla escolha da SBA disponíveis."}</p>
+      <p>{edicoes.length?"Nenhuma questão classificada nesta seleção.":"Não há provas nesta seleção."}</p>
       <a className="botao principal" href="#/treinar">Treinar por prova <ArrowRight size={16}/></a>
   </Topo>{seletor}</section>;
 
@@ -170,7 +179,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   }
   const detalhes=(a:Assunto)=><Detalhes itens={a.itens} leitura={leituras.get(a.chave)} pessoal={marcas.get(a.chave)!.acerto}/>;
   const lugarGeral=new Map(ranking.assuntos.map((a,i)=>[a.chave,i+1]));
-  const parte=(a:Assunto)=>lugarGeral.get(a.chave)+"º que mais caiu";
+  const parte=(a:Assunto)=>lugarGeral.get(a.chave)+"º que mais caiu · "+questoes(a.n)+" ("+a.pct.toLocaleString("pt-BR")+"%)";
   const presenca=(a:Assunto)=>{
     if(umaEdicao)return "";
     const provas=new Set(a.itens.map(e=>e.q.prova.id));
@@ -214,8 +223,8 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
   const duasMaiores=areas.slice(0,2);
 
   return <div className="tq">
-    <Topo id="tq-titulo" selo="Provas da SBA" icone={Frequencia} cena="temas" titulo="Temas que mais caem" placas={<>
-      <Placa icone={Files} nome="Questões" valor={ranking.base.toLocaleString("pt-BR")} apoio="de múltipla escolha"/>
+    <Topo id="tq-titulo" selo={categoria?categorias[categoria].curto:"Todas as provas"} icone={Frequencia} cena="temas" titulo="Temas que mais caem" placas={<>
+      <Placa icone={Files} nome="Questões" valor={ranking.base.toLocaleString("pt-BR")} apoio="com tema identificado"/>
       <Placa icone={CalendarDays} nome="Edições" valor={ranking.edicoes.length} apoio={anos}/>
       <Placa icone={Layers} nome="Assuntos" valor={num(assuntos.length)} apoio={nAreas+" áreas"+(outras>0?" e outros temas":"")}/>
     </>}>
@@ -247,7 +256,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
         onChange={e=>{limitar(e.target.checked);gravar(CHAVE_COMENTADAS,e.target.checked)}}/>
         <span>Treinar só questões com comentário<small>{totalComentadas?"O ranking dos temas não muda.":"Ainda não há questões comentadas neste período."}</small></span></label>
       <p className="tq-conta" role="status"><Info size={16} aria-hidden="true"/><span>
-        <b>{umaEdicao?ranking.edicoes[0].itens[0].q.prova.nome:"As "+ranking.edicoes.length+" edições de "+anos}</b>, contando questões classificadas com gabarito. {avisoRecentes} Frequência
+        <b>{umaEdicao?ranking.edicoes[0].itens[0].q.prova.nome:"As "+ranking.edicoes.length+" edições de "+anos}</b>, contando questões classificadas. {avisoRecentes} Frequência
         passada não garante a prova seguinte.</span></p>
     </section>
 
@@ -285,11 +294,11 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
           {tabela?<ChartNoAxesColumn size={15}/>:<Table2 size={15}/>}{tabela?"Ver como gráfico":"Ver como tabela"}</button>
         {tabela?<table className="tq-tabela">
           <caption className="tq-leitor">Áreas, da que mais caiu para a que menos caiu</caption>
-          <thead><tr><th scope="col">Lugar</th><th scope="col">Área</th><th scope="col">Assuntos</th></tr></thead>
+          <thead><tr><th scope="col">Lugar</th><th scope="col">Área</th><th scope="col">Assuntos</th><th scope="col">%</th></tr></thead>
           <tbody>{areas.map((a,i)=><tr key={a.nome} aria-current={a===area?"true":undefined}>
             <td>{i+1}º</td>
             <th scope="row"><button type="button" className="tq-tabela__area" onClick={()=>escolher(a.nome)}><span className="tq-campo">{a.nome}<span className="tq-fio" aria-hidden="true"><span style={{width:(a.pct/maxPct*100)+"%"}}/></span></span></button></th>
-            <td>{a.assuntos.length}</td>
+            <td>{a.assuntos.length}</td><td>{a.pct.toLocaleString("pt-BR")}%</td>
           </tr>)}</tbody>
         </table>:<ol className="tq-barras">{areas.map((a,i)=>{
           const atual=a===area;
@@ -363,8 +372,7 @@ export function Temas({itens,comecar}:{itens:Estado[];comecar:(lista:Estado[])=>
       <h2 id="tq-perguntas-titulo">Perguntas rápidas</h2>
       <dl>
         <div><dt>De onde vem a ordem?</dt>
-          <dd>Das questões de múltipla escolha da SBA que estão no acervo. Cada questão válida com gabarito, área e assunto conta uma vez, e a posição segue
-            o que mais apareceu no período escolhido. As discursivas e as provas de outras instituições não entram.</dd></div>
+          <dd>Cada número de prova com área e assunto conta uma vez, inclusive nos blocos de verdadeiro ou falso. Questões sem gabarito também mostram o que caiu. Anuladas e simulados autorais ficam de fora.</dd></div>
         <div><dt>Como comparar os acertos?</dt>
           <dd>A média da prova dá o mesmo peso a cada questão com percentual publicado no período. São necessárias cinco questões com dados. Para comparar, usamos sua última resposta corrigida em pelo menos cinco questões distintas do assunto.</dd></div>
         <div><dt>O que fica de fora?</dt>

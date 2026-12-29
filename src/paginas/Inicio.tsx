@@ -14,6 +14,7 @@ import {Ilustracao} from "../inicio/Ilustracao";
 import {tocarNaTurma} from "../componentes/conversa";
 import {nomes,useTurma} from "../componentes/Turma";
 import {duracao} from "../treino/ritmo";
+import {AcessoRapido} from "../inicio/AcessoRapido";
 import {Amostra} from "../inicio/Amostra";
 import {destinoDaRodada,iniciarSessao,usarAcervo,usarEstudo,usarResumo} from "../inicio/dados";
 import "../inicio/inicio.css";
@@ -82,6 +83,7 @@ export function Inicio(){
         <ChamadaTitulo/>
         <button className="palco" type="button" aria-label="Conversar com o Banco azul" disabled={amostra.emJogo} onClick={e=>void tocarNaTurma("azul",e.currentTarget)}><Ilustracao cena="abertura"/></button>
       </section>
+      <AcessoRapido/>
       <ProvasPorObjetivo/>
 
 
@@ -155,6 +157,7 @@ export function Inicio(){
       <div className="palco"><Quarto inicio/></div>
       {legenda}
     </section>
+    <AcessoRapido/>
     <FaixaAtalhos resumo={resumo}/>
     <Suspense fallback={reserva}><Painel resumo={resumo} questoes={questoes} erro={erro} avisos={<><FaixaPlanos aluno/><Chamada/><FaixaRanking/><Suspense fallback={null}><CompletarPerfil/></Suspense></>}/></Suspense>
   </div>;

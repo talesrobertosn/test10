@@ -408,12 +408,17 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const celular=typeof matchMedia!=="undefined"&&matchMedia("(max-width: 42rem)").matches;
   return <div className="tn">
     <div className="tn-abertura">
-      <Topo id="tn-titulo" selo="Treinar" icone={Target} cena="treinar" titulo="Montar sessão">
+      <Topo id="tn-titulo" selo="Treinar" icone={Target} cena="treinar" titulo={simulado?"Simulados AnestesioQuestões":"Montar sessão"}>
         <p className="tn-palco__frase">{fraseTreinar(respondidas,acerto,prontos.find(a=>a.id==="revisar")?.n??0,nome)}</p>
         <button type="button" className="tn-rapido" disabled={!total||pendente} onClick={comecar}>
           <Zap size={20} aria-hidden="true"/>
           <span><strong>{!total?"Ajuste os filtros":verbo+" "+(tudo?"todas":quantidade)}</strong><small>{escolha}</small></span>
         </button>
+        {simulado&&<div className="tn-palco__links" role="group" aria-label="Duração do simulado">
+          {[10,20,50].map(n=><button key={n} type="button" className="tn-escolha"
+            disabled={total<n} aria-pressed={f.limite===n&&f.minutos===2*n}
+            onClick={()=>atualizar({limite:n,minutos:2*n})}>{n} questões em {2*n} min</button>)}
+        </div>}
         <p className="tn-palco__links">
           <a href={linkTreinar({tipo:"todas",estado:"todas",fora:true})}><Layers size={15} aria-hidden="true"/> Todas as questões</a>
           <a href="#/provas"><BookOpen size={15} aria-hidden="true"/> Provas</a>
@@ -482,7 +487,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
         {bloco("prova","Prova",null,"Escolha uma origem ou misture todas na mesma sessão.",<>
           <div className="tn-provas" role="radiogroup" aria-label="Prova">
             {porTipo.map(t=><button key={t.tipo+(t.categoria??"")} type="button" role="radio" className="tn-prova" aria-checked={f.tipo===t.tipo&&f.categoria===t.categoria}
-              title={t.descricao} onClick={()=>{if(t.tipo!==f.tipo||t.categoria!==f.categoria) aplicar({...padraoDoTipo(t.tipo),...(t.categoria?{categoria:t.categoria}:{}),ordem:f.ordem,modo:f.modo,limite:f.limite})}}>
+              title={t.descricao} onClick={()=>{if(t.tipo!==f.tipo||t.categoria!==f.categoria) aplicar({...padraoDoTipo(t.tipo),...(t.categoria?{categoria:t.categoria}:{}),ordem:f.ordem,modo:f.modo,limite:f.limite,estado:f.estado,minutos:f.minutos})}}>
               <strong>{t.nome}</strong>
               {t.n < base.length && <span className="tn-prova__n tn-num">{qtd(t.n)} {questoesDe(t.n)}</span>}
               <small className="so-leitor">{t.descricao}</small>
