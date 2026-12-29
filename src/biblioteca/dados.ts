@@ -1,5 +1,5 @@
 import {linkPublico} from "../rota";
-import {useCallback,useEffect,useState} from "react";
+import {useCallback,useEffect,useState,useRef} from "react";
 import {gravar,ler,abrirRodada,vigiarConta} from "../treino/historico";
 import {indicadores} from "../treino/acervo";
 import {cores,type Marca} from "./leitor/texto";
@@ -81,19 +81,31 @@ export function parouEm(livro:Livro|FichaLivro,l?:Leitura){
   return titulo;
 }
 
+/** Gravação no navegador que lembra o que falhou, chave por chave: o êxito de uma não apaga o aviso da outra. */
+export function usarGravacao(){
+  const pendentes=useRef(new Map<string,unknown>());
+  const [falha,avisar]=useState(false);
+  const persistir=useCallback((chave:string,valor:unknown)=>{
+    if(gravar(chave,valor))pendentes.current.delete(chave);else pendentes.current.set(chave,valor);
+    avisar(pendentes.current.size>0);
+  },[]);
+  const tentar=useCallback(()=>{for(const [chave,valor] of [...pendentes.current])persistir(chave,valor)},[persistir]);
+  return {falha,persistir,tentar};
+}
+
 /** Favoritos, lidos e leituras, com gravação imediata e aviso quando o navegador recusa. */
 export function usarEstante(){
   const [favoritos,marcar]=useState(()=>ler<string[]>(CH+"favoritos",[]));
   const [lidos,atualizar]=useState(()=>ler<string[]>(CH+"lidos",[]));
   const [leituras,definir]=useState(lerLeituras);
-  const [falha,avisar]=useState(false);
+  const {falha,persistir,tentar}=usarGravacao();
   const alternar=useCallback((tipo:"favoritos"|"lidos",id:string,valor?:boolean)=>{
     const atual=ler<string[]>(CH+tipo,[]);
     const tem=atual.includes(id),quer=valor??!tem;
     if(tem===quer)return;
     const novo=quer?[...atual,id]:atual.filter(x=>x!==id);
     (tipo==="favoritos"?marcar:atualizar)(novo);
-    avisar(!gravar(CH+tipo,novo));
+    persistir(CH+tipo,novo);
   },[]);
   /** O progresso guardado é o mais longe que a pessoa chegou; `exato` grava o valor dado (ao desmarcar a leitura). */
   const salvarLeitura=useCallback((id:string,m:Partial<Leitura>,exato=false)=>{
@@ -101,9 +113,9 @@ export function usarEstante(){
     const base=todas[id]??{bloco:"",fracao:0,progresso:0,em:0};
     const nova={...base,...m,progresso:exato?m.progresso??base.progresso:Math.max(base.progresso,m.progresso??0),em:Date.now()};
     const novo={...todas,[id]:nova};
-    definir(novo);avisar(!gravar(CH+"leituras",novo));
+    definir(novo);persistir(CH+"leituras",novo);
   },[]);
-  return {favoritos,lidos,leituras,falha,alternar,salvarLeitura};
+  return {favoritos,lidos,leituras,falha,tentar,alternar,salvarLeitura};
 }
 
 /** Um valor de filtro guardado (as chaves anestesio:livros:busca, area, grupo, cor já existiam). */

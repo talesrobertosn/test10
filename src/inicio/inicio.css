@@ -153,6 +153,7 @@
 .ini-numeros dd{font:700 30px/1.15 var(--fonte-titulo);font-variant-numeric:tabular-nums}
 .ini-numeros dd[data-palavra=true]{font-size:15px;line-height:1.25;padding-top:7px}
 .ini-numeros small{font:600 14px var(--fonte-texto);color:var(--ped-texto-2)}
+.ini-numeros small.ini-numeros__base{display:block;font-size:12.5px;line-height:1.3}
 .ini-colunas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
 .ini-colunas li{display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ped-texto-2);text-transform:capitalize}
 .ini-colunas__trilho{position:relative;display:flex;align-items:flex-end;width:100%;max-width:44px;height:84px;border-radius:var(--r2);background:var(--ped-cartao)}
@@ -161,10 +162,10 @@
 .ini-colunas [data-hoje=true]{color:var(--ped-texto)}
 .ini-colunas__trilho b{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 13px var(--fonte-titulo);color:#112d2a}
 .ini-sessoes{display:grid;border-top:1px dashed var(--ped-traco);padding-top:4px}
-.ini-sessoes a{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:center;min-height:42px;font-size:14px;text-decoration:none;color:var(--ped-texto)}
-.ini-sessoes__quando{color:var(--ped-texto-2);white-space:nowrap}
-.ini-sessoes__nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.ini-sessoes__estado{font-weight:700;color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
+.ini-sessoes a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:44px;padding-block:5px;font-size:14px;text-decoration:none;color:var(--ped-texto)}
+.ini-sessoes__nome{overflow-wrap:anywhere;line-height:1.3;font-weight:600}
+.ini-sessoes__quando{grid-column:1;color:var(--ped-texto-2);font-size:13px}
+.ini-sessoes__estado{grid-column:2;grid-row:1/span 2;font-weight:700;color:var(--ped-marca-forte);font-variant-numeric:tabular-nums}
 .ini-missoes{display:grid;gap:8px}
 .ini-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px 8px 10px;border-radius:var(--r3);border:1px solid var(--ped-traco);background:var(--ped-cartao);text-align:left;text-decoration:none;color:var(--ped-texto);cursor:pointer}
 .ini-item:is(:hover,:focus-visible){border-color:var(--ped-marca);color:var(--ped-texto)}
@@ -216,8 +217,6 @@
   .ini-trilha__dias strong{font-size:38px}
   .ini-temas ul{grid-template-columns:minmax(0,1fr)}
   .ini-alt{padding:9px 10px;gap:9px;font-size:15px}
-  .ini-sessoes a{grid-template-columns:minmax(0,1fr) auto}
-  .ini-sessoes__quando{display:none}
 }
 
 /* Coleções de provas da especialização. */

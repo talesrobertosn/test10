@@ -47,16 +47,26 @@ export type Questao=ReturnType<typeof adaptar>
 export function expandir(lista:Original[]){
   return lista.flatMap(q=>ehBloco(q)?afirmativas(q):[q]).filter(q=>!discursiva(q)&&q.alternativas?.length&&q.enunciado).map(adaptar)
 }
-const adaptadas=new WeakMap<Original[],Questao[]>()
+// Uma vez por versão do acervo: o feed pede poucos itens a cada avanço e não pode refazer o mapa de todos.
+const adaptadas=new WeakMap<Original[],ReturnType<typeof indexar>>()
+function indexar(base:Original[]){
+  const todas=expandir(base),porId=new Map<string,Questao>(),porPai=new Map<string,Questao[]>()
+  for(const q of todas){
+    porId.set(q.id,q)
+    const pai=q.original.pai
+    if(!pai)continue
+    const irmas=porPai.get(pai)
+    if(irmas)irmas.push(q);else porPai.set(pai,[q])
+  }
+  return {todas,porId,porPai}
+}
 export async function carregarQuestoes(ids?:string[]){
   const base=await acervo()
-  let todas=adaptadas.get(base)
-  if(!todas){todas=expandir(base);adaptadas.set(base,todas)}
-  if(!ids)return todas
-  const mapa=new Map(todas.map(q=>[q.id,q]))
-  return ids.flatMap(id=>mapa.get(id)??todas!.filter(q=>q.original.pai===id))
+  let indice=adaptadas.get(base)
+  if(!indice){indice=indexar(base);adaptadas.set(base,indice)}
+  const {todas,porId,porPai}=indice
+  return ids?ids.flatMap(id=>porId.get(id)??porPai.get(id)??[]):todas
 }
-export const urlImagem=(url:string)=>url
 function salvar(mudar:(d:Dados)=>Dados){
   const antes=lerDados(),dados=mudar(antes)
   if(!gravar(chaveDados,dados))throw Error('Sem espaço para salvar neste navegador.')

@@ -172,3 +172,10 @@ export function sequencia(feitos:ReadonlyMap<string,{feitas:number}>,diasMeta:st
   }
   return {atual,maior:Math.max(maior,atual),hojeConta};
 }
+
+export const MAXIMO_DA_SESSAO=200;
+/** O número que vale para a sessão: entre 1 e o que há disponível. Campo vazio ou inválido mantém o anterior. */
+export function quantidadeDaSessao(digitado:string,anterior:number,disponiveis:number){
+  const n=Math.floor(+digitado);
+  return Math.max(1,Math.min(MAXIMO_DA_SESSAO,disponiveis||1,digitado.trim()&&Number.isFinite(n)?n:anterior));
+}

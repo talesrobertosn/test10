@@ -107,7 +107,7 @@ export default function Painel({resumo,questoes,erro,avisos}:{resumo:Resumo|null
 
 function Corpo({resumo,questoes}:{resumo:Resumo;questoes:Questao[]}){
   const comecar=(ids:string[])=>()=>{iniciarSessao(questoes,ids)};
-  const {sequencia,revisarHoje,novas,rot,emblemas,quaseLa,fragil,diaria,diariaFeita,semana,totalSemana,acertoSemana,diasAtivos,maximo,listaTemas,sessoes,dominadas,respondidas,plano}=resumo;
+  const {sequencia,revisarHoje,novas,rot,emblemas,quaseLa,fragil,diaria,diariaFeita,semana,totalSemana,acertoSemana,corrigidasSemana,diasAtivos,maximo,listaTemas,sessoes,dominadas,respondidas,plano}=resumo;
   const conquistadas=emblemas.filter(e=>e.ganhou).length;
   const comData=rot.ate!==null&&rot.ate>0&&!!plano.dataProva;
   const acertoFragil=fragil?Math.round(fragil.acertos/fragil.tentativas*100):0;
@@ -123,7 +123,7 @@ function Corpo({resumo,questoes}:{resumo:Resumo;questoes:Questao[]}){
           <h3 id="ini-semana-titulo">Sua semana</h3>
           <dl className="ini-numeros">
             <div><dt>Questões</dt><dd data-palavra={totalSemana>0&&totalSemana<MINIMO}>{totalSemana>=MINIMO?totalSemana.toLocaleString("pt-BR"):totalSemana>0?"Primeiros passos":"Sem dados"}</dd></div>
-            <div><dt>Acerto</dt><dd>{acertoSemana!==null&&acertoSemana>=50&&totalSemana>=MINIMO?acertoSemana+"%":"Sem dados"}</dd></div>
+            <div><dt>Acerto</dt><dd data-palavra={acertoSemana===null&&totalSemana>0}>{acertoSemana!==null?<>{acertoSemana}%<small className="ini-numeros__base">de {corrigidasSemana} {plural(corrigidasSemana,"corrigida","corrigidas")}</small></>:totalSemana>0?"Sem correção":"Sem dados"}</dd></div>
             <div><dt>Dias ativos</dt><dd>{diasAtivos}<small> de 7</small></dd></div>
           </dl>
           <p className="ini-texto">{totalSemana===0?"A semana começa na primeira questão. As colunas sobem conforme você responde.":
@@ -139,8 +139,8 @@ function Corpo({resumo,questoes}:{resumo:Resumo;questoes:Questao[]}){
           </ol>
           {sessoes.length>0&&<ol className="ini-sessoes" aria-label="Últimas sessões">
             {sessoes.map(({rodada,fim,respondidas})=><li key={rodada.chave}><a href={destinoDaRodada(rodada)}>
-              <span className="ini-sessoes__quando">{rodada.inicio?dataCurta(rodada.inicio):""}</span>
-              <span className="ini-sessoes__nome">{rodada.titulo} · {rodada.modo}</span>
+              <span className="ini-sessoes__nome">{rodada.titulo}</span>
+              <span className="ini-sessoes__quando">{rodada.inicio?dataCurta(rodada.inicio)+" · ":""}{rodada.modo}</span>
               <span className="ini-sessoes__estado" data-fim={fim}>{fim?"Ver resultado":respondidas+" de "+rodada.ids.length}</span>
             </a></li>)}
           </ol>}

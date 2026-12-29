@@ -3,7 +3,7 @@ import {linkPublico} from "../rota";
 import {pontoDeVolta,restaurar,voltar} from "./volta";
 import {Editor as EditorCartao} from "../flashcards/Editor";
 import {usarFocoModal} from "../componentes/usarFocoModal";
-import {idDeLeitura,urlLongo} from "./dados";
+import {idDeLeitura,urlLongo,usarGravacao} from "./dados";
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
 import {createPortal} from "react-dom";
 import {
@@ -79,7 +79,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   const todas=usarLigacoes(),ligacoes=previa?null:todas;
   const [visual,definirVisual]=useState(()=>lerVisual(escuro));
   const [marcas,definirMarcas]=useState(()=>previa&&semConta?[]:lerMarcas(chave));
-  const [falha,avisarFalha]=useState(false);
+  const {falha,persistir,tentar}=usarGravacao();
   const [mapa,definirMapa]=useState<Mapa|null>(null);
   const [painel,abrirPainel]=useState<Painel>("");
   const [foco,focar]=useState(false);
@@ -130,8 +130,8 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   useLayoutEffect(()=>{if(artigo.current)definirMapa(mapear(artigo.current))},[livro.id,secoes]);
   useEffect(()=>{if(!aviso)return;const t=window.setTimeout(()=>avisar(null),7000);return ()=>window.clearTimeout(t)},[aviso]);
 
-  const ajustar=(m:Partial<Visual>)=>{const novo={...visual,...m};definirVisual(novo);avisarFalha(!gravar(CHAVE_VISUAL,novo))};
-  const salvarMarcas=useCallback((lista:Marca[])=>{if(previa&&semConta){abrirPortao(true);return}definirMarcas(lista);avisarFalha(!gravar(chaveMarcas(chave),lista))},[livro.id]);
+  const ajustar=(m:Partial<Visual>)=>{const novo={...visual,...m};definirVisual(novo);persistir(CHAVE_VISUAL,novo)};
+  const salvarMarcas=useCallback((lista:Marca[])=>{if(previa&&semConta){abrirPortao(true);return}definirMarcas(lista);persistir(chaveMarcas(chave),lista)},[livro.id]);
 
   // ── Grifos: âncoras resolvidas e pintadas por cima do texto ──
   const resolvidas=useMemo<Resolvida[]>(()=>mapa?marcas.map(m=>({...m,...resolverAncora(m.ancora,mapa.ordem,mapa.textos)}))
@@ -424,7 +424,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
       <button type="button" aria-haspopup="dialog" onClick={()=>estudo.abrir([primeira??ids[0]])}>
         <Target size={17} aria-hidden="true"/>{primeira?"Tente uma questão antes":"Rever questão"}</button>
       <button type="button" aria-label="Dispensar convites neste resumo" onClick={()=>{
-        dispensar(true);avisarFalha(!gravar(chaveConvite,true));
+        dispensar(true);persistir(chaveConvite,true);
       }}><X size={16}/></button>
     </div>;
   };
@@ -438,7 +438,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
       <div className="lr-ident">
         <small>{livro.area} · Resumo do acervo</small>
         <b>{livro.titulo}</b>
-        <span className={"lr-salvo"+(falha||est.falha?" lr-salvo--falha":"")} role="status">{falha||est.falha?"Não foi possível salvar neste navegador":<>Salvo neste navegador · {pct}% lido</>}</span>
+        <span className={"lr-salvo"+(falha||est.falha?" lr-salvo--falha":"")} role="status">{falha||est.falha?"Não salvo":<>Salvo neste navegador · {pct}% lido</>}</span>
       </div>
       <nav className="lr-ferramentas" aria-label="Ferramentas de leitura">
         {botao("indice","Índice",<List size={19}/>,"indice")}
@@ -621,6 +621,10 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
     {trechoCartao&&<EditorCartao inicial={{assunto:livro.titulo,frente:"",verso:trechoCartao}} fechar={()=>usarTrecho("")}/>}
     {marcaAberta&&cartao&&<CartaoMarca marca={marcaAberta} x={cartao.x} y={cartao.y} mudar={m=>mudar(marcaAberta.id,m)} remover={()=>remover(marcaAberta.id)} fechar={()=>abrirCartao(null)}/>}
 
+    {(falha||est.falha)&&<div className="lr-falha" role="alert">
+      <span>Não foi possível salvar neste navegador.</span>
+      <button type="button" onClick={()=>{tentar();est.tentar()}}>Tentar de novo</button>
+    </div>}
     {aviso&&<div className="lr-aviso" role="status">
       <span>{aviso.texto}</span>
       {aviso.acao&&<button type="button" onClick={()=>{aviso.acao!();avisar(null)}}>{aviso.rotulo}</button>}

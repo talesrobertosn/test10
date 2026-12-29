@@ -30,13 +30,13 @@ function aguardarRede(){
   });
 }
 
-async function baixar(endereco:string):Promise<Banco>{
+async function baixar(endereco:string,renovar=false):Promise<Banco>{
   for(let tentativa=0;;tentativa++){
     let resposta:Response;
     try{
       // O índice e a prova têm versões independentes. Em desenvolvimento sempre revalidamos.
       const versionado=(versao&&endereco===url)||(versaoIndice&&endereco===urlIndice);
-      resposta=await buscarNoAcervo(endereco,{cache:tentativa?"reload":versionado?"force-cache":"no-cache"});
+      resposta=await buscarNoAcervo(endereco,{cache:renovar||tentativa?"reload":versionado?"force-cache":"no-cache"});
       if(resposta.ok){
         const banco:Banco=await resposta.json();
         if(!Array.isArray(banco?.provas)||!Array.isArray(banco.itens)||
@@ -54,8 +54,8 @@ async function baixar(endereco:string):Promise<Banco>{
   }
 }
 
-function lerBanco(endereco:string){
-  return baixar(endereco).then(({provas,temas,classes,itens})=>{
+function lerBanco(endereco:string,renovar=false){
+  return baixar(endereco,renovar).then(({provas,temas,classes,itens})=>{
     const categorias=classes?.map(([area,tema,subtema])=>({area,tema,subtema}));
     return provas.flatMap((prova,n)=>itens[n].map(({classe,...item})=>{
       const id=idDaQuestao(prova.id,item.numero);
@@ -86,6 +86,14 @@ export function acervo(){
     comEdicoes={versao,questoes};
   }
   return comEdicoes.questoes;
+}
+
+/** Baixa o acervo de novo, sem a cópia do navegador. Para quando o que veio não bate com o esperado. Se falhar, vale o anterior. */
+export async function recarregarAcervo(){
+  if(!podeAbrirQuestoes())return acervo();
+  const todas=await lerBanco(url,true);
+  carregando=Promise.resolve(todas);comEdicoes=undefined;
+  return acervo();
 }
 
 let indiceLeve:Promise<Questao[]>|undefined;
