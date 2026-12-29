@@ -5,7 +5,7 @@ import {useEffect,useState} from "react"
 import {CalendarDays,ClipboardCheck,Clock3,ChartColumn} from "lucide-react"
 import {usarNome} from "../nome"
 import {contaPed} from "../imagens"
-import {acervo} from "../acervo"
+import {acervo,recarregarAcervo} from "../acervo"
 import {contaDoEstudo} from "../historico"
 import {guardarVoltar} from "../passagem"
 import {usarSituacao,usarMeta} from "../situacaoConta"
@@ -125,7 +125,13 @@ function Pagina({edicao,dono}:{edicao:string|null;dono:string|null}){
       else avisar("Não conseguimos confirmar. Confira sua conexão e tente novamente.")
     }finally{aguardar(false)}
   }
-  if(prova)return <Prova {...prova} agora={agora} sair={recarregar} dono={dono}/>
+  if(prova){
+    const atualizar=async()=>{
+      const mapa=new Map((await recarregarAcervo()).map(q=>[q.id,q]))
+      abrir(p=>p&&{...p,mapa})
+    }
+    return <Prova {...prova} agora={agora} sair={recarregar} recarregarQuestoes={atualizar} dono={dono}/>
+  }
   return <div className="sn">
     <section className="sn-capa"><div><b>{titulo} · {e.tipo==="vespera"?"Véspera":"Mensal"}</b>
       <h1>{e.titulo}</h1><p>{e.descricao||"Faça o simulado e compare seu desempenho com o da turma."}</p>

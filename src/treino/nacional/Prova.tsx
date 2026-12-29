@@ -15,8 +15,8 @@ export function Texto({q}:{q:Questao}){
 }
 
 type Lote={respostas:RespostasSN;revisar?:string[]}
-type Props={inicio:InicioSN;agora:number;mapa:Map<string,Questao>;sair:()=>void;dono:string|null}
-export function Prova({inicio,agora,mapa,sair,dono}:Props){
+type Props={inicio:InicioSN;agora:number;mapa:Map<string,Questao>;sair:()=>void;recarregarQuestoes:()=>Promise<void>;dono:string|null}
+export function Prova({inicio,agora,mapa,sair,recarregarQuestoes,dono}:Props){
   const {edicao,itens,prazo_em}=inicio
   const chave="anestesio:sn:"+dono+":"+edicao+":"+inicio.iniciado_em
   const [local]=useState(()=>{
@@ -33,6 +33,12 @@ export function Prova({inicio,agora,mapa,sair,dono}:Props){
   const [entregando,bloquear]=useState(false)
   const [falha,erro]=useState(false)
   const enviando=useRef(false),finalizando=useRef(false)
+  const [buscando,buscar]=useState<""|"indo"|"falhou"|"igual">("")
+  // Recarrega só o texto das questões: posição, prazo e respostas continuam como estão.
+  async function tentarItem(){
+    buscar("indo")
+    try{await recarregarQuestoes();buscar("igual")}catch{buscar("falhou")}
+  }
   const segundos=segundosRestantes(prazo_em,agora)
   const fim=segundos===0
   const ids=itens.map(i=>i.id_questao)
@@ -102,7 +108,7 @@ export function Prova({inicio,agora,mapa,sair,dono}:Props){
       document.removeEventListener("visibilitychange",salvar)
     }
   },[fim])
-  function navegar(i:number){ir(i);window.scrollTo(0,0)}
+  function navegar(i:number){ir(i);buscar("");window.scrollTo(0,0)}
   return <div className="sn">
     <section className="sn-tempo"><b>Questão {pos+1} de {ids.length}</b><strong role="timer">{relogio(segundos)}</strong>
       <small role="status">{status}</small></section>
@@ -123,7 +129,10 @@ export function Prova({inicio,agora,mapa,sair,dono}:Props){
           </div>
         })}
         <small>Toque de novo na alternativa para apagar a resposta.</small>
-      </>:<p role="alert">A questão não carregou. Volte à agenda e tente continuar a prova.</p>}
+      </>:<div>
+        <p role="alert">{buscando==="falhou"?"Não deu para buscar a questão. Confira a conexão e tente de novo.":buscando==="igual"?"A questão continua sem abrir. Marque para rever e siga. O cartão de respostas traz você de volta.":"Esta questão não carregou. Suas respostas e o prazo estão mantidos."}</p>
+        <button disabled={buscando==="indo"} onClick={()=>void tentarItem()}>{buscando==="indo"?"Carregando…":"Tentar de novo"}</button>
+      </div>}
       <div className="sn-acoes">
         <button disabled={!pos} onClick={()=>navegar(pos-1)}>Anterior</button>
         <button aria-pressed={revisar.includes(id)} onClick={()=>mudar()}>{revisar.includes(id)?"Desmarcar revisão":"Marcar para rever"}</button>
