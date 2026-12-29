@@ -1,11 +1,11 @@
 import {useState} from "react";
-import {MARCA} from "../marca";
+import {APLICATIVO_DADOS} from "../marca";
 import {contaDoEstudo,vigiarConta} from "./historico";
 import {saldoHistorico} from "./sincronia";
 import type {Dados} from "./tipos";
 
 export function copiaDeEmergencia(dados:Dados){
-  return JSON.stringify({aplicativo:MARCA.nome,versao:1,exportadoEm:new Date().toISOString(),
+  return JSON.stringify({aplicativo:APLICATIVO_DADOS,versao:1,exportadoEm:new Date().toISOString(),
     historico:dados.historico,notas:dados.notas,favoritas:dados.favoritas});
 }
 

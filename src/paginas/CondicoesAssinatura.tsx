@@ -35,7 +35,7 @@ export default function CondicoesAssinatura(){
     <section><h2>3. O que a assinatura inclui</h2>
       <I n="3.1">Os três planos liberam os mesmos recursos, nas condições anunciadas na página de {gestao} na data da compra.</I>
       <I n="3.2">Parte do site pode ser usada sem pagar. A conta grátis responde até {GRATIS.questao} questões e estuda até {GRATIS.flashcard} flashcards a cada 24 horas, lê o começo dos resumos e vê o começo da lista de temas que mais caem. A assinatura retira esses limites e libera os resumos inteiros, a lista completa de temas, o cronograma, as respostas da turma e todas as edições do Simulado Nacional, quando ele abrir.</I>
-      <I n="3.3">Quando disponíveis, as questões dos {MARCA.simulados} são escritas pelo {MARCA.nome} e não são oficiais. Comentários e resumos servem ao estudo e devem ser conferidos na bibliografia.</I>
+      <I n="3.3">Quando disponíveis, as questões dos {MARCA.simulados} são escritas pela nossa equipe e não são oficiais. Comentários e resumos servem ao estudo e devem ser conferidos na bibliografia.</I>
       <I n="3.4">Posição, desempenho, cronograma e incidência de temas são ferramentas de estudo calculadas a partir das respostas feitas no site e das provas já aplicadas. Não são avaliação oficial nem previsão de resultado.</I>
       <I n="3.5">Recursos marcados como prévia ou em teste podem mudar. As calculadoras servem só para estudo e não devem ser usadas com paciente enquanto estiverem em teste.</I></section>
 

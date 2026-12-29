@@ -398,7 +398,7 @@
   {
    "id": "bloqueio-neuromuscular-028",
    "frente": "Mivacúrio: por que dura pouco e em quem dura horas?",
-   "verso": "==É hidrolisado pela butirilcolinesterase==; com a enzima deficiente, o bloqueio dura horas.",
+   "verso": "==É hidrolisado pela butirilcolinesterase==; no homozigoto para a enzima deficiente, o bloqueio dura horas.",
    "fonte": {
     "livro": "Barash, Clinical Anesthesia",
     "edicao": "8ª ed.",
@@ -574,7 +574,7 @@
   {
    "id": "bloqueio-neuromuscular-040",
    "frente": "Na miastenia gravis, como é a resposta à succinilcolina e ao adespolarizante?",
-   "verso": "==Resistência à succinilcolina e sensibilidade extrema ao adespolarizante.== Sobram poucos receptores.",
+   "verso": "==Resistência à succinilcolina e sensibilidade aumentada ao adespolarizante.== Sobram poucos receptores.",
    "fonte": {
     "livro": "Barash, Clinical Anesthesia",
     "edicao": "8ª ed.",
@@ -618,7 +618,7 @@
   },
   {
    "id": "bloqueio-neuromuscular-043",
-   "frente": "Em que doença a succinilcolina causa contratura capaz de impedir ventilar e intubar?",
+   "frente": "Em que doença a succinilcolina causa contratura que dificulta ventilar e intubar?",
    "verso": "==Distrofia miotônica.==",
    "fonte": {
     "livro": "Barash, Clinical Anesthesia",

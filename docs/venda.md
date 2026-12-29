@@ -1,6 +1,6 @@
-# AnestesioQuestões | Preparação comercial
+# Banco do Anestesista | Preparação comercial
 
-O AnestesioQuestões é um banco de questões de anestesiologia para quem vai fazer a prova de título e quer treinar por edição ou tema, rever erros e acompanhar o desempenho.
+O Banco do Anestesista reúne questões de anestesiologia para quem vai fazer a prova de título e quer treinar por edição ou tema, rever erros e acompanhar o desempenho.
 
 ## Antes de abrir vendas
 
@@ -51,13 +51,13 @@ Mensal, semestral e anual oferecem os mesmos recursos por 1, 6 e 12 meses. A pá
 ## Texto para busca
 
 **Título**  
-Questões de anestesiologia para TEA e TSA | AnestesioQuestões
+Questões de anestesiologia para TEA e TSA | Banco do Anestesista
 
 **Descrição**  
 Banco de questões de anestesiologia para a prova de título. Treine para o TEA ou o TSA por prova ou tema e revise seus erros. Inclui ME1, ME2, ME3 e concursos.
 
 **Abertura da página**  
-Escolha a prova de título que vai fazer. No AnestesioQuestões, você pode resolver uma edição do TEA ou do TSA, selecionar um tema e voltar às questões em que ficou em dúvida.
+Escolha a prova de título que vai fazer. No Banco do Anestesista, você pode resolver uma edição do TEA ou do TSA, selecionar um tema e voltar às questões em que ficou em dúvida.
 
 **Botão**  
 Treinar questões
@@ -73,13 +73,13 @@ Escolha sua primeira prova de anestesiologia
 
 Olá,
 
-Boas-vindas ao AnestesioQuestões. Abra Treinar e selecione o TEA ou o TSA. Se estiver estudando para outra etapa, escolha ME1, ME2, ME3 ou concursos.
+Boas-vindas ao Banco do Anestesista. Abra Treinar e selecione o TEA ou o TSA. Se estiver estudando para outra etapa, escolha ME1, ME2, ME3 ou concursos.
 
 Para começar, selecione uma edição. Se preferir uma sessão curta, escolha um tema que estudou nesta semana.
 
 [Treinar questões]({{site}}/#/treinar)
 
-Equipe AnestesioQuestões
+Equipe do Banco do Anestesista
 
 ### 2. Depois do primeiro treino
 
@@ -94,7 +94,7 @@ Abra Revisão e veja o que está previsto para hoje. Se ainda não houver itens,
 
 [Abrir revisão]({{site}}/#/revisao)
 
-Equipe AnestesioQuestões
+Equipe do Banco do Anestesista
 
 ### 3. Depois de algumas sessões
 
@@ -109,7 +109,7 @@ Escolha um tema em que as dúvidas se repetiram e faça outra sessão curta. Dep
 
 [Ver meu desempenho]({{site}}/#/desempenho)
 
-Equipe AnestesioQuestões
+Equipe do Banco do Anestesista
 
 ## Decisões de Tales antes do lançamento
 

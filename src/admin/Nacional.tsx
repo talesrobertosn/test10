@@ -1,3 +1,4 @@
+import {APLICATIVO_DADOS,MARCA} from "../marca";
 import {usarColecao} from "../treino/desempenho/frequenciaFiltro";
 import {daSba} from "../treino/desempenho/frequencia";
 import {useEffect,useMemo,useState} from "react"
@@ -10,6 +11,8 @@ import {enderecoDaFigura} from "../treino/imagens"
 import {andarMes,mesDe,nomeMes} from "./dados/tempo"
 import "../treino/nacional/nacional.css"
 
+// A configuração salva usa o nome original da fonte como identificador.
+const fonteSimulados="Simulados "+APLICATIVO_DADOS
 const local=(iso:string)=>new Date(Date.parse(iso)-10800000).toISOString().slice(0,16)
 const brasilia=(data:string)=>data+":00-03:00"
 const mensagem="Não conseguimos consultar as edições agora. Você ainda pode montar uma prévia ou usar o rascunho privado."
@@ -69,7 +72,7 @@ function Editor({base,lista,banco,voltar,indisponivel,novoMes}:Props){
   const [fecha,fim]=useState(base?local(base.fecha_em):agendaPadrao(mes).fecha)
   const [total,tamanho]=useState(base?.total??50)
   const [minutos,duracao]=useState(base?.duracao_min??120)
-  const [provas,fontes]=useState(base?.config.provas??CONFIG_PADRAO.provas)
+  const [provas,fontes]=useState(()=>base?.config.provas?.map(p=>p===fonteSimulados?MARCA.simulados:p)??CONFIG_PADRAO.provas)
   const [pesoRecentes,pesar]=useState(base?.config.peso_recentes??2)
   const [anosRecentes,anos]=useState(base?.config.anos_recentes??5)
   const [nivelAltoPct,nivel]=useState(base?.config.nivel_alto_pct??60)
@@ -125,7 +128,7 @@ function Editor({base,lista,banco,voltar,indisponivel,novoMes}:Props){
       await chamar("admin_salvar",{p_edicao:edicao,p_tipo:tipo,p_titulo:titulo,p_descricao:descricao,p_destaque_inicio:destaque,
         p_abre_em:aberta?base!.abre_em:brasilia(abre),p_fecha_em:base&&fecha===local(base.fecha_em)?base.fecha_em:fecha+":59-03:00",
         p_duracao_min:minutos,p_itens:itens,p_publicar:publicar,p_aberto_a_todos:true,
-        p_config:{variante:Math.max(0,rodada-1),provas,peso_recentes:pesoRecentes,anos_recentes:anosRecentes,nivel_alto_pct:nivelAltoPct,cotas:distribuicao}})
+        p_config:{variante:Math.max(0,rodada-1),provas:provas.map(p=>p===MARCA.simulados?fonteSimulados:p),peso_recentes:pesoRecentes,anos_recentes:anosRecentes,nivel_alto_pct:nivelAltoPct,cotas:distribuicao}})
       voltar()
     }catch(e){
       avisar(e instanceof Error&&e.message.includes("participantes")?"A prova já começou para alguém. Reabra a edição antes de editar.":"Não foi possível salvar. Confira as datas, a duração, as questões e a conexão.")

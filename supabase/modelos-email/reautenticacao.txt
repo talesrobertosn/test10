@@ -1,4 +1,4 @@
-AnestesioQuestões
+Banco do Anestesista
 
 Confirme sua identidade
 
@@ -8,11 +8,11 @@ Para concluir a alteração na sua conta, digite este código na tela em que fez
 
 O botão abre o site e não confirma a alteração.
 
-Abrir o AnestesioQuestões
+Abrir o Banco do Anestesista
 {{ .SiteURL }}
 
 Questões de anestesiologia para o ME, o TEA, o TSA e concursos
 
-Equipe AnestesioQuestões
+Equipe Banco do Anestesista
 
-Você recebeu esta mensagem em {{ .Email }} porque uma alteração na conta exigiu uma nova verificação no AnestesioQuestões. Se não reconhece o pedido, pode ignorar esta mensagem.
+Você recebeu esta mensagem em {{ .Email }} porque uma alteração na conta exigiu uma nova verificação no Banco do Anestesista. Se não reconhece o pedido, pode ignorar esta mensagem.

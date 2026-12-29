@@ -408,7 +408,7 @@ export function Filtros({questoes,dados,iniciar,recentes=[],diaria,destino=()=>"
   const celular=typeof matchMedia!=="undefined"&&matchMedia("(max-width: 42rem)").matches;
   return <div className="tn">
     <div className="tn-abertura">
-      <Topo id="tn-titulo" selo="Treinar" icone={Target} cena="treinar" titulo={simulado?"Simulados AnestesioQuestões":"Montar sessão"}>
+      <Topo id="tn-titulo" selo="Treinar" icone={Target} cena="treinar" titulo={simulado?MARCA.simulados:"Montar sessão"}>
         <p className="tn-palco__frase">{fraseTreinar(respondidas,acerto,prontos.find(a=>a.id==="revisar")?.n??0,nome)}</p>
         <button type="button" className="tn-rapido" disabled={!total||pendente} onClick={comecar}>
           <Zap size={20} aria-hidden="true"/>

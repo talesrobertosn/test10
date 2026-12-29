@@ -1,4 +1,4 @@
-import {MARCA} from "../marca";
+import {APLICATIVO_DADOS} from "../marca";
 import "./acesso.css";
 import {useState} from "react";
 import type {ContaProps} from "./Conta";
@@ -11,7 +11,7 @@ import type {Dados,Questao} from "./tipos";
 
 export function copiarVisitante(local:Dados,origem:Dados,mapa:Map<string,Questao>){
   const {historico,favoritas,notas}=origem;
-  const copia=importar(JSON.stringify({aplicativo:MARCA.nome,versao:1,historico,favoritas,notas}),mapa);
+  const copia=importar(JSON.stringify({aplicativo:APLICATIVO_DADOS,versao:1,historico,favoritas,notas}),mapa);
   const unidas={...local.notas};
   for(const [id,nota] of Object.entries(copia.notas))unidas[id]=combinarNotas(unidas[id]??"",nota);
   return {historico:unirHistorico(local.historico,copia.historico),

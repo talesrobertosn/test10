@@ -826,7 +826,7 @@
   {
    "id": "aparelho-de-anestesia-057",
    "frente": "Do vaporizador ao cérebro, por onde passa o anestésico inalatório?",
-   "verso": "==Gás fresco, circuito, alvéolo, sangue arterial e tecidos==, com o sangue venoso voltando ao pulmão. A cada passo o que se transfere é pressão parcial.",
+   "verso": "==Gás fresco, circuito, alvéolo, sangue arterial e tecidos==, com o sangue venoso voltando ao pulmão. Ele passa de um para outro até as pressões parciais se igualarem.",
    "fonte": {
     "livro": "Barash, Clinical Anesthesia",
     "edicao": "8ª ed.",

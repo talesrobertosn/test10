@@ -5,8 +5,8 @@ export const dominio=MARCA.dominio;
 type Livro={id:string;titulo:string;area:string};
 type Pagina={titulo:string;descricao:string;caminho?:string;nome?:string};
 const marca=` | ${MARCA.nome}`;
-/** As outras formas de escrever o nome, com e sem espaço e acento, para o Google juntar todas ao mesmo site. */
-export const outrosNomes=[MARCA.semAcento,MARCA.semAcento.toLowerCase(),MARCA.nome.replace(/(?=Q)/," ")];
+/** Evita repetir o nome oficial ou confundir o site com o mascote Banco. */
+export const outrosNomes=[MARCA.semAcento.replaceAll(" ","")];
 /** O Google corta o título perto de 60 letras: o assunto vem primeiro e a marca só entra se couber. */
 const tituloDoResumo=(t:string)=>[t+": resumo de anestesiologia"+marca,t+": resumo de anestesiologia",t+": resumo"].find(x=>x.length<=62)??t+": resumo";
 

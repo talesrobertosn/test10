@@ -1,4 +1,4 @@
-import {MARCA} from "../marca";
+import {APLICATIVO_DADOS} from "../marca";
 import {afterEach,beforeEach,expect,test,vi} from "vitest";
 import {importar} from "./Backup";
 import {chavePerfil,ETAPAS,PROVAS} from "./minha/perfil";
@@ -7,7 +7,7 @@ import {exportarPerfil,validarPerfil,salvarPerfil,mesclarPerfil,unirPerfil} from
 
 const perfil={nome:"Luna",etapa:ETAPAS[1],prova:PROVAS[0]};
 const conquistas={ganhas:{1:0,3:42},pendentes:[3],avisos:true};
-const arquivo=(pessoal?:unknown)=>JSON.stringify({aplicativo:MARCA.nome,versao:1,historico:[],notas:{},favoritas:[],pessoal});
+const arquivo=(pessoal?:unknown)=>JSON.stringify({aplicativo:APLICATIVO_DADOS,versao:1,historico:[],notas:{},favoritas:[],pessoal});
 const dados=new Map<string,string>();
 beforeEach(()=>{
   dados.clear();

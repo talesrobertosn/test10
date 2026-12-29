@@ -527,7 +527,7 @@
   },
   {
    "id": "raquianestesia-e-peridural-037",
-   "frente": "Por que a morfina intratecal pode deprimir a respiração horas depois e o fentanil não?",
+   "frente": "Por que a morfina intratecal pode deprimir a respiração horas depois, bem mais que o fentanil?",
    "verso": "==Por ser hidrofílica, fica no líquor e sobe devagar até o encéfalo.== O fentanil, lipofílico, age rápido e se espalha pouco.",
    "fonte": {
     "livro": "Miller's Anesthesia",
@@ -627,10 +627,10 @@
    "frente": "Na peridural, qual é o principal fator do procedimento para definir os dermátomos bloqueados?",
    "verso": "==O nível da punção.== O bloqueio é em faixa: lombar espalha mais para cima, torácica alta mais para baixo.",
    "fonte": {
-    "livro": "Miller's Anesthesia",
-    "edicao": "9ª ed.",
-    "capitulo": "cap. 45",
-    "pagina": "1432"
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 35",
+    "pagina": "1388"
    },
    "questoes": [
     "conc-2025-ebserh-fgv-058",
@@ -701,8 +701,8 @@
   },
   {
    "id": "raquianestesia-e-peridural-049",
-   "frente": "Cateter peridural: 15 a 30 minutos após a dose surge nível alto demais, com pouco bloqueio motor. Onde ele está?",
-   "verso": "==No espaço subdural.== No líquor, o efeito aparece em poucos minutos.",
+   "frente": "Cateter peridural: 15 a 30 minutos após a dose surge nível alto demais, com pouco bloqueio motor. Que posição suspeitar?",
+   "verso": "==Espaço subdural.== No líquor, o efeito aparece em poucos minutos.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
@@ -818,7 +818,7 @@
   {
    "id": "raquianestesia-e-peridural-057",
    "frente": "Quais são os dois grandes fatores de risco para sintomas neurológicos transitórios?",
-   "verso": "==Lidocaína intratecal e posição de litotomia.== A bupivacaína quase nunca causa.",
+   "verso": "==Lidocaína intratecal e posição de litotomia.== Com os outros anestésicos é bem menos comum.",
    "fonte": {
     "livro": "Barash, Clinical Anesthesia",
     "edicao": "8ª ed.",

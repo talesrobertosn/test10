@@ -1,4 +1,4 @@
-import {MARCA} from "../marca";
+import {APLICATIVO_DADOS} from "../marca";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {chaveDados,gravar,ler,lerDados} from "./historico";
 import type {Dados,Tentativa} from "./tipos";
@@ -92,8 +92,8 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
     const {data,error}=await cliente.from(tabela).select("versao,dados").eq("usuario",usuario).abortSignal(sinal).maybeSingle();
     if(sinal.aborted||error)throw error??Error("Conexão interrompida");
     if(!ativa() || chaveDados!==chave)return;
-    const remoto=data?.dados ?? {...vazio,aplicativo:MARCA.nome,versao:1};
-    if(remoto.aplicativo!==MARCA.nome || remoto.versao!==1 || !Array.isArray(remoto.historico))
+    const remoto=data?.dados ?? {...vazio,aplicativo:APLICATIVO_DADOS,versao:1};
+    if(remoto.aplicativo!==APLICATIVO_DADOS || remoto.versao!==1 || !Array.isArray(remoto.historico))
       throw Error("Versão incompatível");
     const local=lerDados();
     let historico:Tentativa[];

@@ -1,3 +1,4 @@
+import {PREFIXO_RELATORIO} from "../../marca";
 import {useMemo,useState} from "react";
 import {Copy,Download} from "lucide-react";
 import {numero} from "../indicadores";
@@ -21,7 +22,7 @@ export function Exportar({parte}:{parte:Parte}){
   const pessoas=usarFonte("pessoas"),dias=usarFonte("dias"),relatos=usarFonte("relatos"),assinantes=usarFonte("assinantes"),cobrancas=usarFonte("cobrancas"),metas=usarFonte("metas");
   const lendo=[pessoas,dias,relatos,assinantes,cobrancas,metas].some(v=>v.estado==="carregando");
   const lista=useMemo(()=>{const d=<T,>(v:Vista<T>)=>v.estado==="pronto"?v.dados:undefined;return tabelas({pessoas:d(pessoas),dias:d(dias),relatos:d(relatos),assinantes:d(assinantes),cobrancas:d(cobrancas),metas:d(metas)},nivel)},[pessoas,dias,relatos,assinantes,cobrancas,metas,nivel]);
-  const faltam=lista.filter(t=>t.falta),base="anestesio-questoes-"+diaDe(Date.now())+(nivel==="tudo"?"":"-"+nivel),agora=()=>new Date().toISOString();
+  const faltam=lista.filter(t=>t.falta),base=PREFIXO_RELATORIO+"-"+diaDe(Date.now())+(nivel==="tudo"?"":"-"+nivel),agora=()=>new Date().toISOString();
   async function copiar(){try{await navigator.clipboard.writeText(emMarkdown(lista,nivel,agora()));dizer("Documento copiado.")}catch{dizer("O navegador não deixou copiar. Baixe o documento.")}}
   return <><Cabeca parte={parte}/>
     <Faixa tom="aviso" titulo="O arquivo pode ter dados pessoais">Guarde com cuidado, não publique e apague quando terminar. Ele é montado no seu navegador e não passa por outro serviço.</Faixa>

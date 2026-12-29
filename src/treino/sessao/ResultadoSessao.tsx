@@ -1,3 +1,4 @@
+import {PREFIXO_RELATORIO} from "../../marca";
 import {Comparacao} from "../Percentuais";
 import {baixarCsv} from "../csv";
 import {useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from "react";
@@ -81,7 +82,7 @@ export function ResultadoSessao({questoes,dados,estado,simulado,esgotado,abrir,r
   const doTema=(tema:string)=>questoesDoTema(acervo,tema,registro);
   const treinarTema=(tema:string)=>iniciar(doTema(tema),"treino");
   function exportar(){
-    baixarCsv("anestesio-questoes-sessao.csv",csvDaSessao(r,titulo,new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})));
+    baixarCsv(PREFIXO_RELATORIO+"-sessao.csv",csvDaSessao(r,titulo,new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})));
   }
   return <article className="ped-sessao rs">
     {revisao&&<ResultadoRevisao revisao={revisao} linhas={r.linhas} registro={registro}/>}

@@ -51,5 +51,5 @@ test("a revisão troca a letra exibida e mantém as duas fontes separadas",()=>{
   const resumo=renderToStaticMarkup(createElement(ResumoReal,{real,ano:2012,ordem:"EABCD"}));
   expect(resumo).toContain("A maioria marcou A.");
   const linhas=renderToStaticMarkup(createElement(Barras,{real,letra:"E",certa:false,turma:15}));
-  expect(linhas).toMatch(/Na prova real.*70%.*No AnestesioQuestões.*15%/);
+  expect(linhas).toMatch(/Na prova real.*70%.*No Banco do Anestesista.*15%/);
 });
