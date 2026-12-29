@@ -139,8 +139,8 @@ function Corpo({resumo,questoes}:{resumo:Resumo;questoes:Questao[]}){
           </ol>
           {sessoes.length>0&&<ol className="ini-sessoes" aria-label="Últimas sessões">
             {sessoes.map(({rodada,fim,respondidas})=><li key={rodada.chave}><a href={destinoDaRodada(rodada)}>
-              <span className="ini-sessoes__quando">{rodada.inicio?dataCurta(rodada.inicio):""}</span>
-              <span className="ini-sessoes__nome">{rodada.titulo} · {rodada.modo}</span>
+              <span className="ini-sessoes__nome">{rodada.titulo}</span>
+              <span className="ini-sessoes__quando">{rodada.inicio?dataCurta(rodada.inicio)+" · ":""}{rodada.modo}</span>
               <span className="ini-sessoes__estado" data-fim={fim}>{fim?"Ver resultado":respondidas+" de "+rodada.ids.length}</span>
             </a></li>)}
           </ol>}
