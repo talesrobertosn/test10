@@ -3,7 +3,7 @@ import {distribuirRevisoes,idsRevisaoHoje} from "../../estado/planoRevisao";
 import {chaveDoDia} from "../../util/dia";
 import {registros} from "../historico";
 import type {Prova,Questao,Tentativa} from "../tipos";
-import {atende,atrasos,estagios,eventosDe,FILTRO,motivo,movimento,ordenar,porDia,reincidente,resgatadas,resgate,resumoPeriodo,retencao,segundosPorRevisao,sequencia,serie,TODOS_SIMULADOS} from "./painel";
+import {atende,atrasos,estagios,eventosDe,FILTRO,motivo,movimento,ordenar,porDia,reincidente,resgatadas,resgate,resumoPeriodo,retencao,segundosPorRevisao,sequencia,serie,TODOS_SIMULADOS,quantidadeDaSessao} from "./painel";
 
 const DIA=86400000, agora=Date.parse("2026-12-20T15:00:00Z");
 const t=(id:string,dias:number,certa:boolean|null,confianca:Tentativa["confianca"]="seguro",segundos=30):Tentativa=>
@@ -68,4 +68,12 @@ describe("central de revisões",()=>{
     expect(sequencia(feitos,["2026-12-20"],[],agora)).toEqual({atual:2,maior:2,hojeConta:true});
     expect(porDia([]).size).toBe(0);
   });
+});
+
+it("quantidade: vazio mantém, e o limite é o que está disponível, até 200",()=>{
+  expect(quantidadeDaSessao("",10,50)).toBe(10);
+  expect(quantidadeDaSessao("25",10,50)).toBe(25);
+  expect(quantidadeDaSessao("80",10,50)).toBe(50);
+  expect(quantidadeDaSessao("0",10,50)).toBe(1);
+  expect(quantidadeDaSessao("900",10,500)).toBe(200);
 });
