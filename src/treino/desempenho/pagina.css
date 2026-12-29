@@ -300,6 +300,11 @@ main:has(.dpg) > .folha > .dpg > .dp-topo { border-radius: 0 0 var(--r3) var(--r
 .cal__rolagem { overflow-x: auto; padding: 3px 3px 0.4rem; }
 .cal__grade { display: grid; grid-auto-rows: var(--cal-q); gap: 3px; width: max-content; margin-inline: auto; }
 .cal__mes, .cal__semana { font-size: 10px; color: var(--dp-tinta-2); line-height: var(--cal-q); white-space: nowrap; }
+.cal__escolha { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.cal__escolha button, .cal__escolha input { min-width: 44px; min-height: 44px; border: 1px solid var(--dp-linha); border-radius: var(--r2); background: var(--dp-papel); color: var(--dp-tinta); font: inherit; }
+.cal__escolha button { display: grid; place-items: center; cursor: pointer; }
+.cal__escolha button:disabled { opacity: .4; cursor: default; }
+.cal__escolha input { padding: 0 10px; }
 .cal__dia { width: var(--cal-q); height: var(--cal-q); padding: 0; border: 0; border-radius: var(--r1); cursor: pointer; background: color-mix(in srgb, var(--dp-tinta) 9%, var(--dp-papel)); }
 .cal__dia--1 { background: color-mix(in srgb, var(--ds-serie) 30%, var(--dp-papel)); }
 .cal__dia--2 { background: color-mix(in srgb, var(--ds-serie) 54%, var(--dp-papel)); }

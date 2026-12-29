@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Clock3 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock3 } from "lucide-react";
 import { niveisCalendario, type DiaCalendario, type Evento } from "./calculos";
 import type { Rodada } from "../historico";
 import { diaDaSemana } from "../../util/dia";
@@ -60,6 +60,10 @@ export function Calendario({ dias, eventos, sessoes, treinarTema }: { dias: DiaC
     if (alvo) { definirEscolhido(alvo.chave); (rolagem.current?.querySelector(`[data-dia="${alvo.chave}"]`) as HTMLElement | null)?.focus(); }
   };
 
+  // Os quadrados são pequenos para o dedo: a data também se escolhe pelo campo e pelos botões.
+  const posicao = dias.indexOf(dia);
+  const irPara = (i: number) => { if (dias[i]) definirEscolhido(dias[i].chave); };
+
   return (
     <section className="ds-cartao cal" aria-labelledby="cal-titulo">
       <div className="ds-cartao__cabeca">
@@ -87,6 +91,12 @@ export function Calendario({ dias, eventos, sessoes, treinarTema }: { dias: DiaC
         </div>
       </div>
       <div className="cal__legenda" aria-hidden="true">menos {[0, 1, 2, 3, 4].map((q) => <i key={q} className={`cal__dia cal__dia--${q}`} />)} mais</div>
+
+      <div className="cal__escolha">
+        <button type="button" onClick={() => irPara(posicao - 1)} disabled={posicao <= 0} aria-label="Dia anterior"><ChevronLeft size={20} aria-hidden="true" /></button>
+        <input type="date" aria-label="Escolher a data" value={dia.chave} min={dias[0].chave} max={hoje.chave} onChange={(e) => irPara(dias.findIndex((d) => d.chave === e.target.value))} />
+        <button type="button" onClick={() => irPara(posicao + 1)} disabled={posicao >= dias.length - 1} aria-label="Dia seguinte"><ChevronRight size={20} aria-hidden="true" /></button>
+      </div>
 
       <div className="cal__detalhe" aria-live="polite">
         <h4>{dataLonga(dia.chave)}</h4>
