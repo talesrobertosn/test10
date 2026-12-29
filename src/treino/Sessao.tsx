@@ -449,13 +449,13 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       if (alvo?.closest("textarea,input,select,[contenteditable=true]")) return;
       const k=e.key.toLowerCase();
       const digito=Number(e.code.match(/^(?:Digit|Numpad)(\d)$/)?.[1] ?? k);
-      const emBloco=ehBloco(q)&&!corrigir&&!lembrarAntes,total=emBloco?linhasDoBloco(q):0;
-      if (emBloco && digito>0 && digito<=total) {
+      const emBloco=ehBloco(q)&&!corrigir&&!lembrarAntes,linhas=emBloco?linhasDoBloco(q):0;
+      if (emBloco && digito>0 && digito<=linhas) {
         focarLinha(digito-1);
         area.current?.querySelectorAll<HTMLElement>(".ped-linha-vf")[digito-1]?.querySelector<HTMLElement>(".ped-vf")?.focus();
       } else if (emBloco && (k==="v" || k==="f" && !e.shiftKey)) {
         marcarNoBloco(linha,k==="v"?"V":"F");
-        if(linha+1<total) focarLinha(linha+1);
+        if(linha+1<linhas) focarLinha(linha+1);
       } else if (emBloco && ["s","d","c"].includes(k) && !simulado) {
         const c=k==="s"?"seguro":k==="d"?"duvida":"chute",alvoLinha=marcaDe(item.valor,linha)?linha:linha-1;
         if(alvoLinha>=0&&marcaDe(item.valor,alvoLinha)) bloco.certeza(alvoLinha,c); else bloco.todas(c);
@@ -466,7 +466,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       // Com o foco na alternativa ou na confiança que a pessoa acabou de clicar, Enter confirma a resposta.
       } else if (k==="enter" && (!alvo?.closest("button,a,summary") || alvo.closest(".ped-opcao>button:first-child,.ped-segmentos button,.ped-vf[aria-pressed=true]"))) {
         if (corrigir || simulado) avancar(); else if(lembrarAntes) revelar(r=>[...r,q.id]); else responder();
-      } else if (k==="arrowright" || k==="n") { if(pos+1<total) ir(pos+1); else if(!avulsa) avancar(); }
+      } else if (k==="arrowright" || k==="n") avancar();
       else if (k==="arrowleft" || k==="p") ir(pos-1);
       else if (k==="a") {
         if(!caixaNotas.current) return;
