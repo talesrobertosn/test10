@@ -21,7 +21,7 @@ import {montarRanking,recortar} from "../temas/ranking";
 import type {PainelProps,Questao} from "../tipos";
 import {Analise,type Retrato} from "./Analise";
 import {Calendario} from "./Calendario";
-import {atende,DIA_CONTA,eventosDe,FILTRO,motivo,ORDENS,ordenar,porDia,resgatadas,resgate,SEGUNDOS_PADRAO,segundosPorRevisao,sequencia,SITUACOES,TODOS_SIMULADOS,vencida,type Filtro,type Ordem,type Registros,type Situacao} from "./painel";
+import {atende,DIA_CONTA,eventosDe,FILTRO,motivo,ORDENS,ordenar,porDia,resgatadas,resgate,SEGUNDOS_PADRAO,segundosPorRevisao,sequencia,SITUACOES,TODOS_SIMULADOS,vencida,quantidadeDaSessao,MAXIMO_DA_SESSAO,type Filtro,type Ordem,type Registros,type Situacao} from "./painel";
 import "./revisao.css";
 
 /*
@@ -102,6 +102,8 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   const [unidade,porUnidade]=useState<"tempo"|"questoes">("tempo");
   const [tempo,definirTempo]=useState(10);
   const [quantidade,definirQuantidade]=useState(10);
+  // O campo aceita ficar vazio enquanto se digita; o número só é conferido ao sair.
+  const [digitado,digitar]=useState<string|null>(null);
   const [dia,mostrarDia]=useState<{chave:string}>();
   const [previa,prever]=useState<{ids:string[];titulo:string}>();
 
@@ -176,7 +178,10 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   },[resumos,fila,todos,mapa]);
   const album=usarAlbum(dados,questoes);
   const emblemas=[2,6,17,10].map(id=>album.emblemas.find(e=>e.id===id)).filter(e=>!!e);
-  const montada=[...idsHoje,...fila.filter(id=>!idsHoje.includes(id))].slice(0,unidade==="tempo"?Math.max(1,Math.floor(tempo*60/segundos)):quantidade);
+  const candidatas=[...idsHoje,...fila.filter(id=>!idsHoje.includes(id))];
+  const pedidas=quantidadeDaSessao(digitado??String(quantidade),quantidade,candidatas.length);
+  const montada=candidatas.slice(0,unidade==="tempo"?Math.max(1,Math.floor(tempo*60/segundos)):pedidas);
+  const conferirQuantidade=()=>{if(digitado!==null){definirQuantidade(pedidas);digitar(null)}};
 
   const areaUnica=filtro.areas.length===1?" de "+filtro.areas[0]:"";
   const titulo=idsHoje.length?quantas(idsHoje.length)+areaUnica+" para hoje":folga?"Hoje é dia de folga":feitas?"Revisão de hoje em dia":"Tudo em dia por aqui";
@@ -236,8 +241,9 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
         <article className="rv-folha"><Cabeca titulo="Quanto tempo você tem agora?" texto="Uma sessão pequena também vale."/>
           <Segmentos nome="Escolher por tempo ou por questões" valor={unidade} aoMudar={porUnidade} opcoes={[["tempo","Por tempo"],["questoes","Por questões"]]}/>
           {unidade==="tempo"?<div className="rv-tempos">{[5,10,15].map(v=><button type="button" key={v} aria-pressed={tempo===v} onClick={()=>definirTempo(v)}><b>{v} min</b><small>umas {Math.max(1,Math.floor(v*60/segundos))} questões</small></button>)}</div>
-            :<label className="rv-quantas">Quantas questões<input type="number" inputMode="numeric" min={1} max={Math.max(1,fila.length)} value={quantidade} onChange={e=>definirQuantidade(Math.max(1,Math.min(200,Math.floor(+e.target.value)||1)))}/></label>}
-          <button type="button" className="cd-botao" disabled={!fila.length} onClick={()=>ver(montada,"Sessão no seu tempo")}>Ver minha sessão <ArrowRight size={16} aria-hidden="true"/></button>
+            :<label className="rv-quantas">Quantas questões<input type="number" inputMode="numeric" min={1} max={Math.max(1,Math.min(MAXIMO_DA_SESSAO,candidatas.length))} value={digitado??pedidas} onChange={e=>digitar(e.target.value)} onBlur={conferirQuantidade}/>
+              <small>{candidatas.length} {candidatas.length===1?"disponível":"disponíveis"}{candidatas.length>MAXIMO_DA_SESSAO&&", até "+MAXIMO_DA_SESSAO+" por sessão"}</small></label>}
+          <button type="button" className="cd-botao" disabled={!fila.length} onClick={()=>{conferirQuantidade();ver(montada,"Sessão no seu tempo")}}>Ver minha sessão <ArrowRight size={16} aria-hidden="true"/></button>
           <p className="rv-nota">{fila.length?idsHoje.length?"Começa pelas de hoje; se couber mais, adianta as dos próximos dias.":"Sessão extra, com o que venceria nos próximos dias.":"Ainda não há questões na revisão."} {segundos===SEGUNDOS_PADRAO?"Tempo estimado em 40 segundos por questão.":"Tempo medido nas suas revisões."}</p>
         </article>
         <article className="rv-folha"><Cabeca titulo={vencidasGerais?milhar(vencidasGerais)+(vencidasGerais===1?" vencida":" vencidas")+", um passo por vez":"Sua fila está em dia"} texto="O ritmo espalha o acumulado pelos próximos dias."/>

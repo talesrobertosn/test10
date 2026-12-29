@@ -1,6 +1,7 @@
 import {useMemo,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,CalendarDays} from "lucide-react";
 import {diaCivil,chaveCivil,diaDaSemana,somarDias} from "../../util/dia";
+import {moverNaGrade} from "../../util/setasNaGrade";
 import type {DiaFeito,Roteiro} from "../plano/painel";
 import type {Marca,Opcoes} from "./estado";
 import type {Plano} from "../ritmo";
@@ -46,6 +47,7 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,marcas,opc
     return lista;
   },[naSemana,semana,mes,doPlano,feitos,plano.folgas,hoje,inicio,prova,fim]);
   const sel=celulas.find(c=>c.chave===escolhida)??celulas.find(c=>c.hoje)??celulas.find(c=>!c.outro)!;
+  const parada=sel.estado!=="fora"?sel.chave:celulas.find(c=>c.estado!=="fora")?.chave;
   // Na vista mensal a grade também começa na segunda-feira.
   const inicioDaSemana=naSemana?0:Math.floor(celulas.indexOf(sel)/7)*7;
   const paraImprimir=celulas.slice(inicioDaSemana,inicioDaSemana+7);
@@ -96,12 +98,12 @@ export function Calendario({p,plano,feitos,inicio,porId,resumos,lidos,marcas,opc
         </div>
       </header>
       <ol className="cg-mes__semana" aria-hidden="true">{[1,2,3,4,5,6,0].map(d=><li key={d}>{SEM3[d]}</li>)}</ol>
-      <ol className="cg-mes__grade">
+      <ol className="cg-mes__grade" onKeyDown={e=>{const k=moverNaGrade(e)?.dataset.dia;if(k) escolher(k)}}>
         {celulas.map(c=>{
           const lista=itens(c),topo=lista[0];
           const estimativa=naSemana&&!c.passado&&c.plano&&n(c)>0&&c.estado!=="folga"?tempo(minutosDe(n(c),p.minutosQuestao)):"";
           return <li key={c.chave} className={c.outro?"cg-dia--outro":""}><button type="button" className={`cg-dia cg-dia--${c.estado}${c.hoje?" cg-dia--hoje":""}`}
-            aria-pressed={sel.chave===c.chave} disabled={c.estado==="fora"} onClick={()=>escolher(c.chave)}
+            aria-pressed={sel.chave===c.chave} disabled={c.estado==="fora"} data-dia={c.chave} tabIndex={c.chave===parada?0:-1} onClick={()=>escolher(c.chave)}
             aria-label={`${longa(c.chave)}: ${texto(c)||"sem tarefa"}${estimativa?", duração estimada "+estimativa:""}${topo&&c.estado!=="folga"?", "+topo.nome:""}${etiqueta(c)?", "+etiqueta(c):""}${c.mini?", dia de mini-simulado":""}${marco?.data===c.chave?", "+marco.nome:""}`}>
             <span className="cg-dia__n"><span><b className="cg-dia__sem">{SEM3[diaDaSemana(c.chave)]} </b>{+c.chave.slice(8)}{c.hoje && <em> hoje</em>}</span>{c.mini && <img className="cg-selo-mini" src={selo} alt="" width={22} height={22} loading="lazy" decoding="async" draggable={false}/>}</span>
             {(etiqueta(c) || marco?.data===c.chave) && <span className="cg-dia__marca">{marco?.data===c.chave && <b>{marco.nome}</b>}{etiqueta(c) && c.estado!=="final" && <i>{etiqueta(c)}</i>}</span>}

@@ -24,6 +24,7 @@ export function AvaliarComentario({id,versao=null}:{id:string;versao?:string|nul
   const [motivo,escolher]=useState<MotivoNota|null>(null);
   const [frase,escrever]=useState("");
   const [explicando,explicar]=useState(false);
+  const [parada,parar]=useState<number|null>(null);
   const usuario=contaDoEstudo();
   useEffect(()=>{definir(lerAvaliacoes()[id]);if(ativa) void reenviarPendentes()},[ativa,usuario,id]);
   // Sem servidor de contas (desenvolvimento local) o treino é livre e a nota fica no aparelho.
@@ -61,14 +62,23 @@ export function AvaliarComentario({id,versao=null}:{id:string;versao?:string|nul
     <button type="button" className="ped-av__mudar" onClick={()=>mudar(true)}>Mudar</button>
   </div>;
   const titulo="ped-av-"+id;
+  // Uma só parada de Tab; as setas movem o foco e a nota só é registrada com clique, Enter ou Espaço.
+  const noTab=parada??atual?.nota??1;
+  function mover(e:React.KeyboardEvent<HTMLDivElement>){
+    const passo=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;
+    if(!passo) return;
+    e.preventDefault();
+    const notas=e.currentTarget.querySelectorAll<HTMLElement>(".ped-av__nota"),de=Array.from(notas).indexOf(e.target as HTMLElement);
+    notas[(de+passo+notas.length)%notas.length]?.focus();
+  }
   return <div className="ped-av ped-av--regua">
     <div className="ped-av__linha">
       <p className="ped-av__pergunta"><span id={titulo}>Nota para este comentário</span>
         <button type="button" className="ped-av__info" aria-expanded={explicando} aria-label="Por que dar nota" onClick={()=>explicar(!explicando)}><CircleHelp aria-hidden="true"/></button></p>
-      <div className="ped-av__regua" role="radiogroup" aria-labelledby={titulo} onMouseLeave={()=>acender(0)}>
+      <div className="ped-av__regua" role="radiogroup" aria-labelledby={titulo} onMouseLeave={()=>acender(0)} onKeyDown={mover}>
         {NOTAS.map(n=><button key={n} type="button" role="radio" aria-checked={atual?.nota===n} aria-label={"Nota "+n+" de 10"}
-          className="ped-av__nota" data-acesa={n<=acesa} style={cor(n)}
-          onMouseEnter={()=>acender(n)} onFocus={()=>acender(n)} onBlur={()=>acender(0)} onClick={()=>darNota(n)}>{n}</button>)}
+          className="ped-av__nota" tabIndex={n===noTab?0:-1} data-acesa={n<=acesa} style={cor(n)}
+          onMouseEnter={()=>acender(n)} onFocus={()=>{acender(n);parar(n)}} onBlur={()=>acender(0)} onClick={()=>darNota(n)}>{n}</button>)}
       </div>
     </div>
     <p className="ped-av__sub">{explicando

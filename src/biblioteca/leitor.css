@@ -1,10 +1,10 @@
 /* O leitor de resumos do Ped: a estrutura é a do leitor de e-book do Orto Questões (tela inteira, barra, painel lateral,
    rolagem ou páginas, menu de seleção, cartão do destaque); o papel, as cores e as letras são do Ped. */
-.lr{--lr-fundo:#f7f8f8;--lr-texto:#33253A;--lr-texto-2:#6E5F73;--lr-traco:#E7DAC8;--lr-cartao:#FFFFFF;--lr-realce:#17806F;--lr-tinta:#09685f;--lr-veu:#DDF3EF;--lr-sobre:#FFFFFF;--lr-margem:var(--r3);
+.lr{--lr-fundo:#f7f8f8;--lr-texto:#33253A;--lr-texto-2:#6E5F73;--lr-traco:#E7DAC8;--lr-cartao:#FFFFFF;--lr-realce:#17806F;--lr-tinta:#09685f;--lr-veu:#DDF3EF;--lr-sobre:#FFFFFF;--lr-erro:#a82d1f;--lr-margem:var(--r3);
   --lr-livro:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;--lr-letra:var(--lr-livro);
   position:fixed;inset:0;z-index:1050;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--lr-fundo);color:var(--lr-texto);font:400 16px/1.5 var(--fonte-texto);outline:0;color-scheme:light}
 .lr[data-tema=sepia]{--lr-fundo:#eef2f3;--lr-texto:#43301F;--lr-texto-2:#7A6450;--lr-traco:#DCC7A3;--lr-cartao:#FBF2DF;--lr-realce:#8A531B;--lr-tinta:#8A531B;--lr-veu:#EBD9B4;--lr-sobre:#f7f8f8}
-.lr[data-tema=noite]{--lr-fundo:#1B1830;--lr-texto:#e6ecef;--lr-texto-2:#B3A8CC;--lr-traco:#3C3558;--lr-cartao:#262140;--lr-realce:#8adccd;--lr-tinta:#8adccd;--lr-veu:#17373d;--lr-sobre:#12302C;color-scheme:dark}
+.lr[data-tema=noite]{--lr-fundo:#1B1830;--lr-texto:#e6ecef;--lr-texto-2:#B3A8CC;--lr-traco:#3C3558;--lr-cartao:#262140;--lr-realce:#8adccd;--lr-tinta:#8adccd;--lr-veu:#17373d;--lr-sobre:#12302C;--lr-erro:#ff9d90;color-scheme:dark}
 .lr[data-familia=moderna]{--lr-letra:var(--fonte-texto)}
 .lr :is(h1,h2,h3,p,ol,ul,dl,dd){margin:0}
 .lr :is(ol,ul){padding:0;list-style:none}
@@ -21,7 +21,9 @@
 .lr-ident b{font:700 15.5px/1.2 var(--fonte-titulo);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lr-salvo{font-size:12px;color:var(--lr-texto-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lr-salvo::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lr-realce);margin-right:6px;vertical-align:1px}
-.lr-salvo--falha{color:#C0392B}.lr-salvo--falha::before{background:#C0392B}
+.lr-salvo--falha{color:var(--lr-erro)}.lr-salvo--falha::before{background:var(--lr-erro)}
+.lr-falha{position:absolute;z-index:6;left:50%;top:max(68px,calc(env(safe-area-inset-top) + 68px));transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 14px;border:2px solid var(--lr-erro);border-radius:var(--r2);background:var(--lr-cartao);color:var(--lr-erro);font:700 14px/1.35 var(--fonte-texto)}
+.lr-falha button{min-height:44px;padding:0 14px;border:1px solid var(--lr-erro);border-radius:var(--r2);background:none;color:inherit}
 .lr-ferramentas{display:flex;align-items:center;gap:1px;flex:0 0 auto}
 .lr-ferr{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:44px;padding:0 8px;border:0;border-radius:var(--r2);background:none;font:650 14px var(--fonte-texto)!important;white-space:nowrap}
 .lr-ferr>span{display:none}

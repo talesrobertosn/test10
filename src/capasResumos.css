@@ -1,0 +1,37 @@
+/* A aquarela fica na parte de cima. A faixa de título cresce com o texto. */
+.bbc-fileira:not(.bbc-fileira--larga) .bbc-fileira__trilho{grid-auto-columns:clamp(168px,15vw,198px)}
+.bb-grupos .bbc-grade,.bbc-grade:has(.bbc-cartao){grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.ini .ini-capas{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+@media(max-width:960px){
+  .ini .ini-capas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:170px;overflow-x:auto}
+}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa:not(.bbc-capa--mini){
+  display:flex;aspect-ratio:auto;min-width:0;isolation:isolate;
+  background:var(--ped-cartao);border:1px solid var(--ped-traco);
+  box-shadow:0 3px 0 var(--ped-traco);color:var(--ped-texto);
+}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa:not(.bbc-capa--mini)::after{content:none}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa:not(.bbc-capa--mini)::before{
+  background:var(--ped-marca);width:4px;box-shadow:none;bottom:auto;height:65cqw;
+}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa__area{
+  position:relative;inset:auto;padding:9px 8px 2px 12px;color:var(--ped-marca-forte);
+  font-size:11px!important;line-height:1.3;text-align:left;letter-spacing:.035em;
+}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa:not(.bbc-capa--mini) .bbc-capa__arte{
+  position:relative;inset:auto;z-index:auto;overflow:hidden;height:65cqw;flex:none;
+}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa:not(.bbc-capa--mini) .bbc-capa__tecido{object-fit:cover;object-position:center 75%}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa:not(.bbc-capa--mini) .bbc-capa__objeto{width:48%;height:65%;left:44%;top:8%;filter:none}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa__titulo{
+  position:relative;inset:auto;display:flex;align-items:center;flex:1;
+  background:#103944;color:#fff;padding:10px 12px 6px;text-align:left;
+  font-size:clamp(17px,10.8cqw,21px)!important;font-weight:700;line-height:1.15;
+  min-height:5.25em;overflow-wrap:anywhere;hyphens:manual;
+}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa__pe{
+  position:relative;inset:auto;background:#103944;color:#a3e5d6;text-align:left;
+  font-size:11px;padding:0 12px 11px;visibility:visible;
+}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa.bbc-capa--andamento .bbc-capa__pe{color:transparent}
+:is(.bbc-cartao,.ini-capas,.bb-insp__palco) .bbc-capa:has(.bbc-capa__titulo) :is(.bbc-capa__lido,.bbc-capa__fav){top:30px}

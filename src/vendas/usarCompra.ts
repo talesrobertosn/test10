@@ -22,16 +22,18 @@ export function usarCompra(){
   const atual=useRef(conta);
   atual.current=conta;
 
-  const conferir=useCallback(async():Promise<Assinatura|null>=>{
+  /** undefined quando o servidor não respondeu; null quando não há o que mostrar. */
+  const conferir=useCallback(async():Promise<Assinatura|null|undefined>=>{
     const dono=atual.current;
     if(!dono) return null;
-    const valor=await servico.assinatura().catch(()=>null);
+    let semResposta=false;
+    const valor=await servico.assinatura().catch(()=>{semResposta=true;return null});
     if(atual.current!==dono) return null;
     // Pagamento confirmado: o resto do site abre sem recarregar.
     if(valor?.ativa) void conferirAcesso();
     // Uma falha de rede não apaga o que já se sabia desta conta.
     ler(antes=>valor||antes?.conta!==dono?{conta:dono,valor}:antes);
-    return valor;
+    return semResposta?undefined:valor;
   },[]);
   useEffect(()=>{abrir(null);if(conta) void conferir()},[conta,conferir]);
 

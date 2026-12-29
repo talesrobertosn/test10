@@ -1,0 +1,900 @@
+{
+ "area": "Antes e depois da cirurgia",
+ "subtema": "Avaliação pré-anestésica",
+ "cartoes": [
+  {
+   "id": "avaliacao-pre-anestesica-001",
+   "frente": "Antes de uma cirurgia eletiva, quando vale encaminhar o paciente a um parecer de outro especialista?",
+   "verso": "==Quando há doença nova, descompensada ou que exija tratamento==, e com uma pergunta específica. Encaminhar de rotina para \"liberar\" é desperdício.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "299"
+   },
+   "questoes": [
+    "me1-2020-tri-01-regular-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Para que ela serve e quem responde por ela"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-002",
+   "frente": "Na definição de anestesia geral, o que acontece com a consciência e a resposta à dor?",
+   "verso": "==Há inconsciência, e o paciente não desperta nem com estímulo doloroso repetido.== Definição que fale em \"consciência\" preservada está errada.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 25",
+    "pagina": "476"
+   },
+   "questoes": [
+    "conc-2015-spdm-hmmu-037"
+   ],
+   "resumo": "Avaliação pré-anestésica#Plano anestésico e consentimento"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-003",
+   "frente": "ASA II e ASA III têm doença sistêmica. O que separa as duas?",
+   "verso": "==A limitação funcional.== Na II a doença é leve e não limita a função; na III é grave e limita.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "299"
+   },
+   "questoes": [
+    "conc-2012-jc-21822-020",
+    "conc-2012-jc-21822-049"
+   ],
+   "resumo": "Avaliação pré-anestésica#Estado físico da ASA"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-004",
+   "frente": "Qual expressão na história faz o paciente passar de ASA III para ASA IV?",
+   "verso": "==Ameaça constante à vida.== A IV é doença grave que ameaça a vida o tempo todo; a III limita a função, mas sem essa ameaça.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "299"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-042"
+   ],
+   "resumo": "Avaliação pré-anestésica#Estado físico da ASA"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-005",
+   "frente": "Homem com angina vai operar uma varicocele. O porte pequeno da cirurgia baixa a classe ASA?",
+   "verso": "==Não. A cirurgia não entra na classe.== O estado físico descreve o paciente; o risco total é que soma paciente e procedimento.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "987"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-021"
+   ],
+   "resumo": "Avaliação pré-anestésica#Estado físico da ASA"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-006",
+   "frente": "Idoso de 80 anos, ativo e com boa cognição: a idade sozinha o torna ASA III?",
+   "verso": "==Não. O Fundamentos o classifica como ASA II.== Idade, por si, não define a classe.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "297"
+   },
+   "resumo": "Avaliação pré-anestésica#Estado físico da ASA"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-007",
+   "frente": "Que perguntas de esforço mostram se o paciente alcança 4 MET?",
+   "verso": "==Subir um ou dois lances de escada ou andar rápido no plano== sem dispneia, dor no peito ou tontura. Abaixo disso a capacidade é baixa.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "299"
+   },
+   "questoes": [
+    "me1-2021-tri-01-regular-004",
+    "conc-2015-ebserh-hdt-uft-041"
+   ],
+   "resumo": "Avaliação pré-anestésica#Capacidade funcional"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-008",
+   "frente": "Operação de emergência em paciente de alto risco cardíaco: pede-se avaliação cardíaca antes?",
+   "verso": "==Não. Opera sem mais avaliação e vigia depois.== Emergência é ameaça à vida ou ao membro se não operar em até 6 horas, e ela mesma aumenta o risco.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "931"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-074"
+   ],
+   "resumo": "Avaliação pré-anestésica#Primeiro a urgência, depois a instabilidade"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-009",
+   "frente": "Quanto a diretriz americana manda esperar, após um infarto, para uma cirurgia não urgente?",
+   "verso": "==60 dias.== O risco de infarto ou morte fica bem maior quando se opera antes disso.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "932"
+   },
+   "resumo": "Avaliação pré-anestésica#Primeiro a urgência, depois a instabilidade"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-010",
+   "frente": "No índice de risco cardíaco revisado (RCRI, ou de Lee), quais são os três itens que vêm de história cardiovascular ou cerebral?",
+   "verso": "==Doença isquêmica, insuficiência cardíaca e doença cerebrovascular.== Cada um vale um ponto; idade, fumo e hipertensão não entram.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "933"
+   },
+   "questoes": [
+    "me1-2021-tri-01-substitutiva-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Os índices de risco"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-011",
+   "frente": "Além dos três itens de doença cardíaca e cerebral, o que mais pontua no RCRI?",
+   "verso": "==Cirurgia intraperitoneal, intratorácica ou vascular suprainguinal; diabetes com insulina; creatinina acima de 2,0 mg/dL.== Diabético só com metformina não pontua.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "933"
+   },
+   "questoes": [
+    "me1-2021-tri-01-substitutiva-004",
+    "me1-2026-quad-01-regular-008"
+   ],
+   "resumo": "Avaliação pré-anestésica#Os índices de risco"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-012",
+   "frente": "No algoritmo americano, a partir de quantos pontos do RCRI o risco é considerado elevado?",
+   "verso": "==2 ou mais.== Com 0 ou 1 o risco é baixo, menor que 1% de infarto ou morte.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "932"
+   },
+   "questoes": [
+    "me1-2021-tri-01-regular-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Os índices de risco"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-013",
+   "frente": "Quando considerar teste de estresse antes de cirurgia não cardíaca?",
+   "verso": "==Risco elevado, capacidade funcional baixa ou desconhecida e resultado que mude a conduta.== Faltando um deles, o teste não se justifica.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "306"
+   },
+   "questoes": [
+    "me1-2021-tri-01-substitutiva-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Quem precisa de teste de estresse"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-014",
+   "frente": "Candidato a teste de estresse que não consegue caminhar. Qual exame?",
+   "verso": "==Estresse farmacológico==: ecocardiograma com dobutamina ou cintilografia com vasodilatador.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "898"
+   },
+   "questoes": [
+    "me1-2021-tri-01-substitutiva-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Quem precisa de teste de estresse"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-015",
+   "frente": "Teste de estresse alterado antes de cirurgia vascular obriga a revascularizar o coração primeiro?",
+   "verso": "==Não.== A indicação é a mesma que existiria sem a cirurgia; o grande ensaio não mostrou menor mortalidade que com tratamento clínico.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "308"
+   },
+   "questoes": [
+    "conc-2013-ararangua-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Quem precisa de teste de estresse"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-016",
+   "frente": "Revascularizado há anos, assintomático e sem piora clínica: pedir ecocardiograma antes da cirurgia?",
+   "verso": "==Não.== O ecocardiograma responde a perguntas focadas, como dispneia sem causa ou insuficiência que piorou; de rotina, não se faz.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "988"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-076"
+   ],
+   "resumo": "Avaliação pré-anestésica#Eletrocardiograma, ecocardiograma e biomarcadores"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-017",
+   "frente": "Para que serve dosar BNP ou NT-proBNP no pré-operatório?",
+   "verso": "==Estratificar o risco de evento cardíaco, além dos fatores clínicos.== Não dizem a causa: valvopatia, disfunção direita e fibrilação atrial também os elevam.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "933"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-041",
+    "me1-2026-quad-01-regular-009"
+   ],
+   "resumo": "Avaliação pré-anestésica#Eletrocardiograma, ecocardiograma e biomarcadores"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-018",
+   "frente": "Bloqueio de ramo esquerdo no pré-operatório lembra que tipo de problema?",
+   "verso": "==Cardiopatia estrutural==: hipertensiva, isquêmica, miocardiopatia ou valvopatia. Já o direito aponta para pressão alta no ventrículo direito, entre outras causas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "943"
+   },
+   "questoes": [
+    "me1-2023-tri-01-regular-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#O que o eletrocardiograma pode mostrar"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-019",
+   "frente": "Bloqueio de ramo direito isolado em assintomático, sem suspeita de doença associada: o que fazer?",
+   "verso": "==Não investigar mais.== Sozinho, bloqueio de ramo não indica maior risco cardiovascular perioperatório.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "944"
+   },
+   "questoes": [
+    "me1-2023-tri-01-regular-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#O que o eletrocardiograma pode mostrar"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-020",
+   "frente": "Fibrilação atrial nova e rápida em paciente com tremor, emagrecimento e calor. Em que causa pensar?",
+   "verso": "==Hipertireoidismo.== No paciente sintomático é prudente adiar a eletiva.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "312"
+   },
+   "questoes": [
+    "conc-2013-ararangua-023"
+   ],
+   "resumo": "Avaliação pré-anestésica#O que o eletrocardiograma pode mostrar"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-021",
+   "frente": "A partir de que pressão vale pesar adiar a cirurgia eletiva para tratar, segundo o Miller?",
+   "verso": "==Sistólica de 180 ou diastólica de 110 mmHg.== Abaixo disso, sem lesão de órgão que mude o quadro, siga; não há prova de que adiar melhore o desfecho.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "929"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-058"
+   ],
+   "resumo": "Avaliação pré-anestésica#Hipertensão"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-022",
+   "frente": "Quanto esperar para cirurgia eletiva após stent convencional e após farmacológico?",
+   "verso": "==Convencional: 30 dias ou mais. Farmacológico: idealmente 6 meses.== Parar a dupla antiagregação cedo arrisca trombose do stent.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "936"
+   },
+   "questoes": [
+    "tea-2018-022"
+   ],
+   "resumo": "Avaliação pré-anestésica#Stent, betabloqueador e o miocárdio em risco"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-023",
+   "frente": "O que os ensaios mostram ao começar betabloqueador para proteger o coração na cirurgia?",
+   "verso": "==Menos infarto, ao custo de mais AVC, hipotensão e morte.== Quem já usa mantém; iniciar só em casos selecionados, com antecedência e nunca no dia.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "936"
+   },
+   "questoes": [
+    "conc-2013-ararangua-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Stent, betabloqueador e o miocárdio em risco"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-024",
+   "frente": "No coronariopata, por que a taquicardia é duplamente ruim?",
+   "verso": "==Aumenta o consumo de oxigênio e encurta a diástole==, que é quando o ventrículo esquerdo recebe perfusão.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 3",
+    "pagina": "50"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-029"
+   ],
+   "resumo": "Avaliação pré-anestésica#Stent, betabloqueador e o miocárdio em risco"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-025",
+   "frente": "Quais cardiopatias ainda pedem profilaxia de endocardite antes de procedimento dentário na gengiva?",
+   "verso": "==Prótese ou material protético valvar, endocardite prévia, certas cianóticas congênitas e transplantado com valvopatia.== Intubação não é indicação.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "943"
+   },
+   "questoes": [
+    "conc-2012-jc-20704-039"
+   ],
+   "resumo": "Avaliação pré-anestésica#Valvas e endocardite"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-026",
+   "frente": "Qual é o fator cirúrgico mais importante para complicação pulmonar pós-operatória?",
+   "verso": "==O local da incisão.== Quanto mais perto do diafragma, pior: caem a capacidade residual funcional e a força diafragmática.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "311"
+   },
+   "questoes": [
+    "me1-2018-tri-01-regular-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Quem complica"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-027",
+   "frente": "Asma controlada, gasometria e espirometria: entram entre os preditores gerais de complicação pulmonar?",
+   "verso": "==Não.== Já albumina menor que 35 g/L, ASA II ou mais, idade avançada e DPOC entram.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "954"
+   },
+   "questoes": [
+    "conc-2022-pm-sp-fgv-034",
+    "me1-2025-tri-01-substitutiva-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Quem complica"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-028",
+   "frente": "Que dois valores são indispensáveis antes de ressecar pulmão, e acima de quanto o risco é baixo?",
+   "verso": "==VEF1 e difusão de monóxido de carbono, ambos previstos para o pós-operatório acima de 60%.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "951"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-025"
+   ],
+   "resumo": "Avaliação pré-anestésica#Exames pulmonares"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-029",
+   "frente": "Infecção de via aérea superior com febre alta em quem tem comorbidades: quanto adiar a eletiva?",
+   "verso": "==Até 4 semanas depois da resolução.== Quadro leve em pessoa sadia pode seguir.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "954"
+   },
+   "resumo": "Avaliação pré-anestésica#Asma, DPOC e infecção das vias aéreas"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-030",
+   "frente": "Fumante que para 2 dias antes da cirurgia já ganha o quê?",
+   "verso": "==Menos carboxiemoglobina e melhor depuração mucociliar.== Menos complicação pulmonar leva semanas.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "310"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-050"
+   ],
+   "resumo": "Avaliação pré-anestésica#Tabagismo"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-031",
+   "frente": "No STOP-Bang, quais são os cortes de IMC, idade e pescoço?",
+   "verso": "==IMC de 35 kg/m² ou mais, idade de 50 anos ou mais e pescoço acima de 40 cm.== Esses são os do questionário; outras ferramentas usam cortes diferentes.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "952"
+   },
+   "questoes": [
+    "me1-2022-tri-01-substitutiva-004",
+    "tea-2019-051",
+    "me2-2022-tri-04-substitutiva-003"
+   ],
+   "resumo": "Avaliação pré-anestésica#Apneia obstrutiva do sono"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-032",
+   "frente": "Hipertensa bem controlada com remédio e mulher: esses dois dados somam pontos no STOP-Bang?",
+   "verso": "==Só a hipertensão: conta tratada ou não.== No sexo, só o masculino pontua.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "952"
+   },
+   "questoes": [
+    "me2-2020-tri-03-regular-002",
+    "me1-2022-tri-01-substitutiva-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Apneia obstrutiva do sono"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-033",
+   "frente": "Como posicionar o paciente para o Mallampati?",
+   "verso": "==Sentado, cabeça neutra, boca aberta, língua para fora e sem fonar.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1379"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-023",
+    "tea-2019-052"
+   ],
+   "resumo": "Avaliação pré-anestésica#Mallampati"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-034",
+   "frente": "Só se vê o palato duro na boca aberta. Que classe de Mallampati é, e o que se veria na III?",
+   "verso": "==É a IV. Na III aparece o palato mole.== A figura de um capítulo do Miller inclui a base da úvula na III.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "305"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-023"
+   ],
+   "resumo": "Avaliação pré-anestésica#Mallampati"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-035",
+   "frente": "Falta de dentes: o que muda na ventilação sob máscara e na laringoscopia?",
+   "verso": "==Piora a máscara e facilita a laringoscopia.== É a troca que a banca costuma explorar.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "892"
+   },
+   "questoes": [
+    "tea-2018-023"
+   ],
+   "resumo": "Avaliação pré-anestésica#Outras medidas"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-036",
+   "frente": "Criança com síndrome de Down vai à anestesia. O que examinar antes, pensando na via aérea?",
+   "verso": "==A coluna cervical: mobilidade do pescoço e sinais de compressão medular.== Vale também na artrite reumatoide e no trauma.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "892"
+   },
+   "questoes": [
+    "conc-2013-itajai-008"
+   ],
+   "resumo": "Avaliação pré-anestésica#Outras medidas"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-037",
+   "frente": "Na resposta motora do Glasgow, quanto valem a flexão de retirada e a flexão anormal?",
+   "verso": "==Retirada vale 4; flexão anormal (decorticação) vale 3.== A palavra \"flexor\" sozinha engana.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 30",
+    "pagina": "573"
+   },
+   "questoes": [
+    "tea-2019-052",
+    "tea-2018-023"
+   ],
+   "resumo": "Avaliação pré-anestésica#Escalas neurológicas"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-038",
+   "frente": "A escala de Fisher, na hemorragia subaracnóidea, é baseada em quê?",
+   "verso": "==Na tomografia==: quantidade e distribuição do sangue, não no exame clínico.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 84",
+    "pagina": "2680"
+   },
+   "questoes": [
+    "tea-2019-052"
+   ],
+   "resumo": "Avaliação pré-anestésica#Escalas neurológicas"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-039",
+   "frente": "Jejum mínimo eletivo para líquido claro, leite materno e fórmula infantil?",
+   "verso": "==2, 4 e 6 horas.== Leite não humano acompanha a fórmula.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "913"
+   },
+   "questoes": [
+    "conc-2008-gravata-001",
+    "conc-2012-jc-21822-019"
+   ],
+   "resumo": "Avaliação pré-anestésica#Os prazos"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-040",
+   "frente": "Bebida com carboidrato antes da cirurgia: até quando, e o que faz com a resistência à insulina?",
+   "verso": "==Até 2 horas antes, como líquido claro, e reduz a resistência pós-operatória.== Dizer que ajuda por aumentar a resistência é inverter.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "417"
+   },
+   "questoes": [
+    "nac-2022-me1-004",
+    "tsa-2016-amarela-075"
+   ],
+   "resumo": "Avaliação pré-anestésica#Carboidrato antes da cirurgia"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-041",
+   "frente": "Vítima de trauma em jejum há 8 horas: pode ser tratada como estômago vazio?",
+   "verso": "==Não: traumatizado é sempre estômago cheio.== Há sangue engolido, esvaziamento atrasado e contraste; a regra usual é a sequência rápida.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 66",
+    "pagina": "2121"
+   },
+   "questoes": [
+    "nac-2022-me3-012"
+   ],
+   "resumo": "Avaliação pré-anestésica#Estômago cheio e ultrassom"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-042",
+   "frente": "Por que não pedir exames de rotina em quem vai a cirurgia eletiva sem fatores de risco?",
+   "verso": "==Não trazem benefício, e o alterado tende a ser falso positivo==, que gera custo, atraso e procedimentos. O pedido nasce da história, do exame e da operação.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "313"
+   },
+   "questoes": [
+    "tea-2018-022",
+    "conc-2024-ses-mt-fgv-075"
+   ],
+   "resumo": "Avaliação pré-anestésica#Exames complementares"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-043",
+   "frente": "Betabloqueador, clonidina e estatina no dia da cirurgia: manter ou suspender?",
+   "verso": "==Manter os três.== Retirar betabloqueador causa isquemia, e clonidina, hipertensão de rebote.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "300"
+   },
+   "questoes": [
+    "tsa-2016-amarela-009"
+   ],
+   "resumo": "Avaliação pré-anestésica#Coração e pressão"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-044",
+   "frente": "Usuário de losartana ou olmesartana: por que pensar em suspender 24 horas antes?",
+   "verso": "==Pelo risco de hipotensão na anestesia.== É razoável, mas as fontes divergem; se suspender, religar quando estável.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "929"
+   },
+   "questoes": [
+    "nac-2023-me3-036",
+    "me1-2021-tri-01-regular-004",
+    "conc-2012-jc-20704-038"
+   ],
+   "resumo": "Avaliação pré-anestésica#Coração e pressão"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-045",
+   "frente": "Em quem o Miller manda manter o AAS no perioperatório, em vez de parar 3 dias antes?",
+   "verso": "==Stent ou angioplastia prévia, isquemia de alto grau e doença cerebrovascular de alto risco== (como AVC nos últimos 9 meses).",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "969"
+   },
+   "questoes": [
+    "tea-2018-022"
+   ],
+   "resumo": "Avaliação pré-anestésica#Antiagregantes"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-046",
+   "frente": "Quantos dias antes suspender a varfarina, e os anticoagulantes diretos costumam precisar de ponte?",
+   "verso": "==Varfarina 5 dias antes; os diretos em geral dispensam ponte==, porque têm meia-vida curta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "969"
+   },
+   "questoes": [
+    "me1-2024-tri-01-substitutiva-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Anticoagulantes"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-047",
+   "frente": "Quando parar a dabigatrana antes da cirurgia, com rim normal e com depuração abaixo de 50 mL/min?",
+   "verso": "==1 a 2 dias com rim normal; 3 a 5 dias abaixo de 50 mL/min==, porque a eliminação depende do rim.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 16",
+    "pagina": "303"
+   },
+   "questoes": [
+    "me1-2024-tri-01-substitutiva-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Anticoagulantes"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-048",
+   "frente": "Diabético tipo 1: o que fazer com a insulina NPH na manhã da cirurgia?",
+   "verso": "==Reduzir a dose, nunca zerar.== O Fundamentos dá metade; o Miller, de um terço a metade.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "956"
+   },
+   "questoes": [
+    "tsa-2016-amarela-009"
+   ],
+   "resumo": "Avaliação pré-anestésica#Diabetes"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-049",
+   "frente": "Qual o risco particular de um inibidor de SGLT2 (gliflozina) perto da cirurgia?",
+   "verso": "==Cetoacidose com glicemia quase normal.== Suspende-se com antecedência; a bula americana da empagliflozina pede 3 dias ou mais.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "956"
+   },
+   "resumo": "Avaliação pré-anestésica#Diabetes"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-050",
+   "frente": "Usuário de inibidor da monoaminoxidase mantido na cirurgia: quais dois fármacos evitar?",
+   "verso": "==Meperidina e efedrina.== O Miller prefere manter, porque suspender os irreversíveis exige semanas e traz risco psiquiátrico.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "990"
+   },
+   "resumo": "Avaliação pré-anestésica#Psiquiátricos, Parkinson e epilepsia"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-051",
+   "frente": "Alho, ginkgo e ginseng preocupam no perioperatório principalmente por qual efeito?",
+   "verso": "==Sangramento.== O alho ainda aumenta a fibrinólise, e o ginseng também baixa a glicemia.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 33",
+    "pagina": "1067"
+   },
+   "questoes": [
+    "me1-2023-tri-01-substitutiva-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Fitoterápicos"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-052",
+   "frente": "Que antitussígeno sensibiliza contra bloqueadores neuromusculares?",
+   "verso": "==Folcodina.== Induz anticorpos IgE com reação cruzada, o que ajuda a explicar a maior frequência de anafilaxia na Europa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "980"
+   },
+   "questoes": [
+    "me1-2025-tri-01-regular-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Alergias"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-053",
+   "frente": "No preparo do feocromocitoma, em que ordem vêm alfa e betabloqueio, e por quê?",
+   "verso": "==Alfa primeiro, beta depois.== Beta antes deixa a vasoconstrição alfa sem oposição.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "959"
+   },
+   "resumo": "Avaliação pré-anestésica#Feocromocitoma e Von Hippel-Lindau"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-054",
+   "frente": "Em qual tipo de von Willebrand a desmopressina (DDAVP) é contraindicada?",
+   "verso": "==Tipo 2B==, pelo risco de plaquetopenia. No tipo 3 ela quase não tem o que liberar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "966"
+   },
+   "questoes": [
+    "me1-2024-tri-01-regular-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Von Willebrand, fígado e estimulador cerebral"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-055",
+   "frente": "Portador de estimulador cerebral profundo vai a cirurgia com eletrocautério. O que fazer?",
+   "verso": "==Desligar o estimulador antes==, combinando com quem acompanha o paciente.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "972"
+   },
+   "questoes": [
+    "me1-2024-tri-01-regular-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Von Willebrand, fígado e estimulador cerebral"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-056",
+   "frente": "O que diferencia a síndrome de hipoventilação da obesidade da apneia obstrutiva do sono?",
+   "verso": "==Falha do comando central, com hipoxemia crônica mesmo acordado.== Na apneia o problema é o colapso da via aérea durante o sono.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "979"
+   },
+   "questoes": [
+    "me1-2025-tri-01-substitutiva-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Obesidade"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-057",
+   "frente": "Qual anticolinérgico mais seca a via aérea e quase não entra no cérebro?",
+   "verso": "==Glicopirrolato==, uma amina quaternária.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "919"
+   },
+   "questoes": [
+    "me1-2025-tri-01-regular-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Medicação pré-anestésica"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-058",
+   "frente": "Delírio e agitação após atropina ou escopolamina: qual o quadro e o antídoto venoso?",
+   "verso": "==Síndrome anticolinérgica central; fisostigmina 1 a 2 mg venosa.== A piridostigmina não serve, pois quase não entra no cérebro.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "920"
+   },
+   "resumo": "Avaliação pré-anestésica#Medicação pré-anestésica"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-059",
+   "frente": "Que pré-medicação dissociativa evitar em paciente com esquizofrenia ou isquemia coronária?",
+   "verso": "==Cetamina.== Contraindicada na esquizofrenia e pesada para o coração isquêmico.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "666"
+   },
+   "questoes": [
+    "nac-2023-me1-004"
+   ],
+   "resumo": "Avaliação pré-anestésica#Medicação pré-anestésica"
+  },
+  {
+   "id": "avaliacao-pre-anestesica-060",
+   "frente": "Quais são os quatro fatores do escore de Apfel?",
+   "verso": "==Sexo feminino, não fumar, náusea ou vômito pós-operatório prévio e opioide no pós-operatório.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 72",
+    "pagina": "2273"
+   },
+   "questoes": [
+    "tea-2019-051"
+   ],
+   "resumo": "Avaliação pré-anestésica#Náusea, vômito e amamentação"
+  }
+ ]
+}

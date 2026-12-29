@@ -1,0 +1,899 @@
+{
+ "area": "Técnica e equipamento",
+ "subtema": "Monitorização",
+ "cartoes": [
+  {
+   "id": "monitorizacao-001",
+   "frente": "Para detectar isquemia no intraoperatório, que derivações precordiais priorizar?",
+   "verso": "==V3, V4 ou V5==, escolhendo a que não atrapalhe o campo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1157"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-059"
+   ],
+   "resumo": "Monitorização#Onde procurar isquemia"
+  },
+  {
+   "id": "monitorizacao-002",
+   "frente": "Quer juntar três derivações para chegar perto da sensibilidade máxima para isquemia. Quais?",
+   "verso": "==DII, V4 e V5==: 98% em um estudo de alto risco, contra 80% de DII com V5.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1157"
+   },
+   "questoes": [
+    "conc-2015-jc-50297-050"
+   ],
+   "resumo": "Monitorização#Onde procurar isquemia"
+  },
+  {
+   "id": "monitorizacao-003",
+   "frente": "Infradesnível de ST por isquemia de demanda permite dizer qual coronária está obstruída?",
+   "verso": "==Não.== O infradesnível não localiza; quem localiza é o supradesnível, na isquemia que atravessa a parede.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1157"
+   },
+   "resumo": "Monitorização#Onde procurar isquemia"
+  },
+  {
+   "id": "monitorizacao-004",
+   "frente": "Supradesnível de ST em DII, DIII e aVF: que parede e que coronária habitual?",
+   "verso": "==Parede inferior, coronária direita.== O mapa é de probabilidade, porque a dominância varia.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "453"
+   },
+   "questoes": [
+    "conc-2015-jc-50574-046",
+    "conc-2010-cabo-de-santo-agostinho-034"
+   ],
+   "resumo": "Monitorização#O mapa das coronárias"
+  },
+  {
+   "id": "monitorizacao-005",
+   "frente": "Na isquemia, o que costuma mudar antes: o segmento ST ou o movimento da parede no ecocardiograma?",
+   "verso": "==O movimento da parede==: o segmento sem fluxo passa a engrossar de forma anormal na sístole.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 27",
+    "pagina": "1116"
+   },
+   "questoes": [
+    "me2-2026-quad-01-regular-004"
+   ],
+   "resumo": "Monitorização#Ecocardiografia"
+  },
+  {
+   "id": "monitorizacao-006",
+   "frente": "Qual corte do ecocardiograma transesofágico mostra território das três coronárias de uma vez?",
+   "verso": "==Transgástrico de eixo curto, na altura dos músculos papilares.== Bom para flagrar isquemia nova.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 37",
+    "pagina": "1205"
+   },
+   "questoes": [
+    "me2-2022-tri-01-substitutiva-002"
+   ],
+   "resumo": "Monitorização#Ecocardiografia"
+  },
+  {
+   "id": "monitorizacao-007",
+   "frente": "No manguito automático (oscilométrico), qual pressão é a medida no pico de oscilação e mais concorda com a invasiva?",
+   "verso": "==A pressão arterial média.== Sistólica e diastólica são calculadas por fórmulas do fabricante; a sistólica é a que menos concorda.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1158"
+   },
+   "resumo": "Monitorização#Manguito"
+  },
+  {
+   "id": "monitorizacao-008",
+   "frente": "Manguito estreito demais para o braço: a pressão sai alta ou baixa?",
+   "verso": "==Falsamente alta.== Manguito grande subestima. A largura da bolsa deve ser cerca de 40% da circunferência do braço.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1158"
+   },
+   "questoes": [
+    "me2-2023-tri-01-regular-002"
+   ],
+   "resumo": "Monitorização#Manguito"
+  },
+  {
+   "id": "monitorizacao-009",
+   "frente": "Como estimar a PAM a partir da sistólica e da diastólica?",
+   "verso": "==Diastólica + um terço da pressão de pulso.== A pressão de pulso é sistólica menos diastólica; a conta falha quando o coração acelera.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1070"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-074"
+   ],
+   "resumo": "Monitorização#Manguito"
+  },
+  {
+   "id": "monitorizacao-010",
+   "frente": "O teste de Allen normal garante que a punção da artéria radial não causará isquemia?",
+   "verso": "==Não.== O poder de previsão é ruim nos dois sentidos, e não há evidência de que preveja o desfecho da canulação.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1159"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-055"
+   ],
+   "resumo": "Monitorização#Linha arterial"
+  },
+  {
+   "id": "monitorizacao-011",
+   "frente": "Linha arterial com amortecimento excessivo: o que acontece com a pressão de pulso e com a média?",
+   "verso": "==A pressão de pulso estreita e a média continua razoável.== Com pouco amortecimento, o erro é o oposto: a sistólica exagera.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1161"
+   },
+   "resumo": "Monitorização#Zerar, nivelar e desconfiar da curva"
+  },
+  {
+   "id": "monitorizacao-012",
+   "frente": "Na curva de PVC, que evento produz cada onda: a, c e v?",
+   "verso": "==a: átrio contrai. c: tricúspide fecha, no início da sístole. v: átrio enche com a tricúspide fechada.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 15",
+    "pagina": "290"
+   },
+   "questoes": [
+    "me3-2025-tri-02-regular-001",
+    "conc-2010-inca-cespe-057",
+    "me2-2018-tri-01-regular-002"
+   ],
+   "resumo": "Monitorização#A curva: três subidas e duas descidas"
+  },
+  {
+   "id": "monitorizacao-013",
+   "frente": "Ondas a em canhão na PVC: o que está acontecendo no coração?",
+   "verso": "==O átrio contrai contra a tricúspide fechada==, como na dissociação atrioventricular ou no ritmo juncional.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1174"
+   },
+   "questoes": [
+    "me2-2020-tri-01-regular-003"
+   ],
+   "resumo": "Monitorização#Quando a curva denuncia"
+  },
+  {
+   "id": "monitorizacao-014",
+   "frente": "PVC com grande onda sistólica c-v e sem a descida x. Qual a lesão?",
+   "verso": "==Regurgitação tricúspide.== Na estenose tricúspide, o desenho é onda a alta e descida y atenuada.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1174"
+   },
+   "questoes": [
+    "me2-2021-tri-01-substitutiva-002",
+    "me2-2020-tri-01-regular-003"
+   ],
+   "resumo": "Monitorização#Quando a curva denuncia"
+  },
+  {
+   "id": "monitorizacao-015",
+   "frente": "Uma PVC isolada permite estimar o volume de sangue circulante?",
+   "verso": "==Não.== Depende da complacência do ventrículo; o mesmo retorno venoso dá valores muito diferentes. Vale mais a mudança após um desafio de volume.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1172"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-065"
+   ],
+   "resumo": "Monitorização#O que o número vale"
+  },
+  {
+   "id": "monitorizacao-016",
+   "frente": "PAPO de 20 mmHg em paciente com PEEP alta garante que o ventrículo esquerdo está cheio?",
+   "verso": "==Não: pressão não é volume.== Com PEEP, tamponamento ou ventrículo rígido, ele pode estar pequeno e hipovolêmico.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1182"
+   },
+   "questoes": [
+    "me2-2022-tri-02-regular-004"
+   ],
+   "resumo": "Monitorização#Cateter de artéria pulmonar"
+  },
+  {
+   "id": "monitorizacao-017",
+   "frente": "Adulto em repouso: quais os valores médios de débito cardíaco e volume sistólico, segundo o Miller?",
+   "verso": "==Débito de 5 L/min e volume sistólico de 75 mL.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1184"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-027"
+   ],
+   "resumo": "Monitorização#Os valores que você precisa ter na cabeça"
+  },
+  {
+   "id": "monitorizacao-018",
+   "frente": "Adulto com PAPO de 9 mmHg e índice cardíaco de 3 (L por minuto por m²): o que há de errado?",
+   "verso": "==Nenhum: é normal.== PAPO normal vai de 4 a 12 mmHg e índice de 2,5 a 4 L/min/m².",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1171"
+   },
+   "questoes": [
+    "conc-2011-sao-jose-dos-pinhais-028"
+   ],
+   "resumo": "Monitorização#Os valores que você precisa ter na cabeça"
+  },
+  {
+   "id": "monitorizacao-019",
+   "frente": "Débito baixo com enchimento alto e resistência vascular alta: que tipo de choque?",
+   "verso": "==Cardiogênico.== No hipovolêmico o débito também cai, mas o enchimento é baixo.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "1292"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-094",
+    "conc-2013-ararangua-030"
+   ],
+   "resumo": "Monitorização#Perfis de choque"
+  },
+  {
+   "id": "monitorizacao-020",
+   "frente": "Que valvopatia e que malformação tornam a termodiluição pelo cateter pulmonar pouco confiável?",
+   "verso": "==Regurgitação tricúspide (ou pulmonar) importante e desvio intracardíaco.== O frio recircula ou não segue inteiro até o sensor.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1187"
+   },
+   "questoes": [
+    "conc-2026-ebserh-fgv-053"
+   ],
+   "resumo": "Monitorização#Débito por termodiluição"
+  },
+  {
+   "id": "monitorizacao-021",
+   "frente": "Como se mede a água pulmonar extravascular?",
+   "verso": "==Por termodiluição transpulmonar==: soro gelado na veia central e sensor em artéria grande, como a femoral. É o edema no parênquima.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1188"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-048"
+   ],
+   "resumo": "Monitorização#Água pulmonar extravascular"
+  },
+  {
+   "id": "monitorizacao-022",
+   "frente": "SvO2 em queda: o que pode ter acontecido, em termos de oferta e consumo de oxigênio?",
+   "verso": "==A entrega caiu (SaO2, hemoglobina ou débito) ou o consumo subiu== (dor, tremor, sepse, hipertermia).",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1306"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-032",
+    "conc-2010-ministerio-da-saude-cespe-084"
+   ],
+   "resumo": "Monitorização#Saturação venosa"
+  },
+  {
+   "id": "monitorizacao-023",
+   "frente": "SvO2 alta em paciente que não vai bem: que artefatos e lesão elevam falsamente o valor?",
+   "verso": "==Cateter encravado, insuficiência mitral e desvio da esquerda para a direita.== Na sepse, a extração ruim também pode esconder a hipóxia.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1306"
+   },
+   "questoes": [
+    "me2-2023-tri-01-regular-002"
+   ],
+   "resumo": "Monitorização#Saturação venosa"
+  },
+  {
+   "id": "monitorizacao-024",
+   "frente": "Após transfusão em anemia, o índice cardíaco caiu e a SvO2 subiu, com clínica boa. O que houve?",
+   "verso": "==Fim da compensação: com mais hemoglobina, o coração não precisa bombear tanto.== A anemia antes elevava o débito.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1306"
+   },
+   "questoes": [
+    "tsa-2016-amarela-068"
+   ],
+   "resumo": "Monitorização#O raciocínio depois da transfusão"
+  },
+  {
+   "id": "monitorizacao-025",
+   "frente": "A diferença entre o CO2 venoso misto e o arterial aumentou. O que isso sugere?",
+   "verso": "==Fluxo (débito) insuficiente==: o sangue deixa de lavar o CO2 dos tecidos.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1306"
+   },
+   "questoes": [
+    "nac-2023-me2-003"
+   ],
+   "resumo": "Monitorização#Lactato e gás carbônico venoso"
+  },
+  {
+   "id": "monitorizacao-026",
+   "frente": "\"Responder a volume\" é o mesmo que estar hipovolêmico?",
+   "verso": "==Não.== É ter reserva de pré-carga: o volume sistólico sobe quando se dá líquido (curva de Frank-Starling).",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1167"
+   },
+   "questoes": [
+    "me2-2022-tri-02-regular-004"
+   ],
+   "resumo": "Monitorização#A pergunta certa"
+  },
+  {
+   "id": "monitorizacao-027",
+   "frente": "Para prever resposta a volume em paciente crítico: índice estático (PVC, PAPO) ou dinâmico?",
+   "verso": "==Dinâmico==, que mostra como o volume sistólico reage a uma variação de pré-carga.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1168"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-056",
+    "conc-2010-inca-cespe-056"
+   ],
+   "resumo": "Monitorização#A pergunta certa"
+  },
+  {
+   "id": "monitorizacao-028",
+   "frente": "Na ventilação com pressão positiva, em que fase do ciclo a pressão sistólica sobe e em qual desce?",
+   "verso": "==Sobe na inspiração e desce na expiração.== Na inspiração o pulmão empurra sangue ao lado esquerdo; a queda do retorno direito chega depois.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1167"
+   },
+   "resumo": "Monitorização#Variação da pressão sistólica"
+  },
+  {
+   "id": "monitorizacao-029",
+   "frente": "Na variação da pressão sistólica, qual componente mais cresce na hipovolemia?",
+   "verso": "==O delta Down==, a queda abaixo da linha de base medida na pausa expiratória.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1167"
+   },
+   "questoes": [
+    "me2-2024-tri-01-regular-002",
+    "conc-2009-fhs-se-cespe-095"
+   ],
+   "resumo": "Monitorização#Variação da pressão sistólica"
+  },
+  {
+   "id": "monitorizacao-030",
+   "frente": "VPP (variação da pressão de pulso) de 10%: o que decidir com ela?",
+   "verso": "==Nada só por ela: está na zona cinzenta==, de 9% a 13%, que não orienta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1168"
+   },
+   "resumo": "Monitorização#Variação de pulso, de volume sistólico e elevação das pernas"
+  },
+  {
+   "id": "monitorizacao-031",
+   "frente": "Que condições de ventilação os índices como a VPP exigem para valer?",
+   "verso": "==Ventilação com pressão positiva, volume corrente de 8 a 10 mL/kg e PEEP de pelo menos 5 mmHg.== Volume protetor baixo reduz a previsão.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1168"
+   },
+   "questoes": [
+    "me2-2022-tri-02-substitutiva-004",
+    "me2-2022-tri-01-substitutiva-002"
+   ],
+   "resumo": "Monitorização#Quando o índice mente"
+  },
+  {
+   "id": "monitorizacao-032",
+   "frente": "Paciente em fibrilação atrial com VPP alta: confiar no índice?",
+   "verso": "==Não.== Na arritmia cada batimento tem um enchimento diferente, e a variação deixa de refletir a ventilação.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 36",
+    "pagina": "1168"
+   },
+   "resumo": "Monitorização#Quando o índice mente"
+  },
+  {
+   "id": "monitorizacao-033",
+   "frente": "Para estimar a temperatura do cérebro, que dois locais o Miller cita?",
+   "verso": "==Membrana timpânica ou nasofaringe.== A regra é medir o mais perto possível do órgão que interessa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 75",
+    "pagina": "2343"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-062",
+    "nac-2023-me1-009"
+   ],
+   "resumo": "Monitorização#Temperatura"
+  },
+  {
+   "id": "monitorizacao-034",
+   "frente": "Qual é o local de referência para temperatura central quando já há cateter para isso?",
+   "verso": "==Artéria pulmonar.== Sem o cateter, para uso geral o Fundamentos prefere nasofaringe ou esôfago.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 75",
+    "pagina": "2343"
+   },
+   "questoes": [
+    "nac-2022-me2-003"
+   ],
+   "resumo": "Monitorização#Temperatura"
+  },
+  {
+   "id": "monitorizacao-035",
+   "frente": "O analisador de oxigênio do circuito mostra valor adequado. O que ele não garante?",
+   "verso": "==A oxigenação do sangue arterial== (nem detecta bem a desconexão). Ele só mede o gás, no ramo inspiratório.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1056"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-050"
+   ],
+   "resumo": "Monitorização#O oxigênio que sai da máquina"
+  },
+  {
+   "id": "monitorizacao-036",
+   "frente": "Oxímetro de pulso parado entre 80% e 85%, seja qual for a saturação real. O que suspeitar?",
+   "verso": "==Metemoglobinemia.== Na carboxiemoglobina o erro é outro: a leitura fica falsamente alta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1305"
+   },
+   "questoes": [
+    "me2-2022-tri-01-regular-002"
+   ],
+   "resumo": "Monitorização#Oxímetro de pulso"
+  },
+  {
+   "id": "monitorizacao-037",
+   "frente": "Intoxicado por monóxido de carbono com oxímetro em 98%. Dá para confiar?",
+   "verso": "==Não: a carboxiemoglobina eleva falsamente a leitura.== Só o co-oxímetro, com mais comprimentos de onda, separa as hemoglobinas.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1060"
+   },
+   "resumo": "Monitorização#Oxímetro de pulso"
+  },
+  {
+   "id": "monitorizacao-038",
+   "frente": "Paciente sedado com oxigênio suplementar e saturação normal: está ventilando bem?",
+   "verso": "==Não se pode afirmar.== Ele pode ficar em apneia por minutos antes de a saturação cair; quem vigia ventilação é o CO2 expirado.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1061"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-051"
+   ],
+   "resumo": "Monitorização#Oxímetro de pulso"
+  },
+  {
+   "id": "monitorizacao-039",
+   "frente": "Em que ponto da curva de capnografia se lê o ETCO2 (CO2 no fim da expiração)?",
+   "verso": "==No fim do platô (fase III)==, o último ponto da expiração, e não no começo do platô.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1063"
+   },
+   "questoes": [
+    "tea-2019-024"
+   ],
+   "resumo": "Monitorização#As fases"
+  },
+  {
+   "id": "monitorizacao-040",
+   "frente": "Fase III em rampa, com linha de base em zero: que suspeitas?",
+   "verso": "==Obstrução ao fluxo expiratório: broncoespasmo ou tubo parcialmente obstruído.== Regiões mal ventiladas esvaziam por último.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1311"
+   },
+   "questoes": [
+    "nac-2023-me2-004",
+    "nac-2022-me1-010"
+   ],
+   "resumo": "Monitorização#A forma conta a história"
+  },
+  {
+   "id": "monitorizacao-041",
+   "frente": "Linha de base da capnografia acima de zero: o que está acontecendo?",
+   "verso": "==Reinalação de CO2==, por absorvedor esgotado ou válvula defeituosa. Erro de calibração também eleva a base.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1311"
+   },
+   "questoes": [
+    "me2-2021-tri-01-regular-002"
+   ],
+   "resumo": "Monitorização#A forma conta a história"
+  },
+  {
+   "id": "monitorizacao-042",
+   "frente": "ETCO2 sobe sem parar mesmo aumentando a ventilação. Que emergência lembrar primeiro?",
+   "verso": "==Hipertermia maligna.== Sepse, hipertireoidismo e tremores também elevam.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "942"
+   },
+   "questoes": [
+    "tea-2018-029"
+   ],
+   "resumo": "Monitorização#Quando o número sobe"
+  },
+  {
+   "id": "monitorizacao-043",
+   "frente": "Aumento súbito e passageiro do ETCO2 logo após o fim do garrote: por quê?",
+   "verso": "==O CO2 acumulado no membro volta à circulação.== Desclampear a aorta e dar bicarbonato fazem o mesmo.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1064"
+   },
+   "questoes": [
+    "conc-2015-jc-50574-040"
+   ],
+   "resumo": "Monitorização#Quando o número sobe"
+  },
+  {
+   "id": "monitorizacao-044",
+   "frente": "ETCO2 cai de repente quase a zero. Cite o que pensar no aparelho e no paciente.",
+   "verso": "==Extubação ou desconexão; parada, hipotensão grave ou embolia maciça.== O CO2 só aparece se houver ventilação e circulação.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1064"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-093"
+   ],
+   "resumo": "Monitorização#Quando o número cai"
+  },
+  {
+   "id": "monitorizacao-045",
+   "frente": "Em ventilação controlada, sem esforço do paciente, que problema a curva de capnografia não consegue mostrar?",
+   "verso": "==Depressão do drive respiratório, como a por opioide.== A curva segue a frequência do ventilador; o valor reflete volume minuto e produção de CO2.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1064"
+   },
+   "questoes": [
+    "conc-2008-gravata-020"
+   ],
+   "resumo": "Monitorização#O que a curva não promete"
+  },
+  {
+   "id": "monitorizacao-046",
+   "frente": "Capnografia com curva normal após intubação exclui que o tubo esteja em um brônquio fonte?",
+   "verso": "==Não.== Ela afasta o esôfago, mas não a intubação seletiva; é preciso auscultar os dois lados.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1064"
+   },
+   "questoes": [
+    "conc-2023-fhemig-fgv-036"
+   ],
+   "resumo": "Monitorização#O que a curva não promete"
+  },
+  {
+   "id": "monitorizacao-047",
+   "frente": "Em volume controlado, o pico de pressão sobe e o platô não muda. O que aumentou?",
+   "verso": "==A resistência da via aérea ou do tubo.== Se os dois sobem, o sistema ficou mais rígido, como no pneumotórax.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1320"
+   },
+   "questoes": [
+    "me2-2022-tri-01-regular-002"
+   ],
+   "resumo": "Monitorização#Pressões da via aérea"
+  },
+  {
+   "id": "monitorizacao-048",
+   "frente": "Que faixa de BIS e que faixa do SedLine indicam anestesia geral?",
+   "verso": "==BIS de 40 a 60; SedLine de 25 a 50.== Cada aparelho tem a sua.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1084"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-054"
+   ],
+   "resumo": "Monitorização#BIS e SedLine"
+  },
+  {
+   "id": "monitorizacao-049",
+   "frente": "BIS entre 40 e 60 garante que o paciente não vai se mexer?",
+   "verso": "==Não.== O índice não mede imobilidade: a dos inalatórios depende sobretudo da medula.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 40",
+    "pagina": "1285"
+   },
+   "questoes": [
+    "tsa-2016-amarela-011"
+   ],
+   "resumo": "Monitorização#BIS e SedLine"
+  },
+  {
+   "id": "monitorizacao-050",
+   "frente": "Que fármaco pode elevar o BIS sem que a anestesia tenha ficado mais superficial?",
+   "verso": "==Cetamina.== O óxido nitroso também pode dar leitura paradoxalmente alta.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 26",
+    "pagina": "1084"
+   },
+   "questoes": [
+    "me2-2021-tri-01-regular-002"
+   ],
+   "resumo": "Monitorização#BIS e SedLine"
+  },
+  {
+   "id": "monitorizacao-051",
+   "frente": "Anestesia venosa com propofol sem relaxante: o EEG passa a mostrar ondas rápidas e o SEF sobe. O que suspeitar?",
+   "verso": "==Plano superficial, se o quadro clínico concordar.== O beta acompanha sedação da qual se desperta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 40",
+    "pagina": "1282"
+   },
+   "questoes": [
+    "nac-2022-me2-004"
+   ],
+   "resumo": "Monitorização#A assinatura de cada anestésico"
+  },
+  {
+   "id": "monitorizacao-052",
+   "frente": "Espectrograma com ondas lentas mais alfa, sem teta, no adulto: propofol ou sevoflurano?",
+   "verso": "==Propofol.== O sevoflurano acrescenta atividade teta entre as duas faixas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 40",
+    "pagina": "1290"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-060",
+    "me1-2026-quad-02-regular-012"
+   ],
+   "resumo": "Monitorização#A assinatura de cada anestésico"
+  },
+  {
+   "id": "monitorizacao-053",
+   "frente": "Qual potencial evocado mais resiste aos anestésicos e qual é o mais sensível?",
+   "verso": "==Mais resistente: auditivo de tronco. Mais sensível: visual.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 37",
+    "pagina": "1504"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-086",
+    "conc-2009-fhs-se-cespe-096"
+   ],
+   "resumo": "Monitorização#Potenciais evocados"
+  },
+  {
+   "id": "monitorizacao-054",
+   "frente": "No potencial somatossensitivo, que mudança de amplitude e latência se considera relevante?",
+   "verso": "==Queda de 50% na amplitude ou aumento de 10% na latência.== Anestésico e frio produzem o mesmo desenho.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 37",
+    "pagina": "1502"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-087"
+   ],
+   "resumo": "Monitorização#Potenciais evocados"
+  },
+  {
+   "id": "monitorizacao-055",
+   "frente": "O paciente acordou paraplégico após cirurgia de coluna, com potencial somatossensitivo normal. Como é possível?",
+   "verso": "==O PESS vigia a coluna dorsal==; os tratos motores dependem da artéria espinhal anterior. Por isso se somam os potenciais motores.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 39",
+    "pagina": "1263"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-093"
+   ],
+   "resumo": "Monitorização#Coluna: por que o sensitivo não basta"
+  },
+  {
+   "id": "monitorizacao-056",
+   "frente": "Resposta medular e PESS preservados, mas resposta no músculo caindo nos dois lados. O que pode ser?",
+   "verso": "==Algo depois do trato: bloqueador neuromuscular, anestésico ou o próprio motoneurônio.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 39",
+    "pagina": "1274"
+   },
+   "questoes": [
+    "me2-2026-quad-03-regular-005"
+   ],
+   "resumo": "Monitorização#Onde a resposta motora é registrada"
+  },
+  {
+   "id": "monitorizacao-057",
+   "frente": "Que monitor contínuo mostra, ao mesmo tempo, mudança de fluxo cerebral e microêmbolos?",
+   "verso": "==Doppler transcraniano.== Mede velocidade, que só acompanha o fluxo se o diâmetro do vaso não mudar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 39",
+    "pagina": "1244"
+   },
+   "questoes": [
+    "nac-2018-conjunta-036",
+    "me2-2025-tri-01-regular-002"
+   ],
+   "resumo": "Monitorização#Doppler transcraniano"
+  },
+  {
+   "id": "monitorizacao-058",
+   "frente": "Oximetria cerebral, saturação no bulbo jugular e PbtO2: qual é global e quais são regionais?",
+   "verso": "==Jugular: global. Oximetria cerebral: frontal. PbtO2: só em volta da sonda.== A jugular pode ficar normal com isquemia localizada.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 37",
+    "pagina": "1506"
+   },
+   "questoes": [
+    "me2-2025-tri-01-substitutiva-002"
+   ],
+   "resumo": "Monitorização#Oximetria cerebral, bulbo jugular e tecido"
+  },
+  {
+   "id": "monitorizacao-059",
+   "frente": "Abaixo de que saturação no bulbo jugular há dessaturação crítica, e que queda da oximetria cerebral preocupa?",
+   "verso": "==Jugular abaixo de 55%; oximetria cerebral com queda de pelo menos 20%==, esta sem validação definitiva.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 37",
+    "pagina": "1506"
+   },
+   "questoes": [
+    "me2-2025-tri-01-regular-002"
+   ],
+   "resumo": "Monitorização#Oximetria cerebral, bulbo jugular e tecido"
+  },
+  {
+   "id": "monitorizacao-060",
+   "frente": "No pinçamento da carótida, o BIS serve para detectar isquemia cerebral?",
+   "verso": "==Não de forma confiável.== Mede hipnose com eletrodos frontais; usa-se EEG com mais canais, e no acordado o exame neurológico.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 37",
+    "pagina": "1518"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-085"
+   ],
+   "resumo": "Monitorização#Na carótida"
+  }
+ ]
+}

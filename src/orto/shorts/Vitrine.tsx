@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {usarAcesso} from '../../treino/niveis'
 import {usarAcessoCompleto} from '../../treino/cota'
-import {urlImagem} from './integracao'
+import {usarFigura} from '../../treino/sessao/usarFigura'
 import './ShortsCapas.css'
 import { abrirShorts, capasDoDia, carregarCapas, carregarTotaisCoracoes, LIMITE_GRATIS_SHORTS, totalCoracoes, type CapaShort } from './dados'
 import { IconeSh, SimboloShorts } from './Icones'
@@ -25,13 +25,13 @@ function usarCapas(n: number): CapaShort[] | null {
 }
 
 function Capa({ capa, primeira }: { capa: CapaShort; primeira?: boolean }) {
-  const src = urlImagem(capa.arquivo)
+  const { src, aoFalhar } = usarFigura(capa.arquivo)
   const retrato = capa.largura && capa.altura ? capa.largura / capa.altura <= 0.8 : false
   const coracoes = totalCoracoes(capa.id)
   return (
     <button type="button" className={`sh-capa${primeira ? ' sh-capa--primeira' : ''}`} onClick={() => abrirShorts(capa.id)} aria-label={`Abrir Short: ${capa.trecho}`}>
-      <span className="sh-capa-fundo" style={{ backgroundImage: `url("${src}")` }} />
-      <img width={270} height={480} decoding="async" className={`sh-capa-img${retrato ? '' : ' sh-contem'}`} src={src} alt="" loading="lazy" />
+      <span className="sh-capa-fundo" style={src ? { backgroundImage: `url("${src}")` } : undefined} />
+      {src && <img width={270} height={480} decoding="async" className={`sh-capa-img${retrato ? '' : ' sh-contem'}`} src={src} alt="" loading="lazy" onError={aoFalhar} />}
       {capa.prova && <span className="sh-capa-prova">{[capa.prova, capa.ano || ''].join(' ').trim()}</span>}
       <span className="sh-capa-play"><IconeSh nome="play" /></span>
       <span className="sh-capa-pe">
@@ -80,12 +80,12 @@ export function CartaoShortsVertical() {
   const sessao=usarAcesso('responder')==='livre'
   const assinante = !!usarAcessoCompleto()
   const capa = capas?.[0]
+  const { src, aoFalhar } = usarFigura(capa?.arquivo)
   if (capas && !capa) return null
-  const src = capa ? urlImagem(capa.arquivo) : null
   return (
     <div className="ox-shorts" style={{display:"contents"}}><button type="button" className="sh-vertical" onClick={() => abrirShorts(capa?.id ?? null)} aria-label="Abrir os Shorts: treino rápido">
       {src && <span className="sh-capa-fundo" style={{ backgroundImage: `url("${src}")` }} />}
-      {src && <img width={270} height={480} decoding="async" loading="lazy" className="sh-capa-img" src={src} alt="" />}
+      {src && <img width={270} height={480} decoding="async" loading="lazy" className="sh-capa-img" src={src} alt="" onError={aoFalhar} />}
       <span className="sh-vertical-topo">
         <span className="sh-vertical-marca"><SimboloShorts tamanho={24} />Shorts</span>
         {capa?.prova && <span className="sh-capa-prova" style={{ position: 'static' }}>{[capa.prova, capa.ano || ''].join(' ').trim()}</span>}
@@ -106,9 +106,10 @@ export function QuadradoShorts({ aoIr }: { aoIr?: () => void }) {
   const sessao=usarAcesso('responder')==='livre'
   const assinante = !!usarAcessoCompleto()
   const capa = capas?.[0]
+  const { src, aoFalhar } = usarFigura(capa?.arquivo)
   return (
     <div className="ox-shorts" style={{display:"contents"}}><button type="button" className="sh-quadrado" onClick={() => { aoIr?.(); abrirShorts(capa?.id ?? null) }} aria-label="Faça Shorts: questões rápidas, uma por tela">
-      {capa && <img width={270} height={480} decoding="async" className="sh-quadrado-img" src={urlImagem(capa.arquivo)} alt="" loading="lazy" />}
+      {src && <img width={270} height={480} decoding="async" className="sh-quadrado-img" src={src} alt="" loading="lazy" onError={aoFalhar} />}
       <span className="sh-quadrado-play"><IconeSh nome="play" /></span>
       <span className="sh-quadrado-textos">
         <small>Novo</small>

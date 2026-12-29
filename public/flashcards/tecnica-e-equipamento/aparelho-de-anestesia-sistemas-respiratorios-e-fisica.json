@@ -1,0 +1,884 @@
+{
+ "area": "Técnica e equipamento",
+ "subtema": "Aparelho de anestesia, sistemas respiratórios e física",
+ "cartoes": [
+  {
+   "id": "aparelho-de-anestesia-001",
+   "frente": "Numa cidade de grande altitude, o que acontece com o volume de uma mesma massa de oxigênio?",
+   "verso": "==Aumenta.== Com menos pressão ambiente, o mesmo número de mols ocupa mais espaço (PV = nRT).",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "584"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-052"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#As leis que resolvem quase tudo"
+  },
+  {
+   "id": "aparelho-de-anestesia-002",
+   "frente": "O que diz a lei de Henry sobre um gás dissolvido no sangue?",
+   "verso": "==A quantidade dissolvida é proporcional à pressão parcial.== Dobrando a pressão parcial, dobra o que se dissolve.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 18",
+    "pagina": "713"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#As leis que resolvem quase tudo"
+  },
+  {
+   "id": "aparelho-de-anestesia-003",
+   "frente": "No equilíbrio entre alvéolo, sangue e tecidos, o que se iguala: concentração ou pressão parcial?",
+   "verso": "==A pressão parcial.== As concentrações podem continuar muito diferentes, conforme a solubilidade.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 18",
+    "pagina": "713"
+   },
+   "questoes": [
+    "me2-2021-tri-01-substitutiva-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Solubilidade, temperatura e equilíbrio"
+  },
+  {
+   "id": "aparelho-de-anestesia-004",
+   "frente": "Coeficiente de partição sangue/gás baixo: a indução é mais rápida ou mais lenta?",
+   "verso": "==Mais rápida.== Pouco anestésico precisa se dissolver no sangue para a pressão parcial subir.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 4",
+    "pagina": "397"
+   },
+   "questoes": [
+    "me2-2021-tri-01-substitutiva-003",
+    "me2-2021-tri-01-regular-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Solubilidade, temperatura e equilíbrio"
+  },
+  {
+   "id": "aparelho-de-anestesia-005",
+   "frente": "Aquecer um líquido aumenta ou diminui a quantidade de gás que ele dissolve?",
+   "verso": "==Diminui.== A solubilidade varia no sentido inverso da temperatura.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 4",
+    "pagina": "396"
+   },
+   "questoes": [
+    "me2-2020-tri-01-regular-005"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Solubilidade, temperatura e equilíbrio"
+  },
+  {
+   "id": "aparelho-de-anestesia-006",
+   "frente": "Em fluxo laminar, se o raio do tubo cai à metade, quanto aumenta a resistência?",
+   "verso": "==16 vezes.== O raio entra à quarta potência; secreção no tubo traqueal é o exemplo de cabeceira.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "573"
+   },
+   "questoes": [
+    "conc-2023-fhemig-fgv-038",
+    "conc-2010-cabo-de-santo-agostinho-027"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Poiseuille e o raio"
+  },
+  {
+   "id": "aparelho-de-anestesia-007",
+   "frente": "Soro com o dobro da viscosidade, mesmo tubo e mesma pressão: o que ocorre com o fluxo laminar?",
+   "verso": "==Cai à metade.== A viscosidade entra uma vez no denominador; a densidade não aparece na equação de Poiseuille.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 3",
+    "pagina": "66"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-053",
+    "nac-2022-me2-005"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Poiseuille e o raio"
+  },
+  {
+   "id": "aparelho-de-anestesia-008",
+   "frente": "Qual propriedade do gás pesa na resistência do fluxo laminar e qual no turbulento?",
+   "verso": "==Laminar: viscosidade. Turbulento: densidade.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1726"
+   },
+   "questoes": [
+    "nac-2018-conjunta-054"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Reynolds, densidade e heliox"
+  },
+  {
+   "id": "aparelho-de-anestesia-009",
+   "frente": "Por que o heliox ajuda numa obstrução de grande via aérea por massa ou edema?",
+   "verso": "==Pela baixa densidade==, que reduz a resistência do fluxo turbulento e favorece o laminar. A viscosidade do hélio é parecida com a do oxigênio.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1726"
+   },
+   "questoes": [
+    "nac-2018-conjunta-054"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Reynolds, densidade e heliox"
+  },
+  {
+   "id": "aparelho-de-anestesia-010",
+   "frente": "Na ventilação a jato, por que o volume entregue é maior que o do jato de oxigênio e a concentração cai?",
+   "verso": "==Efeito Venturi: o jato rápido arrasta ar ao redor==, somando volume e diluindo o oxigênio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 70",
+    "pagina": "2221"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Venturi e arraste de ar"
+  },
+  {
+   "id": "aparelho-de-anestesia-011",
+   "frente": "Suspeita de gás trocado na tubulação do hospital: quais as duas ações imediatas?",
+   "verso": "==Abrir o cilindro de oxigênio e desconectar a mangueira da parede.== Só abrir o cilindro não basta, porque a máquina prefere a rede.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "984"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Tubulação e cilindro de reserva"
+  },
+  {
+   "id": "aparelho-de-anestesia-012",
+   "frente": "Por que o manômetro informa o conteúdo do cilindro de oxigênio, mas não o do óxido nitroso?",
+   "verso": "==O oxigênio é gás; o óxido nitroso é líquido com vapor por cima.== Enquanto houver líquido, a pressão do vapor não muda (na mesma temperatura).",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "986"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Cilindros: oxigênio contra óxido nitroso"
+  },
+  {
+   "id": "aparelho-de-anestesia-013",
+   "frente": "Quando a pressão do cilindro de óxido nitroso começa a cair, quanto gás resta?",
+   "verso": "==Cerca de um quarto do total== (perto de 400 L num cilindro E): o líquido acabou. Para saber antes, só pesando.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "986"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Cilindros: oxigênio contra óxido nitroso"
+  },
+  {
+   "id": "aparelho-de-anestesia-014",
+   "frente": "Que sistema de segurança impede ligar a mangueira de um gás na entrada de outro, e qual protege o cilindro?",
+   "verso": "==Mangueira: DISS (rosca de diâmetro próprio). Cilindro: PISS (arranjo de pinos).== Nenhum é infalível.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "984"
+   },
+   "questoes": [
+    "nac-2023-me1-011"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Conectores, cores e concentradores"
+  },
+  {
+   "id": "aparelho-de-anestesia-015",
+   "frente": "Quais componentes ficam na faixa de baixa pressão da máquina?",
+   "verso": "==Tubos de fluxo, coletor, vaporizadores e válvula de retenção==, das válvulas de fluxo até a saída comum.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "983"
+   },
+   "questoes": [
+    "tea-2018-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Três faixas de pressão"
+  },
+  {
+   "id": "aparelho-de-anestesia-016",
+   "frente": "Com a máquina desligada, o fluxo direto e o fluxômetro auxiliar de oxigênio funcionam?",
+   "verso": "==Sim.== São alimentados pela faixa de pressão intermediária e não passam pelo vaporizador.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "579"
+   },
+   "questoes": [
+    "tea-2018-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Três faixas de pressão"
+  },
+  {
+   "id": "aparelho-de-anestesia-017",
+   "frente": "A válvula de falha de oxigênio (fail-safe) protege contra cruzamento de tubulação?",
+   "verso": "==Não: ela sente pressão, não o gás nem o fluxo.== O gás errado chega com pressão normal e a válvula continua aberta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "579"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Proteções contra mistura hipóxica"
+  },
+  {
+   "id": "aparelho-de-anestesia-018",
+   "frente": "Qual é a última proteção contra a mistura hipóxica?",
+   "verso": "==O analisador de oxigênio no circuito.== Os sistemas de proporção falham com gás trocado, defeito mecânico, vazamento ou terceiro gás.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "584"
+   },
+   "questoes": [
+    "tsa-2016-amarela-076",
+    "conc-2024-ses-mt-fgv-055"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Proteções contra mistura hipóxica"
+  },
+  {
+   "id": "aparelho-de-anestesia-019",
+   "frente": "Como o sistema de proporção entre óxido nitroso e oxigênio pode funcionar bem e ainda sair menos de 21% de oxigênio?",
+   "verso": "==Com concentração alta de desflurano==: o vapor entra depois da proporção e dilui o oxigênio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "584"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Proteções contra mistura hipóxica"
+  },
+  {
+   "id": "aparelho-de-anestesia-020",
+   "frente": "O fluxo direto (flush) de oxigênio a 35 a 75 L/min passa pelos vaporizadores?",
+   "verso": "==Não, desvia deles==: entra entre a válvula de retenção e a saída comum. Pode diluir o anestésico e causar despertar.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "998"
+   },
+   "questoes": [
+    "me2-2024-tri-01-regular-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Fluxo direto de oxigênio"
+  },
+  {
+   "id": "aparelho-de-anestesia-021",
+   "frente": "Qual o risco mecânico de acionar o flush durante a inspiração em máquina sem desacoplamento do gás fresco?",
+   "verso": "==Barotrauma==, porque o alto fluxo se soma ao volume entregue pelo ventilador.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "999"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Fluxo direto de oxigênio"
+  },
+  {
+   "id": "aparelho-de-anestesia-022",
+   "frente": "Com três fluxômetros em série, onde deve ficar o de oxigênio?",
+   "verso": "==O mais próximo da saída (a jusante).== Um vazamento antes dele desvia principalmente os outros gases.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "992"
+   },
+   "questoes": [
+    "nac-2023-me2-005"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Fluxômetros"
+  },
+  {
+   "id": "aparelho-de-anestesia-023",
+   "frente": "No fluxômetro, o que determina a passagem do gás pelo flutuador em fluxo baixo e em fluxo alto?",
+   "verso": "==Baixo: viscosidade (anel comporta-se como tubo). Alto: densidade (como orifício).== Por isso cada tubo é calibrado para um gás.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "990"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Fluxômetros"
+  },
+  {
+   "id": "aparelho-de-anestesia-024",
+   "frente": "A pressão de vapor saturado de um anestésico depende de quê?",
+   "verso": "==Do líquido e da temperatura, não da pressão atmosférica.== É o que explica o comportamento do vaporizador na altitude.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "999"
+   },
+   "questoes": [
+    "me2-2020-tri-01-regular-005"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Pressão de vapor e calor"
+  },
+  {
+   "id": "aparelho-de-anestesia-025",
+   "frente": "Vaporizador em uso com fluxo alto e sem compensação: o que acontece com o líquido e com a saída?",
+   "verso": "==O líquido esfria, a pressão de vapor cai e sai menos anestésico.== Evaporar consome o calor latente.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1000"
+   },
+   "questoes": [
+    "me2-2026-quad-01-regular-007"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Pressão de vapor e calor"
+  },
+  {
+   "id": "aparelho-de-anestesia-026",
+   "frente": "No vaporizador de bypass variável, todo o gás fresco passa pela câmara do anestésico?",
+   "verso": "==Não.== Ele se divide: uma parte sai saturada da câmara, a outra a contorna, e o botão define a proporção.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1001"
+   },
+   "questoes": [
+    "me1-2021-tri-02-substitutiva-002"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Bypass variável e as contas"
+  },
+  {
+   "id": "aparelho-de-anestesia-027",
+   "frente": "Como o vaporizador compensa o resfriamento do líquido?",
+   "verso": "==Mandando mais gás pela câmara quando o líquido está frio==, por lâmina bimetálica ou elemento de expansão.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1003"
+   },
+   "questoes": [
+    "me1-2021-tri-02-substitutiva-002"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Temperatura, fluxo, pressão e gás carreador"
+  },
+  {
+   "id": "aparelho-de-anestesia-028",
+   "frente": "O que é o efeito de bombeamento num vaporizador?",
+   "verso": "==Aumento da saída pela contrapressão intermitente== da ventilação positiva ou do flush. Pesa mais com fluxo baixo, botão baixo e pouco líquido.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1004"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Temperatura, fluxo, pressão e gás carreador"
+  },
+  {
+   "id": "aparelho-de-anestesia-029",
+   "frente": "Isoflurano colocado num vaporizador de sevoflurano: sai mais ou menos do que o marcado?",
+   "verso": "==Mais.== A pressão de vapor do isoflurano é maior (238 contra cerca de 160 mmHg), e a potência em CAM sobe ainda mais.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1005"
+   },
+   "questoes": [
+    "me2-2026-quad-01-regular-008",
+    "nac-2022-me2-006",
+    "me2-2022-tri-01-regular-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Erros de enchimento, inclinação e manutenção"
+  },
+  {
+   "id": "aparelho-de-anestesia-030",
+   "frente": "Vaporizador de enflurano cheio com sevoflurano: por que o erro de saída é pequeno?",
+   "verso": "==As pressões de vapor são próximas== (172 contra cerca de 160 mmHg). O que decide é a volatilidade, não a potência.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1007"
+   },
+   "questoes": [
+    "me2-2026-quad-01-regular-008",
+    "nac-2022-me2-006"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Erros de enchimento, inclinação e manutenção"
+  },
+  {
+   "id": "aparelho-de-anestesia-031",
+   "frente": "Que duas falhas de manuseio do vaporizador levam líquido ao desvio e causam sobredose?",
+   "verso": "==Inclinar e encher demais.== Após tombamento, lava-se com fluxo alto até sumir o líquido e confere-se a saída.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1006"
+   },
+   "questoes": [
+    "me2-2022-tri-01-regular-003",
+    "me2-2022-tri-01-substitutiva-003",
+    "me2-2018-tri-01-regular-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Erros de enchimento, inclinação e manutenção"
+  },
+  {
+   "id": "aparelho-de-anestesia-032",
+   "frente": "Vaporizador de bypass variável em grande altitude: o que sobe mais, a porcentagem ou a pressão parcial que sai?",
+   "verso": "==A porcentagem.== A pressão parcial, que dá a profundidade, muda pouco; na prática não se corrige o botão.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "593"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-051"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Altitude"
+  },
+  {
+   "id": "aparelho-de-anestesia-033",
+   "frente": "Por que o desflurano não pode ir num vaporizador de bypass comum?",
+   "verso": "==Ferve a 22,8 °C, perto da temperatura da sala==, e a pressão de vapor de 669 mmHg tornaria a saída incontrolável.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "594"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Desflurano e outros aparelhos"
+  },
+  {
+   "id": "aparelho-de-anestesia-034",
+   "frente": "Tec 6 de desflurano a 500 mmHg de pressão ambiente: o que fazer com o botão?",
+   "verso": "==Aumentar: ajuste habitual × 760 ÷ pressão local== (10% viram 15%). Ele mantém a porcentagem, então a pressão parcial cai.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1010"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Desflurano e outros aparelhos"
+  },
+  {
+   "id": "aparelho-de-anestesia-035",
+   "frente": "Quando um sistema respiratório é chamado de fechado?",
+   "verso": "==Quando o gás fresco repõe só o que o paciente capta==, com a válvula de escape fechada.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1017"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#O que o circuito faz e como se classifica"
+  },
+  {
+   "id": "aparelho-de-anestesia-036",
+   "frente": "No Mapleson A (Magill), onde entram o gás fresco e onde fica a válvula de escape?",
+   "verso": "==Gás fresco junto à bolsa; escape junto à máscara.== No D é o contrário: gás fresco junto ao paciente.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1014"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-071",
+    "conc-2015-jc-50574-050",
+    "me2-2023-tri-01-substitutiva-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Os sistemas de Mapleson"
+  },
+  {
+   "id": "aparelho-de-anestesia-037",
+   "frente": "Qual Mapleson é o mais eficiente na ventilação espontânea, e com que fluxo de gás fresco?",
+   "verso": "==O A, com fluxo igual à ventilação minuto.== Na ventilação controlada ele é o pior.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "613"
+   },
+   "questoes": [
+    "tea-2018-002",
+    "me2-2018-tri-01-regular-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Os sistemas de Mapleson"
+  },
+  {
+   "id": "aparelho-de-anestesia-038",
+   "frente": "Qual grupo de Mapleson se escolhe para ventilação controlada?",
+   "verso": "==D, E e F (peças em T).== Ordem na controlada: D, F e E, depois B e C, depois A.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "613"
+   },
+   "questoes": [
+    "me1-2022-tri-02-substitutiva-002"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Os sistemas de Mapleson"
+  },
+  {
+   "id": "aparelho-de-anestesia-039",
+   "frente": "Criança em Mapleson D: qual a ordem de grandeza do gás fresco para não reinalar?",
+   "verso": "==Um múltiplo do volume minuto, em geral de 2 a 3 vezes.== O número exato muda entre os livros.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 33",
+    "pagina": "634"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-054"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Os sistemas de Mapleson"
+  },
+  {
+   "id": "aparelho-de-anestesia-040",
+   "frente": "O Mapleson D tem válvulas unidirecionais ou absorvedor de CO2?",
+   "verso": "==Nenhum dos dois.== O CO2 sai por lavagem com gás fresco, em vaivém pelo mesmo tubo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "611"
+   },
+   "questoes": [
+    "tea-2019-056"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Os sistemas de Mapleson"
+  },
+  {
+   "id": "aparelho-de-anestesia-041",
+   "frente": "O circuito de Bain é uma modificação de qual Mapleson, e o que tem de diferente?",
+   "verso": "==Do D, em versão coaxial==: o gás fresco corre num tubo fino dentro do tubo corrugado.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1015"
+   },
+   "questoes": [
+    "tsa-2016-amarela-024",
+    "me2-2021-tri-01-substitutiva-004"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Bain e Jackson-Rees"
+  },
+  {
+   "id": "aparelho-de-anestesia-042",
+   "frente": "Qual a falha perigosa própria do circuito de Bain?",
+   "verso": "==Desconexão ou dobra do tubo interno==, que causa hipercapnia ou resistência sem ser percebida.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1016"
+   },
+   "questoes": [
+    "me2-2021-tri-01-regular-004",
+    "tsa-2016-amarela-024"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Bain e Jackson-Rees"
+  },
+  {
+   "id": "aparelho-de-anestesia-043",
+   "frente": "No teste de Pethick do Bain, o que se espera da bolsa ao acionar o flush se o tubo interno está íntegro?",
+   "verso": "==A bolsa esvazia, por efeito Venturi.== Se continua cheia, há vazamento.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1016"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Bain e Jackson-Rees"
+  },
+  {
+   "id": "aparelho-de-anestesia-044",
+   "frente": "No sistema circular, onde o gás fresco nunca pode entrar?",
+   "verso": "==Entre a válvula expiratória e o paciente.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1017"
+   },
+   "questoes": [
+    "nac-2023-me2-006",
+    "me2-2025-tri-01-regular-003",
+    "me1-2018-tri-01-regular-007"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#O sistema circular e as três regras"
+  },
+  {
+   "id": "aparelho-de-anestesia-045",
+   "frente": "No sistema circular, em que trecho a válvula APL (de escape) nunca pode ficar?",
+   "verso": "==Entre a válvula inspiratória e o paciente.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1017"
+   },
+   "questoes": [
+    "nac-2023-me2-006",
+    "me2-2025-tri-01-regular-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#O sistema circular e as três regras"
+  },
+  {
+   "id": "aparelho-de-anestesia-046",
+   "frente": "Válvula unidirecional do círculo travada aberta e travada fechada: o que causa cada uma?",
+   "verso": "==Aberta: reinalação de CO2. Fechada: obstrução ao fluxo==, e a expiratória fechada leva a barotrauma.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1017"
+   },
+   "questoes": [
+    "me1-2018-tri-01-regular-007",
+    "me2-2024-tri-01-regular-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Válvulas, escape, bolsa e falhas"
+  },
+  {
+   "id": "aparelho-de-anestesia-047",
+   "frente": "Na cal sodada, qual o principal componente e com que substância a absorção do CO2 começa?",
+   "verso": "==Hidróxido de cálcio; a reação começa pela água==, que forma ácido carbônico com o CO2.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1019"
+   },
+   "questoes": [
+    "nac-2022-me2-007",
+    "conc-2013-jc-27266-043",
+    "me2-2026-quad-01-regular-009"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Composição, reação e grânulo"
+  },
+  {
+   "id": "aparelho-de-anestesia-048",
+   "frente": "Quais são os produtos finais da absorção de CO2 pela cal sodada?",
+   "verso": "==Carbonato de cálcio, água e calor.== NaOH e KOH agem como catalisadores e se regeneram.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1019"
+   },
+   "questoes": [
+    "nac-2022-me2-007"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Composição, reação e grânulo"
+  },
+  {
+   "id": "aparelho-de-anestesia-049",
+   "frente": "Grânulos de absorvente menores: o que se ganha e o que se perde?",
+   "verso": "==Mais superfície e absorção, à custa de mais resistência.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1018"
+   },
+   "questoes": [
+    "me2-2026-quad-01-regular-009"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Composição, reação e grânulo"
+  },
+  {
+   "id": "aparelho-de-anestesia-050",
+   "frente": "Por que o etil violeta muda de cor quando o absorvente esgota?",
+   "verso": "==Porque o pH cai== (ponto crítico 10,3): passa de incolor a violeta.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1019"
+   },
+   "questoes": [
+    "nac-2023-me2-007"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Indicador, capacidade e troca"
+  },
+  {
+   "id": "aparelho-de-anestesia-051",
+   "frente": "Qual o sinal mais sensível de absorvente esgotado?",
+   "verso": "==A capnografia: o CO2 inspirado sai do zero.== O expirado também sobe.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1019"
+   },
+   "questoes": [
+    "me2-2023-tri-01-regular-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Indicador, capacidade e troca"
+  },
+  {
+   "id": "aparelho-de-anestesia-052",
+   "frente": "Que condições aumentam a formação de composto A?",
+   "verso": "==Sevoflurano em concentração alta, fluxo baixo, temperatura alta e absorvente com NaOH ou KOH novo.== É nefrotóxico em ratos; não demonstrado em humanos.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1019"
+   },
+   "questoes": [
+    "me1-2022-tri-02-regular-002",
+    "conc-2009-fhs-se-cespe-117",
+    "me2-2023-tri-01-regular-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Composto A"
+  },
+  {
+   "id": "aparelho-de-anestesia-053",
+   "frente": "Que tipo de absorvente praticamente não forma composto A?",
+   "verso": "==Os sem NaOH nem KOH (hidróxido de cálcio) e os de hidróxido de lítio.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 22",
+    "pagina": "610"
+   },
+   "questoes": [
+    "me2-2025-tri-01-substitutiva-003",
+    "me2-2024-tri-01-substitutiva-003"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Composto A"
+  },
+  {
+   "id": "aparelho-de-anestesia-054",
+   "frente": "Qual a condição do absorvente que leva à formação de monóxido de carbono com os halogenados?",
+   "verso": "==Estar ressecado== (com NaOH ou KOH). Na cal sodada o limiar é menos de 1,4% de água.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "533"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-064"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Monóxido de carbono, calor e fogo"
+  },
+  {
+   "id": "aparelho-de-anestesia-055",
+   "frente": "Com absorvente seco, qual agente gera mais monóxido de carbono e qual se liga a calor extremo e fogo?",
+   "verso": "==CO: desflurano (igual ou maior que o enflurano). Fogo: sevoflurano.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1020"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-073"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Monóxido de carbono, calor e fogo"
+  },
+  {
+   "id": "aparelho-de-anestesia-056",
+   "frente": "Por que o caso típico de intoxicação por CO pelo absorvente é a segunda-feira de manhã?",
+   "verso": "==O gás fresco ficou ligado sem paciente no fim de semana e secou o absorvente.== Na dúvida, trocar os dois recipientes.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1020"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-064"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Monóxido de carbono, calor e fogo"
+  },
+  {
+   "id": "aparelho-de-anestesia-057",
+   "frente": "Do vaporizador ao cérebro, por onde passa o anestésico inalatório?",
+   "verso": "==Gás fresco, circuito, alvéolo, sangue arterial e tecidos==, com o sangue venoso voltando ao pulmão. A cada passo o que se transfere é pressão parcial.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 18",
+    "pagina": "714"
+   },
+   "questoes": [
+    "conc-2026-ebserh-fgv-032"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#O caminho do anestésico"
+  },
+  {
+   "id": "aparelho-de-anestesia-058",
+   "frente": "Como se calcula a constante de tempo de um circuito, e quanto do novo valor se atinge depois de três delas?",
+   "verso": "==Volume do circuito ÷ fluxo de gás fresco; três constantes levam a 95%.== Por isso o fluxo baixo muda a profundidade devagar.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 18",
+    "pagina": "715"
+   },
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#O caminho do anestésico"
+  },
+  {
+   "id": "aparelho-de-anestesia-059",
+   "frente": "Aumentar a ventilação alveolar acelera mais a indução com agente muito solúvel ou pouco solúvel no sangue?",
+   "verso": "==Com o muito solúvel==, como o halotano.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 4",
+    "pagina": "394"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-054"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#O caminho do anestésico"
+  },
+  {
+   "id": "aparelho-de-anestesia-060",
+   "frente": "No início da anestesia com óxido nitroso, o que acontece com a pressão alveolar de oxigênio e do volátil?",
+   "verso": "==Sobe (efeito segundo gás)==: a captação volumosa do óxido nitroso concentra os gases que ficam.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 4",
+    "pagina": "390"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-055"
+   ],
+   "resumo": "Aparelho de anestesia, sistemas respiratórios e física#Fluxo baixo e óxido nitroso"
+  }
+ ]
+}
