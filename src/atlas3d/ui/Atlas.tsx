@@ -80,7 +80,7 @@ export function Atlas({ nivel, segmentos, consulta, aoFechar }: { nivel: Nivel; 
   const [isolado, definirIsolado] = useState(false)
   const [pref, definirPref] = usarArmazenado<Preferencias>('anestesio:atlas3d:preferencias', PREF_PADRAO)
   // abre no Locomotor (só os ossos: a carga mais leve); o Corpo inteiro de entrada só por link que peça (m=corpo)
-  const [modo, definirModo] = useState<Modo>(() => (consulta.get('m') === 'corpo' ? 'corpo' : 'ortopedia'))
+  const [modo, definirModo] = useState<Modo>(() => (consulta.get('m') === 'corpo' || (!consulta.toString() && !segmentos.length) ? 'corpo' : 'ortopedia'))
   const [guia, definirGuia] = useState(false)
   const [aviso, definirAviso] = useState<string | null>(null)
   // banco anatômico e pontos do modelo: baixados uma vez, quando o atlas abre
@@ -141,7 +141,7 @@ export function Atlas({ nivel, segmentos, consulta, aoFechar }: { nivel: Nivel; 
         m.focar([alvo.id], f)
       }
     }).catch(() => vivo && definirErro('Não foi possível abrir o atlas. Verifique a conexão e tente de novo.'))
-    carregarAnatomia().then((a) => {
+    if (import.meta.env.FICHAS_ATLAS) carregarAnatomia().then((a) => {
       // nomes do banco valem como nome em português onde o catálogo ainda não tem tradução (artérias, por exemplo);
       // só para registro de uma malha, para não dar o nome do grupo a cada parte
       registrarNomes(Object.fromEntries(a.registros.filter((r) => r.ids.length === 1).map((r) => [r.ids[0], r.nome])))
@@ -161,7 +161,7 @@ export function Atlas({ nivel, segmentos, consulta, aoFechar }: { nivel: Nivel; 
   useEffect(() => {
     if (nivel !== 'assinante' || orgaosIniciais.current || !catalogo || modo !== 'corpo') return
     orgaosIniciais.current = true
-    if (!ligados.has('orgao')) mudarGrupoRef.current?.('orgao', true)
+    if (consulta.get('m') === 'corpo' && !consulta.has('c') && !ligados.has('orgao')) mudarGrupoRef.current?.('orgao', true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [catalogo, modo])
   const mudarGrupoRef = useRef<((g: Grupo, ligar: boolean) => void) | null>(null)
@@ -796,7 +796,7 @@ export function Atlas({ nivel, segmentos, consulta, aoFechar }: { nivel: Nivel; 
 
 function lerCamadas(consulta: URLSearchParams): Grupo[] {
   const c = consulta.get('c')?.split(',').filter((g): g is Grupo => Object.hasOwn(GRUPOS, g))
-  return c?.length ? c : ['osso']
+  return c?.length ? c : ['osso','nervo']
 }
 export { hex }
 

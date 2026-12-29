@@ -11,7 +11,7 @@ export type Modo = 'ortopedia' | 'corpo'
 export const GRUPOS_DO_MODO: Record<Modo, Grupo[]> = {
   ortopedia: ['osso', 'musculo', 'ligamento', 'nervo', 'arteria', 'veia', 'fascia'],
   // a pelve feminina não aparece como camada: é a chave Masculino | Feminino do Corpo inteiro
-  corpo: ['osso', 'musculo', 'ligamento', 'nervo', 'arteria', 'veia', 'orgao', 'encefalo', 'linfatico', 'dente', 'fascia', 'regiao'],
+  corpo: ['osso', 'nervo', 'musculo', 'ligamento', 'arteria', 'veia', 'orgao', 'encefalo', 'linfatico', 'dente', 'fascia', 'regiao'],
 }
 /** As camadas que só existem no Corpo inteiro (busca e quiz da Ortopedia ficam sem elas). */
 export const SO_CORPO = new Set<Grupo>(['orgao', 'encefalo', 'linfatico', 'dente', 'regiao', 'feminino'])

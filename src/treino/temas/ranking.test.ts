@@ -125,3 +125,17 @@ test("Menor média primeiro, desempate por frequência, poucos dados no fim e me
   expect(abaixoDaMedia(lista,leituras,()=>20)).toEqual([lista[1],lista[4]]);
   expect(abaixoDaMedia(lista,leituras,()=>0)).toHaveLength(3);
 });
+
+import {edicoesPorProva} from "./edicoes";
+test("a frequência separa TEA de TSA e conta uma vez o bloco mesmo sem gabarito",()=>{
+  const a=item(2020,1,"Exemplo","A"),b=item(2021,2,"Exemplo","B"),c=item(2020,3,"Exemplo","C");
+  a.q.gabarito=null;
+  Object.assign(b.q.prova,{modalidade:"tsa",id:"tsa-2021"});
+  b.q.id=idDaQuestao(b.q.prova.id,b.q.numero);
+  c.q.anulada=true;
+  const filha={...a,q:{...a.q,pai:a.q.id,id:"filha"}};
+  const lista=[a,a,b,c,filha];
+  expect(edicoesPorProva(lista,"tea").flatMap(e=>e.contadas)).toEqual([a]);
+  expect(edicoesPorProva(lista,"tsa").flatMap(e=>e.contadas)).toEqual([b]);
+  expect(montarRanking(edicoesPorProva(lista)).assuntos.map(a=>a.pct)).toEqual([50,50]);
+});

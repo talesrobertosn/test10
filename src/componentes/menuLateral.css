@@ -26,3 +26,22 @@
     }
   }
 } }
+
+/* O símbolo tem o primeiro terço da marca. As letras ficam imóveis. */
+.marca-animada{display:block;position:relative;width:fit-content}
+@media(min-width:1180px){.marca-animada .mocho-logo{background-image:url("../arte/marca-noite-504.webp")}}
+.cabecalho__marca img{clip-path:inset(0 0 0 32%)}
+.mocho-logo{position:absolute;inset:0;background:url("../arte/marca-504.webp") left center / 100% auto no-repeat;
+  clip-path:inset(0 68% 0 0);transform-origin:16% 89%;pointer-events:none}
+:root[data-tema=escuro] .mocho-logo{background-image:url("../arte/marca-noite-504.webp")}
+@media(prefers-reduced-motion:no-preference){
+  .cabecalho__marca[data-mover=true] .mocho-logo{animation:mocho-espera 12s ease-in-out infinite}
+  :root[data-descanso] .mocho-logo{animation-play-state:paused!important}
+}
+@keyframes mocho-espera{
+  0%,13%,24%,57%,71%,100%{transform:none}
+  18%{transform:rotate(-7deg) translateX(-1%)}
+  21%{transform:rotate(2deg)}
+  61%,66%{transform:scaleY(.82) rotate(3deg)}
+  68%{transform:scaleY(1.04)}
+}

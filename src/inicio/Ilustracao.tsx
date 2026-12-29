@@ -12,8 +12,12 @@ const foto=(nome:string)=>poses["../arte/banco/heroi-"+nome+".webp"];
 
 function Banco(){
   const balao=useBalao();
-  const gesto=balao?.ancora.matches(".ini-heroi button.palco")?balao.fala.gesto:"parado";
+  const [automatico,agir]=useState("parado");
+  const pausa=useTurma()?.pausa??true;
+  const interacao=balao?.ancora.matches(".ini-heroi button.palco")?balao.fala.gesto:"parado";
   const banco=useRef<HTMLSpanElement>(null);
+  const gesto=interacao==="parado"?automatico:interacao;
+  const ciclo=useRef(0);
   const voltas=useRef(new Map<string,number>());
   // Só baixa cada pintura no primeiro uso. Enquanto carrega, conserva a pose anterior.
   const [prontas,carregar]=useState<string[]>([]);
@@ -32,12 +36,27 @@ function Banco(){
   useEffect(()=>{
     const alvo=banco.current;
     if(!alvo||typeof IntersectionObserver==="undefined")return;
+    const sequencia=["encolhendo","desconfiado","girando","entediado","dormindo"];
+    let visivel=false,timer=0;
+    const atualizar=()=>{
+      window.clearTimeout(timer);
+      agir("parado");
+      if(!visivel||document.hidden||pausa||interacao!=="parado")return;
+      const mover=()=>{
+        agir(sequencia[ciclo.current++%sequencia.length]);
+        timer=window.setTimeout(()=>{agir("parado");timer=window.setTimeout(mover,5600)},2700);
+      };
+      timer=window.setTimeout(mover,3200);
+    };
     const observar=new IntersectionObserver(([entrada])=>{
-      alvo.toggleAttribute("data-fora",!entrada.isIntersecting);
+      visivel=entrada.isIntersecting;
+      alvo.toggleAttribute("data-fora",!visivel);
+      atualizar();
     });
     observar.observe(alvo);
-    return ()=>observar.disconnect();
-  },[]);
+    document.addEventListener("visibilitychange",atualizar);
+    return ()=>{observar.disconnect();window.clearTimeout(timer);document.removeEventListener("visibilitychange",atualizar)};
+  },[pausa,interacao]);
   useEffect(()=>{
     try{localStorage.setItem(chave,"lido")}catch{ /* Só nesta visita. */ }
   },[]);

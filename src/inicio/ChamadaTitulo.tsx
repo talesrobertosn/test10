@@ -4,10 +4,10 @@ import {fraseGratis} from "../treino/cota";
 import {guardarVoltar} from "../treino/passagem";
 
 const recados=[
-  "O café é de ontem. A escala também já venceu.",
+  "O cirurgião disse “só mais dez minutos”. Pode abrir o simulado.",
   "Deixei a luz acesa. A conta é do hospital.",
-  "A sala está vaga. Não avisa no grupo.",
-  "O sofá afunda. Eu só desço se você pedir.",
+  "Chamaram de procedimento rápido. Trouxe o carregador?",
+  "Minha parte no plantão é dar suporte. Literalmente.",
   "O plantão troca às sete. Eu fico.",
   "Trouxe café? Ótimo. Aqui só tem a garrafa.",
 ];

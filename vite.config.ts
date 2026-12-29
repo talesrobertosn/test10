@@ -246,6 +246,7 @@ export default defineConfig(({mode,command}) => {
     __CONTEUDO_PRIVADO__:JSON.stringify(conteudo.modo==="privado"),
     __TOTAL_QUESTOES__:JSON.stringify(catalogo.reduce((n,p)=>n+p.total,0)),
     __TEM_ACERTOS__:JSON.stringify(Object.keys(ler("provas/acertos",{})).length>0),
+    "import.meta.env.FICHAS_ATLAS":JSON.stringify(existsSync("public/atlas3d/v1/anatomia.json")),
     "import.meta.env.ATLAS_INCLUIDO":JSON.stringify(existsSync("public/atlas3d/v1/estruturas.json")),
     __INVESTIGA_PED__: JSON.stringify(["achados","doencas","casos"].every(nome=>existsSync("public/investiga/"+nome+".json"))),
     __DOSES_LIBERADAS__:JSON.stringify(DOSES_LIBERADAS),

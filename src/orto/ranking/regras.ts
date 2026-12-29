@@ -21,3 +21,17 @@ export function classificar(dados:unknown):Linha[]{
       emblemas:Array.isArray(l.emblemas)?l.emblemas.filter((n:unknown)=>typeof n==="number"&&Number.isInteger(n)&&n>0&&n<=48).slice(0,3):[]}
   })
 }
+
+/** Cada dia conta uma vez por questão, com o resultado da última correção do dia. */
+export function melhoresDias(historico:Dados["historico"],semana:boolean,agora=Date.now()){
+  const dias=new Map<number,Map<string,{data:number;certa:boolean}>>()
+  for(const {id,certa,data} of historico){
+    if(typeof certa!=="boolean"||!(data>0&&data<=agora)||(semana&&agora-data>7*86400000))continue
+    const dia=new Date(data).setHours(0,0,0,0)
+    const respostas=dias.get(dia)??new Map<string,{data:number;certa:boolean}>()
+    if((respostas.get(id)?.data??0)<=data)respostas.set(id,{data,certa})
+    dias.set(dia,respostas)
+  }
+  return [...dias].map(([dia,respostas])=>({dia,total:respostas.size,acertos:[...respostas.values()].filter(r=>r.certa).length}))
+    .sort((a,b)=>b.acertos-a.acertos||a.total-b.total||b.dia-a.dia).slice(0,10)
+}
