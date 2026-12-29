@@ -2,6 +2,7 @@ import {useEffect,useMemo,useRef,useState,type CSSProperties} from "react";
 import {Check,ChevronLeft,ChevronRight,Clock3} from "lucide-react";
 import type {DiaRevisao} from "../../estado/planoRevisao";
 import {chaveDoDia,diaDaSemana,FUSO_DIA,inicioDaChave,somarDias} from "../../util/dia";
+import {moverNaGrade} from "../../util/setasNaGrade";
 import {contar,maiuscula,Segmentos} from "../cadernos/Comuns";
 import {corDaArea} from "../temas/areas";
 import {porDia,type Evento,type Mapa} from "./painel";
@@ -45,6 +46,7 @@ export function Calendario({mapa,eventos,plano,folgas,agora,dia,minutos,curta,ao
   }
   const antes=visao==="semana"?somarDias(inicio,-1)>=minimo:mes>minimo.slice(0,7), depois=visao==="semana"?somarDias(inicio,7)<=ultimo:mes<ultimo.slice(0,7);
   const c=montar(escolhido), n=c.ids.length, ehHoje=escolhido===hoje;
+  const parada=(celulas.find(d=>d.k===escolhido&&d.k>=minimo)??celulas.find(d=>d.k>=minimo))?.k;
   function abrir(k:string){
     escolher(k);
     // No celular o detalhe fica embaixo da grade: só rola quando ele está fora da vista.
@@ -65,10 +67,10 @@ export function Calendario({mapa,eventos,plano,folgas,agora,dia,minutos,curta,ao
     <div className="rv-cal__corpo">
       <div>
         <ol className="rv-cal__semana" aria-hidden="true">{SEMANA.map(s=><li key={s}>{s}</li>)}</ol>
-        <ol className="rv-cal__grade" data-visao={visao}>
+        <ol className="rv-cal__grade" data-visao={visao} onKeyDown={e=>{const k=moverNaGrade(e)?.dataset.dia;if(k) escolher(k)}}>
           {Array.from({length:recuo},(_,i)=><li key={"v"+i} aria-hidden="true"/>)}
           {celulas.map(d=>{const q=d.ids.length, fora=d.k<minimo;
-            return <li key={d.k}><button type="button" disabled={fora} data-tempo={d.k===hoje?"hoje":d.passado?"passado":"futuro"} aria-pressed={d.k===escolhido} aria-current={d.k===hoje?"date":undefined} onClick={()=>abrir(d.k)}
+            return <li key={d.k}><button type="button" disabled={fora} data-dia={d.k} tabIndex={d.k===parada?0:-1} data-tempo={d.k===hoje?"hoje":d.passado?"passado":"futuro"} aria-pressed={d.k===escolhido} aria-current={d.k===hoje?"date":undefined} onClick={()=>abrir(d.k)}
               aria-label={nomeDoDia(d.k)+", "+(q?revisoes(q)+(d.passado?(q===1?" feita":" feitas"):(q===1?" prevista":" previstas")):d.folga&&!d.passado?"folga":"nada")+d.areas.slice(0,3).map(([a,x])=>", "+a+" "+x).join("")}>
               <span className="rv-cal__dia" aria-hidden="true">{SEMANA[(diaDaSemana(d.k)+6)%7]}</span>
               <span className="rv-cal__num">{+d.k.slice(8)}{d.passado&&q>0&&<Check size={12} aria-hidden="true"/>}</span>
