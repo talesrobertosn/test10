@@ -109,6 +109,15 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
     try{await navigator.clipboard.writeText(pix!.pix.codigo);marcar(true);mostrar(null)}
     catch{marcar(false);mostrar({texto:"Não deu para copiar sozinho. Toque no código, selecione tudo e copie."})}
   }
+  const [conferindo,marcarConferindo]=useState(false);
+  async function conferirAcessoPago(){
+    if(conferindo) return;
+    marcarConferindo(true);mostrar(null);
+    const valor=await compra.conferir();
+    if(!vivo.current) return;
+    marcarConferindo(false);
+    if(!valor?.ativa) mostrar({texto:valor===undefined?"Não deu para conectar. Confira a internet e tente de novo. Você não precisa pagar de novo.":"O acesso ainda está sendo liberado. Espere um pouco e confira de novo. Você não precisa pagar de novo."});
+  }
   async function conferirPix(){
     ocupar(true);mostrar(null);
     try{const estado=await compra.consultarPix();if(vivo.current&&estado===pix?.estado) mostrar({texto:"Conferimos agora. Se você acabou de pagar, espere um pouco e confira de novo."})}
@@ -168,7 +177,7 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
           <button type="button" className="ck__link" onClick={sair}>Fechar</button>
         </>:<>
           <p>O pagamento caiu, mas ainda não conseguimos mostrar o seu acesso. Você não precisa pagar de novo.</p>
-          <button type="button" className="botao vd-botao-verde botao--largo" onClick={()=>void compra.conferir()}>Conferir o acesso</button>
+          <button type="button" className="botao vd-botao-verde botao--largo" disabled={conferindo} onClick={()=>void conferirAcessoPago()}>{conferindo?"Conferindo acesso…":"Conferir o acesso"}</button>
         </>}
       </div>}
       {(etapa==="expired"||etapa==="rejected"||etapa==="cancelled"||etapa==="refunded")&&<div className="ck__estado">
