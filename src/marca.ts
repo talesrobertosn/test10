@@ -9,8 +9,7 @@ export const MARCA={
   promessa:"Treine para o TEA ou o TSA por prova ou tema e revise seus erros.",
   titulos:"O TEA é o Título de Especialista em Anestesiologia. O TSA é o Título Superior em Anestesiologia.",
   independencia:"O site é independente e não tem vínculo com a Sociedade Brasileira de Anestesiologia (SBA).",
-  /** Endereço reservado (RFC 2606). O definitivo entra por ANESTESIO_URL_PUBLICA quando existir. */
-  dominio:"https://anestesioquestoes.example/",
+  dominio:"https://anestesioquestoes.com.br/",
   email:"contato@anestesioquestoes.example"
 } as const;
 export const ESPECIALIDADE={nome:"Anestesiologia",adjetivo:"anestesiológica",profissional:"anestesiologista"} as const;
