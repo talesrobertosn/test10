@@ -2,7 +2,7 @@
 
 Cor, cena e personagem seguem a direção artística de 27/12/2026 (`DIRECAO-ARTISTICA.md`, na pasta acima do repositório): fundo branco, menu petróleo e o Banco como personagem. Ela vence este arquivo onde houver diferença.
 
-O AnestesioQuestões herda do OrtoQuestões o DNA (função, fluxo, atalho, regra, estrutura) e tem morfologia própria. Se uma tela puder ser confundida com o Orto ou o Ped trocando só as cores, ela ainda não está pronta. Mudança drástica de aparência é bem-vinda; perda de função, não.
+O Banco do Anestesista herda do OrtoQuestões o DNA (função, fluxo, atalho, regra, estrutura) e tem morfologia própria. Se uma tela puder ser confundida com o Orto ou o Ped trocando só as cores, ela ainda não está pronta. Mudança drástica de aparência é bem-vinda; perda de função, não.
 
 **A ideia.** A ficha de anestesia: folha quadriculada, campos com rótulo, linha do tempo, marcação à caneta. O desenho em nanquim com duas aguadas fica direto no papel, sem moldura.
 

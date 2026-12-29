@@ -5,7 +5,7 @@ import {mkdtempSync,readFileSync,readdirSync,rmSync,statSync} from "node:fs"
 import {join} from "node:path"
 import {createClient} from "@supabase/supabase-js"
 import {idDaQuestao} from "../../src/treino/identidade"
-import {MARCA} from "../../src/marca"
+import {APLICATIVO_DADOS} from "../../src/marca"
 import {definicoes} from "../../src/admin/dados/fontes"
 import {lerAssinatura,lerEstado,lerPix} from "../../src/vendas/cobranca"
 import {iniciar} from "./servidor.mjs"
@@ -70,7 +70,7 @@ test("origem, perfis e renovação",async()=>{
   expect((await rpc(a,"ped_painel")).cadastros).toBe(4)
 })
 const item=idDaQuestao("exemplo",1)
-const copia=()=>({versao:randomUUID(),dados:{aplicativo:MARCA.nome,versao:1,notas:{},favoritas:[],historico:Array.from({length:5},(_,i)=>({id:idDaQuestao("exemplo",i+1),data:Date.now(),certa:false}))}})
+const copia=()=>({versao:randomUUID(),dados:{aplicativo:APLICATIVO_DADOS,versao:1,notas:{},favoritas:[],historico:Array.from({length:5},(_,i)=>({id:idDaQuestao("exemplo",i+1),data:Date.now(),certa:false}))}})
 test("cópias privadas, disputa de versão e ranking optativo",async()=>{
   const usuario=await id(g),v=copia()
   expect((await g.from("ped_progresso").insert({usuario,...v}).select("versao").maybeSingle()).data).toEqual({versao:v.versao})

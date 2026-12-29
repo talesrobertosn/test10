@@ -1,4 +1,4 @@
-import {MARCA} from "../marca";
+import {APLICATIVO_DADOS} from "../marca";
 import {localDaConta,compararRetomada} from "./retomada";
 import {combinarNotas} from "./notasCopia";
 import {useState,useSyncExternalStore} from "react";
@@ -30,7 +30,7 @@ const conflito="A cópia da conta mudou. Consulte novamente antes de gravar.";
 const mudou="Os dados deste navegador mudaram. Consulte novamente para comparar.";
 const invalido="Cópia incompatível com este acervo. Nenhum dado foi substituído.";
 const empacotar=({historico,favoritas,notas}:Dados,pessoal?:BackupPerfil,ritmo?:RitmoSalvo,flashcards?:Flashcards)=>({
-  aplicativo:MARCA.nome,versao:1,exportadoEm:new Date().toISOString(),historico,favoritas,notas,pessoal,ritmo,flashcards
+  aplicativo:APLICATIVO_DADOS,versao:1,exportadoEm:new Date().toISOString(),historico,favoritas,notas,pessoal,ritmo,flashcards
 });
 const chave=(t:Tentativa)=>t.id+"/"+t.data;
 

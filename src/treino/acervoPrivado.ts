@@ -28,7 +28,8 @@ export function lerPacotePrivado(texto:string){
   try{cabeca=JSON.parse(texto.slice(0,fim))}catch{throw Error("Este arquivo não é um acervo do "+MARCA.nome+".")}
   if(cabeca?.formato!=="anestesio-acervo")throw Error("Este arquivo não é um acervo do "+MARCA.nome+".");
   if(cabeca.v!==1)throw Error("Este acervo é de outra versão do aplicativo. Gere o arquivo de novo.");
-  const linhas=texto.slice(fim+1).split("\n").filter(Boolean).map(l=>JSON.parse(l) as Linha);
+  // O acervo já enviado traz o nome antigo do site no título dos simulados.
+  const linhas=texto.slice(fim+1).replaceAll("AnestesioQuestões Simulados · ","Simulado · ").split("\n").filter(Boolean).map(l=>JSON.parse(l) as Linha);
   const nomes=new Set(linhas.map(l=>l.n));
   if(linhas.length!==cabeca.arquivos||nomes.size!==linhas.length||!nomes.has("provas/indicadores.json")||!nomes.has("treino.json")||
     linhas.some(l=>typeof l.n!=="string"||typeof l.d!=="string"||!NOME_ACEITO.test(l.n)||l.n.endsWith("webp")!==(l.t==="webp")))

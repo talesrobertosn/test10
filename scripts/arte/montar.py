@@ -204,7 +204,7 @@ def marca(w,h,claro=False):
     E=4; t=Image.new("RGBA",(w*E,h*E)); s=caber(recortar(mestre("objetos/marca"),.004),round(h*E*1.0),h*E,.03); t.alpha_composite(s,(0,0)); d=ImageDraw.Draw(t)
     f=ImageFont.truetype(str(FONTE/"fonte-marca.ttf"),round(h*E*.4))
     f.set_variation_by_axes([680 if "eight" in str(e["name"]) else 82 for e in f.get_variation_axes()])
-    d.text((h*E*1.02,h*E*.47),"Anestesio",font=f,fill="#EEF3F5" if claro else "#18242E",anchor="ls"); d.text((h*E*1.02,h*E*.86),"Questões",font=f,fill="#8ADCCD" if claro else "#104456",anchor="ls"); return t.resize((w,h),Image.LANCZOS)
+    d.text((h*E*1.02,h*E*.47),"Banco do",font=f,fill="#EEF3F5" if claro else "#18242E",anchor="ls"); d.text((h*E*1.02,h*E*.86),"Anestesista",font=f,fill="#8ADCCD" if claro else "#104456",anchor="ls"); return t.resize((w,h),Image.LANCZOS)
 
 def soltar(im):
     """Tira o papel: sobra só a tinta, transparente, para o desenho cair em qualquer fundo sem caixa em volta."""

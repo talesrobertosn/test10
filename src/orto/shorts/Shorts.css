@@ -353,7 +353,7 @@
 .ox-shorts .sh-midia-arte{display:grid;place-items:center;background:#104456}
 .ox-shorts .sh-anel-num{background:#104456;border-radius:50%;inset:10px;color:white}
 
-/* AnestesioQuestões: petróleo no lugar do preto; no tema claro, a sala em volta também é clara. */
+/* Banco do Anestesista: petróleo no lugar do preto; no tema claro, a sala em volta também é clara. */
 :root:root .ox-shorts .sh-pl { --pl-fundo: #0F3440; --pl-sup: #0F3440; --noite: #0F3440; }
 @media (min-width: 761px) {
   :root:root .ox-shorts .sh-pl-fundo { background: #0A2832; }

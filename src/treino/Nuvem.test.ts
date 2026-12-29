@@ -1,5 +1,5 @@
 import {idDaQuestao} from "./identidade";
-import {MARCA} from "../marca";
+import {APLICATIVO_DADOS} from "../marca";
 import {exportarPerfil} from "./backupPerfil";
 import {beforeEach,afterEach,describe,expect,test,vi} from "vitest";
 import {createClient} from "@supabase/supabase-js";
@@ -17,7 +17,7 @@ const questao:Questao={
 const mapa=new Map([[id,questao]]);
 const resposta:Tentativa={id,modo:"treino",data:Date.UTC(2025,0,1),certa:true,resposta:"A",segundos:2};
 const dados:Dados={historico:[resposta],favoritas:[id],notas:{[id]:"teste"}};
-const copia={aplicativo:MARCA.nome,versao:1,...dados};
+const copia={aplicativo:APLICATIVO_DADOS,versao:1,...dados};
 const remoto={versao,dados:copia};
 
 // Usa o construtor de consultas real. O transporte responde em memória.

@@ -190,7 +190,7 @@ function Videoteca({ consulta, origem, lembrar }: { consulta: URLSearchParams; o
         <p>{noAr.length} vídeos · {minutos(noAr.reduce((s, v) => s + duracaoTotal(v), 0))}</p>
         <Busca inicial={retorno?.busca} />
       </header>
-      {!noAr.length && <section className="va-painel va-sem-catalogo" role="status"><Banco/><h2>Ainda não há vídeos publicados.</h2><p>Consulte as questões de {MARCA.nome} em <a href="#/treinar">Treinar</a>.</p>{import.meta.env.DEV&&<a href="#/videos/exemplo">Abrir exemplo sem vídeo</a>}</section>}
+      {!noAr.length && <section className="va-painel va-sem-catalogo" role="status"><Banco/><h2>Ainda não há vídeos publicados.</h2><p>Consulte as questões do {MARCA.nome} em <a href="#/treinar">Treinar</a>.</p>{import.meta.env.DEV&&<a href="#/videos/exemplo">Abrir exemplo sem vídeo</a>}</section>}
       {alternar && (
         <div className="va-modo">
           <button type="button" aria-pressed={!preferirNovo} onClick={() => definirNovo(false)}>Continuar assistindo</button>

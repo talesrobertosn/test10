@@ -2,7 +2,7 @@ export function Preparacao(){
   return (
     <section className="ini-nivel ini-sobre" aria-labelledby="preparacao-titulo">
       <h2 id="preparacao-titulo">Como combinar curso e questões de anestesiologia?</h2>
-      <p>O AnestesioQuestões é um banco de questões. Você pode usá-lo junto com as aulas de um curso ou estudar por conta própria. Os guias são abertos. Para responder, entre na sua conta.</p>
+      <p>Este site é um banco de questões. Você pode usá-lo junto com as aulas de um curso ou estudar por conta própria. Os guias são abertos. Para responder, entre na sua conta.</p>
       <details>
         <summary>Faço residência em anestesiologia. Por onde começo?</summary>
         <p>Escolha seu ano no <a href={import.meta.env.BASE_URL+"provas-me1-me2-me3/"}>guia de ME1, ME2 e ME3</a>. Depois de cada aula, filtre o treino pelo assunto estudado. Na semana seguinte, volte ao <a href="#/erros">Caderno de erros</a> para conferir o que ainda precisa revisar.</p>

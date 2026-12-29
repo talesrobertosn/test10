@@ -1,4 +1,4 @@
-# AnestesioQuestões
+# Banco do Anestesista
 
 Aplicativo de estudo de anestesiologia em português do Brasil, feito com React 18, TypeScript e Vite. Reúne treino por prova ou tema, simulados e revisão de erros. O acervo abrange ME1, ME2, ME3, TEA, TSA e concursos. O projeto é independente da Sociedade Brasileira de Anestesiologia (SBA).
 
@@ -42,7 +42,7 @@ Para usar um acervo no site público, abra `#/acervo` no endereço do aplicativo
 
 ## Publicação e serviços externos
 
-No GitHub, selecione **GitHub Actions** como origem em **Settings > Pages**. O fluxo `.github/workflows/pages.yml` roda em atualizações da branch `main` ou por execução manual nessa branch. Ele instala as dependências, força `ANESTESIO_CONTEUDO=publico`, define `ANESTESIO_URL_PUBLICA` com o caminho do repositório e publica apenas `dist/`. Para domínio próprio, ajuste a URL no fluxo, incluindo o caminho e a barra final, e configure o domínio no Pages e no DNS.
+No GitHub, selecione **GitHub Actions** como origem em **Settings > Pages**. O fluxo `.github/workflows/pages.yml` roda em atualizações da branch `main` ou por execução manual nessa branch. Ele instala as dependências, força `ANESTESIO_CONTEUDO=publico`, usa `MARCA.dominio` de `src/marca.ts` e publica apenas `dist/`. Para domínio próprio, ajuste esse endereço com a barra final e configure o domínio no Pages e no DNS. A variável opcional `ANESTESIO_URL_PUBLICA` substitui o endereço para builds em outros caminhos.
 
 Recursos de conta dependem de um projeto Supabase configurado com autenticação, banco e permissões. A compilação lê `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`. O fluxo de publicação precisa receber esses valores para habilitar a integração. Use apenas a chave publicável no cliente. O domínio e o contato em `src/marca.ts` são provisórios.
 

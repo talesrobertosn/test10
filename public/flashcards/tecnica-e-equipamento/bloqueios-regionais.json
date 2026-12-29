@@ -235,7 +235,7 @@
   {
    "id": "bloqueios-regionais-016",
    "frente": "Paciente com doença pulmonar grave vai operar o ombro. Que bloqueio alternativo poupa melhor o frênico?",
-   "verso": "==Supraescapular.== É o principal nervo sensitivo do ombro.",
+   "verso": "==Supraescapular==, que dá boa parte da sensibilidade do ombro.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
@@ -348,7 +348,7 @@
   {
    "id": "bloqueios-regionais-024",
    "frente": "Bloqueio do braço perfeito, mas o garrote dói na face medial. Qual nervo falta?",
-   "verso": "==Intercostobraquial (T2).== Não é do plexo; resolve-se com infiltração sob a pele na face medial do braço.",
+   "verso": "==Intercostobraquial (T2).== Não é do plexo; costuma responder à infiltração sob a pele na face medial do braço.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
@@ -467,7 +467,7 @@
   {
    "id": "bloqueios-regionais-032",
    "frente": "A cirurgia acabou em 10 minutos sob Bier com lidocaína. Pode soltar o garrote?",
-   "verso": "==Não: espere pelo menos 20 a 25 minutos.== Soltar cedo despeja o anestésico na circulação.",
+   "verso": "==Não: espere pelo menos 20 minutos (Barash) ou 25 (Miller).== Soltar cedo despeja o anestésico na circulação.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
@@ -568,8 +568,8 @@
   },
   {
    "id": "bloqueios-regionais-039",
-   "frente": "Canal dos adutores ao ultrassom: qual músculo forma o teto?",
-   "verso": "==O sartório.== Vasto medial fica do lado de fora e os adutores do lado de dentro, com a artéria femoral no meio.",
+   "frente": "Canal dos adutores ao ultrassom: qual músculo fica por cima?",
+   "verso": "==O sartório.== Vasto medial fica do lado de fora e os adutores do lado de dentro, com a artéria femoral no meio. O teto é a membrana vastoadutora.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
@@ -630,8 +630,8 @@
   },
   {
    "id": "bloqueios-regionais-043",
-   "frente": "Depois de prótese de joelho com bloqueio femoral, o paciente sente dor atrás. Que nervo é responsável?",
-   "verso": "==Ciático.== A frente está coberta; a parte de trás não.",
+   "frente": "Depois de prótese de joelho com bloqueio femoral, o paciente sente dor atrás. Que nervo é o principal responsável?",
+   "verso": "==Ciático, sobretudo pelo ramo tibial.== A frente está coberta; a parte de trás não.",
    "fonte": {
     "livro": "Barash, Clinical Anesthesia",
     "edicao": "8ª ed.",
@@ -646,7 +646,7 @@
   {
    "id": "bloqueios-regionais-044",
    "frente": "Para tratar a dor atrás do joelho sem causar pé caído, que bloqueio fazer?",
-   "verso": "==Seletivo do tibial.== Analgesia parecida, sem esconder lesão do fibular nem aumentar queda.",
+   "verso": "==Seletivo do tibial.== Analgesia parecida, com o fibular livre para ser examinado. A prevenção de queda continua.",
    "fonte": {
     "livro": "Barash, Clinical Anesthesia",
     "edicao": "8ª ed.",
@@ -822,7 +822,7 @@
   {
    "id": "bloqueios-regionais-056",
    "frente": "Paciente anticoagulado precisa de bloqueio: o que pesa na decisão entre um superficial e um profundo?",
-   "verso": "==Poder ver e comprimir um sangramento.== Bloqueio superficial pode ser adequado; o plexo lombar, profundo, deve ser evitado.",
+   "verso": "==Poder ver e comprimir um sangramento.== Bloqueio superficial pode ser adequado; o profundo pode ser impedido pela coagulopatia. A decisão é caso a caso.",
    "fonte": {
     "livro": "Barash, Clinical Anesthesia",
     "edicao": "8ª ed.",
@@ -830,6 +830,93 @@
     "pagina": "2158"
    },
    "resumo": "Bloqueios regionais#Anticoagulado: fundo é diferente de raso"
+  },
+  {
+   "id": "bloqueios-regionais-057",
+   "frente": "Bloqueio PENG: entre quais estruturas fica o anestésico?",
+   "verso": "==Entre o músculo iliopsoas e a cápsula da frente do quadril.== Mira os raminhos da articulação e poupa o tronco do femoral.",
+   "fonte": {
+    "livro": "Hadzic's Peripheral Nerve Blocks and Anatomy for Ultrasound-Guided Regional Anesthesia",
+    "edicao": "3ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "239"
+   },
+   "questoes": [
+    "me2-2026-quad-03-regular-006"
+   ],
+   "resumo": "Bloqueios regionais#Fáscia ilíaca: dois sim, um talvez"
+  },
+  {
+   "id": "bloqueios-regionais-058",
+   "frente": "PENG feito com volume grande e a coxa enfraqueceu. O que aconteceu?",
+   "verso": "==O anestésico alcançou ramos motores do femoral.== O volume indicado é de 10 a 12 mL.",
+   "fonte": {
+    "livro": "Hadzic's Peripheral Nerve Blocks and Anatomy for Ultrasound-Guided Regional Anesthesia",
+    "edicao": "3ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "239"
+   },
+   "resumo": "Bloqueios regionais#Fáscia ilíaca: dois sim, um talvez"
+  },
+  {
+   "id": "bloqueios-regionais-059",
+   "frente": "O PENG cobre a pele da incisão do quadril?",
+   "verso": "==Não, só a articulação.== Para a pele, some o cutâneo lateral da coxa.",
+   "fonte": {
+    "livro": "Hadzic's Peripheral Nerve Blocks and Anatomy for Ultrasound-Guided Regional Anesthesia",
+    "edicao": "3ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "241"
+   },
+   "resumo": "Bloqueios regionais#Fáscia ilíaca: dois sim, um talvez"
+  },
+  {
+   "id": "bloqueios-regionais-060",
+   "frente": "iPACK: onde se injeta e o que ele poupa?",
+   "verso": "==Entre a artéria poplítea e a cápsula de trás do joelho; poupa o movimento do pé.== Só alivia a parte de trás.",
+   "fonte": {
+    "livro": "Hadzic's Peripheral Nerve Blocks and Anatomy for Ultrasound-Guided Regional Anesthesia",
+    "edicao": "3ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "305"
+   },
+   "resumo": "Bloqueios regionais#A dor de trás do joelho"
+  },
+  {
+   "id": "bloqueios-regionais-061",
+   "frente": "Plano do eretor da espinha: entre o que e o que se injeta?",
+   "verso": "==Entre o músculo eretor da espinha e o processo transverso.== Chegar ao espaço paravertebral é incerto.",
+   "fonte": {
+    "livro": "Hadzic's Peripheral Nerve Blocks and Anatomy for Ultrasound-Guided Regional Anesthesia",
+    "edicao": "3ª ed.",
+    "capitulo": "cap. 37",
+    "pagina": "359"
+   },
+   "resumo": "Bloqueios regionais#Bloqueios de plano: o que cada um alcança"
+  },
+  {
+   "id": "bloqueios-regionais-062",
+   "frente": "Fratura de costela na parte de trás do tórax: serrátil anterior ou eretor da espinha?",
+   "verso": "==Eretor da espinha.== O serrátil alcança os ramos laterais, não a parte de trás.",
+   "fonte": {
+    "livro": "Hadzic's Peripheral Nerve Blocks and Anatomy for Ultrasound-Guided Regional Anesthesia",
+    "edicao": "3ª ed.",
+    "capitulo": "cap. 7",
+    "pagina": "94"
+   },
+   "resumo": "Bloqueios regionais#Bloqueios de plano: o que cada um alcança"
+  },
+  {
+   "id": "bloqueios-regionais-063",
+   "frente": "O que o PECS II acrescenta ao PECS I?",
+   "verso": "==Uma segunda injeção, entre peitoral menor e serrátil, para os ramos laterais de T3 a T6.== O PECS I pega só os nervos peitorais.",
+   "fonte": {
+    "livro": "Hadzic's Peripheral Nerve Blocks and Anatomy for Ultrasound-Guided Regional Anesthesia",
+    "edicao": "3ª ed.",
+    "capitulo": "cap. 34",
+    "pagina": "333"
+   },
+   "resumo": "Bloqueios regionais#Bloqueios de plano: o que cada um alcança"
   }
  ]
 }

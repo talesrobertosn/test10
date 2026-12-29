@@ -17,7 +17,7 @@ Questões e resumos são trabalho exclusivo do Claude, com revisão do dono do p
 1. Ler o livro: o capítulo inteiro que o tema toca, antes de escrever.
 2. Classificar as questões e contar o que mais cai. A lista contada manda na ordem.
 3. Responder e comentar **todas** as questões do tema. No fim da fila, todas as do acervo têm de estar comentadas.
-4. Criar os **AnestesioQuestões Simulados** do tema, a partir do que já caiu.
+4. Criar os **Simulados do Banco do Anestesista** do tema, a partir do que já caiu.
 5. Só então escrever o resumo, ao redor das questões. Antes, reler como o Orto faz.
 6. Passar ao tema seguinte da lista.
 
@@ -36,7 +36,7 @@ O que segue vem dos padrões aprovados pelo Tales no Orto e no Ped (`docs/REGRAS
 - `==trecho==` em duas a oito frases. `> **Na prova:**` só quando houver frase de memória que valha. No fim, a ponte para o resumo.
 - Sai com `conferido: false` até a revisão médica.
 
-## AnestesioQuestões Simulados
+## Simulados do Banco do Anestesista
 
 - Ler antes todas as questões oficiais do tema e anotar o que a banca repete, o nível e o formato. Aqui o bloco V ou F de cinco itens é formato principal.
 - Cada questão nasce de um fato do livro: gêmea do que caiu ou o fato vizinho que ainda não perguntaram. Quantas o tema merecer, sem cota.

@@ -4,7 +4,7 @@ import {Adiar} from "../functions/_shared/correio.ts"
 import {conferirAnexos,descreverSituacao,suporte} from "../functions/_shared/suporte.ts"
 
 const ambiente:Record<string,string>={ANESTESIO_SITE:"https://site.example",SUPABASE_URL:"https://exemplo.invalid",SUPABASE_SERVICE_ROLE_KEY:"local",RESEND_API_KEY:"re_simulado",
- EMAIL_REMETENTE:"AnestesioQuestões <teste@example.invalid>",EMAIL_RESPONDER_PARA:"volta@example.invalid",ANESTESIO_AVISOS_PARA:"equipe@example.invalid"}
+ EMAIL_REMETENTE:"Banco do Anestesista <teste@example.invalid>",EMAIL_RESPONDER_PARA:"volta@example.invalid",ANESTESIO_AVISOS_PARA:"equipe@example.invalid"}
 const env=(k:string)=>ambiente[k]??""
 function conferir(ok:unknown,oque=""){if(!ok)throw Error("verificação falhou "+oque)}
 const venda:Venda={pedido:crypto.randomUUID(),usuario:crypto.randomUUID(),nome:"Ana <b>Lima</b>",email:"ana@example.invalid",plano:"anual",meio:"pix",centavos:71760,

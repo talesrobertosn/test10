@@ -1,14 +1,14 @@
-AnestesioQuestões
+Banco do Anestesista
 
 Escolha uma nova senha
 
-Recebemos um pedido para redefinir a senha da sua conta no AnestesioQuestões. Abra o link e escolha uma senha que só você conheça.
+Recebemos um pedido para redefinir a senha da sua conta no Banco do Anestesista. Abra o link e escolha uma senha que só você conheça.
 
 Redefinir minha senha
 {{ .ConfirmationURL }}
 
 Questões de anestesiologia para o ME, o TEA, o TSA e concursos
 
-Equipe AnestesioQuestões
+Equipe Banco do Anestesista
 
-Você recebeu esta mensagem em {{ .Email }} porque houve um pedido de redefinição de senha no AnestesioQuestões. Se não reconhece o pedido, pode ignorar esta mensagem.
+Você recebeu esta mensagem em {{ .Email }} porque houve um pedido de redefinição de senha no Banco do Anestesista. Se não reconhece o pedido, pode ignorar esta mensagem.

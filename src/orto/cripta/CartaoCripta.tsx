@@ -6,7 +6,7 @@ export function CartaoCripta(){
   return <section className="ox-cripta">
     <a className="ox-cartao" href="#/cripta">
       <Peca nome="banco-azul"/>
-      <span><strong>Cripta e Torre</strong><br/>Jogue com seus flashcards de {MARCA.nome}.</span>
+      <span><strong>Cripta e Torre</strong><br/>Jogue com seus flashcards do {MARCA.nome}.</span>
     </a>
   </section>
 }

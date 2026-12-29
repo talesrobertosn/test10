@@ -1,3 +1,4 @@
+import {MARCA} from "../marca";
 import {useEffect,useMemo,useState} from "react";
 import {RefreshCw,ArrowUpRight} from "lucide-react";
 import {buscarNoAcervo,acervoPrivado} from "../treino/acervoPrivado";
@@ -42,7 +43,7 @@ export function PainelEquipe({dados,atualizar}:{dados:Indicadores;atualizar:()=>
   },[lista,busca,filtro,ano]);
   return <main id="conteudo" tabIndex={-1} className="pn adm-equipe">
     <div className="adm-miolo">
-      <div className="adm-faixa"><a href="#/">← AnestesioQuestões</a><button className="pn-botao" onClick={atualizar}><RefreshCw size={16}/> Atualizar</button></div>
+      <div className="adm-faixa"><a href="#/">← {MARCA.nome}</a><button className="pn-botao" onClick={atualizar}><RefreshCw size={16}/> Atualizar</button></div>
       <h1>Painel administrativo</h1>
       <p>Atualizado em {new Date(dados.atualizado).toLocaleString("pt-BR")}</p>
       <dl>{[["Contas cadastradas",dados.cadastros],["Contas ativas em 7 dias",dados.recentes],["Questões",lista?.length],["Sem gabarito",lista?.filter(l=>l.q.estado==="pendente").length]].map(([nome,n])=>

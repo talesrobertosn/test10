@@ -1,4 +1,4 @@
-import {MARCA} from "../marca";
+import {APLICATIVO_DADOS,MARCA} from "../marca";
 import {carregarLivros} from "../biblioteca/arquivos";
 import {compararNotas,unirNotas,type EscolhaNota} from "./notasCopia";
 import {EstudoOffline} from "./EstudoOffline";
@@ -16,7 +16,7 @@ import {discursiva,pontuar} from "./sessao/motor";
 
 export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   const b=JSON.parse(texto);
-  if(b?.aplicativo!==MARCA.nome || b.versao!==1 || !Array.isArray(b.historico) ||
+  if(b?.aplicativo!==APLICATIVO_DADOS || b.versao!==1 || !Array.isArray(b.historico) ||
     !Array.isArray(b.favoritas) || !b.notas || typeof b.notas!=="object" || Array.isArray(b.notas)) throw Error();
   validarPerfil(b.pessoal);
   const valido=(id:unknown)=>typeof id==="string" && mapa.has(id);
@@ -69,7 +69,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
     falha("");informar("");
     let copia:Blob;
     try{
-      copia=new Blob([JSON.stringify({...dados,aplicativo:MARCA.nome,versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil(),ritmo:exportarRitmo(),flashcards:exportarFlashcards(),cartoesPessoais:exportarPessoais()})],{type:"application/json"});
+      copia=new Blob([JSON.stringify({...dados,aplicativo:APLICATIVO_DADOS,versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil(),ritmo:exportarRitmo(),flashcards:exportarFlashcards(),cartoesPessoais:exportarPessoais()})],{type:"application/json"});
     }catch{falha("Não foi possível ler os dados de estudo deste navegador.");return}
     if(copia.size>8*1024*1024){falha("A cópia ultrapassa o limite de 8 MB.");return}
     const url=URL.createObjectURL(copia);

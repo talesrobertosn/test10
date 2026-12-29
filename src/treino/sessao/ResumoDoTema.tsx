@@ -88,7 +88,7 @@ export function ResumoDoTema({q}:{q:Questao}){
       </a>
     </div>
     <div className="ped-convite__texto">
-      <span className="ped-convite__selo">Biblioteca {MARCA.nome}</span>
+      <span className="ped-convite__selo">Biblioteca do {MARCA.nome}</span>
       <h4>{alvo?.explicada?"Esta questão está explicada num resumo":"Tem um resumo sobre este tema"}</h4>
       <p>{alvo?.explicada?<>A explicação está em <strong>“{alvo.secao}”</strong>, no resumo de {minuscula(ficha.titulo)}.</>
         :alvo?<>A parte que mais ajuda aqui é <strong>“{alvo.secao}”</strong>, no resumo de {minuscula(ficha.titulo)}.</>
@@ -119,7 +119,7 @@ function Continuar({q}:{q:Questao}){
   if(!simulados&&!baralho)return null;
   return <nav className="ped-continuar" aria-label="Continuar estudando">
     <span>Continuar estudando</span>
-    {simulados&&<a href={simulados}>{MARCA.nome} Simulados</a>}
+    {simulados&&<a href={simulados}>{MARCA.simulados}</a>}
     {baralho&&<a href={"#/flashcards/estudar/"+baralho.caminho}>Revisar em flashcards</a>}
   </nav>;
 }

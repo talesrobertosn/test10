@@ -22,7 +22,7 @@
 .fl-erro { padding: 10px 14px; border-radius: var(--r3); background: var(--ped-aviso-fundo); color: var(--ped-aviso-texto); font-size: 15px; font-weight: 600; }
 
 /* Os baralhos */
-.fl-cabeca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.fl-cabeca { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; }
 .fl-cabeca p { margin-top: 6px; color: var(--ped-texto-2); }
 .fl-vazio { display: grid; justify-items: start; gap: 8px; padding: clamp(22px, 4vw, 36px); border: 1px solid var(--ped-traco); border-radius: var(--r3); background: var(--ped-cartao); }
 .fl-vazio h2 { margin: 0; }

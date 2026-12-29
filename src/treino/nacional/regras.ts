@@ -452,7 +452,7 @@ export function icsDaEdicao(ed: { edicao: string; titulo: string; abre_em: strin
     'BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${MARCA.nome}//Simulado Nacional//PT`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', `UID:simulado-nacional-${ed.edicao}@${new URL(MARCA.dominio).hostname}`, `DTSTAMP:${utc(agora)}`,
     `DTSTART:${utc(inicio)}`, `DTEND:${utc(inicio + ed.duracao_min * 60_000)}`,
-    `SUMMARY:${escapar(`Simulado Nacional ${MARCA.nome} (${nomeDaEdicao(ed.titulo)})`)}`, `DESCRIPTION:${escapar(descricao)}`, `URL:${url}`,
+    `SUMMARY:${escapar(`Simulado Nacional do ${MARCA.nome} (${nomeDaEdicao(ed.titulo)})`)}`, `DESCRIPTION:${escapar(descricao)}`, `URL:${url}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:O Simulado Nacional abre agora', 'TRIGGER:-PT30M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',
   ]

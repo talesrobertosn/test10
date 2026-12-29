@@ -1,7 +1,7 @@
 import {EsperaDaRota} from "../componentes/EsperaTurma";
 import {guardarVoltar,rotaAtual} from "../treino/passagem";
 import {questoesComConta,usarSituacao} from "../treino/situacaoConta";
-import {MARCA} from "../marca";
+import {ARQUIVO_ACERVO} from "../marca";
 import {useRef,useState} from "react";
 import {ArrowRight,FolderOpen,LockKeyhole,Trash2} from "lucide-react";
 import {acervoPrivado,instalarAcervo,removerAcervo} from "../treino/acervoPrivado";
@@ -42,7 +42,7 @@ export function MeuAcervo({embutido=false}:{embutido?:boolean}){
     <div className="meu-acervo__texto">
       <Titulo>{atual?"Seu acervo está neste aparelho":"Abra o seu acervo de provas"}</Titulo>
       {atual?<p>{n(atual.total)} questões de {n(atual.provas)} provas, abertas em {new Date(atual.quando).toLocaleDateString("pt-BR")}. Funcionam também sem internet.</p>
-        :<p>O site não publica as provas. Escolha o arquivo <b>{MARCA.semAcento}-acervo.anestesio</b> uma vez em cada aparelho para treinar com elas.</p>}
+        :<p>O site não publica as provas. Escolha o arquivo <b>{ARQUIVO_ACERVO}</b> uma vez em cada aparelho para treinar com elas.</p>}
       <p className="meu-acervo__privado"><LockKeyhole aria-hidden="true"/>O arquivo é lido aqui no navegador e não é enviado para nenhum servidor.</p>
       <div className="meu-acervo__acoes">
         {atual&&<a className="mesa-botao" href="#/treinar" onClick={()=>setTimeout(()=>location.reload())}>Treinar agora<ArrowRight size={16} aria-hidden="true"/></a>}

@@ -1,7 +1,7 @@
 import {central} from "../functions/_shared/central.ts"
 import type {Pessoa} from "../functions/_shared/cartas.ts"
 
-const ambiente:Record<string,string>={ANESTESIO_SITE:"https://site.example",SUPABASE_URL:"https://exemplo.invalid",SUPABASE_SERVICE_ROLE_KEY:"local",RESEND_API_KEY:"re_simulado",EMAIL_REMETENTE:"AnestesioQuestões <teste@example.invalid>",
+const ambiente:Record<string,string>={ANESTESIO_SITE:"https://site.example",SUPABASE_URL:"https://exemplo.invalid",SUPABASE_SERVICE_ROLE_KEY:"local",RESEND_API_KEY:"re_simulado",EMAIL_REMETENTE:"Banco do Anestesista <teste@example.invalid>",
  EMAIL_RESPONDER_PARA:"volta@example.invalid",EMAIL_SEGREDO:"segredo-de-teste-com-mais-de-32-letras",CARTAS_SEGREDO:"relogio-de-teste"}
 function conferir(ok:unknown,oque=""){if(!ok)throw Error("verificação falhou "+oque)}
 const site="https://site.example",ADMIN="00000000-0000-4000-8000-0000000000aa",id=(n:number)=>"00000000-0000-4000-8000-00000000000"+n

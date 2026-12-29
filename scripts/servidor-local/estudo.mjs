@@ -1,5 +1,5 @@
 import {randomUUID} from "node:crypto"
-import {MARCA} from "../../src/marca.ts"
+import {APLICATIVO_DADOS} from "../../src/marca.ts"
 import {agora,ausente,dia,exigir,validar} from "./base.mjs"
 
 export function progresso({u,q,p,metodo,req}){
@@ -11,7 +11,7 @@ export function progresso({u,q,p,metodo,req}){
     exigir((metodo==="PATCH"&&p.usuario===undefined)||p.usuario===u.id)
     if(metodo==="POST")exigir(!u.copia,"duplicado",409,"23505")
     const d=p.dados
-    validar(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(p.versao)&&d?.aplicativo===MARCA.nome&&
+    validar(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(p.versao)&&d?.aplicativo===APLICATIVO_DADOS&&
       d.versao===1&&Array.isArray(d.historico)&&Array.isArray(d.favoritas)&&d.notas&&typeof d.notas==="object"&&
       !Array.isArray(d.notas)&&Buffer.byteLength(JSON.stringify(d))<=8388608)
     if(metodo==="POST"||linha){

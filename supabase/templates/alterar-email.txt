@@ -1,14 +1,14 @@
-AnestesioQuestões
+Banco do Anestesista
 
 Confirme a troca de e-mail
 
-Se você pediu para mudar o e-mail da sua conta no AnestesioQuestões, confirme a troca abaixo. Confira também a outra caixa de entrada. Pode ser necessário confirmar nos dois endereços.
+Se você pediu para mudar o e-mail da sua conta no Banco do Anestesista, confirme a troca abaixo. Confira também a outra caixa de entrada. Pode ser necessário confirmar nos dois endereços.
 
 Confirmar a troca
 {{ .ConfirmationURL }}
 
 Verifique se o novo endereço está correto.
 
-Equipe AnestesioQuestões
+Equipe Banco do Anestesista
 
-Você recebeu esta mensagem em {{ .Email }} porque recebemos um pedido de troca de e-mail no AnestesioQuestões. Se não reconhece o pedido, pode ignorar esta mensagem.
+Você recebeu esta mensagem em {{ .Email }} porque recebemos um pedido de troca de e-mail no Banco do Anestesista. Se não reconhece o pedido, pode ignorar esta mensagem.

@@ -403,7 +403,7 @@
   {
    "id": "anestesicos-venosos-e-opioides-028",
    "frente": "Comparada à forma R, como é o isômero S(+) da cetamina em potência e efeitos psíquicos?",
-   "verso": "==Mais potente (3 a 4 vezes) e com menos efeitos psicomiméticos.== Também sai mais depressa.",
+   "verso": "==Mais potente (3 a 4 vezes na analgesia) e com menos efeitos psicomiméticos.== Também sai mais depressa.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
@@ -546,7 +546,7 @@
   {
    "id": "anestesicos-venosos-e-opioides-038",
    "frente": "De onde vem a sedação da dexmedetomidina?",
-   "verso": "==Do locus ceruleus, pelas vias do sono natural==, e não do GABA. O paciente acorda ao chamado.",
+   "verso": "==Do receptor alfa-2 no locus ceruleus, pelas vias do sono natural.== Ela não age direto no receptor GABA. O paciente acorda ao chamado.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
@@ -774,8 +774,8 @@
   },
   {
    "id": "anestesicos-venosos-e-opioides-053",
-   "frente": "Por que o remifentanil não pode ser usado no neuroeixo?",
-   "verso": "==A formulação tem glicina.==",
+   "frente": "Por que o remifentanil não é recomendado no neuroeixo?",
+   "verso": "==A formulação tem glicina, sem segurança demonstrada nessa via.==",
    "fonte": {
     "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
     "edicao": "6ª ed.",

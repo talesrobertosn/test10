@@ -76,7 +76,7 @@ Deno.test("encerrar desliga só a renovação",async()=>{
 Deno.test("escrever manda uma carta só, assinada, e recusa texto ruim",async()=>{
  const carta={acao:"escrever",conta,envio,assunto:"Sobre a sua dúvida",corpo:"Vimos a sua mensagem e já corrigimos a questão.\n\nVeja [aqui](https://site.example/#/questoes)."}
  const r=await rodar(carta);conferir(r.status===200&&r.s.registros[0].situacao==="feito")
- conferir(String(r.s.email?.text).includes("Equipe AnestesioQuestões")&&String(r.s.email?.text).startsWith("Oi, Ana"),String(r.s.email?.text).slice(0,40))
+ conferir(String(r.s.email?.text).includes("Equipe Banco do Anestesista")&&String(r.s.email?.text).startsWith("Oi, Ana"),String(r.s.email?.text).slice(0,40))
  conferir(!JSON.stringify(r.s.registros).includes("corrigimos"))
  const dois=simulado();for(let n=0;n<2;n++)conferir((await painel(pedir(carta),{env,http:dois.http})).status===200)
  conferir(dois.chaves.filter(x=>x.startsWith("enviado")).length===1)

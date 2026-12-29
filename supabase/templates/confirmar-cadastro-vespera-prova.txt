@@ -1,14 +1,14 @@
-AnestesioQuestões
+Banco do Anestesista
 
 Confirme seu e-mail
 
-Para concluir seu cadastro no AnestesioQuestões, abra o link no mesmo navegador em que começou.
+Para concluir seu cadastro no Banco do Anestesista, abra o link no mesmo navegador em que começou.
 
 Confirmar meu e-mail
 {{ .ConfirmationURL }}
 
 Confira o horário e o local da prova de amanhã. Boa prova.
 
-Equipe AnestesioQuestões
+Equipe Banco do Anestesista
 
-Você recebeu esta mensagem em {{ .Email }} porque alguém usou este endereço para criar uma conta no AnestesioQuestões. Se não reconhece o pedido, pode ignorar esta mensagem.
+Você recebeu esta mensagem em {{ .Email }} porque alguém usou este endereço para criar uma conta no Banco do Anestesista. Se não reconhece o pedido, pode ignorar esta mensagem.

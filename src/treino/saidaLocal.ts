@@ -1,4 +1,4 @@
-import {MARCA} from "../marca";
+import {APLICATIVO_DADOS} from "../marca";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {chaveDados,ler,pertenceAConta,versaoConta,vigiarConta} from "./historico";
 import {reciboDe,unirHistorico} from "./sincronia";
@@ -6,7 +6,7 @@ import type {Dados} from "./tipos";
 
 type Copia=Dados&{versao:number;aplicativo:string};
 export function coberto(local:Dados,remoto:Copia){
-  if(!remoto||remoto.versao!==1||remoto.aplicativo!==MARCA.nome)return false;
+  if(!remoto||remoto.versao!==1||remoto.aplicativo!==APLICATIVO_DADOS)return false;
   if(Object.keys(local).some(k=>!["historico","notas","favoritas"].includes(k)))return false;
   for(const d of [local,remoto]){
     if(!Array.isArray(d.historico)||!Array.isArray(d.favoritas)||!d.notas||

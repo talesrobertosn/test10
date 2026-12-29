@@ -383,7 +383,7 @@
   {
    "id": "via-aerea-027",
    "frente": "Qual é o alvo de pressão no balonete da máscara laríngea?",
-   "verso": "==40 a 60 cmH2O.== Acima de 60 há lesão de mucosa e nervos; a banca já aceitou a faixa de 20 a 60.",
+   "verso": "==40 a 60 cmH2O.== Pressão alta demais lesa mucosa e nervos; a banca já aceitou a faixa de 20 a 60.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
@@ -701,7 +701,7 @@
   {
    "id": "via-aerea-050",
    "frente": "Não intubou e a ventilação sob máscara é inadequada. Próximo passo?",
-   "verso": "==Colocar um supraglótico.== Só se ele também não ventilar vai-se ao acesso invasivo.",
+   "verso": "==Colocar um supraglótico.== Se ele falhar ou não for possível, vai-se ao acesso invasivo.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
@@ -744,7 +744,7 @@
   {
    "id": "via-aerea-053",
    "frente": "Criança de 4 anos, não intubo e não oxigeno. Qual é o acesso pelo pescoço?",
-   "verso": "==Punção com agulha e ventilação a jato.== A cricotireoidostomia é contraindicada antes dos 6 anos.",
+   "verso": "==Punção com agulha e ventilação a jato.== A cricotireoidostomia cirúrgica é contraindicada antes dos 6 anos.",
    "fonte": {
     "livro": "Miller's Anesthesia",
     "edicao": "9ª ed.",
