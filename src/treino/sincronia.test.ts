@@ -203,3 +203,36 @@ test("um conflito revoga o recibo antigo apenas das tentativas sem confirmação
   await sincronizar(cliente,"ana",()=>true);
   expect(saldoHistorico("ana",local).pendentes).toBe(0);
 });
+
+test("recebe respostas de outro aparelho sem trocar de aba e evita baixar a mesma cópia",async()=>{
+  vi.useFakeTimers();
+  const itens=new Map<string,string>();
+  vi.stubGlobal("window",Object.assign(new EventTarget(),{setTimeout,clearTimeout}));
+  vi.stubGlobal("document",Object.assign(new EventTarget(),{hidden:false}));
+  vi.stubGlobal("StorageEvent",Event);
+  vi.stubGlobal("navigator",{onLine:true});
+  vi.stubGlobal("localStorage",{getItem:(k:string)=>itens.get(k)??null,setItem:(k:string,v:string)=>itens.set(k,v)});
+  let versao="a",leituras=0,consultas=0;
+  const cliente=createClient("https://exemplo.invalid","teste",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
+    global:{fetch:async(url,init)=>{
+      if(String(url).includes("/rpc/"))return Response.json(true);
+      expect(init?.method).toBe("GET");
+      if(new URL(String(url)).searchParams.get("select")==="versao"){consultas++;return Response.json([{versao}])}
+      leituras++;
+      return Response.json([{versao,dados:{aplicativo:"AnestesioQuestões",versao:1,historico:versao==="a"?[]:[t],notas:{},favoritas:[]}}]);
+    }}});
+  const parar=acompanharDesempenho(cliente,"ana",()=>false,()=>{},()=>{});
+  try{
+    await vi.advanceTimersByTimeAsync(20001);
+    expect([leituras,consultas]).toEqual([1,1]);
+    versao="b";
+    await vi.advanceTimersByTimeAsync(20000);
+    expect(lerDados().historico).toEqual([t]);
+    await vi.advanceTimersByTimeAsync(20000);
+    expect([leituras,consultas]).toEqual([2,3]);
+    parar();
+    window.dispatchEvent(new Event("pageshow"));
+    await vi.advanceTimersByTimeAsync(30000);
+    expect(leituras).toBe(2);
+  }finally{parar();vi.useRealTimers()}
+});

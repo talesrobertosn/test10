@@ -3,6 +3,7 @@ import {Download} from "lucide-react";
 import {numero,texto} from "../indicadores";
 import {baixar} from "../pessoas";
 import {linkDaPessoa,type Parte} from "../rotas";
+import {reembolsavel} from "../dados/interesse";
 import {recebido} from "../dados/calculos";
 import {entradas,type Tipo} from "../dados/carteira";
 import {decimal,nomesPlanos,planos,reais,somar,type IdPlano} from "../dados/dinheiro";
@@ -31,16 +32,17 @@ export function Extrato({parte}:{parte:Parte}){
   return <><Cabeca parte={parte}/><ComFonte fonte="cobrancas" promessa={{oque:"Extrato das cobranças",itens:["Cada cobrança com pessoa, plano, valor, meio e data","Pagas, pendentes, recusadas, devolvidas e contestadas","Exportação do que estiver filtrado"]}}>{lista=><ListaExtrato lista={lista}/>}</ComFonte></>;
 }
 function ListaExtrato({lista}:{lista:Cobranca[]}){
+  const [somentePagas,filtrarPagas]=useState(false);
   const [estado,mudar]=useState<Cobranca["situacao"]|"todas">("todas"),[busca,buscar]=useState(""),[plano,planejar]=useState<IdPlano|"">(""),[meio,pagar]=useState(""),[dias,recortar]=useState(0),[tipo,tipar]=useState<Tipo|"">(""),[devolver,abrir]=useState<Devolver|null>(null);
   const {acesso}=usarAcessos(),r=recebido(lista);
   const tipos=useMemo(()=>new Map(entradas(lista).map(e=>[e.conta+e.em,e.tipo])),[lista]),tipoDe=(c:Cobranca):Tipo=>tipos.get((c.conta??c.id)+Date.parse(c.paga??""))??(c.primeira?"nova":"renovacao");
   const da=lista.filter(c=>texto([c.nome,c.email,c.id].join(" ")).includes(texto(busca))&&(!plano||c.plano===plano)&&(!meio||c.meio===meio)&&(!tipo||tipoDe(c)===tipo)&&(!dias||Date.now()-Date.parse(c.paga??c.criada)<=dias*86400000));
-  const vistas=da.filter(c=>estado==="todas"||c.situacao===estado).sort((a,b)=>Date.parse(b.paga??b.criada)-Date.parse(a.paga??a.criada)),liquido=somar(vistas.map(c=>c.paga&&["aprovada","estornada"].includes(c.situacao)?c.centavos-c.devolvidos:0));
+  const vistas=da.filter(c=>somentePagas?reembolsavel(c):estado==="todas"||c.situacao===estado).sort((a,b)=>Date.parse(b.paga??b.criada)-Date.parse(a.paga??a.criada)),liquido=somar(vistas.map(c=>c.paga&&["aprovada","estornada"].includes(c.situacao)?c.centavos-c.devolvidos:0));
   return <>
     <section className="pn-quadro pn-destaque" aria-label="Recebido"><Numeros itens={[{nome:"Hoje",valor:reais(r.hoje)},{nome:"Últimos 7 dias",valor:reais(r.semana)},{nome:"Neste mês",valor:reais(r.mes),nota:"mês anterior até este dia: "+reais(r.anteriorAteODia)},{nome:"Devolvido, desde o começo",valor:reais(somar(lista.map(c=>c.devolvidos)))}]}/></section>
     <Quadro titulo="Cobranças" descricao={numero(vistas.length)+" na seleção, "+reais(liquido)+" recebidos, já sem o devolvido."} justo acoes={<button type="button" className="pn-botao contorno" disabled={!vistas.length} onClick={()=>baixar("extrato",[["Número","Nome","E-mail","Plano","Tipo","Situação","Valor","Devolvido","Meio","Criada","Paga"],...vistas.map(c=>[c.id,c.nome,c.email,c.plano&&nomesPlanos[c.plano],tiposDeCobranca[tipoDe(c)],estados[c.situacao][0],decimal(c.centavos),decimal(c.devolvidos),c.meio&&meios[c.meio],dataHora(c.criada),c.paga&&dataHora(c.paga)])])}><Download size={16} aria-hidden="true"/>Exportar seleção</button>}>
-      <Escolha rotulo="Situação" valor={estado} mudar={mudar} opcoes={[["todas","Todas",da.length],...(Object.keys(estados) as Cobranca["situacao"][]).map(k=>[k,estados[k][0],da.filter(c=>c.situacao===k).length] as const)]}/>
-      <div className="pn-filtros gx-filtros"><Busca rotulo="Buscar por pessoa, e-mail ou número" valor={busca} mudar={buscar}/>
+      <Escolha rotulo="Situação" valor={estado} mudar={v=>{filtrarPagas(false);mudar(v)}} opcoes={[["todas","Todas",da.length],...(Object.keys(estados) as Cobranca["situacao"][]).map(k=>[k,estados[k][0],da.filter(c=>c.situacao===k).length] as const)]}/>
+      <div className="pn-filtros gx-filtros"><button type="button" className="pn-botao contorno" aria-pressed={somentePagas} onClick={()=>{mudar("todas");filtrarPagas(!somentePagas)}}>Só reembolsáveis ({numero(da.filter(reembolsavel).length)})</button><Busca rotulo="Buscar por pessoa, e-mail ou número" valor={busca} mudar={buscar}/>
         <label className="pn-campo">Plano<select value={plano} onChange={e=>planejar(e.target.value as IdPlano|"")}><option value="">Todos</option>{planos.map(p=><option key={p} value={p}>{nomesPlanos[p]}</option>)}</select></label>
         <label className="pn-campo">Meio<select value={meio} onChange={e=>pagar(e.target.value)}><option value="">Pix e cartão</option><option value="pix">Pix</option><option value="cartao">Cartão</option></select></label>
         <label className="pn-campo">Tipo<select value={tipo} onChange={e=>tipar(e.target.value as Tipo|"")}><option value="">Todos</option>{Object.entries(tiposDeCobranca).map(([k,n])=><option key={k} value={k}>{n}</option>)}</select></label>
@@ -52,7 +54,7 @@ function ListaExtrato({lista}:{lista:Cobranca[]}){
         {titulo:"Meio",celula:c=><span className="gx-junto">{c.meio?meios[c.meio]:"Não informado"}</span>},
         {titulo:"Situação",celula:c=><><Selo tom={estados[c.situacao][1]}>{estados[c.situacao][0]}</Selo>{c.motivo&&<small>{c.motivo}</small>}</>},
         {titulo:"Valor",numero:true,celula:c=><><span className="gx-junto">{reais(c.centavos)}</span>{c.devolvidos>0&&<small>devolvido: {reais(c.devolvidos)}</small>}</>},
-        {titulo:"Ação",numero:true,celula:c=>c.situacao==="aprovada"&&c.conta&&!c.devolvidos?<button type="button" className="pn-botao contorno" onClick={()=>abrir({conta:c.conta!,nome:c.nome,pagamento:c.id,centavos:c.centavos,plano:c.plano,meio:c.meio,pago:c.paga})}>Reembolsar</button>:<span className="pn-mudo">{c.devolvidos?"Devolvida":"Nada a fazer"}</span>}]}/>
+        {titulo:"Ação",numero:true,celula:c=>reembolsavel(c)?<button type="button" className="pn-botao contorno" onClick={()=>abrir({conta:c.conta!,nome:c.nome,pagamento:c.id,centavos:c.centavos,plano:c.plano,meio:c.meio,pago:c.paga})}>Reembolsar {reais(c.centavos)}</button>:<span className="pn-mudo">{c.devolvidos?"Devolvida":"Nada a fazer"}</span>}]}/>
     </Quadro>
     {devolver&&<Reembolso p={devolver} fechar={()=>abrir(null)}/>}
   </>;
