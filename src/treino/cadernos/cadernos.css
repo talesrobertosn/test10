@@ -236,3 +236,10 @@ a.cd-item__corpo:hover .cd-item__enunciado { text-decoration: underline; text-un
 @media(max-width:600px){
   .cd-pintura[data-original] img { width:min(72%,250px); }
 }
+
+.cd-pintura[data-desenho] img{display:block;object-fit:contain;object-position:center;width:100%;max-height:210px;aspect-ratio:1.55;margin:auto}
+.cd-pintura[data-desenho="objeto"] img{max-height:146px}
+@media(max-width:600px){
+  .cd-pintura[data-desenho] img{height:128px}
+  .cd-pintura[data-desenho="objeto"] img{height:96px}
+}

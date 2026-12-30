@@ -11,6 +11,8 @@ import "./cadernos.css";
  * cores são as do aplicativo.
  */
 
+const objetos=import.meta.glob("../../arte/estudo/{grafico,caneta,coracao,medalha,cartoes,balanca,calendario}.webp",{eager:true,import:"default"}) as Record<string,string>;
+const cenas=import.meta.glob("../../arte/cenarios/cena-{monitor,provas,caderno}-{dia,noite}.webp",{eager:true,import:"default"}) as Record<string,string>;
 const pinturas=import.meta.glob("../../arte/casa/{biblioteca,cronograma,desempenho,ranking,resumos,revisao,varanda}-{dia,noite}{,-cel}.webp",{eager:true,import:"default"}) as Record<string,string>;
 export type CenaDoTopo="treinar"|"biblioteca"|"revisao"|"temas"|"erros"|"desempenho"|"resumos"|"cronograma"|"favoritas"|"conquistas"|"ranking"|"shorts"|"planos"|"entrar";
 export const NavegacaoEstudo=createContext<ReactNode>(null);
@@ -27,17 +29,22 @@ export function SecoesDoEstudo({atual,fila}:{atual:string;fila:number}){
 export function Topo({id,selo,icone:Icone,cena,titulo,placas,children}:{id:string;selo:string;icone:LucideIcon;cena:CenaDoTopo;titulo:ReactNode;placas?:ReactNode;children:ReactNode}){
   const {escuro,pausa}=useTurma()??{escuro:false,pausa:true};
   const nav=useContext(NavegacaoEstudo);
-  const original={treinar:"desempenho",biblioteca:"biblioteca",revisao:"revisao",temas:"cronograma",erros:"desempenho",desempenho:"desempenho",resumos:"resumos",cronograma:"cronograma",favoritas:"revisao",conquistas:"ranking",ranking:"ranking",shorts:"varanda",planos:"biblioteca",entrar:"varanda"}[cena];
-  const chave=`../../arte/casa/${original}-${escuro?"noite":"dia"}`;
-  const pintura=pinturas[chave+".webp"];
+  const original={treinar:"desempenho",biblioteca:"cena-provas",revisao:"revisao",temas:"grafico",
+    erros:"cena-caderno",desempenho:"cena-monitor",resumos:"resumos",cronograma:"calendario",
+    favoritas:"coracao",conquistas:"medalha",ranking:"ranking",shorts:"cartoes",planos:"balanca",entrar:"varanda"}[cena];
+  const tom=escuro?"noite":"dia";
+  const chave=`../../arte/casa/${original}-${tom}`;
+  const objeto=objetos[`../../arte/estudo/${original}.webp`];
+  const avulsa=objeto||cenas[`../../arte/cenarios/${original}-${tom}.webp`];
+  const pintura=avulsa||pinturas[chave+".webp"];
   return <><section className="cd-topo" aria-labelledby={id}>
     <div className="cd-topo__texto">
       <p className="cd-selo"><Icone size={15} aria-hidden="true"/> {selo}</p>
       <h1 id={id}>{titulo}</h1>
       {children}
     </div>
-    <picture className="cd-pintura" data-original={original} data-pausa={pausa}>
-      <source media="(max-width: 600px)" width={840} height={original==="ranking"||original==="revisao"?280:275} srcSet={pinturas[chave+"-cel.webp"]}/>
+    <picture className="cd-pintura" data-original={avulsa?undefined:original} data-desenho={avulsa?(objeto?"objeto":"cena"):undefined} data-pausa={pausa}>
+      {!avulsa&&<source media="(max-width: 600px)" width={840} height={original==="ranking"||original==="revisao"?280:275} srcSet={pinturas[chave+"-cel.webp"]}/>}
       <img {...{fetchpriority:"high"}} src={pintura} alt="" width={original==="ranking"||original==="revisao"?1620:1254} height={original==="ranking"||original==="revisao"?540:410} decoding="async" draggable={false}/>
     </picture>
     {placas&&<dl className="cd-placas" aria-live="polite">{placas}</dl>}
