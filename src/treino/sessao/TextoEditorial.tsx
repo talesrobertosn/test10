@@ -122,6 +122,8 @@ function formatarLinha(linha: string, realce = false, aoQuestao?: AoQuestao, bus
   return partes.map((parte, j) => {
     if (parte.startsWith('[[') && parte.endsWith(']]') && parte.length > 4) {
       const texto=parte.slice(2,-2)
+      // Já preparada para o meio da frase (citacoes.ts): só um texto entre parênteses, sem etiqueta.
+      if(texto.startsWith('(')) return <cite key={j} className="te-cita">{texto}</cite>
       return <Fonte key={j} texto={texto}>{aoQuestao?comQuestoes(texto,j,{...aoQuestao,citar:t=>aoQuestao.citar(t).filter(m=>/questão/i.test(m.texto)||ID_QUESTAO.test(m.texto))}):texto}</Fonte>
     }
     // ***negrito e itálico*** (nome de germe em destaque, por exemplo).

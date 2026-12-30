@@ -27,6 +27,8 @@
 }
 .te-titulo::before { content: ""; width: 0.35rem; height: 1.05rem; border-radius: var(--r2); background: var(--verdete); flex: 0 0 auto; }
 .texto-editorial > .te-titulo:first-child { margin-top: 0.15rem; }
+/* Fonte dentro da frase, como no Orto: parênteses no próprio texto, um tom mais claro para o olho poder pular. */
+.te-cita { font-style: normal; font-size: 0.93em; color: var(--ped-texto-2); }
 /* Marca-texto e etiqueta de fonte. */
 .te-destaque { padding: 0.05em 0.3em; border-radius: 0.3em; background: color-mix(in srgb, var(--ped-sol) 55%, transparent); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 :root[data-tema="escuro"] .te-destaque { background: color-mix(in srgb, var(--ped-sol) 22%, transparent); color: #f2cf8a; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ped-sol) 45%, transparent); }

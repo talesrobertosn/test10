@@ -12,6 +12,7 @@ import {TextoEditorial,TextoEmLinha,Mencoes} from "./TextoEditorial";
 import {ehBloco,linhasDoBloco} from "../blocos";
 import {ComentarioBloco} from "./ComentarioBloco";
 import {semEco} from "./ecoAlternativa";
+import {citarNoTexto} from "./citacoes";
 import {ResumoDoTema} from "./ResumoDoTema";
 import {AvaliarComentario} from "./AvaliarComentario";
 import {letraExibida} from "./ordemAlternativas";
@@ -108,22 +109,22 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
       <h3 className="ped-cm-secao">Confira cada item</h3>
       {c.itens.map((item,i,lista)=><details className="ped-modelo" key={i}>
         <summary>{jaNumerado(item.pergunta)?null:<>Item {i+1} · </>}<TextoEmLinha texto={item.pergunta}/></summary>
-        <TextoEditorial texto={item.resposta} realce/>
+        <TextoEditorial texto={citarNoTexto(item.resposta)} realce/>
         {avaliarItem?.(i,lista.length)}
       </details>)}
       {c.respostaModelo&&<details className="ped-modelo">
         <summary>Resposta-modelo completa</summary>
-        <TextoEditorial texto={c.respostaModelo} realce/>
+        <TextoEditorial texto={citarNoTexto(c.respostaModelo)} realce/>
       </details>}
     </>}
     {c.alerta && <div className="ped-cm-alerta" role="note">
       <TriangleAlert aria-hidden="true"/>
-      <p><strong>Atenção nesta questão.</strong> <TextoEmLinha texto={c.alerta}/></p>
+      <p><strong>Atenção nesta questão.</strong> <TextoEmLinha texto={citarNoTexto(c.alerta)}/></p>
     </div>}
 
     {c.conceito && <section className="ped-cm-conceito" id={idParte("conceito")}>
       <h3 className="ped-cm-rotulo"><Target aria-hidden="true"/> Conceito-chave</h3>
-      <TextoEditorial texto={c.conceito} realce/>
+      <TextoEditorial texto={citarNoTexto(c.conceito)} realce/>
     </section>}
 
     {bloco ? <>
@@ -131,12 +132,12 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
       <ComentarioBloco q={q} linhas={c.linhas??{}} escolhida={escolhida}/>
     </> : livro ? c.correta?.trim() && <section className="ped-cm-alt ped-cm-alt--certa">
       <h3 className="ped-cm-rotulo"><Check aria-hidden="true"/> Resposta comentada</h3>
-      <TextoEditorial texto={c.correta} realce/>
+      <TextoEditorial texto={citarNoTexto(c.correta)} realce/>
     </section> : <>
       {gabarito
         ? <h3 className="ped-cm-secao" id={idParte("correta")}>Por que a {vista(gabarito)} está certa</h3>
         : <h3 className="ped-cm-secao" id={idParte("alternativas")}>Alternativa por alternativa</h3>}
-      {!gabarito && c.correta?.trim() && <TextoEditorial texto={c.correta} realce/>}
+      {!gabarito && c.correta?.trim() && <TextoEditorial texto={citarNoTexto(c.correta)} realce/>}
       <div className="ped-cm-alternativas">
         {gabarito && <article className="ped-cm-alt ped-cm-alt--certa">
           <header>
@@ -148,7 +149,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
             </span>
           </header>
           {c.correta?.trim()
-            ? <TextoEditorial texto={semEco(c.correta,texto(gabarito))} realce/>
+            ? <TextoEditorial texto={citarNoTexto(semEco(c.correta,texto(gabarito)))} realce/>
             : <p className="ped-cm-espera">A explicação da alternativa correta está em preparo.</p>}
         </article>}
 
@@ -165,7 +166,7 @@ export function Comentario({q,comentario:c,estado,tentar,avaliarItem,escolhida,a
               </span>
             </header>
             {analise
-              ? <TextoEditorial texto={semEco(analise,texto(letra))} realce/>
+              ? <TextoEditorial texto={citarNoTexto(semEco(analise,texto(letra)))} realce/>
               : <p className="ped-cm-espera">Sem análise desta alternativa.</p>}
           </article>;
         })}

@@ -2,6 +2,7 @@ import {Check,Minus,X} from "lucide-react";
 import {corrigirBloco,marcaDe} from "../blocos";
 import type {Questao} from "../tipos";
 import {TextoEditorial} from "./TextoEditorial";
+import {citarNoTexto} from "./citacoes";
 
 const NOME={V:"Verdadeira",F:"Falsa"} as const;
 
@@ -23,7 +24,7 @@ export function ComentarioBloco({q,linhas,escolhida}:{q:Questao;linhas:Record<st
           </span>
         </header>
         {linhas[i.letra]?.trim()
-          ? <TextoEditorial texto={linhas[i.letra].replace(/^\*\*(?:Verdadeira|Falsa)\.\*\*\s*/,"")} realce/>
+          ? <TextoEditorial texto={citarNoTexto(linhas[i.letra].replace(/^\*\*(?:Verdadeira|Falsa)\.\*\*\s*/,""))} realce/>
           : <p className="ped-cm-espera">Sem análise desta linha.</p>}
       </article>;
     })}
