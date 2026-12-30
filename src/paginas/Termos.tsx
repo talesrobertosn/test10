@@ -94,7 +94,7 @@ export default function Termos(){
       <I n="6.1">Criar a conta é grátis. Responder questões e guardar o estudo exige conta. As páginas informativas e estes textos podem ser lidos sem ela.</I>
       <I n="6.2">Ao se cadastrar, você declara que: (a) tem capacidade civil para contratar ou, se for menor de 18 anos, está assistido ou representado por seu responsável legal, que também aceita estes Termos e responde pela compra de planos; (b) as informações são verdadeiras e serão mantidas atualizadas; e (c) terá uma única conta, pessoal e intransferível.</I>
       <I n="6.3">Você é responsável por guardar sua senha e o acesso à conta externa usada no cadastro, e pelo que for feito na sua conta, salvo falha de segurança do site. Avise logo se notar uso não autorizado.</I>
-      <I n="6.4">Para proteger a conta e evitar o compartilhamento, ela fica aberta em um aparelho por vez. Ao entrar em outro aparelho ou navegador, a sessão anterior é encerrada, sem perda do progresso já sincronizado.</I>
+      <I n="6.4">Você pode manter até duas sessões abertas ao mesmo tempo, por exemplo, no celular e no computador. Cada navegador em que você entrar conta como uma sessão. Ao abrir uma terceira, a mais antiga é encerrada. Contas administrativas permitem apenas uma sessão por vez. O progresso já sincronizado é preservado. A conta é pessoal e não pode ser compartilhada.</I>
       <I n="6.5">O {MARCA.nome} não confere se os dados do cadastro são verdadeiros, inclusive formação e instituição, e não responde pelas consequências de informações falsas ou desatualizadas dadas pelo próprio usuário.</I></section>
 
     <section><h2>7. Acesso grátis e assinatura</h2>

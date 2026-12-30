@@ -1,6 +1,6 @@
 import {createServer} from "node:http"
 import {fileURLToPath} from "node:url"
-import {abrir,auth,agora,ausente,digest,exigir,local,validar} from "./base.mjs"
+import {abrir,permitida,auth,agora,ausente,digest,exigir,local,validar} from "./base.mjs"
 import {edicoes,progresso,ranking,turma} from "./estudo.mjs"
 import {acesso,checkout,funcao} from "./compras.mjs"
 import {nacional} from "./nacional.mjs"
@@ -8,7 +8,7 @@ import {painel} from "./painel.mjs"
 
 function rpc(ctx,n){
   const {u,b,p,s}=ctx
-  if(n==="ped_sessao_atual")return !!u&&s.id===u.atual
+  if(n==="ped_sessao_atual")return permitida(u,s?.id)
   if(n.startsWith("sn_"))return nacional(ctx,n.slice(3))
   if(!n.startsWith("ped_"))ausente()
   n=n.slice(4)
@@ -114,7 +114,7 @@ function atender(ctx,rota){
     return auth(ctx,rota.slice(9))
   }
   if(rota==="/rest/v1/rpc/ped_sessao_atual")return rpc(ctx,"ped_sessao_atual")
-  if(u)exigir(s.id===u.atual)
+  if(u)exigir(permitida(u,s.id))
   if(u?.visitante)ctx.u=null
   if(rota==="/rest/v1/ped_progresso")return progresso(ctx)
   if(rota.startsWith("/rest/v1/rpc/")){
