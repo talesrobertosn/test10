@@ -1,0 +1,722 @@
+{
+ "area": "Emergência e terapia intensiva",
+ "subtema": "Parada cardíaca e reanimação",
+ "cartoes": [
+  {
+   "id": "parada-cardiaca-e-reanimacao-001",
+   "frente": "Com massagem bem feita, que parte do débito cardíaco normal se consegue?",
+   "verso": "==No máximo 25% a 30%.== Por isso cada pausa custa caro.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2714"
+   },
+   "questoes": [
+    "me1-2025-tri-04-substitutiva-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Quanto fluxo a massagem entrega"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-002",
+   "frente": "Na reanimação, que pressão da aorta se associa a fluxo suficiente para o miocárdio?",
+   "verso": "==A diastólica, acima de 40 mmHg.== O coração recebe sangue no alívio da compressão.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 58",
+    "pagina": "2490"
+   },
+   "questoes": [
+    "me1-2024-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Pressão de perfusão coronariana: o número que decide se o coração volta"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-003",
+   "frente": "Parada súbita no adulto, sem suspeita de asfixia: começa por ventilar ou comprimir?",
+   "verso": "==Comprimir.== O sangue ainda tem oxigênio; falta fazê-lo circular.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2714, 2716"
+   },
+   "questoes": [
+    "conc-2026-ebserh-fgv-046",
+    "conc-2012-jc-21822-050"
+   ],
+   "resumo": "Parada cardíaca e reanimação#C-A-B: compressão antes da ventilação"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-004",
+   "frente": "Quantas compressões por minuto no adulto?",
+   "verso": "==De 100 a 120.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2717"
+   },
+   "questoes": [
+    "conc-2008-gravata-012",
+    "nac-2023-me1-025"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Os números"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-005",
+   "frente": "Que profundidade de compressão no adulto?",
+   "verso": "==Entre 5 e 6 cm.== Deixe o tórax voltar por completo entre uma e outra.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2717"
+   },
+   "questoes": [
+    "conc-2008-gravata-012",
+    "nac-2023-me1-025"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Os números"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-006",
+   "frente": "Qual é o limite de tempo para cada pausa nas compressões?",
+   "verso": "==Menos de 10 segundos.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2716"
+   },
+   "questoes": [
+    "me1-2024-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Interrupções: o inimigo escondido"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-007",
+   "frente": "Adulto em parada, só com bolsa e máscara: qual é a relação entre compressões e ventilações?",
+   "verso": "==30 para 2.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2719"
+   },
+   "questoes": [
+    "tea-2018-027",
+    "me1-2020-tri-03-regular-004"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Antes da via aérea avançada"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-008",
+   "frente": "Compressões boas e máscara ventilando bem. Precisa parar tudo para intubar?",
+   "verso": "==Não.== A intubação espera até que compressão e ventilação estejam garantidas.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 58",
+    "pagina": "2483"
+   },
+   "questoes": [
+    "me1-2024-tri-04-substitutiva-001",
+    "me1-2020-tri-03-regular-004"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Dispositivos supraglóticos e intubação"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-009",
+   "frente": "Adulto em parada, já intubado: ainda se para a massagem para ventilar?",
+   "verso": "==Não.== A compressão fica contínua e a ventilação corre à parte, sem sincronizar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2719"
+   },
+   "questoes": [
+    "tea-2019-032",
+    "tea-2018-027"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Depois do tubo: contínuo e lento"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-010",
+   "frente": "Quanto oxigênio usar durante a parada?",
+   "verso": "==A maior concentração disponível.== Depois que a circulação volta é que se reduz.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2719"
+   },
+   "questoes": [
+    "tea-2018-041"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Hiperventilação e oxigênio"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-011",
+   "frente": "Com ventilação controlada, o que o CO₂ expirado mostra durante a massagem?",
+   "verso": "==O fluxo de sangue no pulmão, ou seja, o débito que a compressão gera.== Sem fluxo no pulmão, o CO₂ não chega ao sensor.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2718"
+   },
+   "questoes": [
+    "me1-2024-tri-04-substitutiva-001",
+    "tea-2019-032"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Como ler o número"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-012",
+   "frente": "Durante a massagem, sem mudar a compressão, o CO₂ expirado salta de repente. O que pode ser?",
+   "verso": "==O retorno da circulação espontânea.== Pode ser o primeiro sinal, antes do pulso.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 58",
+    "pagina": "2490"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-046",
+    "me1-2024-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Como ler o número"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-013",
+   "frente": "CO₂ expirado abaixo de 10 mmHg na reanimação do adulto. O que fazer?",
+   "verso": "==Melhorar as compressões.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 44",
+    "pagina": "868"
+   },
+   "questoes": [
+    "me1-2022-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Como ler o número"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-014",
+   "frente": "Na parada, por que a gasometria arterial pode parecer boa e a venosa péssima?",
+   "verso": "==O fluxo é baixo.== O pouco sangue que passa no pulmão perde muito CO₂; o resto fica parado nos tecidos.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 58",
+    "pagina": "2487"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-088"
+   ],
+   "resumo": "Parada cardíaca e reanimação#A gasometria durante a parada"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-015",
+   "frente": "Quais ritmos de parada recebem choque?",
+   "verso": "==Fibrilação ventricular (FV) e taquicardia ventricular (TV) sem pulso.== Assistolia e atividade elétrica sem pulso não recebem.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2719"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-037",
+    "tea-2019-031"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Quatro ritmos, dois caminhos"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-016",
+   "frente": "Adulto em assistolia: qual é a conduta central?",
+   "verso": "==Compressões, ventilação e adrenalina o quanto antes==, enquanto se procura a causa. Não há choque. [[Miller, 9ª ed., cap. 86, p. 2721]]",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 58",
+    "pagina": "2495"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-037",
+    "nac-2018-conjunta-016"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Quatro ritmos, dois caminhos"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-017",
+   "frente": "Que energia usar no desfibrilador bifásico do adulto?",
+   "verso": "==A recomendada pelo fabricante.== No monofásico, 360 J.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 58",
+    "pagina": "2501"
+   },
+   "questoes": [
+    "tea-2019-031",
+    "me1-2023-tri-04-substitutiva-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#A energia do choque"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-018",
+   "frente": "Acabou de dar o choque. Qual é o próximo passo?",
+   "verso": "==Voltar às compressões na hora, por 2 minutos.== Só depois se olha o ritmo, salvo sinais claros de vida.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2718, 2719"
+   },
+   "questoes": [
+    "me1-2024-tri-04-regular-001",
+    "tea-2018-027"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Um choque e volta a comprimir"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-019",
+   "frente": "Por que não procurar pulso logo depois do choque, se a fibrilação sumiu?",
+   "verso": "==O ritmo que surge pode ainda não gerar pulso.== O coração precisa da massagem até se recuperar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2718"
+   },
+   "questoes": [
+    "me1-2026-quad-03-regular-008"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Um choque e volta a comprimir"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-020",
+   "frente": "Fibrilação ventricular presenciada e desfibrilador pronto: choque já ou um ciclo de massagem antes?",
+   "verso": "==Choque já.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2717"
+   },
+   "questoes": [
+    "me1-2025-tri-04-substitutiva-001",
+    "tea-2019-031"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Choque primeiro ou compressão primeiro?"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-021",
+   "frente": "Fibrilação ventricular com desfibrilador à mão: o que vem antes, choque ou adrenalina?",
+   "verso": "==Choque.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2719"
+   },
+   "questoes": [
+    "me1-2023-tri-04-substitutiva-001",
+    "nac-2023-me1-038"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Choque primeiro ou compressão primeiro?"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-022",
+   "frente": "Parada e nenhuma veia disponível. Por onde dar os fármacos?",
+   "verso": "==Pela via intraóssea.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 58",
+    "pagina": "2491"
+   },
+   "questoes": [
+    "tea-2019-032"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Por onde dar"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-023",
+   "frente": "Adrenalina na parada do adulto: dose e intervalo?",
+   "verso": "==1 mg intravenoso ou intraósseo, a cada 3 a 5 minutos.== A dose é fixa, não por quilo.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 44",
+    "pagina": "868"
+   },
+   "questoes": [
+    "me1-2025-tri-04-substitutiva-001",
+    "me1-2023-tri-04-substitutiva-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Adrenalina"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-024",
+   "frente": "Na fibrilação ventricular, quando entra a amiodarona?",
+   "verso": "==Quando ela persiste apesar de compressões, choques e vasopressor.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2721"
+   },
+   "questoes": [
+    "me1-2023-tri-04-substitutiva-001",
+    "tea-2018-027"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Amiodarona e lidocaína"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-025",
+   "frente": "Amiodarona na fibrilação refratária do adulto: primeira e segunda doses?",
+   "verso": "==300 mg e depois 150 mg==, intravenosa ou intraóssea.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 44",
+    "pagina": "868"
+   },
+   "questoes": [
+    "nac-2022-me1-038",
+    "me1-2023-tri-04-substitutiva-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Amiodarona e lidocaína"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-026",
+   "frente": "Fibrilação refratária aos choques e sem amiodarona: qual é a alternativa?",
+   "verso": "==Lidocaína.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2721"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-041",
+    "tea-2019-031"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Amiodarona e lidocaína"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-027",
+   "frente": "Atropina faz parte do tratamento de rotina da assistolia?",
+   "verso": "==Não.== Assistolia pede compressão e adrenalina.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2719"
+   },
+   "questoes": [
+    "nac-2018-conjunta-016"
+   ],
+   "resumo": "Parada cardíaca e reanimação#O que não se dá de rotina"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-028",
+   "frente": "Qual é a preocupação teórica com o bicarbonato na parada?",
+   "verso": "==Ele gera CO₂, que entra na célula e pode piorar a acidose dentro dela.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 58",
+    "pagina": "2495"
+   },
+   "questoes": [
+    "me1-2024-tri-04-substitutiva-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#O que não se dá de rotina"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-029",
+   "frente": "Por que a raquianestesia alta pode terminar em assistolia?",
+   "verso": "==Menos sangue volta ao coração e as fibras que o aceleram estão bloqueadas.== Bradicardia nesse momento é alerta, não detalhe.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "1418"
+   },
+   "questoes": [
+    "tsa-2016-amarela-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Raquianestesia: a bradicardia que avisa"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-030",
+   "frente": "Parada por anestésico local: a adrenalina entra na dose habitual?",
+   "verso": "==Não, em dose inicial menor.== E evite vasopressina.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "950"
+   },
+   "questoes": [
+    "tea-2018-041",
+    "me1-2020-tri-03-regular-004"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Intoxicação por anestésico local"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-031",
+   "frente": "Intoxicação grave por anestésico local, via aérea garantida: qual é o tratamento específico?",
+   "verso": "==Emulsão lipídica a 20%, cedo.== No adulto, 1,5 mL/kg em bolus e depois 0,25 mL/kg/min.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 10",
+    "pagina": "950"
+   },
+   "questoes": [
+    "me1-2020-tri-03-regular-004"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Intoxicação por anestésico local"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-032",
+   "frente": "Durante a cimentação da prótese, saturação e pressão caem de repente. Em que pensar?",
+   "verso": "==Síndrome de implantação do cimento ósseo.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 64",
+    "pagina": "2088"
+   },
+   "questoes": [
+    "tea-2019-046"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Cimento ósseo"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-033",
+   "frente": "Gestante com útero volumoso em parada, 4 minutos sem resposta. O que considerar?",
+   "verso": "==Cesariana no próprio local, com nascimento até 5 minutos.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2036"
+   },
+   "questoes": [
+    "nac-2022-me2-031"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Gestante"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-034",
+   "frente": "Por que esvaziar o útero ajuda a reanimar a mãe?",
+   "verso": "==Tira o peso sobre a cava e a aorta.== O sangue volta ao coração e a massagem rende mais.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1721"
+   },
+   "questoes": [
+    "nac-2018-conjunta-017"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Gestante"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-035",
+   "frente": "Na parada da criança por asfixia, basta só comprimir?",
+   "verso": "==Não.== Ventilar junto melhora a sobrevida, porque o problema começou na falta de oxigênio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2736"
+   },
+   "questoes": [
+    "me1-2025-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#A parada pediátrica começa no pulmão"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-036",
+   "frente": "Criança em parada, sem via aérea avançada: qual é a relação com um e com dois socorristas?",
+   "verso": "==30 para 2 sozinho; 15 para 2 em dupla.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2716"
+   },
+   "questoes": [
+    "nac-2023-me1-026",
+    "me1-2025-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Compressão e ventilação na criança"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-037",
+   "frente": "Que profundidade de compressão na criança e no lactente?",
+   "verso": "==Pelo menos 1/3 da espessura do tórax, da frente para trás.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2716"
+   },
+   "questoes": [
+    "conc-2012-jc-21822-050",
+    "me1-2025-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Compressão e ventilação na criança"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-038",
+   "frente": "Desfibrilação na criança: energia do primeiro e do segundo choque?",
+   "verso": "==2 J/kg e depois 4 J/kg.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2736"
+   },
+   "questoes": [
+    "me1-2021-tri-04-substitutiva-002",
+    "me1-2025-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Choque e fármacos por quilo"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-039",
+   "frente": "Na criança, o fármaco dado pelo osso chega ao mesmo nível que pela veia?",
+   "verso": "==Sim, os níveis são equivalentes.== Não perca tempo procurando veia.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2737"
+   },
+   "questoes": [
+    "me1-2025-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Choque e fármacos por quilo"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-040",
+   "frente": "O pulso voltou. O que fazer com o oxigênio a 100%?",
+   "verso": "==Reduzir assim que a oxigenação puder ser medida com segurança.== Oxigênio em excesso também lesa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2732"
+   },
+   "questoes": [
+    "me1-2024-tri-04-substitutiva-001",
+    "tea-2018-028"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Oxigênio, ventilação e pressão"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-041",
+   "frente": "Por que não hiperventilar o paciente depois que a circulação volta?",
+   "verso": "==O CO₂ baixo contrai os vasos do cérebro e reduz o fluxo.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2732"
+   },
+   "questoes": [
+    "tea-2018-028"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Oxigênio, ventilação e pressão"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-042",
+   "frente": "O que lesa vários órgãos depois que o coração volta a bater?",
+   "verso": "==A isquemia seguida de reperfusão.== Tratar a causa da parada faz parte do cuidado.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2727"
+   },
+   "questoes": [
+    "me1-2022-tri-04-substitutiva-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#A síndrome pós-parada"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-043",
+   "frente": "Em quem se indica o controle de temperatura depois da parada?",
+   "verso": "==No adulto que continua em coma após o retorno da circulação.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2732"
+   },
+   "questoes": [
+    "tea-2018-028",
+    "me1-2023-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Controle direcionado de temperatura"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-044",
+   "frente": "Pela diretriz de 2015 citada no Miller, qual é a faixa de temperatura e por quanto tempo?",
+   "verso": "==De 32 a 36 °C, por pelo menos 24 horas.== Depois disso, continue medindo e trate a febre. Confira a diretriz vigente antes de aplicar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2732"
+   },
+   "questoes": [
+    "me1-2022-tri-04-substitutiva-001",
+    "tea-2018-028"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Controle direcionado de temperatura"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-045",
+   "frente": "Paciente segue em coma após a parada. Que exame procura crise sem convulsão visível?",
+   "verso": "==Eletroencefalograma, contínuo ou frequente.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 58",
+    "pagina": "2505"
+   },
+   "questoes": [
+    "me1-2023-tri-04-regular-001"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Prognóstico neurológico: não tenha pressa"
+  },
+  {
+   "id": "parada-cardiaca-e-reanimacao-046",
+   "frente": "Antes de declarar morte encefálica, o que é obrigatório excluir?",
+   "verso": "==Causas reversíveis de coma, como hipotermia e resto de sedativo.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 52",
+    "pagina": "2182"
+   },
+   "questoes": [
+    "me1-2026-quad-03-regular-009",
+    "me3-2024-tri-03-substitutiva-002"
+   ],
+   "resumo": "Parada cardíaca e reanimação#Morte encefálica"
+  }
+ ]
+}

@@ -1,0 +1,717 @@
+{
+ "area": "Fisiologia",
+ "subtema": "Fisiologia e farmacologia do sistema respiratório",
+ "cartoes": [
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-001",
+   "frente": "Em repouso, que músculo faz a maior parte do trabalho de inspirar?",
+   "verso": "==Diafragma.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "568"
+   },
+   "questoes": [
+    "conc-2013-itajai-012",
+    "me1-2024-tri-02-regular-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Quem move o ar"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-002",
+   "frente": "Que músculos mandam na expiração forçada, como na tosse?",
+   "verso": "==Os da parede abdominal.== A expiração tranquila não precisa deles.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "568"
+   },
+   "questoes": [
+    "conc-2013-itajai-012"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Quem move o ar"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-003",
+   "frente": "O que é a capacidade residual funcional?",
+   "verso": "==O gás que fica no pulmão ao fim de uma expiração tranquila.== É a reserva de oxigênio da apneia.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 2",
+    "pagina": "32"
+   },
+   "questoes": [
+    "conc-2013-ararangua-006"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#CRF, o estoque de oxigênio"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-004",
+   "frente": "O que obesidade e gravidez têm em comum na indução?",
+   "verso": "==Capacidade residual funcional menor.== A saturação cai mais cedo.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 2",
+    "pagina": "32"
+   },
+   "questoes": [
+    "nac-2022-me1-016",
+    "nac-2018-conjunta-001"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#CRF, o estoque de oxigênio"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-005",
+   "frente": "O que acontece quando a capacidade residual funcional fica abaixo da capacidade de fechamento?",
+   "verso": "==Vias aéreas pequenas fecham, e a PaO₂ cai.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1754"
+   },
+   "questoes": [
+    "nac-2018-conjunta-001"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Capacidade de fechamento"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-006",
+   "frente": "Como se calcula a pressão transpulmonar?",
+   "verso": "==Alveolar menos pleural.== É ela que distende o pulmão.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 2",
+    "pagina": "17"
+   },
+   "questoes": [
+    "me1-2023-tri-02-regular-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#As pressões que movem o pulmão"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-007",
+   "frente": "Na inspiração espontânea, o que acontece com a pressão pleural?",
+   "verso": "==Fica mais negativa.== A alveolar cai abaixo da atmosférica e o ar entra.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 2",
+    "pagina": "17"
+   },
+   "questoes": [
+    "me1-2022-tri-02-substitutiva-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#As pressões que movem o pulmão"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-008",
+   "frente": "Que pressão se mede para estimar a pleural à beira do leito?",
+   "verso": "==A esofágica, com um balão.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1323"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-057"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Como medir a pressão pleural"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-009",
+   "frente": "Complacência e elastância: qual é a relação?",
+   "verso": "==Uma é o inverso da outra.== Complacência é volume por pressão.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1757"
+   },
+   "questoes": [
+    "me1-2022-tri-02-substitutiva-005",
+    "tea-2019-054"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Complacência, elastância e a curva pressão-volume"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-010",
+   "frente": "O que favorece fluxo turbulento: gás mais denso ou mais viscoso?",
+   "verso": "==Mais denso.== O número de Reynolds sobe com a densidade e cai com a viscosidade.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1726"
+   },
+   "questoes": [
+    "me1-2024-tri-02-regular-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Resistência, fluxo e tempo"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-011",
+   "frente": "Por que o pulmão com enfisema ou broncoespasmo demora a esvaziar?",
+   "verso": "==A constante de tempo é longa.== Ela aumenta com mais resistência ou com menos recuo elástico.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1324"
+   },
+   "questoes": [
+    "me1-2024-tri-02-regular-005",
+    "me1-2026-quad-02-regular-002"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Constante de tempo"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-012",
+   "frente": "Mesmo fluxo e volume: a pressão de pico subiu e o platô ficou igual. O problema é resistência ou complacência?",
+   "verso": "==Resistência.== Na pausa sem fluxo, a parte resistiva some e sobra a elástica.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1319"
+   },
+   "questoes": [
+    "me1-2024-tri-02-substitutiva-005",
+    "nac-2022-me1-035"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#A pressão no ventilador"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-013",
+   "frente": "Em volume controlado, você só aumenta o fluxo. O que muda na curva de pressão?",
+   "verso": "==Cresce a diferença entre pico e platô.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1318"
+   },
+   "questoes": [
+    "nac-2022-me1-035"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#A pressão no ventilador"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-014",
+   "frente": "Para medir a PEEP total, em que momento ocluir a via aérea?",
+   "verso": "==No fim da expiração.== Para o platô, a pausa é no fim da inspiração.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1319, 1324"
+   },
+   "questoes": [
+    "me1-2024-tri-02-substitutiva-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Medir do jeito certo"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-015",
+   "frente": "Em que volume pulmonar a resistência vascular do pulmão é menor?",
+   "verso": "==Perto da capacidade residual funcional.== Pulmão muito cheio ou muito vazio aumenta a resistência.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1775"
+   },
+   "questoes": [
+    "tea-2018-037"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#A circulação pulmonar"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-016",
+   "frente": "A resistência vascular pulmonar é que fração da sistêmica?",
+   "verso": "==Cerca de um sexto.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1740"
+   },
+   "questoes": [
+    "tea-2018-037",
+    "me1-2022-tri-03-regular-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#A circulação pulmonar"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-017",
+   "frente": "Que oxigênio baixo dispara a vasoconstrição pulmonar hipóxica: o do alvéolo ou o da artéria?",
+   "verso": "==Principalmente o do alvéolo.== É uma resposta local, que desvia sangue para onde há ar.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1740"
+   },
+   "questoes": [
+    "me1-2022-tri-03-regular-005",
+    "nac-2023-me1-035"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Vasoconstrição pulmonar hipóxica"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-018",
+   "frente": "O que a hipóxia difusa e duradoura faz com a circulação do pulmão?",
+   "verso": "==Pode remodelar os vasos e levar a hipertensão pulmonar.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 13",
+    "pagina": "364"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-043"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Vasoconstrição pulmonar hipóxica"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-019",
+   "frente": "Zona 1 de West: que pressão vence, e qual é o resultado?",
+   "verso": "==A alveolar.== O capilar fecha: há ventilação sem perfusão.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 13",
+    "pagina": "363"
+   },
+   "questoes": [
+    "me1-2023-tri-02-substitutiva-005",
+    "me3-2025-tri-01-regular-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Zonas de West"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-020",
+   "frente": "Pressão arterial maior que a alveolar, e a alveolar maior que a venosa. Que zona de West?",
+   "verso": "==Zona 2.== O fluxo pode ser intermitente.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 13",
+    "pagina": "363"
+   },
+   "questoes": [
+    "me1-2023-tri-02-substitutiva-005",
+    "me1-2019-tri-04-regular-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Zonas de West"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-021",
+   "frente": "Em qual zona de West o sangue flui na sístole e na diástole?",
+   "verso": "==Zona 3.== As pressões arterial e venosa superam a alveolar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 13",
+    "pagina": "363"
+   },
+   "questoes": [
+    "me1-2023-tri-02-substitutiva-005",
+    "me1-2019-tri-04-regular-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Zonas de West"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-022",
+   "frente": "Que pressão limita o fluxo na zona 4 de West?",
+   "verso": "==A do interstício==, que supera a venosa pulmonar.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1776"
+   },
+   "questoes": [
+    "me1-2023-tri-02-substitutiva-005",
+    "me1-2019-tri-04-regular-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Zonas de West"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-023",
+   "frente": "Shunt ou espaço morto: em qual há sangue passando sem encontrar ar?",
+   "verso": "==Shunt.== No espaço morto há ar sem sangue.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "583"
+   },
+   "questoes": [
+    "me1-2022-tri-03-regular-005",
+    "tsa-2016-amarela-022"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Shunt, espaço morto e hipoxemia"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-024",
+   "frente": "Aumentou a FiO₂ e a PaO₂ quase não subiu. Que mecanismo predomina?",
+   "verso": "==Shunt.== Se fosse ventilação baixa, mas presente, o oxigênio ajudaria.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "586"
+   },
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#O teste do oxigênio"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-025",
+   "frente": "Qual é o principal mecanismo de hipoxemia na asma e na atelectasia?",
+   "verso": "==Asma: desequilíbrio entre ventilação e perfusão. Atelectasia: shunt.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 13",
+    "pagina": "376"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-047"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Os quatro mecanismos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-026",
+   "frente": "Embolia pulmonar: o que aumenta na região sem sangue?",
+   "verso": "==Espaço morto.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 13",
+    "pagina": "377"
+   },
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Os quatro mecanismos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-027",
+   "frente": "Qual é a causa mais comum de aumento agudo do espaço morto?",
+   "verso": "==Queda do débito cardíaco.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "585"
+   },
+   "questoes": [
+    "me1-2020-tri-02-regular-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#O espaço morto na prática e a capnografia"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-028",
+   "frente": "Que quatro coisas levam a curva da hemoglobina para a direita?",
+   "verso": "==CO₂ alto, pH baixo, temperatura alta e mais 2,3-DPG.== A hemoglobina solta oxigênio com mais facilidade. [[Miller, 9ª ed., cap. 13, p. 355]]",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1792"
+   },
+   "questoes": [
+    "me1-2026-quad-02-regular-008",
+    "nac-2023-me1-016"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Transporte de oxigênio"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-029",
+   "frente": "Efeito Haldane: que hemoglobina carrega mais CO₂?",
+   "verso": "==A que já soltou o oxigênio.== O efeito Bohr é outro: o CO₂ muda a afinidade pelo oxigênio. [[Miller, 9ª ed., cap. 13, p. 355]]",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1794"
+   },
+   "questoes": [
+    "me1-2023-tri-02-regular-005",
+    "nac-2023-me1-016"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Transporte de CO2, Bohr e Haldane"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-030",
+   "frente": "O que o CO₂ alto faz com os vasos do cérebro?",
+   "verso": "==Dilata, e o fluxo aumenta.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 11",
+    "pagina": "300"
+   },
+   "questoes": [
+    "me3-2021-tri-02-substitutiva-003"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Hipercapnia: o que o CO2 faz no corpo"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-031",
+   "frente": "Que mudanças na própria membrana reduzem a passagem de gás no alvéolo?",
+   "verso": "==Membrana mais espessa ou área menor.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 2",
+    "pagina": "36"
+   },
+   "questoes": [
+    "nac-2023-me1-016"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Difusão através da membrana"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-032",
+   "frente": "Quem percebe a PaO₂ baixa: receptor central ou periférico?",
+   "verso": "==Periférico, principalmente os corpos carotídeos.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 24",
+    "pagina": "1799"
+   },
+   "questoes": [
+    "me1-2018-tri-02-regular-003"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Quimiorreceptores centrais e periféricos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-033",
+   "frente": "Como o CO₂ do sangue estimula o receptor central?",
+   "verso": "==Atravessa a barreira hematoencefálica e aumenta o H⁺ local.== O H⁺ do sangue passa mal.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "578"
+   },
+   "questoes": [
+    "me1-2018-tri-02-regular-003",
+    "me3-2026-quad-01-regular-013"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Quimiorreceptores centrais e periféricos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-034",
+   "frente": "Por que quem retém CO₂ há anos responde pouco a ele?",
+   "verso": "==O bicarbonato do líquor subiu e corrigiu o pH.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "578"
+   },
+   "questoes": [
+    "me3-2026-quad-01-regular-013"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#O retentor crônico de CO2"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-035",
+   "frente": "Por que a maioria dos pacientes oxigena pior sob anestesia geral?",
+   "verso": "==A capacidade residual funcional cai e surgem atelectasias.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 13",
+    "pagina": "366"
+   },
+   "questoes": [
+    "nac-2018-conjunta-001",
+    "conc-2023-fhemig-fgv-034"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#O que a anestesia faz com o pulmão"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-036",
+   "frente": "VEF₁/CVF: como fica na obstrução e na restrição?",
+   "verso": "==Cai na obstrução; fica normal ou um pouco alta na restrição.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 2",
+    "pagina": "33"
+   },
+   "questoes": [
+    "me1-2025-tri-02-regular-005",
+    "tsa-2016-amarela-004"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Obstrutivo, restritivo e espirometria"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-037",
+   "frente": "Por que a capacidade residual funcional pode aumentar na doença obstrutiva?",
+   "verso": "==O ar fica preso.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 2",
+    "pagina": "34"
+   },
+   "questoes": [
+    "tsa-2016-amarela-004"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Obstrutivo, restritivo e espirometria"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-038",
+   "frente": "Que valor de VEF₁/CVF indica obstrução na DPOC?",
+   "verso": "==Abaixo de 0,7.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "950"
+   },
+   "questoes": [
+    "conc-2022-pm-sp-fgv-028"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#DPOC"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-039",
+   "frente": "Alça fluxo-volume achatada só na expiração. Onde está a obstrução variável?",
+   "verso": "==Dentro do tórax.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 2",
+    "pagina": "36"
+   },
+   "questoes": [
+    "me1-2025-tri-02-substitutiva-005",
+    "conc-2021-funsaude-ce-fgv-052"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Fluxo-volume"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-040",
+   "frente": "Alça achatada em cima e embaixo. Que tipo de obstrução?",
+   "verso": "==Fixa, em via aérea grande.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 2",
+    "pagina": "36"
+   },
+   "questoes": [
+    "me1-2025-tri-02-substitutiva-005"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Fluxo-volume"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-041",
+   "frente": "Por que o capnograma do asmático sobe em rampa na fase III?",
+   "verso": "==As áreas mal ventiladas esvaziam por último e trazem mais CO₂.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1309"
+   },
+   "questoes": [
+    "me1-2026-quad-02-regular-002"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Capnograma no broncoespasmo"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-042",
+   "frente": "Formoterol e salmeterol são beta-2 agonistas de curta ou de longa ação?",
+   "verso": "==De longa ação, por via inalatória.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1836"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-016"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Beta-2 agonistas"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-043",
+   "frente": "Secreção grossa e difícil de aspirar: que mucolítico usar?",
+   "verso": "==Acetilcisteína.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 38",
+    "pagina": "1541"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-066"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Teofilina e mucolítico"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-044",
+   "frente": "Broncoespasmo na anestesia geral: o que fazer com o volátil e que inalatório dar primeiro?",
+   "verso": "==Aprofundar com volátil broncodilatador e dar beta-2 inalado.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 44",
+    "pagina": "1381"
+   },
+   "questoes": [
+    "tea-2019-054"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Anestésicos e broncoespasmo no intraoperatório"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-045",
+   "frente": "Asmático grave, e os sibilos sumiram. É sempre melhora?",
+   "verso": "==Não: pode não estar passando quase nenhum ar.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 31",
+    "pagina": "950"
+   },
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Anestésicos e broncoespasmo no intraoperatório"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-046",
+   "frente": "Por que o óxido nítrico inalado reduz o shunt?",
+   "verso": "==Inalado, ele chega de preferência às áreas ventiladas.== Leva o sangue para onde há ar.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 25",
+    "pagina": "1862"
+   },
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Vasodilatadores pulmonares"
+  },
+  {
+   "id": "fisiologia-e-farmacos-respiratorios-047",
+   "frente": "Sildenafila e milrinona: que fosfodiesterase cada uma inibe?",
+   "verso": "==Sildenafila, a 5. Milrinona, a 3.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1797"
+   },
+   "questoes": [
+    "nac-2022-me1-034"
+   ],
+   "resumo": "Fisiologia e farmacologia do sistema respiratório#Vasodilatadores pulmonares"
+  }
+ ]
+}

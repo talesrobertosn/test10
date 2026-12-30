@@ -1,0 +1,714 @@
+{
+ "area": "Fisiologia",
+ "subtema": "Fisiologia cardiovascular e fármacos cardiovasculares",
+ "cartoes": [
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-001",
+   "frente": "Na fibra rápida do coração, qual íon entra na fase 0?",
+   "verso": "==Sódio.== A entrada é rápida e faz a célula despolarizar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "391"
+   },
+   "questoes": [
+    "tea-2019-022"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Fibra rápida e fibra lenta"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-002",
+   "frente": "O que sustenta o platô do potencial de ação, a fase 2?",
+   "verso": "==Cálcio entrando e potássio saindo.== As duas correntes quase se equilibram.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "391"
+   },
+   "questoes": [
+    "tea-2019-022",
+    "me1-2024-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#O platô e o período refratário"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-003",
+   "frente": "Um pouco de cálcio entra na célula cardíaca. De onde vem o resto, que faz contrair?",
+   "verso": "==Do retículo sarcoplasmático.== O cálcio que entra abre os receptores de rianodina: cálcio liberando cálcio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "392"
+   },
+   "questoes": [
+    "me1-2025-tri-02-regular-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#A subida: contrair"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-004",
+   "frente": "Fosforilar a fosfolambana acelera ou atrasa o relaxamento do coração?",
+   "verso": "==Acelera.== Ela deixa de frear a SERCA, a bomba que devolve o cálcio ao retículo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "392"
+   },
+   "questoes": [
+    "me1-2025-tri-02-regular-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#A descida: relaxar"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-005",
+   "frente": "Qual é a principal via de saída de cálcio da célula cardíaca?",
+   "verso": "==O trocador de sódio e cálcio.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "392"
+   },
+   "questoes": [
+    "me1-2025-tri-02-regular-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#A descida: relaxar"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-006",
+   "frente": "Qual é a duração normal do intervalo PR?",
+   "verso": "==De 0,12 a 0,2 s==, do início da onda P ao início do QRS.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "1274"
+   },
+   "questoes": [
+    "nac-2018-conjunta-029"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Ondas e intervalos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-007",
+   "frente": "Por que não se vê a repolarização do átrio no eletrocardiograma?",
+   "verso": "==O QRS a encobre.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "1274"
+   },
+   "questoes": [
+    "me1-2024-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Ondas e intervalos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-008",
+   "frente": "Na contração isovolumétrica do ventrículo esquerdo, quais valvas esquerdas estão abertas?",
+   "verso": "==Nenhuma.== Mitral e aórtica estão fechadas: a pressão sobe e o volume não muda.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 3",
+    "pagina": "48"
+   },
+   "questoes": [
+    "nac-2022-me1-014",
+    "me1-2021-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#As fases, em ordem"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-009",
+   "frente": "O que precisa acontecer com as pressões para a valva aórtica abrir?",
+   "verso": "==A do ventrículo esquerdo superar a da aorta.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "1288"
+   },
+   "questoes": [
+    "me1-2024-tri-02-regular-004",
+    "nac-2022-me1-014"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#As fases, em ordem"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-010",
+   "frente": "No coração normal, que fase traz a maior parte do volume para o ventrículo: enchimento rápido ou contração do átrio?",
+   "verso": "==Enchimento rápido, 70% a 75%.== O átrio traz 15% a 25%.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "463"
+   },
+   "questoes": [
+    "me1-2024-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Quem enche o ventrículo"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-011",
+   "frente": "Por que perder a contração do átrio pesa tanto no ventrículo rígido?",
+   "verso": "==Ele enche mal sozinho e depende do empurrão do átrio.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "463"
+   },
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Quem enche o ventrículo"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-012",
+   "frente": "Na alça de pressão e volume do ventrículo esquerdo, o que é o lado vertical direito?",
+   "verso": "==Contração isovolumétrica.== O lado esquerdo é o relaxamento isovolumétrico.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 3",
+    "pagina": "51"
+   },
+   "questoes": [
+    "me1-2021-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Os quatro cantos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-013",
+   "frente": "Canto inferior direito da alça ventricular esquerda: que valva acabou de fechar?",
+   "verso": "==Mitral.== É o fim da diástole.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 3",
+    "pagina": "52"
+   },
+   "questoes": [
+    "me1-2021-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Os quatro cantos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-014",
+   "frente": "Só a pós-carga subiu. A alça fica mais larga ou mais estreita?",
+   "verso": "==Mais estreita e mais alta.== Sobra mais sangue no fim da sístole, e o volume ejetado cai.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "1289"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-066"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Como as cargas deformam a alça"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-015",
+   "frente": "Qual é a conta do débito cardíaco?",
+   "verso": "==Frequência cardíaca x volume sistólico.== O volume sistólico é o diastólico final menos o sistólico final.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "1290"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-044",
+    "me1-2023-tri-02-regular-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#A conta"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-016",
+   "frente": "O que diz o mecanismo de Frank-Starling?",
+   "verso": "==Mais estiramento, dentro da faixa normal, gera contração mais forte.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "388"
+   },
+   "questoes": [
+    "me1-2025-tri-02-substitutiva-004",
+    "me1-2018-tri-02-regular-002"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Pré-carga e Frank-Starling"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-017",
+   "frente": "Pela lei de Laplace, o que acontece com o estresse da parede quando ela engrossa?",
+   "verso": "==Diminui.== Pressão e raio aumentam o estresse; espessura o reduz.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "387"
+   },
+   "questoes": [
+    "me1-2018-tri-02-regular-002"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Pós-carga, Laplace e a parede"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-018",
+   "frente": "Em qual coração o aumento da pós-carga derruba mais o débito: o saudável ou o insuficiente?",
+   "verso": "==O insuficiente.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 3",
+    "pagina": "56"
+   },
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Pós-carga, Laplace e a parede"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-019",
+   "frente": "Pelo princípio de Fick, de que depende o consumo de oxigênio?",
+   "verso": "==Do débito e da diferença entre o conteúdo arterial e o venoso misto.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1306"
+   },
+   "questoes": [
+    "nac-2023-me1-013"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#O princípio de Fick"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-020",
+   "frente": "Saturação arterial de 100% e venosa mista de 70%. Quanto foi extraído?",
+   "verso": "==Cerca de 30%.== É 100 menos a saturação venosa mista, sem contar o oxigênio dissolvido.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1306"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-067"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Taxa de extração"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-021",
+   "frente": "Como se calcula a pressão de perfusão da coronária esquerda?",
+   "verso": "==Diastólica da aorta menos a diastólica final do ventrículo esquerdo.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 12",
+    "pagina": "455"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-026",
+    "tsa-2016-amarela-012"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#A pressão de perfusão"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-022",
+   "frente": "Abaixo de que pressão arterial o barorreflexo deixa de funcionar?",
+   "verso": "==Abaixo de 50 mmHg.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "400"
+   },
+   "questoes": [
+    "me1-2023-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Barorreflexo"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-023",
+   "frente": "Reflexo de Bezold-Jarisch: qual é a tríade?",
+   "verso": "==Bradicardia, hipotensão e dilatação das coronárias.== Nasce no ventrículo esquerdo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "401"
+   },
+   "questoes": [
+    "me1-2018-tri-02-regular-002",
+    "me1-2023-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Os reflexos com nome"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-024",
+   "frente": "Volume rápido estica o átrio e o coração acelera. Que reflexo é esse?",
+   "verso": "==Bainbridge.== O estiramento do átrio freia o parassimpático.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "400, 401"
+   },
+   "questoes": [
+    "me1-2024-tri-02-substitutiva-004",
+    "me1-2023-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Os reflexos com nome"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-025",
+   "frente": "Tração no olho e bradicardia: por que nervo o estímulo chega ao tronco cerebral?",
+   "verso": "==Trigêmeo.== A resposta é parassimpática.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "401"
+   },
+   "questoes": [
+    "me1-2023-tri-02-substitutiva-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Os reflexos com nome"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-026",
+   "frente": "Durante o esforço mantido da Valsalva, por que o coração acelera?",
+   "verso": "==O retorno venoso cai, a pressão cai e o reflexo responde.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "549"
+   },
+   "questoes": [
+    "me1-2026-quad-02-regular-003"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Manobra de Valsalva"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-027",
+   "frente": "Na fase final da Valsalva, já recuperando, o que acontece com pressão e frequência?",
+   "verso": "==A pressão passa do valor inicial e a frequência cai.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 14",
+    "pagina": "549"
+   },
+   "questoes": [
+    "me1-2026-quad-02-regular-003"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Manobra de Valsalva"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-028",
+   "frente": "Qual receptor a noradrenalina quase não estimula: alfa-1, beta-1 ou beta-2?",
+   "verso": "==Beta-2.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 13",
+    "pagina": "239"
+   },
+   "questoes": [
+    "me1-2020-tri-02-regular-003"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Catecolaminas"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-029",
+   "frente": "Por que a dobutamina pode reduzir a pós-carga?",
+   "verso": "==Estimula beta-2 nos vasos e os dilata.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 18",
+    "pagina": "1446"
+   },
+   "questoes": [
+    "me1-2020-tri-02-regular-003",
+    "me1-2021-tri-02-substitutiva-005"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Catecolaminas"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-030",
+   "frente": "Doses repetidas de efedrina fazem cada vez menos efeito. Por quê?",
+   "verso": "==Acabou o estoque de noradrenalina no terminal nervoso.== Parte da ação dela é indireta e depende desse estoque.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 13",
+    "pagina": "499"
+   },
+   "questoes": [
+    "tsa-2016-amarela-047"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Efedrina e a taquifilaxia"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-031",
+   "frente": "Por que a reserpina enfraquece a resposta à efedrina?",
+   "verso": "==Ela esvazia as reservas de noradrenalina.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 13",
+    "pagina": "243"
+   },
+   "questoes": [
+    "me1-2021-tri-02-substitutiva-005"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Efedrina e a taquifilaxia"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-032",
+   "frente": "Em que receptor a fenilefrina age, e como?",
+   "verso": "==Alfa-1, principalmente por ação direta.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 18",
+    "pagina": "1450"
+   },
+   "questoes": [
+    "tea-2018-017",
+    "me1-2020-tri-02-regular-003"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Fenilefrina"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-033",
+   "frente": "Vasopressina: o que fazem os receptores V1 e V2?",
+   "verso": "==V1 contrai vasos; V2 faz o rim reter água.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 13",
+    "pagina": "244"
+   },
+   "questoes": [
+    "me1-2021-tri-02-substitutiva-005"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Vasopressina"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-034",
+   "frente": "Como a milrinona aumenta a força do coração?",
+   "verso": "==Impede a quebra do AMPc, ao inibir a fosfodiesterase III.== Também dilata vasos do pulmão e do corpo.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 18",
+    "pagina": "1466, 1467"
+   },
+   "questoes": [
+    "me1-2021-tri-02-substitutiva-005",
+    "me1-2026-quad-02-regular-006"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Inibidores da fosfodiesterase III"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-035",
+   "frente": "Paciente em uso de betabloqueador: a milrinona ainda funciona?",
+   "verso": "==Sim.== Ela não passa pelo receptor beta.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 18",
+    "pagina": "1467"
+   },
+   "questoes": [
+    "me1-2026-quad-02-regular-006"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Inibidores da fosfodiesterase III"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-036",
+   "frente": "Como a levosimendana aumenta a contração?",
+   "verso": "==Liga-se à troponina C e deixa o músculo mais sensível ao cálcio.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 18",
+    "pagina": "1471"
+   },
+   "questoes": [
+    "me1-2019-tri-04-regular-004"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Levosimendana"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-037",
+   "frente": "Fentolamina: que receptores bloqueia e por quanto tempo?",
+   "verso": "==Alfa-1 e alfa-2, de modo reversível e breve.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 19",
+    "pagina": "1485"
+   },
+   "questoes": [
+    "nac-2022-me1-012"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Fentolamina e fenoxibenzamina"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-038",
+   "frente": "Clonidina parada de repente e pressão muito alta. Por que não dar só betabloqueador?",
+   "verso": "==Pode piorar a hipertensão.== O alfa fica livre para contrair os vasos.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "1571"
+   },
+   "questoes": [
+    "me1-2019-tri-04-regular-003"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Alfa-2 agonistas"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-039",
+   "frente": "Qual é a diferença entre enalapril e um BRA?",
+   "verso": "==O enalapril reduz a formação de angiotensina II; o BRA bloqueia o receptor dela.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "1574"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-055"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#IECA e BRA"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-040",
+   "frente": "O nitrato reduz mais a pré-carga ou a pós-carga?",
+   "verso": "==A pré-carga, por dilatar veias.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "1595"
+   },
+   "questoes": [
+    "me1-2019-tri-04-regular-004",
+    "conc-2009-fhs-se-cespe-059"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Nitratos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-041",
+   "frente": "Como evitar que o nitrato de uso contínuo perca o efeito?",
+   "verso": "==Deixar 12 a 14 horas sem nitrato por dia.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 20",
+    "pagina": "1594"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-060"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Nitratos"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-042",
+   "frente": "Além de baixar o LDL, o que a estatina parece fazer com a placa de ateroma?",
+   "verso": "==Estabilizá-la.== Placa estável rompe menos.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 23",
+    "pagina": "1702"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-072"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Estatinas"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-043",
+   "frente": "Bradicardia por amiodarona: a atropina resolve sempre?",
+   "verso": "==Não, ela pode não responder.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "1649"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-053"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Amiodarona"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-044",
+   "frente": "Paciente usa digoxina e começa amiodarona. O que vigiar?",
+   "verso": "==Nível de digoxina, que pode subir.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "1651"
+   },
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Amiodarona"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-045",
+   "frente": "A adenosina converte fibrilação atrial?",
+   "verso": "==Não.== Ela só atrasa a passagem pelo nó atrioventricular.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 21",
+    "pagina": "1658"
+   },
+   "questoes": [
+    "conc-2010-cabo-de-santo-agostinho-038"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Adenosina"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-046",
+   "frente": "Ritmo sem nenhum padrão, QRS estreito e sem onda P. Qual é o diagnóstico?",
+   "verso": "==Fibrilação atrial.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "1317"
+   },
+   "questoes": [
+    "conc-2010-cabo-de-santo-agostinho-038"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Fibrilação atrial"
+  },
+  {
+   "id": "fisiologia-e-farmacos-cardiovasculares-047",
+   "frente": "Taquicardia supraventricular com pulso, e é ela que deixa o paciente instável. Qual é a prioridade?",
+   "verso": "==Cardioversão elétrica sincronizada.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 86",
+    "pagina": "2726"
+   },
+   "questoes": [
+    "me1-2026-quad-02-regular-005"
+   ],
+   "resumo": "Fisiologia cardiovascular e fármacos cardiovasculares#Fibrilação atrial"
+  }
+ ]
+}
