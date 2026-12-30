@@ -113,7 +113,7 @@ export function funcao(ctx,n){
     return {status:pedido.estado}
   }
   validar(b.config.vendas,"vendas_fechadas")
-  validar(p.aceite_confirmado===true&&p.aceite_termos_versao==="2026-12-27","condicoes")
+  validar(p.aceite_confirmado===true&&p.aceite_termos_versao==="2026-12-30","condicoes")
   validar(Object.hasOwn(PRECOS,p.plano),"plano")
   validar(!ativa(u),"plano_existente")
   if(meio==="pix"){

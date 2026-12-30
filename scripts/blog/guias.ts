@@ -1,4 +1,7 @@
-export const guias=[
+import type {Artigo} from "./artigos.ts";
+import {escapar} from "../busca/pagina.ts";
+
+const guias=[
   {slug:"planejar-a-semana",titulo:"Como organizar o estudo para o TEA ou o TSA entre plantões",
     resumo:"Use o banco de questões de anestesiologia para dividir a semana entre treino e revisão antes da prova de título.",
     passos:[
@@ -21,3 +24,10 @@ export const guias=[
       ["Discursivas","Divida o pedido em partes e escreva uma resposta para cada uma. Na releitura, marque os pedidos que ficaram sem resposta."]
     ]}
 ];
+
+const caminho=(slug:string)=>"blog/"+slug+"/";
+/** Os artigos sobre como estudar, no formato comum do blog. */
+export const artigosDeEstudo:Artigo[]=guias.map(g=>({caminho:caminho(g.slug),titulo:g.titulo,resumo:g.resumo,categoria:"Como estudar",tipo:"BlogPosting",
+  relacionados:[...guias.filter(o=>o!==g).map(o=>caminho(o.slug)),"temas-que-mais-caem-anestesiologia/"],
+  partes:g.passos.map(([t],i)=>["passo-"+i,t]),
+  corpo:g.passos.map(([t,...ps],i)=>`<h2 id="passo-${i}">${escapar(t)}</h2>`+ps.map(p=>`<p>${escapar(p)}</p>`).join("")).join("")}));

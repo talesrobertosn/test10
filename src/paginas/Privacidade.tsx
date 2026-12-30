@@ -21,7 +21,7 @@ export default function Privacidade(){
         ["Cadastro e perfil","E-mail; senha, guardada só de forma protegida pelo serviço de acesso; nome e sobrenome; e, se você informar, etapa, objetivo, instituição e UF. Ao entrar pelo provedor de acesso, recebemos o nome, o e-mail e os dados básicos do seu perfil."],
         ["Estudo","Respostas, tempo, revisões, favoritas, anotações, metas, sessões, cronograma, conquistas, simulados e flashcards, inclusive os que você cria."],
         ["Interesse nos planos","Total de aberturas da página de planos e horário da última visita da conta. Aberturas em menos de 30 segundos contam uma vez."],
-        ["Participação","Apelido, total de questões e posição por dia de quem entra no ranking, e os emblemas e dias seguidos de quem escolhe mostrar; relatos de erro; avaliações de comentários."],
+        ["Participação","Apelido, total de questões e posição por dia no ranking, em que toda conta entra e do qual pode sair, e os emblemas e dias seguidos de quem escolhe mostrar; relatos de erro; avaliações de comentários."],
         ["Acesso","Datas de cadastro e de acesso, a sessão em uso e registros técnicos do serviço de acesso, como endereço de rede e navegador."],
         ["Assinatura","Plano, valor, forma de pagamento, datas, situação e números das cobranças, e o aceite das Condições com versão e data."],
         ["Mensagens","Registro dos e-mails enviados, com tipo, assunto, data e situação. As suas escolhas de quais e-mails receber. No suporte, a sua mensagem, o e-mail de resposta, as imagens, a página, o navegador e o tamanho da tela."]]}/>
@@ -36,7 +36,8 @@ export default function Privacidade(){
         ["Enviar cartas de estudo, que você pode desligar","Legítimo interesse (inciso IX)"],
         ["Enviar novidades e convites","Consentimento (inciso I), dado nas preferências de e-mail"],
         ["Acompanhar o interesse nos planos no painel administrativo","Legítimo interesse (inciso IX)"],
-        ["Mostrar seu primeiro nome ou apelido e seu total no ranking e, se você ligar, seus emblemas e dias seguidos","Consentimento (inciso I), dado ao entrar no ranking e ao escolher o que mostrar"],
+        ["Mostrar seu primeiro nome ou apelido, seu total e sua posição no ranking, do qual você pode sair quando quiser","Legítimo interesse (inciso IX), com oposição a qualquer momento"],
+        ["Mostrar seus emblemas e dias seguidos no ranking, se você ligar","Consentimento (inciso I), dado ao escolher o que mostrar"],
         ["Estatísticas agregadas da turma e melhoria do conteúdo e do site","Legítimo interesse (inciso IX)"]]}/>
       <I n="3.1">Não usamos seus dados para decisões automatizadas sobre preço, acesso ou cobrança, e não montamos perfil para anúncios.</I></section>
 
@@ -58,7 +59,7 @@ export default function Privacidade(){
 
     <section><h2>7. Seus direitos</h2>
       <I n="7.1">A LGPD garante a você: confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação do que for excessivo, portabilidade, informação sobre compartilhamento, revogação do consentimento e oposição ao uso baseado em legítimo interesse.</I>
-      <I n="7.2">Em <a href="#/minha-pagina">Minha página</a>, você corrige o perfil, baixa seus dados e exclui a conta digitando EXCLUIR. Em <a href="#/minha-pagina/ranking">Ranking e privacidade</a>, você pode trocar o apelido, sair ou voltar. A opção de participar com o primeiro nome vem marcada no cadastro e pode ser desmarcada. Os demais pedidos são recebidos pelo <a href="#/contato?assunto=exclusao-conta">Contato</a> e respondidos em até 15 dias, e podemos pedir a confirmação de que a conta é sua. Você também pode recorrer à ANPD.</I></section>
+      <I n="7.2">Em <a href="#/minha-pagina">Minha página</a>, você corrige o perfil, baixa seus dados e exclui a conta digitando EXCLUIR. Em <a href="#/minha-pagina/ranking">Ranking e privacidade</a>, você pode trocar o apelido, sair ou voltar. Toda conta entra no ranking com o primeiro nome e só aparece na lista depois de cinco questões diferentes. Sair não tira nenhum outro recurso, e quem saiu só volta se quiser. Os demais pedidos são recebidos pelo <a href="#/contato?assunto=exclusao-conta">Contato</a> e respondidos em até 15 dias, e podemos pedir a confirmação de que a conta é sua. Você também pode recorrer à ANPD.</I></section>
 
     <section><h2>8. Segurança</h2>
       <I n="8.1">Usamos conexão criptografada, acesso restrito por conta, senhas guardadas só pelo serviço de acesso e painel administrativo com login. Nenhum sistema é totalmente imune a falhas. Se houver incidente com risco ou dano relevante, avisamos as pessoas afetadas e a ANPD, na forma do artigo 48 da LGPD.</I></section>

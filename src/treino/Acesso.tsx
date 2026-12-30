@@ -1,4 +1,4 @@
-import {prepararGoogle} from "./ranking/cadastro";
+import {vendaLigada} from "./configConta";
 import {Animado} from "../componentes/Animado";
 import {useEffect,useId,useRef,useState,type FormEvent} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
@@ -83,7 +83,6 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar",aoMudarModo
     const endereco=email.trim();
     try{
       const {auth}=cliente;
-      if(peloGoogle)prepararGoogle(true);
       const resultado=peloGoogle
         ?await auth.signInWithOAuth({provider:"google",options:{redirectTo}})
         :link
@@ -165,8 +164,8 @@ export function Acesso({cliente,google,tentarGoogle,inicial="entrar",aoMudarModo
         {ocupado?"Aguarde…":link?"Enviar link mágico":modos[modo]}{link?<Mail size={17}/>:<ArrowRight size={17}/>}
       </button>
     </form>
-    {modo!=="entrar"&&<p>O envio de e-mails ainda está em teste com a equipe. {google&&"Para criar sua conta agora, use o Google."}</p>}
-    {(criar||google)&&<p className="pa-termos">Ao criar a conta{google?", também pelo Google":""}, você concorda com os <a href="#/termos">Termos de uso</a> e a <a href="#/privacidade">Privacidade</a>.</p>}
+    {modo!=="entrar"&&!vendaLigada&&<p>O envio de e-mails ainda está em teste com a equipe. {google&&"Para criar sua conta agora, use o Google."}</p>}
+    {(criar||google)&&<p className="pa-termos">Ao criar a conta{google?", também pelo Google":""}, você concorda com os <a href="#/termos">Termos de uso</a> e a <a href="#/privacidade">Privacidade</a>. O conteúdo é feito com inteligência artificial, serve só de apoio ao estudo e não deve ser usado com pacientes.</p>}
     <p role="alert">{erro}</p><p role="status">{aviso}</p>
     {pendente&&<ConfirmacaoBanco cliente={cliente} nome={primeiroNome(nome)} email={email} fechar={fechar}/>}
   </section>;

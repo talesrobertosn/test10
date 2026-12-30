@@ -51,7 +51,7 @@ export default function PaginaRanking(){
       <Placa icone={Target} nome="Mínimo" valor={r.minimo} apoio="questões para participar"/>
       <Placa icone={ListOrdered} nome="Posição" valor={r.voce?.posicao?r.voce.posicao+"º":"Sem posição"} apoio="na classificação"/>
     </>}>
-      <p>Cada questão diferente com resposta corrigida conta uma vez. Você escolhe se quer aparecer na lista.</p>
+      <p>Cada questão diferente com resposta corrigida conta uma vez. Toda conta participa, e você pode sair quando quiser.</p>
       {!semLista&&leitura?.estado!=="fechado"&&<div className="rk-periodo" role="group" aria-label="Período do ranking">
         {PERIODOS.map(([id,nome])=><button key={id} type="button" aria-pressed={periodo===id} onClick={()=>trocar(id)}>{nome}</button>)}
       </div>}
@@ -63,14 +63,14 @@ export default function PaginaRanking(){
         {!leitura?<div className="rk-espera" role="status"><span className="so-leitor">Carregando o ranking…</span><i/><i/><i/></div>:
         r?<div className="rk-aviso"><h2>{periodo==="semana"?"Pouca gente nos últimos 7 dias":"A turma está se formando"}</h2>
           <p><strong>{r.participantes} de {r.gente} participantes</strong> para abrir a lista.</p>
-          <p>Para aparecer, participe com seu primeiro nome ou apelido e responda a pelo menos {r.minimo} questões diferentes.{periodo==="semana"?" Uma delas precisa ser dos últimos 7 dias.":""}</p></div>:
+          <p>Para aparecer na lista, responda a pelo menos {r.minimo} questões diferentes.{periodo==="semana"?" Uma delas precisa ser dos últimos 7 dias.":""}</p></div>:
         visitante?null:leitura.estado==="fechado"?<div className="rk-aviso"><h2>O ranking ainda não abriu</h2>
           <p>Estamos terminando de ligar a contagem da turma. As questões que você responde com a conta aberta já ficam guardadas e vão contar.</p>
           <a className="botao principal" href="#/treinar">Responder questões</a></div>:
         <div className="rk-aviso" role="alert"><h2>Não conseguimos carregar o ranking</h2><p>Confira a conexão. A lista será consultada novamente.</p></div>}
       </Podio>
       {visitante?<aside className="rk-voce" aria-labelledby="rk-convite"><h2 id="rk-convite">{semLista?"Entre para ver o ranking":"Entre para participar"}</h2>
-          <p>{semLista?"Com a conta, você acompanha a turma e escolhe se quer aparecer, com um apelido.":"Sem conta, você vê só as iniciais. Com ela, você vê os apelidos, a sua posição e quanto falta para subir. Aparecer na lista é opcional."} Criar não pede cartão.</p><BotoesConta/></aside>:
+          <p>{semLista?"Com a conta, você entra na lista e acompanha a turma.":"Sem conta, você vê só as iniciais. Com ela, você vê os apelidos, a sua posição e quanto falta para subir. Dá para trocar o apelido ou sair quando quiser."} Criar não pede cartão.</p><BotoesConta/></aside>:
         ativa&&r?<PerfilRanking r={r} periodo={periodo} aoMudar={recarregar} aoEncontrar={()=>encontrar(n=>n+1)}/>:
         !leitura&&<div className="rk-voce rk-espera" aria-hidden="true"><i/><i/><i/></div>}
     </div>
@@ -82,7 +82,7 @@ export default function PaginaRanking(){
       <dl>
         <div><dt>O que conta</dt><dd>Questões diferentes, com resposta corrigida e a conta aberta. Refazer a mesma não soma. No empate, fica à frente quem entrou antes.</dd></div>
         <div><dt>Quando muda</dt><dd>A lista é refeita a cada 10 minutos. O período de 7 dias dá chance a quem começou agora.</dd></div>
-        <div><dt>Quem aparece</dt><dd>Participantes, incluindo contas de teste{r?", a partir de "+questoes(r.minimo)+" respondidas":""}. A turma vê o apelido e o total{r?.movimento?", e os emblemas e os dias seguidos de quem quiser mostrar":""}. E-mail e acertos não aparecem. <a href="#/minha-pagina/ranking">Alterar nome ou sair do ranking</a>.</dd></div>
+        <div><dt>Quem aparece</dt><dd>Toda conta entra com o primeiro nome{r?", a partir de "+questoes(r.minimo)+" respondidas":""}. A turma vê o apelido e o total{r?.movimento?", e os emblemas e os dias seguidos de quem quiser mostrar":""}. E-mail e acertos não aparecem. <a href="#/minha-pagina/ranking">Alterar nome ou sair do ranking</a>.</dd></div>
       </dl>
     </section>
   </div>;

@@ -110,6 +110,8 @@ export function Portal({ caminho, fechar, focarBusca = false }: { caminho: strin
       <footer className="pt-chao">
         <a href={href("/sobre")} onClick={fechar}>O projeto</a>
         <a href={href("/creditos")} onClick={fechar}>Créditos</a>
+        {/* Página estática, fora do aplicativo: endereço completo, sem #. */}
+        <a href={import.meta.env.BASE_URL+"blog/"}>Blog</a>
         <span>O histórico fica no navegador até você enviar uma cópia à conta.</span>
       </footer>
     </>

@@ -2,29 +2,12 @@ import type {SupabaseClient,User} from "@supabase/supabase-js";
 import {limparRanking} from "./api";
 import {escolherNome} from "../nome";
 
-const chave="anestesio:ranking:google:inicio";
-export function prepararGoogle(aceita:boolean){
-  try{
-    if(aceita)sessionStorage.setItem(chave,String(Date.now()));
-    else sessionStorage.removeItem(chave);
-  }catch{ /* Sem armazenamento, a escolha fica disponível na Minha página. */ }
-}
-
-export function novaPeloGoogle(u:User,quando:number){
-  const criada=Date.parse(u.created_at);
-  return u.app_metadata?.provider==="google"&&quando>0&&Date.now()-quando<1800000&&
-    criada>=quando&&criada<=Date.now()+60000;
-}
-
 const tarefas=new Set<string>();
 export async function iniciarRanking(c:SupabaseClient,u:User,ativa:()=>boolean){
   if(tarefas.has(u.id)||!ativa())return;
-  let google=0;
-  try{google=Number(sessionStorage.getItem(chave));sessionStorage.removeItem(chave)}catch{ /* opcional */ }
-  const escolha=u.user_metadata?.ped_ranking_inicio;
-  if(escolha!=="pendente"&&!(escolha===undefined&&novaPeloGoogle(u,google)))return;
-  const nome=escolherNome(u.user_metadata??{},"").replaceAll("’","'");
-  if(!nome)return;
+  // Toda conta entra uma única vez. Quem saiu, ou desmarcou a opção quando ela existia no cadastro, continua fora.
+  if(["processado","fora"].includes(u.user_metadata?.ped_ranking_inicio))return;
+  const nome=escolherNome(u.user_metadata??{},"").replaceAll("’","'")||"Anestesista";
   tarefas.add(u.id);
   try{
     const {data,error}=await c.rpc("ped_ranking",{periodo:"geral"});

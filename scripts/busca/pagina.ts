@@ -1,5 +1,6 @@
 import {MARCA} from "../../src/marca.ts";
-import {temaSalvo,estilo} from "../tema.ts";
+import {temaSalvo} from "../tema.ts";
+import {casca} from "../blog/casca.ts";
 
 export type PaginaDeBusca={caminho:string;titulo:string;descricao:string;html:string;data?:string};
 export type Link=[string,string];
@@ -7,7 +8,7 @@ export const escapar=(s:string)=>s.replaceAll("&","&amp;").replaceAll("<","&lt;"
 export const link=(base:string,caminho:string,nome:string)=>`<a href="${escapar(new URL(base).pathname+caminho)}">${escapar(nome)}</a>`;
 export const lista=(itens:string[])=>itens.length?"<ul>"+itens.map(i=>`<li>${i}</li>`).join("")+"</ul>":"";
 
-export function pagina(base:string,caminho:string,titulo:string,descricao:string,corpo:string,pai?:Link,tipo="WebPage",extra:{dateModified?:string;[k:string]:unknown}={}):PaginaDeBusca{
+export function pagina(base:string,caminho:string,titulo:string,descricao:string,corpo:string,pai?:Link,tipo="WebPage",extra:{dateModified?:string;[k:string]:unknown}={},opcoes:{meta?:string;largo?:boolean}={}):PaginaDeBusca{
   const url=base+caminho;
   const trilha:Link[]=[["",MARCA.nome],...pai?[pai]:[],[caminho,titulo]];
   const dados={"@context":"https://schema.org","@type":tipo,url,name:titulo,description:descricao,inLanguage:"pt-BR",
@@ -16,9 +17,12 @@ export function pagina(base:string,caminho:string,titulo:string,descricao:string
   // O Google corta o título perto de 60 letras: a marca só entra se couber.
   const comMarca=`${titulo} | ${MARCA.nome}`;
   const tituloDaAba=comMarca.length<=62||titulo.length<30?comMarca:titulo;
+  const {cabeca,topo,rodape}=casca(base,caminho);
+  const trilhaNaTela=`<nav class="trilha" aria-label="Você está em"><ol>${trilha.map(([c,n],i)=>
+    i===trilha.length-1?`<li aria-current="page">${escapar(c==="blog/"?"Blog":n)}</li>`:`<li>${link(base,c,i?n:"Início")}</li>`).join("")}</ol></nav>`;
   const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${temaSalvo}${estilo}
+${temaSalvo}${cabeca}
 <title>${escapar(tituloDaAba)}</title>
 <meta name="description" content="${escapar(descricao)}">
 <link rel="canonical" href="${escapar(url)}">
@@ -30,8 +34,8 @@ ${temaSalvo}${estilo}
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${MARCA.nome}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(dados).replaceAll("<","\\u003c")}</script>
-</head><body><header>${link(base,"",MARCA.nome)}${pai?link(base,...pai):'<a href="#conteudo">Pular para o conteúdo</a>'}</header>
-<main id="conteudo"><h1>${escapar(titulo)}</h1><p>${escapar(descricao)}</p>${corpo}</main>
-<footer>${link(base,"","Voltar ao início")}</footer></body></html>`;
+</head><body>${topo}
+<main id="conteudo"${opcoes.largo?' class="largo"':""}>${trilhaNaTela}${opcoes.meta?`<p class="meta">${escapar(opcoes.meta)}</p>`:""}<h1>${escapar(titulo)}</h1><p class="lead">${escapar(descricao)}</p>${corpo}</main>
+${rodape}</body></html>`;
   return {caminho,titulo,descricao,html,...extra.dateModified?{data:extra.dateModified}:{}};
 }

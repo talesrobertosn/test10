@@ -3,7 +3,7 @@ import {createPortal} from "react-dom";
 import {X} from "lucide-react";
 import {ler,gravar} from "../historico";
 import type {Dados,Questao} from "../tipos";
-import {FAMILIAS,NIVEIS,chaveConquistas,emQuestao,lerGuardado,ordenarPendentes,usarAlbum,type Item} from "./album";
+import {FAMILIAS,NIVEIS,chaveConquistas,emQuestao,lerAlbum,ordenarPendentes,usarAlbum,type Item} from "./album";
 import {Medalha} from "./Medalha";
 import "./avisos.css";
 
@@ -38,7 +38,7 @@ export function AvisosConquistas({dados,questoes}:{dados:Dados;questoes:Questao[
     const passo=()=>{
       if(ocupado.current){if(!livre())apagar();return}
       if(!livre())return;
-      const guardado=lerGuardado(ler(chaveConquistas,null));
+      const guardado=lerAlbum(ler(chaveConquistas,null));
       if(!guardado?.pendentes.length)return;
       const fila=ordenarPendentes(guardado.pendentes).map(id=>atuais.current.find(e=>e.id===id)).filter((e):e is Item=>!!e&&e.ganhou);
       // Grava antes de mostrar: outra aba não repete a mesma comemoração.

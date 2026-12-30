@@ -1,16 +1,16 @@
 import {Retrato} from "../componentes/Retrato";
 import {useEffect,useRef,useState,type DragEvent,type FormEvent,type ReactNode} from "react";
-import {ArrowRight,BadgeCheck,Check,Copy,FileText,ImagePlus,KeyRound,Mail,Send,ShieldAlert,TriangleAlert,UserRound,X} from "lucide-react";
+import {ArrowRight,BadgeCheck,Check,Copy,Copyright,FileText,ImagePlus,KeyRound,Mail,Send,ShieldAlert,TriangleAlert,UserRound,X} from "lucide-react";
 import azul from "../arte/turma/aceno-azul.webp";
 import festa from "../arte/turma/festa-azul.webp";
 import {lerConsulta} from "../rota";
 import {usarNome} from "../treino/nome";
 import {usarSituacao} from "../treino/situacaoConta";
-import {AVISOS_IMAGEM,emailValido,FALHAS,MAX_IMAGENS,MEIOS_SUPORTE,motivo,motivoInicial,MOTIVOS,PLANOS_SUPORTE,TEXTO_EXCLUSAO,type IdMotivo} from "./suporte";
+import {AVISOS_IMAGEM,emailValido,FALHAS,marcarDireitos,MAX_IMAGENS,MEIOS_SUPORTE,motivo,motivoInicial,MOTIVOS_DA_TELA,PLANOS_SUPORTE,TEXTO_DIREITOS,TEXTO_EXCLUSAO,type IdMotivo} from "./suporte";
 import {contextoDoAparelho,enviarSuporte,prepararImagem,type Imagem} from "./envio";
 import "./contato.css";
 
-const ICONES={pagar:TriangleAlert,assinatura:BadgeCheck,acesso:KeyRound,questao:FileText,dados:UserRound,outro:Mail};
+const ICONES={pagar:TriangleAlert,assinatura:BadgeCheck,acesso:KeyRound,questao:FileText,dados:UserRound,direitos:Copyright,outro:Mail};
 type Estado={fase:"editando"|"enviando"}|{fase:"enviado";para:string}|{fase:"falhou";codigo:string};
 
 /**
@@ -22,7 +22,7 @@ export default function Contato(){
   const [consulta]=useState(lerConsulta);
   const exclusao=consulta.get("assunto")==="exclusao-conta";
   const [tipo,mudarTipo]=useState<IdMotivo>(()=>motivoInicial(consulta));
-  const [mensagem,escrever]=useState(exclusao?TEXTO_EXCLUSAO:"");
+  const [mensagem,escrever]=useState(exclusao?TEXTO_EXCLUSAO:tipo==="direitos"?TEXTO_DIREITOS:"");
   const [plano,dizerPlano]=useState(""),[meio,dizerMeio]=useState("");
   const [questao,dizerQuestao]=useState(consulta.get("questao")??"");
   const [email,digitar]=useState(""),[saiuDoEmail,sair]=useState(false);
@@ -66,11 +66,12 @@ export default function Contato(){
     e.preventDefault();
     if(enviando) return;
     const texto=mensagem.trim();
+    if(texto===TEXTO_DIREITOS){avisar("Complete as linhas com o conteúdo e a obra antes de enviar.");campoMensagem.current?.focus();return}
     if(texto.length<10){avisar("Conte em poucas palavras o que aconteceu antes de enviar.");campoMensagem.current?.focus();return}
     if(emailErrado){sair(true);avisar("Coloque um e-mail para a resposta chegar até você.");campoEmail.current?.focus();return}
     avisar("");mudar({fase:"enviando"});
     try{
-      await enviarSuporte({motivo:tipo,mensagem:texto,email:email.trim(),site:isca,contexto,exclusao:exclusao&&tipo==="dados",
+      await enviarSuporte({motivo:tipo,mensagem:tipo==="direitos"?marcarDireitos(texto):texto,email:email.trim(),site:isca,contexto,exclusao:exclusao&&tipo==="dados",
         campos:dados.pagamento?{Plano:plano,Pagamento:meio}:{},...(tipo==="questao"?{questao:questao.trim()}:{}),
         imagens:imagens.map(({nome,tipo,base64})=>({nome,tipo,base64}))});
       mudar({fase:"enviado",para:email.trim()});
@@ -99,7 +100,7 @@ export default function Contato(){
       <div className="sp-acoes"><a className="botao principal" href="#/treinar">Voltar a estudar</a><button type="button" className="botao" onClick={outra}>Escrever outra mensagem</button></div>
     </section>:<form className="sp-form" onSubmit={e=>void enviar(e)} noValidate>
       <Passo n={1} id="sp-motivo" titulo="Qual é o motivo?" texto="Escolha o mais perto do que aconteceu.">
-        <div className="sp-motivos" role="group" aria-labelledby="sp-motivo">{MOTIVOS.map(m=>{
+        <div className="sp-motivos" role="group" aria-labelledby="sp-motivo">{MOTIVOS_DA_TELA.map(m=>{
           const Icone=ICONES[m.id];
           return <button type="button" key={m.id} className="sp-motivo" aria-pressed={tipo===m.id} disabled={enviando} onClick={()=>{mudarTipo(m.id);avisar("")}}>
             <Icone size={20} aria-hidden="true"/><span><strong>{m.titulo}</strong><small>{m.descricao}</small></span></button>;
@@ -115,7 +116,7 @@ export default function Contato(){
           <input autoComplete="off" maxLength={80} placeholder="Ex.: TEA 2019, questão 12" value={questao} disabled={enviando} onChange={e=>dizerQuestao(e.target.value)}/></label>}
         <div className="sp-escrever">
           <label className="sp-campo"><span>Sua mensagem</span>
-            <textarea ref={campoMensagem} rows={6} maxLength={6000} placeholder={dados.exemplo} value={mensagem} disabled={enviando} aria-describedby="sp-dicas" onChange={e=>{escrever(e.target.value);avisar("")}}/></label>
+            <textarea ref={campoMensagem} rows={6} maxLength={5900} placeholder={dados.exemplo} value={mensagem} disabled={enviando} aria-describedby="sp-dicas" onChange={e=>{escrever(e.target.value);avisar("")}}/></label>
           <aside className="sp-dicas" id="sp-dicas"><p>Ajuda contar:</p><ul>{dados.dicas.map(d=><li key={d}><Check size={14} aria-hidden="true"/> {d}</li>)}</ul></aside>
         </div>
         <Imagens imagens={imagens} aviso={avisoImagem} parado={enviando} anexar={a=>void anexar(a)} tirar={id=>{guardar(l=>l.filter(i=>i.id!==id));avisarImagem("")}}/>

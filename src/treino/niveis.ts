@@ -15,7 +15,7 @@ export type Nivel=(typeof NIVEIS)[number];
 export const PEDE={
   /** Responder, ver gabarito e comentário, marcar certeza, favoritar, anotar. */
   responder:"conta",
-  /** Desempenho, cronograma, conquistas e Minha página com os dados da própria pessoa. */
+  /** Desempenho, conquistas e Minha página com os dados da própria pessoa. */
   painel:"conta",
   /** Temas que mais caem, a lista inteira. */
   temas:"assinante",
@@ -26,7 +26,13 @@ export const PEDE={
   /** Como a turma respondeu, e o treino pelas que a turma mais erra. */
   turma:"assinante",
   /** Estudar os baralhos. A lista deles fica aberta. */
-  flashcards:"conta",
+  flashcards:"assinante",
+  /** Abrir uma prova inteira. No treino, a conta grátis usa a cota do dia. */
+  provas:"assinante",
+  /** A revisão do dia. */
+  revisao:"assinante",
+  /** O caderno de erros. */
+  erros:"assinante",
   /** Preencher as calculadoras. Abrir e ver fica aberto. */
   calculadoras:"conta",
   demaisCalculadoras:"assinante",

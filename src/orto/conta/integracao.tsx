@@ -1,8 +1,9 @@
 import {Assinatura,AvisoVencimento,DetalhesAssinatura} from "./assinatura";
-import {Apoio,AvisoBloqueioDiario,AvisoCookies,AvisoTermos,Conta,ConviteLimiteDoDia} from "./avisos";
+import {Apoio,AvisoCookies,AvisoTermos,Conta} from "./avisos";
 import {AplicarConvite,ConviteCompartilhar,ConviteDiario,ConviteRecebido,Indicar,Presente} from "./convites";
 import {rotaLivre} from "./regras";
 
+/** A cota acabada aparece na sessão (Cota.tsx) e em Treinar (SaldoCota), não em todas as páginas. */
 /** As rotas de login, planos, condições, perfil e suporte continuam no aplicativo. */
 export function paginaConta([pagina,codigo]:string[]){
   switch(pagina){
@@ -24,8 +25,6 @@ export function AvisosConta({rota,respondidas}:{rota:string[];respondidas?:numbe
     <ConviteCompartilhar ativo={!rota.length}/>
     {livre&&<>
       <AvisoCookies/><AvisoTermos/><AvisoVencimento/>
-      <AvisoBloqueioDiario caminho={caminho}/><AvisoBloqueioDiario variante="chip" caminho={caminho}/>
-      <ConviteLimiteDoDia/>
     </>}
   </>;
 }

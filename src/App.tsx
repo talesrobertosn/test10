@@ -77,7 +77,7 @@ const pagina = (rota: string[]) => {
   if(ferramenta)return ferramenta;
   if(primeiro==="exantemas")return <AguardaConta><Exantemas id={segundo}/></AguardaConta>;
   if(primeiro==="investiga")return <AguardaConta><Investiga/></AguardaConta>;
-  if(primeiro==="simulado-nacional")return <AguardaConta><AcessoQuestoes><Nacional edicao={segundo??lerConsulta().get("edicao")}/></AcessoQuestoes></AguardaConta>;
+  if(primeiro==="simulado-nacional")return <AguardaConta><Nacional edicao={segundo??lerConsulta().get("edicao")}/></AguardaConta>;
   if(primeiro==="shorts")return <AguardaConta><AcessoQuestoes><Shorts rota={rota}/></AcessoQuestoes></AguardaConta>;
   if(primeiro==="videos")return <AguardaConta><Videoaulas rota={rota}/></AguardaConta>;
   if(primeiro==="flashcards")return <Flashcards rota={rota}/>;
@@ -135,7 +135,7 @@ export const App = () => {
         </div>
         {/* Depois da página: a conta responde mais tarde, e o convite no alto empurrava o que já estava sendo lido. */}
         {!!rota.length && rotaDePerfil(rota) && <Suspense fallback={null}><CompletarPerfil/></Suspense>}
-        {["calculadoras","emergencia"].includes(rota[0]) && <NotaCalculadoras/>}
+        {rota[0]==="calculadoras" && <NotaCalculadoras/>}
       </main>
       {["flashcards","resumos"].includes(rota[0])&&<Suspense fallback={null}><AguardaConta><AvisosExtras/></AguardaConta></Suspense>}
       {rota[0]!=="exantemas" && rota[0]!=="investiga" && rota[0]!=="animacoes" && rota[0]!=="biblioteca-local" && !rota[1] && <Passeio rota={rota[0] ?? "inicio"} rodape />}

@@ -1,9 +1,11 @@
+import {existsSync} from "node:fs";
 import {expect,test} from "vitest";
 import {blog} from "../../scripts/blog";
 import type {Fonte} from "../../scripts/conteudo";
 import {MARCA} from "../marca";
 import {caminhosDosGuias} from "../../scripts/busca/guiasDeProva";
-import {GUIAS_PUBLICOS} from "./portal/rotas";
+import {GUIAS_PUBLICOS,ROTAS_DO_SITE} from "./portal/rotas";
+import {ARTE} from "../../scripts/blog/casca";
 import {idDaQuestao} from "../treino/identidade";
 
 const livro={id:"guia",titulo:"Resumo de exemplo",area:"Exemplo"};
@@ -65,7 +67,11 @@ test("cada link e cada entrada no mapa têm destino, mesmo sem acervo",()=>{
       for(const m of html.matchAll(/(?:href="|<loc>)([^"<]+)/g)){
         const url=new URL(m[1],MARCA.dominio+nome);
         if(url.hostname==="www.sbahq.org")continue;
-        const destino=url.pathname.slice(1).replace(/index\.html$/,"")+"index.html";
+        const caminho=decodeURIComponent(url.pathname.slice(1));
+        // Link para o aplicativo: a rota depois do # precisa existir.
+        if(url.hash.startsWith("#/"))expect(ROTAS_DO_SITE,nome+" aponta para "+url.hash).toContain(url.hash.slice(2).split(/[/?]/)[0]);
+        if(arquivos.has(caminho)||(caminho&&!caminho.endsWith("/")&&existsSync("public/"+caminho)))continue;
+        const destino=caminho.replace(/index\.html$/,"")+"index.html";
         expect(arquivos.has(destino),nome+" aponta para "+destino).toBe(true);
         if(url.hash&&!url.hash.startsWith("#/"))expect(arquivos.get(destino)).toContain('id="'+url.hash.slice(1)+'"');
       }
@@ -91,4 +97,29 @@ test("cada guia de prova tem título, descrição, dados e fonte próprios",()=>
   }
   expect(titulos.size).toBe(caminhosDosGuias.length);
   expect(descricoes.size).toBe(caminhosDosGuias.length);
+});
+
+test("a capa lista todos os artigos com categoria, tempo de leitura, busca e filtros",()=>{
+  const arquivos=montar({}),capa=arquivos.get("blog/index.html")!;
+  expect(capa.match(/data-busca=/g)).toHaveLength(caminhosDosGuias.length+3);
+  for(const c of caminhosDosGuias)expect(capa).toContain('href="/'+c+'"');
+  expect(capa).toContain('type="search"');
+  expect(capa).toContain('data-filtro="Sobre a prova"');
+  expect(capa).toMatch(/\d+ min de leitura/);
+  expect(()=>new Function(arquivos.get("blog/pagina.js")!)).not.toThrow();
+});
+test("cada artigo tem sumário com âncoras válidas, relacionados, próximo passo e volta ao blog",()=>{
+  const arquivos=montar({});
+  const artigos=[...arquivos.keys()].filter(k=>/^blog\/.+\/index\.html$/.test(k)||caminhosDosGuias.some(c=>k===c+"index.html"));
+  expect(artigos).toHaveLength(caminhosDosGuias.length+3);
+  for(const nome of artigos){
+    const html=arquivos.get(nome)!,caminho=nome.slice(0,-10);
+    expect(html).toContain('rel="canonical" href="'+MARCA.dominio+caminho+'"');
+    const ancoras=[...html.matchAll(/href="#([^"/]+)"/g)].map(m=>m[1]);
+    expect(ancoras.length,nome).toBeGreaterThan(2);
+    for(const id of ancoras)expect(html,nome).toContain('id="'+id+'"');
+    for(const s of ["Artigos relacionados","Voltar ao blog",'href="/#/treinar"','class="topo"','class="pe"'])expect(html,nome).toContain(s);
+    for(const m of html.matchAll(/src="\/([^"?]+)/g))expect(m[1] in ARTE||m[1]==="blog/pagina.js",nome+" usa "+m[1]).toBe(true);
+  }
+  for(const origem of Object.values(ARTE))expect(existsSync(origem)).toBe(true);
 });

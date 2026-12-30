@@ -8,7 +8,7 @@ import {emailValido,medidaReduzida,MOTIVOS,motivoInicial} from "./suporte";
 test("os motivos da tela são os do servidor",()=>expect(Object.fromEntries(MOTIVOS.map(m=>[m.id,m.titulo]))).toEqual(NO_SERVIDOR));
 test("o link escolhe o motivo, e um assunto desconhecido abre em outro",()=>{
   const m=(q:string)=>motivoInicial(new URLSearchParams(q));
-  expect([m("questao=tea-2019:001"),m("assunto=exclusao-conta"),m("assunto=pagar"),m("assunto=assinatura"),m("assunto=x"),m("")]).toEqual(["questao","dados","pagar","assinatura","outro","outro"]);
+  expect([m("questao=tea-2019:001"),m("assunto=exclusao-conta"),m("assunto=pagar"),m("assunto=assinatura"),m("assunto=direitos-autorais"),m("assunto=x"),m("")]).toEqual(["questao","dados","pagar","assinatura","direitos","outro","outro"]);
 });
 test("e-mail e tamanho da imagem",()=>{
   expect(["a@b.com","a.b+c@d.com.br"].every(emailValido)).toBe(true);

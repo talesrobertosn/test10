@@ -12,7 +12,7 @@ import "../treino/sessao.css";
 import "./convite.css";
 
 /** O que a pessoa queria fazer. Cada convite diz isso, e o que acontece depois de entrar. */
-export type Motivo="responder"|"guardar"|"favoritas"|"erros"|"caderno"|"grifo"|"revisao"|"pagina"|"painel"|"temas"|"resumo"|"flashcards"|"calculadora"|"calculadoraPlano"|"cronograma";
+export type Motivo="responder"|"guardar"|"favoritas"|"erros"|"caderno"|"grifo"|"revisao"|"pagina"|"painel"|"temas"|"resumo"|"flashcards"|"calculadora"|"calculadoraPlano"|"cronograma"|"provas";
 const CONVITES:Record<Motivo,{titulo:string;texto:string;volta:string}>={
   responder:{titulo:"Crie sua conta para responder",texto:"Para responder e ver o gabarito com o comentário, é preciso ter uma conta."+(LIMITES?` A conta grátis responde ${GRATIS.questao} questões a cada 24 horas.`:"")+" Criar não pede cartão.",
     volta:"Depois de entrar, você volta para esta mesma questão, com a alternativa que marcou."},
@@ -27,8 +27,9 @@ const CONVITES:Record<Motivo,{titulo:string;texto:string;volta:string}>={
   painel:{titulo:"Entre para ver o seu",texto:"Esta página é um exemplo. Com a sua conta, ela mostra as suas respostas, no celular e no computador. Criar não pede cartão.",volta:"Depois de entrar, você volta para esta mesma página, já com os seus dados."},
   temas:{titulo:"Entre para ver a lista inteira",texto:"Com a conta, você vê todas as áreas e todos os assuntos, na ordem do que mais caiu, e treina a partir deles. Criar não pede cartão.",volta:"Depois de entrar, você volta para esta mesma página."},
   resumo:{titulo:"Entre para continuar a leitura",texto:"O começo de cada resumo é aberto. Com a conta, você lê até o fim, em todos eles. Criar não pede cartão.",volta:"Depois de entrar, você volta para este resumo, na parte em que parou."},
-  flashcards:{titulo:"Crie sua conta para treinar flashcards",texto:"Cada cartão volta no dia certo para você, e esse calendário fica na sua conta."+(LIMITES?` A conta grátis estuda ${GRATIS.flashcard} cartões a cada 24 horas.`:"")+" Criar não pede cartão.",volta:"Depois de entrar, você volta para este baralho."},
+  flashcards:{titulo:"Crie sua conta para treinar flashcards",texto:"Cada cartão volta no dia certo para você, e esse calendário fica na sua conta."+" Criar não pede cartão.",volta:"Depois de entrar, você volta para este baralho."},
   cronograma:{titulo:"Entre para montar o seu cronograma",texto:"Com a data da prova e o tempo que você tem, ele monta a lista de cada dia. Criar a conta não pede cartão.",volta:"Depois de entrar, você volta para esta página."},
+  provas:{titulo:"Entre para abrir as provas",texto:"Com a conta, você faz cada prova inteira e retoma de onde parou.",volta:"Depois de entrar, você volta para esta página."},
   calculadoraPlano:{titulo:"Entre para usar a calculadora",texto:"Entre para preencher os campos.",volta:"Depois de entrar, você volta para esta mesma calculadora."},
   calculadora:{titulo:"Entre para usar a calculadora",texto:LIMITES?"Com a conta grátis, você pode marcar favoritas e usar as ferramentas liberadas.":"Você pode abrir e ver todas as calculadoras. Para preencher os campos, é preciso ter uma conta. Criar não pede cartão.",volta:"Depois de entrar, você volta para esta mesma calculadora."},
 };
@@ -37,6 +38,10 @@ const DO_ASSINANTE:Partial<Record<Motivo,{titulo:string;texto:string}>>={
   calculadoraPlano:{titulo:"Esta calculadora faz parte do plano",texto:"Consulte as opções de acesso para usar esta ferramenta."},
   temas:{titulo:"A lista inteira é de quem assina",texto:"O plano mostra todas as áreas e todos os assuntos, na ordem do que mais caiu, para você treinar a partir deles."},
   resumo:{titulo:"O resumo continua para quem assina",texto:"O começo de cada resumo é aberto. Com o plano, você lê até o fim, em todos eles."},
+  provas:{titulo:"As provas inteiras fazem parte do plano",texto:"O plano abre cada prova do começo ao fim, com gabarito e os comentários disponíveis. Na conta grátis, você monta treinos com as questões do dia."},
+  flashcards:{titulo:"Os flashcards fazem parte do plano",texto:"O plano abre todos os baralhos. Cada cartão volta no dia certo para você."},
+  revisao:{titulo:"A revisão do dia faz parte do plano",texto:"O que você errou ou respondeu com dúvida volta na data certa, em uma fila pronta para cada dia."},
+  erros:{titulo:"O caderno de erros faz parte do plano",texto:"O plano reúne as questões que você errou, com o comentário, até você acertar. Os seus erros continuam guardados e aparecem quando você assinar."},
   cronograma:{titulo:"O seu cronograma faz parte do plano",texto:"Você informa a data da prova e o tempo que tem. Ele monta a lista de cada dia e se ajusta quando você se atrasa."}
 };
 /** Criar a conta não abre o que é de quem assina: com o limite ligado, o convite leva aos planos. */
@@ -69,7 +74,7 @@ export function AguardaConta({children}:{children:ReactNode}){
 export function ExigeConta({caminho,sobre,children}:{caminho:string;sobre:Motivo;children:ReactNode}){
   const exige=usarExigeConta();
   if(!exige) return <AguardaConta>{children}</AguardaConta>;
-  const {titulo,texto}=CONVITES[sobre];
+  const plano=LIMITES?DO_ASSINANTE[sobre]:undefined,{titulo,texto}=plano??CONVITES[sobre];
   return <section className="convite-conta" aria-labelledby="convite-titulo">
     <Retrato cena="leitura" src={azul} alt="" width="150" height="150" decoding="async" loading="lazy"/>
     <h1 id="convite-titulo">{titulo}</h1>
@@ -79,7 +84,7 @@ export function ExigeConta({caminho,sobre,children}:{caminho:string;sobre:Motivo
       <li><CalendarCheck aria-hidden="true"/>O que você errou ou marcou com dúvida volta no dia certo</li>
       <li><ChartNoAxesColumn aria-hidden="true"/>Responda no celular e continue no computador, com o mesmo desempenho</li>
     </ul>
-    <BotoesConta destino={{rota:caminho}}/>
+    {plano?<BotoesPlano ativa={false} destino={{rota:caminho}}/>:<BotoesConta destino={{rota:caminho}}/>}
     <a className="convite-saida" href="#/">Voltar ao início</a>
   </section>;
 }

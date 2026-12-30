@@ -16,6 +16,7 @@ import {emSessao} from "../componentes/espera";
 import {LIMITES} from "../treino/cota";
 import {usarAcesso} from "../treino/niveis";
 import {Exemplo} from "../componentes/Exemplo";
+import {SoPlano} from "../componentes/SoPlano";
 import {PortaoConta} from "../componentes/ConviteConta";
 import {dadosDeExemplo,fichasDeExemplo,gavetaDeExemplo,questoesDeExemplo} from "../treino/modelo/exemplo";
 import {aoMudarEdicoes} from "../treino/edicoes";
@@ -87,6 +88,11 @@ function Historico({recentes}:{recentes:Rodada[]}){
 }
 
 const MODELOS={desempenho:"o seu desempenho",cronograma:"o seu cronograma",conquistas:"o seu álbum de conquistas","minha-pagina":"a sua página"};
+const ProvasDoPlano=({children}:{children:React.ReactNode})=><SoPlano recurso="provas" motivo="provas" titulo="Provas" texto="Cada prova inteira, na ordem original, para fazer de uma vez ou retomar depois.">{children}</SoPlano>;
+const DO_PLANO={
+  erros:{titulo:"Caderno de erros",texto:"As questões que você errou, juntas, para refazer até acertar."},
+  revisao:{titulo:"Revisão do dia",texto:"A fila de hoje, com o que está na hora de rever."}
+};
 const semEfeito=()=>{},FICHAS=fichasDeExemplo();
 /** A página de verdade com um estudo inventado, para quem ainda não entrou. Nada aqui grava. */
 function PaginaModelo({pagina,questoes}:{pagina:keyof typeof MODELOS;questoes:Questao[]}){
@@ -258,13 +264,15 @@ function TreinoAberto({rota}:{rota:string[]}) {
       sair={()=>{location.hash=pagina==="questao"&&soLer?"#/":atual.chave.startsWith("prova-")?"#/provas":"#/treinar"}} reiniciar={ids=>iniciar(ids,atual.modo)}
       acervo={questoes} iniciar={iniciar} minutos={atual.minutos} revisao={atual.revisao} titulo={atual.titulo}/>
     </>;
+    if(atual.chave.startsWith("prova-")) return <ProvasDoPlano>{tela}</ProvasDoPlano>;
     return pagina==="questao"||pagina==="treinar"&&numero?<ConferirAvulsa id={selecao[0].id}>{tela}</ConferirAvulsa>:tela;
   }
-  if(pagina==="provas"||(pagina==="treinar"&&id==="provas")) return <>{aviso}<Abas atual="provas"/><Provas key={versaoConta} {...{questoes:cadernos,dados,iniciar}}/></>;
+  if(pagina==="provas"||(pagina==="treinar"&&id==="provas")) return <>{aviso}<Abas atual="provas"/><ProvasDoPlano><Provas key={versaoConta} {...{questoes:cadernos,dados,iniciar}}/></ProvasDoPlano></>;
   if(pagina==="minha-pagina") return <>{aviso}<MinhaPagina dados={dados} questoes={questoes} iniciar={iniciar} salvar={salvar}/></>;
   if(pagina==="conquistas") return <>{aviso}<Conquistas dados={dados} questoes={questoes} iniciar={iniciar}/></>;
   if(pagina==="cronograma"&&cronograma!=="livre") return cronograma==="fechado"?<CronogramaFechado/>:<EsperaDaRota rota={rota}/>;
   if(pagina==="cronograma") return <>{aviso}<Cronograma dados={dados} questoes={questoes} iniciar={iniciar}/></>;
+  if(pagina==="erros"||pagina==="revisao") return <>{aviso}<SoPlano recurso={pagina} motivo={pagina} {...DO_PLANO[pagina]}><Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/></SoPlano></>;
   if(abas.includes(pagina)) return <>{aviso}<Desempenho aba={pagina} dados={dados} questoes={questoes} iniciar={iniciar} favoritar={favoritar}/>{pagina==="desempenho" && <Backup dados={dados} mapa={mapa} salvar={salvar}/>}</>;
   const recentes=[...sessoes];
   for(const p of new Set(cadernos.map(q=>q.prova))) {

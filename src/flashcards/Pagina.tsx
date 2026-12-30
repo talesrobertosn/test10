@@ -9,6 +9,7 @@ import {noRecorte} from "./fila";
 import {chaveDados} from "../treino/historico";
 import {useProgresso} from "./progresso";
 import { ExigeConta } from "../componentes/ConviteConta";
+import {SoPlano} from "../componentes/SoPlano";
 import "./flashcards.css";
 
 /**
@@ -23,7 +24,7 @@ export default function Flashcards({ rota }: { rota: string[] }) {
   useProgresso(); // troca de conta: o estudo recomeça com os dados da outra pessoa (key abaixo)
   const pessoais=usePessoais();
   const [, pagina, area = "", subtema = ""] = rota;
-  const comConta = (tela: JSX.Element) => <ExigeConta sobre="flashcards" caminho={"/" + rota.join("/")}>{tela}</ExigeConta>;
+  const comConta = (tela: JSX.Element) => <ExigeConta sobre="flashcards" caminho={"/" + rota.join("/")}><SoPlano recurso="flashcards" motivo="flashcards" titulo="Flashcards" texto="Pergunta na frente, resposta no verso, e cada cartão volta no dia certo.">{tela}</SoPlano></ExigeConta>;
   if(pagina==="meus")return comConta(pessoais
     ? <Navegador key={chaveDados+"/meus"} meus baralhos={incluirPessoais([],pessoais)}/>
     : <p role="alert">Não foi possível ler seus cartões neste navegador.</p>);

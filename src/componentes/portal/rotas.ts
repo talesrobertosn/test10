@@ -1,4 +1,5 @@
 import {MARCA} from "../../marca";
+import { LINKS, RODAPE, GUIAS_PUBLICOS, type Destino } from "./navegacao";
 import {menuFerramentas} from "../../orto/ferramentas/classificacoes/rotas";
 /**
  * O catálogo do menu: todas as páginas do site num lugar só, com o nome, a frase curta, o desenho, o selo e as
@@ -29,6 +30,8 @@ export interface Pagina {
   chaves?: string;
 }
 
+// Barra de cima e rodapé moram em navegacao.ts, sem imports: o gerador das páginas estáticas também os lê.
+export { LINKS, RODAPE, GUIAS_PUBLICOS, type Destino };
 export const href = (destino: string) => "#" + destino;
 
 /** Ferramentas de estudo: os atalhos do alto do menu. */
@@ -70,12 +73,6 @@ export const GRUPOS: Grupo[] = [
       { destino: "/simulado-nacional", rotulo: "Simulado Nacional", texto: "Faça a prova do mês e compare sua nota com a turma.", icone: "calculadoras", chaves: "tea tsa simulado prova nacional ranking vespera" },
       { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "menu-4", chaves: "historico sessoes continuar retomar resultado" },
       { destino: "/treinar", rotulo: "Questão do dia", texto: "Uma por dia, no alto do Treinar.", icone: "menu-4", trecho: true, chaves: "questao do dia diaria hoje" },
-    ],
-  },
-  {
-    id: "plantao", titulo: "Plantão",
-    itens: [
-      { destino: "/emergencia", rotulo: "Emergência por peso", texto: "Folha de emergência com doses por peso.", icone: "emergencia", selo: "Em preparo", chaves: "emergencia peso dose parada pcr urgencia" },
     ],
   },
   {
@@ -127,17 +124,6 @@ export const TRILHO_MAIS: [string, string][] = [
   ["/simulado-nacional", "Simulado Nacional"], ["/favoritas", "Favoritas"],
 ];
 
-/** Barra de cima (computador). Os secundários somem quando a barra aperta e continuam no Menu. */
-export interface Destino { destino: string; rotulo: string; curto?: string; secundario?: boolean; selo?: string }
-export const LINKS: Destino[] = [
-  { destino: "/treinar", rotulo: "Treinar" },
-  { destino: "/temas", rotulo: "Temas que mais caem", curto: "Temas" },
-  { destino: "/resumos", rotulo: "Resumos" },
-  // o Ranking à vista, como no Orto.
-  { destino: "/ranking", rotulo: "Ranking" },
-  { destino: "/cronograma", rotulo: "Cronograma", secundario: true },
-  { destino: "/desempenho", rotulo: "Desempenho" },
-];
 /**
  * Barra de baixo (celular): Início, os destinos principais e o Menu (o botão entra no fim, no componente). Sete casas é
  * o que cabe em 375 px: as calculadoras e o cronograma ficam no Menu.
@@ -147,25 +133,12 @@ export const LINKS_CELULAR: Destino[] = [
   LINKS[0], LINKS[1], LINKS[2], LINKS[3], LINKS[5],
 ];
 
-/** Páginas públicas (scripts/busca) que o rodapé liga em todas as telas: é por elas que o Google e quem chega de fora entram. */
-export const GUIAS_PUBLICOS: [string, string][] = [
-  ["prova-tea/","Prova do TEA"],["prova-tsa/","Prova do TSA"],["tea-ou-tsa/","TEA ou TSA"],["provas-me1-me2-me3/","ME1, ME2 e ME3"],
-  ["54-pontos-anestesiologia/","Os 54 pontos"],["concurso-anestesiologista/","Concursos"],
-];
-
-/** Rodapé: três colunas curtas, como no Orto. */
-export const RODAPE: { titulo: string; links: [string, string][] }[] = [
-  { titulo: "Estudar", links: [["/treinar", "Treinar"], ["/simulado-nacional", "Simulado Nacional"], ["/temas", "Temas que mais caem"], ["/revisao", "Revisão"], ["/erros", "Caderno de erros"], ["/favoritas", "Favoritas"], ["/desempenho", "Seu desempenho"], ["/conquistas", "Conquistas"], ["/ranking", "Ranking"], ["/treinar/provas", "Questões por prova"]] },
-  { titulo: "Ferramentas", links: [["/atlas", "Atlas 3D"], ["/cronograma", "Cronograma"], ["/resumos", "Resumos"], ["/minha-pagina", "Minha página"], ["/emergencia", "Emergência por peso"]] },
-  { titulo: "Projeto", links: [["/sobre", "O projeto"], ["/planos", "Planos"], ["/creditos", "Direitos autorais e fontes"], ["/minha-pagina", "Minha conta"], ["/termos", "Termos de uso"], ["/condicoes-assinatura", "Condições da Assinatura"], ["/privacidade", "Privacidade"], ["/contato", "Contato"], ["/menu", "Todas as páginas"]] },
-];
-
 /**
  * Os primeiros trechos de endereço que o site sabe abrir (src/App.tsx). "sessao" precisa de uma chave e "questao", do
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = [...(investigacao ? ["investiga"] : []), "", "treinar", "provas", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conta", "flashcards", "shorts", "videos", "acervo", "conquistas", "ranking", "banquinhos", "indicar", "presente", "assinatura", "detalhes-assinatura", "painel-conta", "apoio", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "condicoes-assinatura", "termos", "privacidade", "contato", "creditos", "menu"];
+  "minha-pagina", "conta", "flashcards", "shorts", "videos", "acervo", "conquistas", "ranking", "banquinhos", "indicar", "presente", "assinatura", "detalhes-assinatura", "painel-conta", "apoio", "resumos", "calculadoras", "atlas", "exantemas", "vacinas", "sobre", "planos", "condicoes-assinatura", "termos", "privacidade", "contato", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {

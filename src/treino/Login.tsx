@@ -8,7 +8,7 @@ import {usarOpcaoGoogle} from "./opcaoGoogle";
 import {Acesso} from "./Acesso";
 import {iniciar} from "./PainelConta";
 import {fraseGratis} from "./cota";
-import {somenteLogin,type configurarConta} from "./configConta";
+import {somenteLogin,vendaLigada,type configurarConta} from "./configConta";
 import {EsperaTurma} from "../componentes/EsperaTurma";
 import {Topo} from "./cadernos/Comuns";
 import {LogIn} from "lucide-react";
@@ -34,7 +34,7 @@ export default function Login(){
   return <div className="cd-coluna cd-login">
     <Topo id="entrada-titulo" selo={MARCA.nome} icone={LogIn} cena="entrar" titulo={criando?"Comece grátis hoje":"Entrar na sua conta"}>
         {mensagem&&<p role="alert">{mensagem}</p>}
-        {criando&&somenteLogin?<p>O cadastro está em teste. Apenas os e-mails da equipe podem ser confirmados.</p>:criando?
+        {criando&&somenteLogin&&!vendaLigada?<p>O cadastro está em teste. Apenas os e-mails da equipe podem ser confirmados.</p>:criando?
           <p>Crie a conta, responda e veja o gabarito na hora. {fraseGratis}</p>:
           <p>{conf?somenteLogin?"Entre com seu e-mail e senha. Você pode salvar seu estudo em Aparelhos e sincronização.":"Entre para salvar seu progresso. A sessão no outro aparelho será encerrada.":somenteLogin?"O acesso às contas está indisponível agora.":"As contas ainda não estão abertas. Enquanto isso, use o banco inteiro sem conta: respostas, erros e revisões ficam neste navegador."}</p>}
         {!conf&&!somenteLogin&&!mensagem&&<a className="cd-acao" href="#/treinar"><strong>Continuar sem conta</strong></a>}

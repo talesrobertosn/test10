@@ -5,13 +5,15 @@ import {GRATIS} from "../treino/cota";
 const linhas:[string,...(string|boolean)[]][]=[
   ["Ler as questões",false,true,true],
   ["Responder questões e consultar gabaritos e comentários disponíveis",false,GRATIS.questao+" a cada 24\u00a0horas","Sem limite"],
-  ["Revisão, caderno de erros, favoritas e desempenho",false,true,true],
-  ["Flashcards","Só a lista",GRATIS.flashcard+" a cada 24\u00a0horas","Sem limite"],
-  ["Resumos","Primeira parte","Primeira parte","Inteiros"],
+  ["Favoritas, desempenho e ranking",false,true,true],
+  ["Provas inteiras",false,false,true],
+  ["Revisão do dia e caderno de erros",false,false,true],
+  ["Flashcards","Só a lista","Só a lista","Todos os baralhos"],
+  ["Resumos","Cerca de 20%","Cerca de 20%","Inteiros"],
   ["Temas que mais caem","Começo da lista","Começo da lista","Lista inteira"],
   ["Cronograma até a prova","Exemplo","Exemplo",true],
   ["Como a turma respondeu",false,false,true],
-  ["Simulado Nacional, quando abrir",false,"Primeira edição","Todas as edições"],
+  ["Simulado Nacional",false,true,true],
   ["Atlas 3D","Ossos","Ossos e músculos","Todas as camadas"],
 ];
 const colunas=["Sem conta","Conta grátis","Assinante"];

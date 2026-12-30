@@ -10,3 +10,19 @@
 .condicoes>.faixa-teste+p{margin-top:16px}
 .condicoes td{vertical-align:top}
 .condicoes tbody th{min-width:8.5rem;vertical-align:top}
+
+/* O aviso de uso, antes das cláusulas, e o pedido de retirada em Direitos autorais. */
+.institucional.condicoes>.condicoes-destaque,.projeto .condicoes-destaque{margin-top:20px;padding:1.1rem;border:1px solid var(--ped-aviso-texto);border-left-width:4px;border-radius:var(--r3);background:var(--ped-aviso-fundo);color:var(--ped-aviso-texto)}
+.condicoes-destaque h2{margin-bottom:8px;text-align:left}
+.condicoes-destaque ul{display:grid;gap:8px;margin:10px 0 0;padding-left:1.2rem}
+.condicoes-destaque a:not(.botao){color:inherit}
+.condicoes-mudancas{margin-top:20px}
+.condicoes-mudancas summary{display:flex;align-items:center;font-weight:700;cursor:pointer}
+.condicoes-mudancas ul{display:grid;gap:6px;margin:4px 0 0;padding-left:1.2rem}
+.institucional.condicoes>.condicoes-pedido{margin-top:20px;padding:1.1rem;border:2px solid var(--ped-marca);border-radius:var(--r3);background:var(--ped-marca-veu)}
+.condicoes-pedido h2{margin-bottom:8px;text-align:left}
+.condicoes-pedido .botao{margin-top:6px}
+.projeto :is(ul,ol){display:grid;gap:8px;margin:10px 0 0;padding-left:1.3rem;line-height:1.6;overflow-wrap:anywhere}
+.projeto h3{margin:18px 0 6px}
+.projeto .conheca :is(ul,ol){padding:0}
+@media(max-width:480px){.condicoes-pedido .botao{width:100%;justify-content:center;text-align:center}}

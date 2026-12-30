@@ -136,7 +136,10 @@ MENU="relogio grafico livro cartoes lupa caneta coracao ouro livros prancheta lu
 EMBLEMAS=A+B[:12]+C
 # Os novos (49 em diante): a moldura (0 a 5) e o objeto de cada um. Os dez primeiros são os grandes temas da especialidade.
 NOVOS=[(2,"frasco"),(3,"porta"),(4,"cama"),(0,"coracao"),(1,"monitor"),(5,"laringo"),(2,"bloqueio"),(3,"balanca"),(4,"chama"),(1,"prancheta"),
-  (0,"cartoes"),(3,"livros"),(1,"livro"),(4,"calendario"),(2,"chama"),(5,"alvo"),(0,"estrela"),(2,"taca"),(3,"relogio"),(1,"lupa"),(4,"ouro"),(0,"grafico"),(3,"xicara"),(5,"taca")]
+  (0,"cartoes"),(3,"livros"),(1,"livro"),(4,"calendario"),(2,"chama"),(5,"alvo"),(0,"estrela"),(2,"taca"),(3,"relogio"),(1,"lupa"),(4,"ouro"),(0,"grafico"),(3,"xicara"),(5,"taca"),
+  # 73 a 96
+  (3,"luminaria"),(4,"estetoscopio"),(2,"ampulheta"),(4,"seringa"),(5,"megafone"),(0,"balanca"),(4,"bomba"),(2,"escudo"),(1,"porta"),(4,"quadro"),(4,"mapa"),(4,"ampulheta"),
+  (4,"mascara"),(1,"bussola"),(5,"telescopio"),(2,"envelope"),(0,"monitor"),(3,"coracao"),(1,"cilindro"),(5,"seringa"),(4,"caneta"),(2,"cama"),(0,"lupa"),(4,"aviao")]
 QUEM=("azul","verde","ambar")
 POSES=dict(aceno="aceno",festa="festa",pensando="pensa",esconde="biombo",soneca="soneca",leitura="livro",consulta="prancheta",jardim="lupa",estudando="pilha",trofeu="trofeu",caderno="prancheta",retrato="parado",estrela="festa",
     curiosa="pensa",oculos="pilha",orelhas="parado",palmas="festa",bola="soneca",farejo="lupa",passos="aceno",comemora="festa",pensa="pensa",aponta="prancheta",fareja="lupa",lupa="lupa",estetoscopio="prancheta",podio="trofeu")
