@@ -29,7 +29,7 @@ export function Reembolso({p,fechar,feito}:{p:Devolver;fechar:()=>void;feito?:()
   return <Janela titulo={pronto?"Reembolso feito":"Reembolsar "+reais(p.centavos)} fechar={fechar} ocupada={ocupada}>
     {pronto?<><p role="status">O Mercado Pago confirmou a devolução de {reais(p.centavos)}. O acesso deste pagamento terminou e o registro ficou na ficha.</p><div className="pn-acoes"><button type="button" className="pn-botao" autoFocus onClick={fechar}>Fechar</button></div></>:
     <form onSubmit={enviar}>
-      <Pares itens={[["Pessoa",p.nome||"Nome não informado"],["Plano",p.plano?nomesPlanos[p.plano]:"Não informado"],["Meio",p.meio==="pix"?"Pix":p.meio==="cartao"?"Cartão":"Não informado"],["Pago em",data(p.pago)],["Vai devolver",reais(p.centavos)]]}/>
+      <Pares itens={[["Pessoa",p.nome||"Nome não informado"],["Pagamento",p.pagamento],["Plano",p.plano?nomesPlanos[p.plano]:"Não informado"],["Meio",p.meio==="pix"?"Pix":p.meio==="cartao"?"Cartão":"Não informado"],["Pago em",data(p.pago)],["Vai devolver",reais(p.centavos)]]}/>
       <p>O valor inteiro volta para quem pagou e o acesso deste pagamento termina. Se for cartão com renovação ligada, a renovação também acaba. Não dá para desfazer.</p>
       <Motivo valor={motivo} mudar={escrever}/>
       <label className="pn-campo">Para confirmar, digite REEMBOLSAR<input value={palavra} onChange={e=>digitar(e.target.value.toUpperCase())} autoComplete="off" autoCapitalize="characters" spellCheck={false}/></label>

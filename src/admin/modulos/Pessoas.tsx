@@ -1,5 +1,6 @@
 import {filtrosAdmin} from "../../orto/admin/rotas";
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from "react";
+import {Interesse} from "../ui/Interesse";
 import {recente} from "../dados/visitas";
 import {Download} from "lucide-react";
 import {lerConsulta} from "../../rota";
@@ -49,12 +50,12 @@ function Lista({lista,visitas}:{lista:Pessoa[];visitas:ReturnType<typeof usarVis
     <div className="gx-quebra"><Escolha rotulo="Filtro" valor={filtro} opcoes={filtros.map(([f,nome])=>[f,nome,conta(f)] as const)} mudar={filtrar}/></div>
     <p className="pn-folga pn-mudo" role="status">{numero(vistos.length)} de {numero(lista.length)} contas, com a equipe. O acerto é o da primeira tentativa.</p>
     <Tabela key={filtro+ordem+busca+planos} rotulo="Pessoas" linhas={vistos} chave={p=>p.id} href={p=>linkDaPessoa(p.id)} vazio="Nenhuma pessoa nesta seleção." colunas={[
-      {titulo:"Pessoa",celula:p=><Quem nome={p.nome} email={p.email} equipe={p.equipe} selo={<>{!p.equipe&&<SeloAcesso a={acesso.get(p.id)}/>}{recente(visitas?.get(p.id))&&<mark className="viu-planos">Viu planos</mark>}{c.online.has(p.id)&&<Selo tom="ok">Online</Selo>}</>}/>},
+      {titulo:"Pessoa",celula:p=><Quem nome={p.nome} email={p.email} equipe={p.equipe} selo={<>{!p.equipe&&<SeloAcesso a={acesso.get(p.id)}/>}<Interesse visita={visitas?.get(p.id)} sinal={sinais.get(p.id)}/>{c.online.has(p.id)&&<Selo tom="ok">Online</Selo>}</>}/>},
       {titulo:"Hoje",numero:true,celula:p=>numero(p.hoje)},
       {titulo:"7 dias",numero:true,celula:p=>numero(p.semana)},
       {titulo:"Questões",numero:true,celula:p=>numero(p.questoes)},
       {titulo:"Acerto",numero:true,celula:p=><>{taxa(p.acertos,p.corrigidas)}{p.corrigidas>0&&<small>{numero(p.acertos)} de {numero(p.corrigidas)}</small>}</>},
-      {titulo:"Viu planos",celula:p=>{const v=visitas?.get(p.id);return v?<time dateTime={v.ultima} title={data(v.ultima)}>{haQuanto(v.ultima)}</time>:visitas?"Sem visita":"Sem dados"}},
+      {titulo:"Viu planos",celula:p=>{const v=visitas?.get(p.id);return v?<><time dateTime={v.ultima} title={data(v.ultima)}>{haQuanto(v.ultima)}</time><small>{v.aberturas===1?"1 visita":numero(v.aberturas)+" visitas no total"}</small></>:visitas?"Sem visita":"Sem dados"}},
       {titulo:"Último acesso",numero:true,celula:p=>haQuanto(ultimoSinal(p,c)||null)},
       {titulo:"Cadastro",numero:true,celula:p=>data(p.cadastro)}
     ]}/>

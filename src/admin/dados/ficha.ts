@@ -77,14 +77,15 @@ export const estadosPagamento:Record<string,[string,"ok"|"aviso"|"erro"|"neutro"
 };
 export const estadoPagamento=(e:string)=>estadosPagamento[e]??[e,"neutro"] as [string,"neutro"];
 
-export type Evento={tipo:"estudo"|"acesso"|"email"|"compra"|"painel";em:string;titulo:string;nota?:string};
+export type Evento={tipo:"planos"|"estudo"|"acesso"|"email"|"compra"|"painel";em:string;titulo:string;nota?:string};
 const nomesAcoes:Record<string,string>={cortesia:"Cortesia dada",retirar_cortesia:"Cortesia retirada",teste:"Marcada como conta de teste",retirar_teste:"Deixou de ser conta de teste",observacao:"Observação",
   desconectar:"Desconectada dos aparelhos",ocultar_ranking:"Retirada do ranking",mostrar_ranking:"De volta ao ranking",reembolso:"Reembolso",encerrar_renovacao:"Renovação encerrada",escrever:"Carta escrita",reprocessar:"Aviso processado de novo"};
 export const nomeDaAcao=(r:Registro)=>r.acao==="cortesia"&&r.detalhe.prorrogou?"Cortesia com novo prazo":nomesAcoes[r.acao]??r.acao;
 /** Tudo o que a pessoa fez e recebeu, do mais recente ao mais antigo. */
-export function linhaDoTempo(f:FichaDaConta):Evento[]{
+export function linhaDoTempo(f:FichaDaConta,visita?:import("./visitas").Visita):Evento[]{
   const minutos=(a:string,b:string)=>Math.max(1,Math.round((Date.parse(b)-Date.parse(a))/60000));
   return [
+    ...(visita&&visita.conta===f.conta.id?[{tipo:"planos" as const,em:visita.ultima,titulo:"Viu os planos",nota:visita.aberturas===1?"Primeira visita":visita.aberturas+" visitas no total"}]:[]),
     ...f.estudos.map((e):Evento=>({tipo:"estudo",em:e.inicio,titulo:(e.simulado?"Fez simulado: ":"Estudou: ")+e.respostas+(e.respostas===1?" resposta":" respostas"),
       nota:(e.avaliadas?Math.round(100*e.certas/e.avaliadas)+"% de acerto, ":"")+"cerca de "+minutos(e.inicio,e.fim)+" min"})),
     ...f.acessos.map((a):Evento=>({tipo:"acesso",em:a.criado,titulo:"Entrou na conta",nota:aparelho(a.aparelho)})),

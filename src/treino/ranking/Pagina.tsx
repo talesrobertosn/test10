@@ -4,7 +4,7 @@ import {Topo,Placa} from "../cadernos/Comuns";
 import {Medal,Users,Target,ListOrdered} from "lucide-react";
 import {contaDoEstudo} from "../historico";
 import {usarSituacao} from "../situacaoConta";
-import {buscarRanking,intervaloRanking,type Leitura,type Periodo} from "./api";
+import {limparRanking,buscarRanking,intervaloRanking,type Leitura,type Periodo} from "./api";
 import {Lista,Podio,QuemSubiu} from "./Lista";
 import {PerfilRanking} from "./Perfil";
 import {questoes} from "./regras";
@@ -41,7 +41,7 @@ export default function PaginaRanking(){
   // Enquanto o outro período carrega, a lista anterior não aparece com o nome trocado.
   const leitura=lido?.periodo===periodo&&lido.visitante===visitante?lido.leitura:null;
   const r=leitura?.estado==="pronto"?leitura.ranking:null,lista=r?.lista??[];
-  const recarregar=()=>refazer(n=>n+1);
+  const recarregar=()=>{limparRanking();refazer(n=>n+1)};
   // Sem a lista aberta no servidor, o visitante fica só com o convite.
   const semLista=visitante&&!!leitura&&!r;
 
@@ -63,7 +63,9 @@ export default function PaginaRanking(){
         {!leitura?<div className="rk-espera" role="status"><span className="so-leitor">Carregando o ranking…</span><i/><i/><i/></div>:
         r?<div className="rk-aviso"><h2>{periodo==="semana"?"Pouca gente nos últimos 7 dias":"A turma está se formando"}</h2>
           <p><strong>{r.participantes} de {r.gente} participantes</strong> para abrir a lista.</p>
-          <p>Para aparecer na lista, responda a pelo menos {r.minimo} questões diferentes.{periodo==="semana"?" Uma delas precisa ser dos últimos 7 dias.":""}</p></div>:
+          <p>Para aparecer na lista, responda a pelo menos {r.minimo} questões diferentes.{periodo==="semana"?" Uma delas precisa ser dos últimos 7 dias.":""}</p>
+          {ativa&&<><p role="status">Seu progresso sincronizado: <strong>{questoes(r.voce.geral)}</strong> no total e {questoes(r.voce.semana)} nos últimos 7 dias.</p>
+            <div className="rk-periodo"><a className="botao principal" href="#/treinar">Treinar</a><button type="button" onClick={recarregar}>Atualizar ranking</button></div></>}</div>:
         visitante?null:leitura.estado==="fechado"?<div className="rk-aviso"><h2>O ranking ainda não abriu</h2>
           <p>Estamos terminando de ligar a contagem da turma. As questões que você responde com a conta aberta já ficam guardadas e vão contar.</p>
           <a className="botao principal" href="#/treinar">Responder questões</a></div>:

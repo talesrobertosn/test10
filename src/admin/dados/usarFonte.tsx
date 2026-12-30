@@ -159,7 +159,7 @@ export function usarReler(id:IdFonte){
   return async()=>{const r=await lerFonte(id,async(f,a)=>(await cliente()).rpc(f,a));mesa.trocar(id,r);return r.estado==="pronto"};
 }
 
-const intervaloVisitas=300_000;
+const intervaloVisitas=60_000;
 const visitas=consultaPeriodica<Visita[]>(intervaloVisitas,Array.isArray);
 export function usarVisitas(){
   const [mapa,definir]=useState<Map<string,Visita>|null>(null);

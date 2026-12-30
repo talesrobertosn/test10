@@ -56,7 +56,7 @@ export function Ficha({p,abrir,visita}:{p:Pessoa;abrir?:string;visita?:import(".
     {(vista.estado==="falha"||vista.estado==="restrito")&&<Recado estado={vista.estado}/>}
     {vista.estado==="pronto"&&!f&&<Vazio titulo="Esta conta não existe mais"/>}
     {f&&<>
-      <Parte id="atividade" titulo="Atividade" nota="Os últimos 30 dias, o horário em que estuda e tudo o que fez."><Atividade f={f}/></Parte>
+      <Parte id="atividade" titulo="Uso recente" nota="Estudo, acessos, última visita aos planos e pagamentos."><Atividade f={f} visita={visita}/></Parte>
       <Parte id="assinatura" titulo="Assinatura" nota="Plano, pagamentos, compras que não terminaram e avisos do Mercado Pago."><Assinatura f={f} feito={reler}/></Parte>
       <Parte id="carta" titulo="Carta" nota="Um e-mail escrito para esta pessoa, com a prévia antes de enviar."><Carta f={f} feito={reler}/></Parte>
       <Parte id="acoes" titulo="Ações" nota="Cada uma vale na hora e fica registrada abaixo."><Acoes f={f} feito={reler}/><ExcluirConta key={f.conta.id} id={f.conta.id} email={f.conta.email}/><h4>O que a equipe já fez aqui</h4><Registros f={f}/></Parte>
@@ -105,9 +105,9 @@ function Temas({questoes}:{questoes:FichaDaConta["questoes"]}){
     {temas.length>8&&<button type="button" className="pn-botao contorno" onClick={()=>ver(!todos)}>{todos?"Mostrar menos":"Ver os "+temas.length+" temas"}</button>}</div>;
 }
 
-const filtros=[["tudo","Tudo"],["estudo","Estudo"],["acesso","Acessos"],["email","E-mails"],["compra","Compras"],["painel","Equipe"]] as const;
-function Atividade({f}:{f:FichaDaConta}){
-  const [filtro,filtrar]=useState<(typeof filtros)[number][0]>("tudo"),[dias,ver]=useState(5),eventos=useMemo(()=>linhaDoTempo(f),[f]);
+const filtros=[["tudo","Tudo"],["estudo","Estudo"],["acesso","Acessos"],["planos","Planos"],["email","E-mails"],["compra","Compras"],["painel","Equipe"]] as const;
+function Atividade({f,visita}:{f:FichaDaConta;visita?:import("../dados/visitas").Visita}){
+  const [filtro,filtrar]=useState<(typeof filtros)[number][0]>("tudo"),[dias,ver]=useState(5),eventos=useMemo(()=>linhaDoTempo(f,visita),[f,visita]);
   const vistos=eventos.filter(e=>filtro==="tudo"||e.tipo===filtro),porDia=new Map<string,Evento[]>(),total=f.dias.reduce((t,d)=>t+d.respostas,0);
   for(const e of vistos){const d=diaDe(e.em);porDia.set(d,[...porDia.get(d)??[],e])}
   const hoje=diaDe(Date.now());
