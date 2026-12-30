@@ -3,6 +3,7 @@ import {useEffect,useRef,useState,type DragEvent,type FormEvent,type ReactNode} 
 import {ArrowRight,BadgeCheck,Check,Copy,FileText,ImagePlus,KeyRound,Mail,Send,ShieldAlert,TriangleAlert,UserRound,X} from "lucide-react";
 import azul from "../arte/turma/aceno-azul.webp";
 import festa from "../arte/turma/festa-azul.webp";
+import {caixaPronta,endereco} from "../paginas/contato";
 import {lerConsulta} from "../rota";
 import {usarNome} from "../treino/nome";
 import {usarSituacao} from "../treino/situacaoConta";
@@ -88,7 +89,7 @@ export default function Contato(){
       <div>
         <p className="sp-selo">Suporte</p>
         <h1>{nome?nome+", como podemos ajudar?":"Como podemos ajudar?"}</h1>
-        <p>Escolha o motivo, escreva e envie. A mensagem chega direto na equipe, e a resposta vem no seu <span style={{whiteSpace:"nowrap"}}>e-mail</span>.</p>
+        {caixaPronta&&<p>Para falar diretamente com o responsável pelo site, escreva para <strong style={{overflowWrap:"anywhere"}}>{endereco}</strong>.</p>}
       </div>
       <Retrato cena={estado.fase==="enviado"?"alegria":"boasVindas"} src={estado.fase==="enviado"?festa:azul} alt="" width={180} height={180} decoding="async" {...{fetchpriority:"high"}} draggable={false}/>
     </header>

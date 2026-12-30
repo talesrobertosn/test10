@@ -1,3 +1,4 @@
+import {condicoesProntas} from "./termos";
 import {PRECOS,precoMensal,type IdPlano} from "../../supabase/functions/_shared/precos";
 
 /*
@@ -31,4 +32,6 @@ export const cobranca=(p:Plano)=>p.meses===1?"pago todo mês":`${reais(p.centavo
  * Ligado só na publicação em que a cobrança existir de verdade. Desligado, nenhum botão compra
  * e a página diz que as assinaturas ainda não abriram.
  */
-export const vendasAbertas=import.meta.env.VITE_PAGAMENTOS_HABILITADOS==="true";
+export const podeVender=(prontas:boolean,pagamentos:string|undefined,limites:string|undefined)=>
+  prontas&&pagamentos==="true"&&limites==="true";
+export const vendasAbertas=podeVender(condicoesProntas,import.meta.env.VITE_PAGAMENTOS_HABILITADOS,import.meta.env.VITE_LIMITES_HABILITADOS);

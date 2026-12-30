@@ -10,7 +10,7 @@ export const MARCA={
   titulos:"O TEA é o Título de Especialista em Anestesiologia. O TSA é o Título Superior em Anestesiologia.",
   independencia:"O site é independente e não tem vínculo com a Sociedade Brasileira de Anestesiologia (SBA).",
   dominio:"https://bancodoanestesista.com.br/",
-  email:"contato@anestesioquestoes.example"
+  email:"talesroberto23@gmail.com"
 } as const;
 /** Identificadores permanentes dos arquivos e do progresso sincronizado. */
 export const APLICATIVO_DADOS="AnestesioQuestões";

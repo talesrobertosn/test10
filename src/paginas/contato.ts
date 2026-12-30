@@ -1,5 +1,5 @@
 import {MARCA} from "../marca";
 
 export const endereco=MARCA.email;
-/** Ativar após validar o recebimento. */
-export const caixaPronta:boolean=false;
+/** Caixa pessoal já usada no atendimento do Orto Questões. */
+export const caixaPronta=!!endereco&&!endereco.endsWith(".example");
