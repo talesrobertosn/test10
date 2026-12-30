@@ -1,6 +1,6 @@
 import {useEffect,useState} from "react";
 import {usarContaAtiva} from "../../componentes/AcessoConta";
-import {contaPed} from "../../treino/imagens";
+import {autenticacao,contaPed} from "../../treino/imagens";
 
 export async function cliente(){
   const conta=contaPed();
@@ -10,16 +10,21 @@ export async function cliente(){
 }
 
 let conhecido:{usuario:string;admin:Promise<boolean>}|undefined;
-/** Mostra (ou não) os atalhos de administrador. Sem Supabase ou sem conta, nunca. */
+/** Os atalhos de edição dentro das questões. Pedem as tabelas de edição, que o site só com login não usa. */
 export function usarAdministrador():boolean{
+  return usarContaAdministradora()&&contaPed()!==null;
+}
+/** A conta é de administrador? Quem responde é o servidor (ped_sou_admin). Abre o caminho para o painel em Minha página. */
+export function usarContaAdministradora():boolean{
   const ativa=usarContaAtiva();
   const [admin,definir]=useState(false);
   useEffect(()=>{
     definir(false);
-    if(!ativa||!contaPed()) return;
+    const conta=autenticacao();
+    if(!ativa||!conta) return;
     let vivo=true;
     (async()=>{
-      const c=await cliente();
+      const c=(await import("../../treino/PainelConta")).iniciar(conta.url,conta.chave);
       const usuario=(await c.auth.getSession()).data.session?.user.id;
       if(!usuario) return false;
       if(conhecido?.usuario!==usuario) conhecido={usuario,admin:(async()=>{
