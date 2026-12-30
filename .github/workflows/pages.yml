@@ -32,7 +32,10 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_SUPABASE_SOMENTE_LOGIN: "true"
-          # Ranking, sincronização, edições e painel. Venda, limites e pagamento seguem desligados.
+          VITE_FORNECEDOR_DOCUMENTO: ${{ secrets.VITE_FORNECEDOR_DOCUMENTO }}
+          VITE_FORNECEDOR_ENDERECO: ${{ secrets.VITE_FORNECEDOR_ENDERECO }}
+          VITE_PAGAMENTOS_HABILITADOS: "true"
+          VITE_LIMITES_HABILITADOS: "true"
           VITE_SUPABASE_BANCO_COMPLETO: "true"
       - uses: actions/upload-pages-artifact@v5
         with:

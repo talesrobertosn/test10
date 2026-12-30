@@ -5,7 +5,7 @@ import {expect,test} from "vitest";
 import CondicoesAssinatura from "../paginas/CondicoesAssinatura";
 import Privacidade from "../paginas/Privacidade";
 import Termos from "../paginas/Termos";
-import {plano,planos,reais} from "./planos";
+import {plano,planos,reais,podeVender,vendasAbertas} from "./planos";
 import {condicoes,condicoesProntas,proporcional} from "./termos";
 
 const html=renderToStaticMarkup(createElement(CondicoesAssinatura)),texto=html.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
@@ -22,8 +22,14 @@ test("cláusulas em sequência e sem repetição",()=>{
 });
 test("as vendas não abrem na publicação sem as Condições aprovadas e o fornecedor identificado",()=>{
   expect(texto).toContain(condicoes.aprovadas?"As assinaturas ainda não abriram":"Minuta em revisão");
-  if(condicoesProntas) return;
-  expect(readFileSync(".github/workflows/pages.yml","utf8")).not.toContain("VITE_PAGAMENTOS_HABILITADOS");
+  if(!condicoesProntas) expect(vendasAbertas).toBe(false);
+  const publicacao=readFileSync(".github/workflows/pages.yml","utf8");
+  expect(publicacao).toContain("secrets.VITE_FORNECEDOR_DOCUMENTO");
+  expect(publicacao).toContain("secrets.VITE_FORNECEDOR_ENDERECO");
+  expect(podeVender(false,"true","true")).toBe(false);
+  expect(podeVender(true,"true",undefined)).toBe(false);
+  expect(podeVender(true,"false","true")).toBe(false);
+  expect(podeVender(true,"true","true")).toBe(true);
 });
 test("quem vende aparece na primeira cláusula",()=>{
   const f=condicoes.fornecedor;
