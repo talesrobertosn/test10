@@ -4,7 +4,7 @@ import {nomes} from "../../componentes/Turma"
 import {chaveDados,gravar,ler} from "../../treino/historico"
 import medalha from "../../arte/estudo/medalha.webp"
 import {FUSO_DIA} from "../../util/dia"
-import {Abas} from "../ranking/Comum"
+import "../ranking/estilo.css"
 import {cartas,chegada,cores,filtrar,ids,poses,segredo,sortear,toque,type Cor,type Id,type Pose} from "./album"
 import "./sala.css"
 
@@ -13,8 +13,8 @@ const acoes:Partial<Record<Pose,Acao>>={aceno:"aceno",livro:"pagina",lupa:"lupa"
 const lista=Object.keys(poses) as Pose[]
 const textos={
   azul:["Estudo","Toque na medalha.","Cada questão diferente conta uma vez no ranking.","No ranking, escolha entre o total e os últimos sete dias.","A vitrine comporta até três emblemas."],
-  verde:["Revisão","Toque três vezes para uma pausa.","Os cartões têm uma fila de revisão própria.","A Cripta e a Torre têm recordes separados.","As conquistas secretas revelam o critério depois do desbloqueio."],
-  ambar:["Convites","Toque quatro vezes para mudar de pose.","O apelido de uma liga vale só para ela.","O código da liga permite convidar colegas.","A coleção fica neste navegador."]
+  verde:["Revisão","Toque três vezes para uma pausa.","Os cartões têm uma fila de revisão própria.","Um cartão difícil volta antes de um cartão fácil.","As conquistas secretas revelam o critério depois do desbloqueio."],
+  ambar:["Convites","Toque quatro vezes para mudar de pose.","Você escolhe se aparece no ranking.","Seu código de convite fica em Indicar.","A coleção fica neste navegador."]
 }
 const chave=()=>chaveDados+":banquinhos:v1"
 const lerAlbum=()=>filtrar(ler(chave(),[]))
@@ -117,7 +117,7 @@ export function Banquinhos({rota}:{rota:string[]}){
     window.addEventListener(evento,lerNovas);window.addEventListener("storage",lerNovas)
     return ()=>{window.removeEventListener(evento,lerNovas);window.removeEventListener("storage",lerNovas)}
   },[])
-  return <div className="ox-sala"><Abas atual={rota[0]}/><h1>Banquinhos</h1>
+  return <div className="ox-sala"><h1>Banquinhos</h1>
     <p>Explore as {lista.length*cores.length} variações do Banco. As descobertas ficam neste navegador e não alteram o ranking.</p>
     <div className="ox-grade">{cores.map(c=><Ficha key={c} cor={c}/>)}</div>
     <SalaBanquinhos/><SalaBanquinhos convites/>

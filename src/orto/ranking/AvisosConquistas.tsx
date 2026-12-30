@@ -22,7 +22,7 @@ function livre(){
   if(document.visibilityState!=="visible"||document.activeElement?.matches("input,textarea,select,[contenteditable=true]")||
     document.querySelector('dialog[open],[role=dialog][aria-modal=true],.aviso-cookies,.ped-simulado'))return false
   const [pagina,id]=location.hash.replace(/^#\/?/,"").split("?")[0].split("/")
-  if(["admin","conta","planos","emails","termos","contato","simulado-nacional","cripta","condicoes-assinatura"].includes(pagina)||pagina==="flashcards"&&id)return false
+  if(["admin","conta","planos","emails","termos","contato","simulado-nacional","condicoes-assinatura"].includes(pagina)||pagina==="flashcards"&&id)return false
   // Com a questão na tela, nada passa na frente: o aviso espera o resultado.
   if(pagina==="questao"||document.querySelector(".ped-cartao"))return false
   if(id&&(pagina==="sessao"||pagina==="treinar"&&!["provas","historico"].includes(id))){

@@ -47,7 +47,6 @@ const paginas: Pagina[] = [
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/ranking", rotulo: "Ranking", texto: "Veja quem mais respondeu questões na turma.", icone: "menu-7", chaves: "classificacao posicao podio top turma colocacao apelido pontos" },
-  { destino: "/ligas", rotulo: "Ligas por serviço", texto: "Classificação privada do seu serviço.", icone: "creditos", chaves: "residencia equipe convite" },
   { destino: "/banquinhos", rotulo: "Banquinhos", texto: "As poses do Banco e o álbum de descobertas.", icone: "banco", chaves: "colecao raridades album" },
   // Cada ferramenta entra no menu quando o catálogo dela tiver a primeira ficha revisada.
   ...menuFerramentas.map(({ nome, href }): Pagina => ({ destino: href.slice(1), rotulo: nome, texto: "Consulte as fichas e treine.", icone: "livro" })),
@@ -166,7 +165,7 @@ export const RODAPE: { titulo: string; links: [string, string][] }[] = [
  * endereço de uma questão: não entram em menu nenhum; os demais são páginas. Serve ao teste e à marcação da página atual.
  */
 export const ROTAS_DO_SITE = [...(investigacao ? ["investiga"] : []), "", "treinar", "provas", "simulado-nacional", "sessao", "questao", "revisao", "erros", "favoritas", "temas", "desempenho", "cronograma",
-  "minha-pagina", "conta", "flashcards", "shorts", "videos", "cripta", "acervo", "conquistas", "ranking", "ligas", "banquinhos", "indicar", "presente", "assinatura", "detalhes-assinatura", "painel-conta", "apoio", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "condicoes-assinatura", "termos", "privacidade", "contato", "creditos", "menu"];
+  "minha-pagina", "conta", "flashcards", "shorts", "videos", "acervo", "conquistas", "ranking", "banquinhos", "indicar", "presente", "assinatura", "detalhes-assinatura", "painel-conta", "apoio", "resumos", "calculadoras", "atlas", "emergencia", "exantemas", "vacinas", "sobre", "planos", "condicoes-assinatura", "termos", "privacidade", "contato", "creditos", "menu"];
 
 /** A barra de cima acende um destino também nas páginas "filhas": a sessão é Treinar, as conquistas são Desempenho. */
 export function estaEm(caminho: string, destino: string) {
