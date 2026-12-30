@@ -209,6 +209,10 @@ test("reinício preserva a semente e os dados, a terceira sessão revoga a mais 
   expect((await c.auth.refreshSession()).error).toBeTruthy()
   expect((await nova.auth.signOut({scope:"local"})).error).toBeNull()
   expect(await rpc(segunda,"ped_sessao_atual")).toBe(true)
+  const reentrada=await entrar("gratuito")
+  expect(await rpc(reentrada,"ped_sessao_atual")).toBe(true)
+  expect(await rpc(segunda,"ped_sessao_atual")).toBe(true)
+  expect(await rpc(c,"ped_sessao_atual")).toBe(false)
   expect((await segunda.auth.signOut()).error).toBeNull()
 })
 test("a equipe continua com uma sessão por vez",async()=>{
