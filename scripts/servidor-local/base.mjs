@@ -141,6 +141,14 @@ export function auth({b,carta,u,s,p,q,metodo},rota){
   }
   exigir(u&&(permitida(u,s.id)||rota==="logout"&&q.get("scope")==="local"),"sessao",401)
   if(rota==="logout"){
+    if(q.get("scope")!=="local"){
+      u.atual=u.anterior=undefined
+    }else if(u.atual===s.id){
+      u.atual=u.anterior
+      u.anterior=undefined
+    }else if(u.anterior===s.id){
+      u.anterior=undefined
+    }
     b.sessoes=b.sessoes.filter(x=>x.conta!==u.id||(q.get("scope")==="local"&&x!==s))
     return {}
   }
