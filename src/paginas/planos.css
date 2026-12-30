@@ -571,3 +571,11 @@ main:has(.vd){max-width:1200px}
 @media (min-width: 1180px) { :root:root .vd .vd-barra { left: calc(50% + var(--trilho) / 2); width: min(46rem, calc(100% - var(--trilho) - 6rem)); } }
 :root:root .vd :is(.vd-flash__capa, .vd-engenharia__arte img) { object-fit: contain; object-position: 50% 50%; }
 :root:root .vd .botao.vd-plano__cta:disabled { background: var(--ped-cartao-2); border: 1px dashed var(--ped-traco); color: var(--ped-texto-2); cursor: default; filter: none; }
+/* O que só o plano abre, em lista corrida. */
+.vd-leva__lista{display:grid;gap:0 2.5rem;margin:0 0 1.25rem;padding:0;list-style:none;border-top:1px solid var(--vd-borda)}
+.vd-leva__lista li{display:flex;gap:.85rem;align-items:flex-start;padding:1.1rem 0;border-bottom:1px solid var(--vd-borda)}
+.vd-leva__lista svg{flex:none;margin-top:.2rem;color:var(--verdete)}
+.vd-leva__lista p{margin:.3rem 0 0;color:var(--texto-2);line-height:1.55;text-wrap:pretty}
+@media (min-width:760px){.vd-leva__lista{grid-template-columns:1fr 1fr}.vd-leva__lista li:first-child{grid-column:1/-1}}
+.vd-heroi__preco{line-height:1.5;text-wrap:pretty;max-width:52ch}
+.vd-heroi__preco strong{display:block;font-size:1.15rem}

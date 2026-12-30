@@ -5,4 +5,6 @@ const publicadas=typeof __TOTAL_QUESTOES__==="number"?__TOTAL_QUESTOES__:0;
 export const totalQuestoes=publicadas||(typeof localStorage==="undefined"?0:acervoPrivado()?.total??0);
 /** Arredondado para baixo na centena. */
 export const centenas=Math.floor(totalQuestoes/100)*100;
-export const maisDeQuestoes=centenas?"mais de "+centenas.toLocaleString("pt-BR")+" questões":"questões";
+/** Quem ainda não entrou não baixa o acervo. Para os textos de venda, vale o total do pacote da equipe, arredondado para baixo. */
+const DO_ACERVO=4100;
+export const maisDeQuestoes="mais de "+(centenas||DO_ACERVO).toLocaleString("pt-BR")+" questões";
