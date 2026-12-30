@@ -10,7 +10,7 @@ import {menuFerramentas} from "../../orto/ferramentas/classificacoes/rotas";
 
 /** Um objeto da folha src/arte/turma/objetos.webp ou um objeto da folha do menu (src/arte/turma/objetos-menu.webp, 4 x 4). */
 export type IconeMenu =
-  | "treinar" | "resumos" | "cronograma" | "desempenho" | "calculadoras" | "emergencia" | "vacinas"
+  | "banco" | "treinar" | "resumos" | "cronograma" | "desempenho" | "calculadoras" | "emergencia" | "vacinas"
   | "sobre" | "creditos" | "hidratacao" | "apgar" | "pecarn" | "taxa" | "crescimento" | "plantao" | "livro"
   | `menu-${number}`;
 
@@ -36,19 +36,19 @@ export const href = (destino: string) => "#" + destino;
 export const investigacao = Boolean(import.meta.env?.DEV);
 const paginas: Pagina[] = [
   ...(investigacao ? [{ destino: "/investiga", rotulo: "Investiga", texto: "Do achado à hipótese", icone: "menu-11" as const, chaves: "diagnostico hipoteses caso" }] : []),
-  { destino: "/treinar", rotulo: "Treinar", texto: "Monte sua sessão de questões.", icone: "treinar", chaves: "questoes fazer praticar sessao estudar prova treino filtros tea tsa" },
+  { destino: "/treinar", rotulo: "Treinar", texto: "Monte sua sessão de questões.", icone: "menu-11", chaves: "questoes fazer praticar sessao estudar prova treino filtros tea tsa" },
   { destino: "/temas", rotulo: "Temas que mais caem", texto: "Veja os assuntos mais cobrados.", icone: "menu-1", chaves: "incidencia mais cobrado o que cai assuntos areas tea tsa" },
   { destino: "/revisao", rotulo: "Revisão", texto: "Reveja o que precisa lembrar.", icone: "menu-0", chaves: "revisar repeticao espacada voltar fila hoje" },
   { destino: "/flashcards", rotulo: "Flashcards", texto: "Memorize com revisões rápidas.", icone: "menu-15", selo: "Prévia", chaves: "cartas cartoes cards memorizar anki baralho repeticao espacada" },
-  { destino: "/shorts", rotulo: "Shorts", texto: "Uma questão por tela.", icone: "treinar", chaves: "treino rapido questoes shorts" },
+  { destino: "/shorts", rotulo: "Shorts", texto: "Uma questão por tela.", icone: "menu-3", chaves: "treino rapido questoes shorts" },
   { destino: "/resumos", rotulo: "Resumos", texto: "Leia os resumos do acervo por área.", icone: "resumos", selo: "Prévia", chaves: "livro capitulo resumo biblioteca leitura ler tratado" },
   { destino: "/exantemas", rotulo: "Exantemas", texto: "Ambiente de testes.", icone: "menu-10", chaves: "exantema exantematicas pele lesao manchas diagnostico hipoteses casos" },
   { destino: "/vacinas", rotulo: "Vacinas", texto: "Ambiente de testes.", icone: "vacinas", selo: "Prévia", chaves: "vacina calendario vacinal imunizacao" },
   { destino: "/cronograma", rotulo: "Cronograma", texto: "Seu plano, dia após dia.", icone: "cronograma", chaves: "plano de estudo calendario dia agenda meta ritmo folga data da prova" },
   { destino: "/desempenho", rotulo: "Desempenho", texto: "Seus acertos e pontos de melhoria.", icone: "desempenho", chaves: "estatistica acerto grafico evolucao dados" },
   { destino: "/ranking", rotulo: "Ranking", texto: "Veja quem mais respondeu questões na turma.", icone: "menu-7", chaves: "classificacao posicao podio top turma colocacao apelido pontos" },
-  { destino: "/ligas", rotulo: "Ligas por serviço", texto: "Classificação privada do seu serviço.", icone: "menu-7", chaves: "residencia equipe convite" },
-  { destino: "/banquinhos", rotulo: "Banquinhos", texto: "As poses do Banco e o álbum de descobertas.", icone: "menu-7", chaves: "colecao raridades album" },
+  { destino: "/ligas", rotulo: "Ligas por serviço", texto: "Classificação privada do seu serviço.", icone: "creditos", chaves: "residencia equipe convite" },
+  { destino: "/banquinhos", rotulo: "Banquinhos", texto: "As poses do Banco e o álbum de descobertas.", icone: "banco", chaves: "colecao raridades album" },
   // Cada ferramenta entra no menu quando o catálogo dela tiver a primeira ficha revisada.
   ...menuFerramentas.map(({ nome, href }): Pagina => ({ destino: href.slice(1), rotulo: nome, texto: "Consulte as fichas e treine.", icone: "livro" })),
   { destino: "/atlas", rotulo: "Atlas 3D", texto: "Explore a anatomia de um adulto.", icone: "menu-12", selo: "Novo", chaves: "anatomia 3d osso esqueleto musculo nervo orgao coracao pulmao corpo humano modelo tridimensional atlas" },
@@ -68,8 +68,8 @@ export const GRUPOS: Grupo[] = [
     itens: [
       { destino: "/provas", rotulo: "Provas", texto: "Escolha a banca e o ano ou refaça as erradas.", icone: "menu-13", chaves: "me1 me2 me3 tea tsa sba concursos" },
       { destino: "/treinar/provas", rotulo: "Treinar por prova", texto: "Abra um caderno inteiro, por edição.", icone: "menu-2", chaves: "caderno edicao ano prova inteira objetivas discursivas residencia outras provas" },
-      { destino: "/simulado-nacional", rotulo: "Simulado Nacional", texto: "Faça a prova do mês e compare sua nota com a turma.", icone: "menu-14", chaves: "tea tsa simulado prova nacional ranking vespera" },
-      { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "menu-3", chaves: "historico sessoes continuar retomar resultado" },
+      { destino: "/simulado-nacional", rotulo: "Simulado Nacional", texto: "Faça a prova do mês e compare sua nota com a turma.", icone: "calculadoras", chaves: "tea tsa simulado prova nacional ranking vespera" },
+      { destino: "/treinar/historico", rotulo: "Suas sessões", texto: "Continue ou reveja as últimas sessões.", icone: "menu-4", chaves: "historico sessoes continuar retomar resultado" },
       { destino: "/treinar", rotulo: "Questão do dia", texto: "Uma por dia, no alto do Treinar.", icone: "menu-4", trecho: true, chaves: "questao do dia diaria hoje" },
     ],
   },

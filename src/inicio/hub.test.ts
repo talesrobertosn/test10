@@ -13,3 +13,4 @@ it("todo atalho abre uma página que existe e todo quadro está desenhado",()=>{
   const fonte=readFileSync("src/inicio/Quadros.tsx","utf8");
   for(const d of QUADROS) expect(fonte).toContain(`destino="${d}"`);
 });
+it("cada atalho da faixa tem desenho próprio",()=>{expect(new Set(ATALHOS.map(a=>a.icone)).size).toBe(ATALHOS.length)});

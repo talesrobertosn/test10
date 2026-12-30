@@ -25,7 +25,12 @@
 .atalhos-faixa a:hover :is(.objeto,.ini-atalho,.pt-medalha){transform:translateY(-4px) rotate(-3deg)}
 .atalhos-faixa .pt-medalha{background:url("../arte/turma/objetos-menu.webp") 0 0/400% 400% no-repeat}
 .atalhos-faixa b{position:absolute;top:3px;right:calc(50% - 34px);min-width:22px;padding:0 6px;border-radius:var(--r2);background:var(--ped-quente);color:#18242e;font:700 12.5px/21px var(--fonte-texto)}
-@media(max-width:1080px){.atalhos-faixa ul{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:88px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}.atalhos-faixa li{scroll-snap-align:start}}
+@media(min-width:1081px){
+  .atalhos-faixa ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0}
+  .atalhos-faixa li{flex:0 0 12.5%;min-width:108px}
+  .atalhos-faixa a{align-content:start;height:100%;padding-inline:6px;text-wrap:balance}
+}
+@media(max-width:1080px){.atalhos-faixa ul{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:108px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}.atalhos-faixa li{scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.atalhos-faixa *{transition:none!important}}
 @media(min-width:1041px){
  .ini .palco{min-height:clamp(410px,32vw,470px)}
