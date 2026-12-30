@@ -1,9 +1,7 @@
-import {Servicos} from "../../orto/ranking/Servico";
 import {useEffect,useState} from "react";
 import {BotoesConta} from "../../componentes/ConviteConta";
 import {Topo,Placa} from "../cadernos/Comuns";
 import {Medal,Users,Target,ListOrdered} from "lucide-react";
-import type {ReactNode} from "react";
 import {contaDoEstudo} from "../historico";
 import {usarSituacao} from "../situacaoConta";
 import {buscarRanking,intervaloRanking,type Leitura,type Periodo} from "./api";
@@ -16,7 +14,7 @@ import "./ranking.css";
 export {PerfilRanking};
 const PERIODOS:[Periodo,string][]=[["geral","Geral"],["semana","Últimos 7 dias"]];
 
-export default function PaginaRanking({navegacao}:{navegacao?:ReactNode}={}){
+export default function PaginaRanking(){
   const situacao=usarSituacao(),ativa=situacao==="ativa"&&!!contaDoEstudo(),visitante=situacao==="visitante";
   const [periodo,trocar]=useState<Periodo>("geral");
   const [vez,refazer]=useState(0),[pedido,encontrar]=useState(0);
@@ -47,7 +45,7 @@ export default function PaginaRanking({navegacao}:{navegacao?:ReactNode}={}){
   // Sem a lista aberta no servidor, o visitante fica só com o convite.
   const semLista=visitante&&!!leitura&&!r;
 
-  return <Servicos ranking={ativa?r:null} periodo={periodo}><div className="rk">
+  return <div className="rk">
     <Topo id="rk-titulo" selo="Questões" cena="ranking" icone={Medal} titulo="Ranking" placas={r&&<>
       <Placa icone={Users} nome="Pessoas" valor={r.participantes} apoio="participantes"/>
       <Placa icone={Target} nome="Mínimo" valor={r.minimo} apoio="questões para participar"/>
@@ -59,7 +57,6 @@ export default function PaginaRanking({navegacao}:{navegacao?:ReactNode}={}){
       </div>}
           <a className="cd-acao" href="#/treinar"><strong>Treinar questões</strong></a>
     </Topo>
-    {navegacao}
 
     <div className="rk-corpo">
       <Podio lista={lista} periodo={periodo}>
@@ -88,5 +85,5 @@ export default function PaginaRanking({navegacao}:{navegacao?:ReactNode}={}){
         <div><dt>Quem aparece</dt><dd>Participantes, incluindo contas de teste{r?", a partir de "+questoes(r.minimo)+" respondidas":""}. A turma vê o apelido e o total{r?.movimento?", e os emblemas e os dias seguidos de quem quiser mostrar":""}. E-mail e acertos não aparecem. <a href="#/minha-pagina/ranking">Alterar nome ou sair do ranking</a>.</dd></div>
       </dl>
     </section>
-  </div></Servicos>;
+  </div>;
 }

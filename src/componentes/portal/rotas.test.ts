@@ -31,10 +31,10 @@ describe("catálogo do menu", () => {
     for (const d of destinos.filter((x) => x.startsWith("/treinar/"))) expect(["/treinar/provas", "/treinar/historico"]).toContain(d);
   });
 
-  // Vídeos e Cripta só entram no menu quando houver vídeo e pintura publicados.
+  // Vídeos só entram no menu quando houver vídeo publicado.
   it("nenhuma página do site fica fora do menu", () => {
     const noMenu = new Set(menu.map((p) => primeiro(p.destino)));
-    for (const rota of ROTAS_DO_SITE.filter((r) => !["sessao", "questao", "menu", "videos", "cripta"].includes(r))) expect(noMenu, rota).toContain(rota);
+    for (const rota of ROTAS_DO_SITE.filter((r) => !["sessao", "questao", "menu", "videos"].includes(r))) expect(noMenu, rota).toContain(rota);
     for (const s of secoes) expect(noMenu, s.id).toContain(s.id);
     expect(SO_NA_BUSCA.map((p) => p.destino)).toContain("/menu");
   });

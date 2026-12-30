@@ -19,7 +19,6 @@ const Admin=lazy(()=>import("./admin/Admin"));
 const Flashcards=lazy(carregadores.flashcards);
 const Shorts=lazy(()=>import("./orto/shorts").then(m=>({default:m.PaginaShorts})));
 const Videoaulas=lazy(()=>import("./orto/videoaulas").then(m=>({default:m.PaginaVideoaulas})));
-const Cripta=lazy(()=>import("./orto/cripta"));
 const Planos=lazy(carregadores.planos);
 const Login=lazy(carregadores.conta);
 const Vacinas=lazy(carregadores.vacinas);
@@ -57,7 +56,6 @@ import { secaoPorId } from "./secoes";
 const comConsulta = () => { const c = lerConsulta().toString(); return c ? "?" + c : ""; };
 
 const Ranking=lazy(carregadores.ranking);
-const Ligas=lazy(carregadores.ligas);
 const Banquinhos=lazy(carregadores.banquinhos);
 const SalaBanquinhos=lazy(()=>import("./orto/bichos").then(m=>({default:m.SalaBanquinhos})));
 const AvisosExtras=lazy(()=>import("./orto/ranking/AvisosConquistas").then(m=>({default:m.AvisosExtras})));
@@ -82,11 +80,9 @@ const pagina = (rota: string[]) => {
   if(primeiro==="simulado-nacional")return <AguardaConta><AcessoQuestoes><Nacional edicao={segundo??lerConsulta().get("edicao")}/></AcessoQuestoes></AguardaConta>;
   if(primeiro==="shorts")return <AguardaConta><AcessoQuestoes><Shorts rota={rota}/></AcessoQuestoes></AguardaConta>;
   if(primeiro==="videos")return <AguardaConta><Videoaulas rota={rota}/></AguardaConta>;
-  if(primeiro==="cripta")return <AguardaConta><Cripta rota={rota}/></AguardaConta>;
   if(primeiro==="flashcards")return <Flashcards rota={rota}/>;
   if(primeiro==="planos")return <Planos/>;
-  if(primeiro==="ranking"&&(!segundo||["cripta","torre","flashcards"].includes(segundo)))return <AguardaConta><Ranking rota={rota}/></AguardaConta>;
-  if(primeiro==="ligas")return <AguardaConta><Ligas rota={rota}/></AguardaConta>;
+  if(primeiro==="ranking"&&!segundo)return <AguardaConta><Ranking/></AguardaConta>;
   if(primeiro==="banquinhos")return <AguardaConta><Banquinhos rota={rota}/></AguardaConta>;
   if(primeiro==="minha-conta")return <ContaAntiga/>;
   if(primeiro==="termos"||primeiro==="privacidade"||primeiro==="contato")return <Institucional pagina={primeiro}/>;
@@ -131,8 +127,8 @@ export const App = () => {
       {import.meta.env.VITE_AVISOS_SITE==="1"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoSite/></Suspense>}
       {import.meta.env.VITE_LIMITES_HABILITADOS==="true"&&!["sessao","questao","conta"].includes(rota[0])&&<Suspense fallback={null}><AvisoLimite/></Suspense>}
       <ProvedorConta servidor={servidorConta}><AvisosConta rota={rota}/></ProvedorConta>
-      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","planos","ranking","ligas","banquinhos","indicar","convite","presente","assinatura","detalhes-assinatura","painel-conta","apoio","condicoes-assinatura","emails","acervo","conta","calculadoras","treinar","provas","menu","cronograma","resumos","shorts","videos","cripta","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
-        <div className="folha" key={["videos","cripta","shorts"].includes(rota[0])?rota[0]:chaveDaPagina(rota)}>
+      <main id="conteudo" tabIndex={-1}>{rota[0] && !["exantemas","investiga","animacoes","simulado-nacional","planos","ranking","banquinhos","indicar","convite","presente","assinatura","detalhes-assinatura","painel-conta","apoio","condicoes-assinatura","emails","acervo","conta","calculadoras","treinar","provas","menu","cronograma","resumos","shorts","videos","vacinas","erros","favoritas","revisao","biblioteca-local"].includes(rota[0]) && !rota[1] && <Passeio rota={rota[0]} />}
+        <div className="folha" key={["videos","shorts"].includes(rota[0])?rota[0]:chaveDaPagina(rota)}>
           <RecuperarPagina>
             <Suspense fallback={<EsperaDaRota rota={rota}/>}><ProvedorConta servidor={servidorConta}>{paginaConta(rota)??pagina(rota)}</ProvedorConta></Suspense>
           </RecuperarPagina>

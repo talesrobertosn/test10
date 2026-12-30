@@ -13,7 +13,6 @@ export const ATALHOS:Icone[]=[
   {destino:"/revisao",nome:"Revisão",icone:0},
   {destino:"/erros",nome:"Caderno de erros",icone:1},
   {destino:"/simulado-nacional",nome:"Simulado Nacional",icone:"calculadoras"},
-  {destino:"/ligas",nome:"Ligas por serviço",icone:"creditos"},
   {destino:"/banquinhos",nome:"Banquinhos",icone:"banco"},
   {destino:"/ranking",nome:"Ranking",icone:"menu-7"},
   {destino:"/desempenho",nome:"Desempenho",icone:"desempenho"},
