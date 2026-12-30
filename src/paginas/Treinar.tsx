@@ -8,7 +8,7 @@ const Cronograma=lazy(()=>import("../treino/Cronograma").then(m=>({default:m.Cro
 const CronogramaFechado=lazy(()=>import("../treino/cronograma/SoAssinante"));
 const Backup=lazy(()=>import("../treino/Backup").then(m=>({default:m.Backup})));
 import {SaldoCota} from "../componentes/Cota";
-import {lazy,useCallback,useEffect,useMemo,useRef,useState} from "react";
+import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState} from "react";
 import { ArrowRight, BookOpen, CalendarCheck, Check, Heart, History, ListFilter, RefreshCcw, TriangleAlert } from "lucide-react";
 import {carregarBanco} from "../treino/Percentuais";
 import {acervo,comTexto,guardarParaSemRede,indicadores} from "../treino/acervo";
@@ -17,7 +17,7 @@ import {LIMITES} from "../treino/cota";
 import {usarAcesso} from "../treino/niveis";
 import {Exemplo} from "../componentes/Exemplo";
 import {PortaoConta} from "../componentes/ConviteConta";
-import {dadosDeExemplo,gavetaDeExemplo,questoesDeExemplo} from "../treino/modelo/exemplo";
+import {dadosDeExemplo,fichasDeExemplo,gavetaDeExemplo,questoesDeExemplo} from "../treino/modelo/exemplo";
 import {aoMudarEdicoes} from "../treino/edicoes";
 import {idCanonico,idDaQuestao,paiDaAfirmativa,provaDoId,semMistura} from "../treino/identidade";
 import {afirmativas,comAfirmativasDe,ehBloco} from "../treino/blocos";
@@ -87,7 +87,7 @@ function Historico({recentes}:{recentes:Rodada[]}){
 }
 
 const MODELOS={desempenho:"o seu desempenho",cronograma:"o seu cronograma",conquistas:"o seu álbum de conquistas","minha-pagina":"a sua página"};
-const semEfeito=()=>{};
+const semEfeito=()=>{},FICHAS=fichasDeExemplo();
 /** A página de verdade com um estudo inventado, para quem ainda não entrou. Nada aqui grava. */
 function PaginaModelo({pagina,questoes}:{pagina:keyof typeof MODELOS;questoes:Questao[]}){
   const [agora]=useState(Date.now);
@@ -103,7 +103,12 @@ function PaginaModelo({pagina,questoes}:{pagina:keyof typeof MODELOS;questoes:Qu
 
 export function Treinar({rota}:{rota:string[]}) {
   const situacao=usarSituacao();
-  if(questoesComConta()&&situacao!=="ativa")return <MeuAcervo/>;
+  if(questoesComConta()&&situacao!=="ativa"){
+    // Quem chega sem conta vê estas páginas funcionando com um estudo inventado; as provas continuam fechadas.
+    if(situacao==="visitante"&&!rota[1]&&Object.hasOwn(MODELOS,rota[0]))
+      return <Suspense fallback={<EsperaDaRota rota={rota}/>}><PaginaModelo pagina={rota[0] as keyof typeof MODELOS} questoes={FICHAS}/></Suspense>;
+    return <MeuAcervo/>;
+  }
   return <TreinoAberto rota={rota}/>;
 }
 

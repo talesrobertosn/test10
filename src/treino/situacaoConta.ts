@@ -1,6 +1,6 @@
 import {somenteLogin} from "./configConta";
 import {useSyncExternalStore} from "react";
-import {autenticacao,contaPed} from "./imagens";
+import {autenticacao} from "./imagens";
 
 /**
  * Quem está usando o site agora. "conferindo" é o instante entre abrir a página e a sessão guardada responder: nele
@@ -34,7 +34,7 @@ export const contaAtiva=()=>situacao==="ativa";
 export const questoesComConta=()=>somenteLogin||autenticacao()!==null;
 export const podeAbrirQuestoes=()=>!questoesComConta()||contaAtiva();
 /** Só responde quem entrou na conta. A tabela do que cada um pode está em niveis.ts. */
-export const exigeConta=()=>contaPed()!==null&&situacao==="visitante";
+export const exigeConta=()=>autenticacao()!==null&&situacao==="visitante";
 
 /** Entrou, saiu ou trocou de conta, ou mudou os dados dela. */
 export const aoMudarConta=(f:()=>void)=>acompanhar(f);

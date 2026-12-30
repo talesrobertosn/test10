@@ -1,6 +1,7 @@
 import {chaveDoDia,inicioDaChave,somarDias} from "../../util/dia";
 import {elegivel} from "../plano/roteiro";
 import {chaveRitmo,normalizar} from "../ritmo";
+import {idDaQuestao} from "../identidade";
 import type {Dados,Questao,Tentativa} from "../tipos";
 
 /**
@@ -26,6 +27,23 @@ export function questoesDeExemplo(questoes:Questao[]):Questao[]{
   }
   return [...temas].sort(([a],[b])=>a.localeCompare(b,"pt-BR")).filter(([,l])=>l.length>=POR_TEMA)
     .flatMap(([,l])=>[...l].sort((a,b)=>sorte(a.id)-sorte(b.id)).slice(0,POR_TEMA));
+}
+
+/**
+ * Para quem ainda não entrou, as provas não descem. A página de exemplo usa fichas sem enunciado, de assuntos comuns da
+ * especialidade: nenhuma é questão de prova, e nenhuma abre.
+ */
+const ASSUNTOS=["Anestesia ambulatorial","Anestesia em cirurgia cardíaca","Anestesia em obstetrícia","Anestesia em pediatria","Anestesia inalatória",
+  "Anestesia venosa","Anestésicos locais","Aparelho de anestesia","Avaliação pré-anestésica","Bloqueio neuromuscular","Bloqueios regionais",
+  "Choque e reposição volêmica","Dor aguda","Dor crônica","Ética e segurança","Fisiologia cardiovascular","Fisiologia respiratória",
+  "Geriatria","Monitorização","Neuroanestesia","Opioides","Raquianestesia e peridural","Recuperação pós-anestésica","Via aérea"];
+const PARTES=["Conceitos","Indicações","Técnica","Complicações"];
+export function fichasDeExemplo():Questao[]{
+  const prova={id:"exemplo",nome:"Prova de exemplo",ano:2025,tipo:"objetiva" as const,total:0,corrigidas:0,fonte:""};
+  return ASSUNTOS.flatMap((tema,t)=>Array.from({length:POR_TEMA},(_,i)=>{
+    const numero=t*POR_TEMA+i+1;
+    return {id:idDaQuestao(prova.id,numero),prova,numero,area:"Anestesiologia",tema,subtema:PARTES[i%PARTES.length],temEnunciado:true,letras:"ABCDE",gabarito:"ABCDE"[numero%5]};
+  }));
 }
 
 export function dadosDeExemplo(exemplo:Questao[],agora:number):Dados{

@@ -17,7 +17,7 @@ import {useRota} from "../rota";
 import {chaveDoDia,diaDaSemana,somarDias} from "../util/dia";
 import {Backup} from "./Backup";
 import MinhaConta from "./MinhaConta";
-import {usarAdministrador} from "../admin/questoes/administrador";
+import {usarContaAdministradora} from "../admin/questoes/administrador";
 import {PreferenciasEmail} from "./PreferenciasEmail";
 import {usarMeta,usarSituacao} from "./situacaoConta";
 import {escolherNome} from "./nome";
@@ -283,7 +283,7 @@ export function MinhaPagina({dados,questoes,iniciar,salvar}:Props){
     lote.length?<button className="botao principal" type="button" onClick={()=>iniciar(lote,"treino")}>Começar treino de hoje <ArrowRight size={18}/></button>:
     <a className="botao principal" href={dataProva?"#/treinar":"#/minha-pagina/perfil"}>{dataProva?"Montar um treino":"Definir a data da prova"} <ArrowRight size={18}/></a>;
   // Como no Orto: só aparece para quem o servidor confirma. O painel e os dados dele têm a própria trava no servidor.
-  const admin=usarAdministrador();
+  const admin=usarContaAdministradora();
   const compra=usarCompra(),acesso=usarMeuAcesso();
   const proxima=SECOES[SECOES.findIndex(s=>s[0]===secao)+1];
   const titulo=SECOES.find(s=>s[0]===secao)?.[2];

@@ -1,6 +1,6 @@
 import {afterEach,expect,test,vi} from "vitest";
 import {abrirGaveta,fecharGaveta,gavetaDoModelo} from "./gaveta";
-import {dadosDeExemplo,questoesDeExemplo} from "./exemplo";
+import {dadosDeExemplo,fichasDeExemplo,questoesDeExemplo} from "./exemplo";
 import type {Questao} from "../tipos";
 
 const conta=vi.hoisted(()=>({visitante:true}));
@@ -39,4 +39,11 @@ test("a gaveta só vale para visitante, na página do exemplo, e só para chaves
   conta.visitante=true;
   fecharGaveta(valores);
   expect(gavetaDoModelo("anestesio:ritmo:v1")).toBeUndefined();
+});
+test("sem as provas, o exemplo se sustenta com fichas inventadas e sem enunciado",()=>{
+  const agora=Date.parse("2026-12-22T22:00:00Z"),ex=questoesDeExemplo(fichasDeExemplo()),d=dadosDeExemplo(ex,agora);
+  expect(ex.every(q=>q.prova.id==="exemplo"&&!q.enunciado&&!q.alternativas)).toBe(true);
+  // Sobra questão nova: o plano de exemplo não pode aparecer terminado.
+  expect(new Set(d.historico.map(t=>t.id)).size).toBeLessThan(ex.length*.7);
+  expect(d.historico.some(t=>t.data>agora-86400000)).toBe(true);
 });
