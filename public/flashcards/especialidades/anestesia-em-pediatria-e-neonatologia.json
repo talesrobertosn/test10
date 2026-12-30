@@ -1,0 +1,833 @@
+{
+ "area": "Especialidades",
+ "subtema": "Anestesia em pediatria e neonatologia",
+ "cartoes": [
+  {
+   "id": "anestesia-pediatrica-001",
+   "frente": "Recém-nascido bem ventilado, com oxigênio a 100%, segue hipoxêmico. Em que pensar?",
+   "verso": "==Volta ao padrão de circulação fetal.== A resistência pulmonar alta desvia o sangue para longe do pulmão.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2423"
+   },
+   "questoes": [
+    "nac-2018-conjunta-104"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Hipertensão pulmonar persistente do recém-nascido"
+  },
+  {
+   "id": "anestesia-pediatrica-002",
+   "frente": "Por que o coração do neonato tem pouca reserva para aumentar o volume de cada batimento?",
+   "verso": "==O miocárdio é pouco complacente.== Ele se distende mal, e o débito depende muito da frequência.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1758"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-068"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#O coração do neonato"
+  },
+  {
+   "id": "anestesia-pediatrica-003",
+   "frente": "Por que o neonato depende tanto do cálcio ionizado do sangue para contrair o coração?",
+   "verso": "==O retículo sarcoplasmático é imaturo e guarda pouco cálcio.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2423"
+   },
+   "questoes": [
+    "me3-2023-tri-03-regular-001"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#O coração do neonato"
+  },
+  {
+   "id": "anestesia-pediatrica-004",
+   "frente": "Após os passos iniciais, que frequência cardíaca do recém-nascido indica ventilar com pressão positiva?",
+   "verso": "==Abaixo de 100 bpm.== Apneia e respiração agônica também indicam.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1744"
+   },
+   "questoes": [
+    "me3-2026-quad-02-regular-015"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Avaliar e estabilizar"
+  },
+  {
+   "id": "anestesia-pediatrica-005",
+   "frente": "Na sala de parto, em que mão colocar o oxímetro e por quê?",
+   "verso": "==Mão direita.== Ela recebe sangue de antes do canal arterial.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 79",
+    "pagina": "2526"
+   },
+   "questoes": [
+    "me3-2023-tri-03-regular-005",
+    "nac-2023-me3-008"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Oxigênio e saturação"
+  },
+  {
+   "id": "anestesia-pediatrica-006",
+   "frente": "Quando começar compressões torácicas no recém-nascido?",
+   "verso": "==Frequência abaixo de 60 bpm após 30 segundos de ventilação adequada.== Primeiro o pulmão, depois o tórax.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1744"
+   },
+   "questoes": [
+    "me3-2026-quad-02-regular-015",
+    "conc-2009-jc-12591-046"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Tubo, máscara laríngea, compressões e drogas"
+  },
+  {
+   "id": "anestesia-pediatrica-007",
+   "frente": "Qual é a relação entre compressão e ventilação no recém-nascido?",
+   "verso": "==3 para 1.== Em um minuto, 90 compressões e 30 ventilações.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1745"
+   },
+   "questoes": [
+    "nac-2023-me3-008"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Tubo, máscara laríngea, compressões e drogas"
+  },
+  {
+   "id": "anestesia-pediatrica-008",
+   "frente": "Recém-nascido rosado com mãos e pés azulados: quantos pontos no item cor do Apgar?",
+   "verso": "==1 ponto.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2423"
+   },
+   "questoes": [
+    "conc-2010-ministerio-da-saude-cespe-068"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#O índice de Apgar"
+  },
+  {
+   "id": "anestesia-pediatrica-009",
+   "frente": "Além da reserva pequena, o que faz o bebê dessaturar tão depressa?",
+   "verso": "==Consome mais oxigênio por quilo que o adulto.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1759"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-086",
+    "conc-2008-gravata-025"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Por que o bebê dessatura tão depressa"
+  },
+  {
+   "id": "anestesia-pediatrica-010",
+   "frente": "No neonato, qual é mais rígido: o pulmão ou a parede do tórax?",
+   "verso": "==O pulmão.== A parede é muito mole e não ajuda a mantê-lo aberto.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1760"
+   },
+   "questoes": [
+    "conc-2013-itajai-020",
+    "tsa-2016-amarela-030"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Por que o bebê dessatura tão depressa"
+  },
+  {
+   "id": "anestesia-pediatrica-011",
+   "frente": "Por que as pequenas vias aéreas do neonato podem fechar durante a respiração normal?",
+   "verso": "==O volume de fechamento é alto e alcança a respiração corrente.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1759"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-086",
+    "tsa-2016-amarela-030"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Por que o bebê dessatura tão depressa"
+  },
+  {
+   "id": "anestesia-pediatrica-012",
+   "frente": "Por que o diafragma do neonato cansa fácil?",
+   "verso": "==Tem poucas fibras do tipo I, as resistentes à fadiga.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1760"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-069"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Por que o bebê dessatura tão depressa"
+  },
+  {
+   "id": "anestesia-pediatrica-013",
+   "frente": "Como o recém-nascido responde à hipóxia?",
+   "verso": "==Respira mais por pouco tempo e depois respira menos.== Com frio, até a fase inicial pode faltar.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1761"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-032"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Controle da ventilação e surfactante"
+  },
+  {
+   "id": "anestesia-pediatrica-014",
+   "frente": "Em que nível fica a glote no prematuro, no recém-nascido a termo e no adulto?",
+   "verso": "==C3, C4 e C5 a C6.== Ela desce com a idade.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1765"
+   },
+   "questoes": [
+    "conc-2008-gravata-025",
+    "me3-2018-tri-02-regular-004"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Anatomia da via aérea"
+  },
+  {
+   "id": "anestesia-pediatrica-015",
+   "frente": "Por que, antes dos 3 anos, o tubo fundo demais também pode entrar no brônquio esquerdo?",
+   "verso": "==Os dois brônquios saem com ângulos parecidos, cerca de 55 graus.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 15",
+    "pagina": "570"
+   },
+   "questoes": [
+    "me3-2018-tri-02-regular-004"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#O ponto mais estreito e o brônquio"
+  },
+  {
+   "id": "anestesia-pediatrica-016",
+   "frente": "Do prematuro ao lactente, o que acontece com a parcela de água extracelular?",
+   "verso": "==Diminui.== A parcela intracelular vai aumentando.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 76",
+    "pagina": "2373"
+   },
+   "questoes": [
+    "conc-2009-fhs-se-cespe-085",
+    "nac-2022-me3-008"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Compartimentos de água"
+  },
+  {
+   "id": "anestesia-pediatrica-017",
+   "frente": "Por que alguns fármacos eliminados pelo rim duram mais no recém-nascido?",
+   "verso": "==A filtração glomerular é baixa ao nascer.== O intervalo entre doses costuma ser maior.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2424"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-046"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Rim e sódio"
+  },
+  {
+   "id": "anestesia-pediatrica-018",
+   "frente": "Neonato com pouca albumina: o que muda nos fármacos que se ligam a ela?",
+   "verso": "==Aumenta a fração livre==, que é a parte ativa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2425"
+   },
+   "questoes": [
+    "me3-2024-tri-03-substitutiva-005",
+    "conc-2012-jc-21822-029"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Fígado, proteínas e estômago"
+  },
+  {
+   "id": "anestesia-pediatrica-019",
+   "frente": "Quanto da atividade adulta o citocromo P450 já tem ao nascer?",
+   "verso": "==Cerca de 50%.== Ele faz a fase I do metabolismo de compostos lipossolúveis.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2425"
+   },
+   "questoes": [
+    "conc-2026-ebserh-fgv-037"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Fígado, proteínas e estômago"
+  },
+  {
+   "id": "anestesia-pediatrica-020",
+   "frente": "Lactente saudável, 3 meses, hemoglobina mais baixa que ao nascer. Sempre é doença?",
+   "verso": "==Não: há uma queda fisiológica nessa fase.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2426"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-038",
+    "tsa-2016-amarela-087"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Hemoglobina fetal e anemia fisiológica"
+  },
+  {
+   "id": "anestesia-pediatrica-021",
+   "frente": "Bebê de 4 meses, irmão com anemia falciforme. O teste rápido de falcização negativo basta?",
+   "verso": "==Não.== Antes dos 6 meses a hemoglobina fetal atrapalha o teste.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 43",
+    "pagina": "1844"
+   },
+   "questoes": [
+    "tsa-2016-amarela-087"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Irmão com anemia falciforme"
+  },
+  {
+   "id": "anestesia-pediatrica-022",
+   "frente": "Ao nascer, o que é diferente nas plaquetas: o número ou a função?",
+   "verso": "==A função, que é reduzida.== O número já é próximo do adulto.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2426"
+   },
+   "questoes": [
+    "me3-2024-tri-03-regular-001"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Coagulação, plaquetas e volemia"
+  },
+  {
+   "id": "anestesia-pediatrica-023",
+   "frente": "Com que idade os fatores dependentes de vitamina K chegam ao nível adulto?",
+   "verso": "==Por volta dos 6 meses.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2426"
+   },
+   "questoes": [
+    "me3-2024-tri-03-regular-001"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Coagulação, plaquetas e volemia"
+  },
+  {
+   "id": "anestesia-pediatrica-024",
+   "frente": "Por que o lactente esfria tão depressa na sala?",
+   "verso": "==Tem muita superfície de pele para pouco peso.== A pele é fina e a defesa contra o frio é limitada.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2426"
+   },
+   "questoes": [
+    "me3-2023-tri-03-substitutiva-001",
+    "conc-2010-ministerio-da-saude-cespe-070"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Temperatura"
+  },
+  {
+   "id": "anestesia-pediatrica-025",
+   "frente": "Por que a indução inalatória é mais rápida no lactente que no adulto?",
+   "verso": "==Ventila muito em relação à capacidade residual funcional.== E boa parte do débito vai para os órgãos mais vascularizados, como o cérebro.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1783"
+   },
+   "questoes": [
+    "nac-2018-conjunta-105",
+    "me3-2024-tri-03-regular-005"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Inalatórios: captação e CAM"
+  },
+  {
+   "id": "anestesia-pediatrica-026",
+   "frente": "Quem tem CAM menor: o prematuro ou o recém-nascido a termo?",
+   "verso": "==O prematuro.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1784"
+   },
+   "questoes": [
+    "nac-2018-conjunta-107"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Inalatórios: captação e CAM"
+  },
+  {
+   "id": "anestesia-pediatrica-027",
+   "frente": "Na indução, a criança precisa de mais ou de menos propofol por quilo que o adulto?",
+   "verso": "==De mais.== O volume de distribuição é maior e a redistribuição é mais rápida.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2430"
+   },
+   "questoes": [
+    "me3-2022-tri-03-regular-001"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Propofol e outros venosos"
+  },
+  {
+   "id": "anestesia-pediatrica-028",
+   "frente": "Qual opioide o neonato depura mais rápido que a criança maior?",
+   "verso": "==Remifentanil.== Ele é quebrado por esterases, sem depender do fígado imaturo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2432"
+   },
+   "questoes": [
+    "me3-2024-tri-03-regular-005"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Opioides"
+  },
+  {
+   "id": "anestesia-pediatrica-029",
+   "frente": "Por que o lactente precisa de mais succinilcolina intravenosa por quilo?",
+   "verso": "==Tem mais água extracelular, onde o fármaco se dilui.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2433"
+   },
+   "questoes": [
+    "me3-2023-tri-03-substitutiva-001",
+    "tea-2019-017"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Bloqueadores e intubação sem eles"
+  },
+  {
+   "id": "anestesia-pediatrica-030",
+   "frente": "Criança já induzida com sevoflurano: que hipnótico intravenoso ajuda a intubar sem relaxante?",
+   "verso": "==Propofol.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 33",
+    "pagina": "637"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-051"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Bloqueadores e intubação sem eles"
+  },
+  {
+   "id": "anestesia-pediatrica-031",
+   "frente": "Que proteína, a de maior afinidade e baixa ao nascer, deixa mais anestésico local livre no sangue do recém-nascido?",
+   "verso": "==Alfa-1 glicoproteína ácida.== Com menos proteína, sobra mais amida livre.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 76",
+    "pagina": "2371"
+   },
+   "questoes": [
+    "conc-2012-jc-21822-029"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Anestésicos locais"
+  },
+  {
+   "id": "anestesia-pediatrica-032",
+   "frente": "Infusão contínua de bupivacaína em bebê com menos de 4 meses: qual é o perigo?",
+   "verso": "==Acúmulo.== O nível pode continuar subindo mesmo após 48 horas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 76",
+    "pagina": "2372"
+   },
+   "questoes": [
+    "nac-2023-me3-019"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Anestésicos locais"
+  },
+  {
+   "id": "anestesia-pediatrica-033",
+   "frente": "Jejum mínimo do lactente: leite materno e fórmula infantil?",
+   "verso": "==4 horas para leite materno e 6 horas para fórmula.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 33",
+    "pagina": "636"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-028"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Jejum"
+  },
+  {
+   "id": "anestesia-pediatrica-034",
+   "frente": "Criança resfriada, cirurgia eletiva, sibilos que não somem depois de tossir. Fazer ou adiar?",
+   "verso": "==Adiar.== O achado sugere comprometimento das vias aéreas baixas.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 43",
+    "pagina": "1819"
+   },
+   "questoes": [
+    "nac-2023-me3-029"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Infecção de vias aéreas superiores"
+  },
+  {
+   "id": "anestesia-pediatrica-035",
+   "frente": "Que hábito dentro de casa aumenta o risco respiratório da criança resfriada?",
+   "verso": "==Fumo passivo.== Vale perguntar na consulta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2438"
+   },
+   "questoes": [
+    "me3-2022-tri-03-regular-005"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Infecção de vias aéreas superiores"
+  },
+  {
+   "id": "anestesia-pediatrica-036",
+   "frente": "Em que idade a ansiedade de separação dos pais é maior?",
+   "verso": "==Entre 1 e 3 anos.== Até os 9 meses ela é menos comum.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2437"
+   },
+   "questoes": [
+    "me3-2022-tri-03-substitutiva-001",
+    "me2-2022-tri-04-substitutiva-005"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Ansiedade, pré-medicação e presença dos pais"
+  },
+  {
+   "id": "anestesia-pediatrica-037",
+   "frente": "Regra 4-2-1: quanto de manutenção por hora para uma criança de 20 kg?",
+   "verso": "==60 mL por hora.== São 4 mL/kg nos primeiros 10 kg e 2 mL/kg nos 10 seguintes; acima de 20 kg, soma-se 1 mL/kg.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2446"
+   },
+   "questoes": [
+    "conc-2013-ararangua-018"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Líquidos de manutenção e perdas"
+  },
+  {
+   "id": "anestesia-pediatrica-038",
+   "frente": "Bebê em apneia breve na indução ficou bradicárdico. Que causa é a mais provável?",
+   "verso": "==Hipoxemia.== Mesmo uma apneia breve pode derrubar a frequência.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2439"
+   },
+   "questoes": [
+    "me3-2018-tri-02-regular-004",
+    "me3-2021-tri-03-substitutiva-002"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Bradicardia, laringoespasmo e parada"
+  },
+  {
+   "id": "anestesia-pediatrica-039",
+   "frente": "Por que a raquianestesia do lactente usa mais anestésico local por quilo?",
+   "verso": "==Ele tem mais líquor por quilo.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 76",
+    "pagina": "2389"
+   },
+   "questoes": [
+    "nac-2018-conjunta-107"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Raquianestesia"
+  },
+  {
+   "id": "anestesia-pediatrica-040",
+   "frente": "Raquianestesia alta em bebê: o que pode cair antes da pressão?",
+   "verso": "==A saturação.== No bebê a pressão muda pouco, e a falha respiratória aparece primeiro.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1786"
+   },
+   "questoes": [
+    "tsa-2016-amarela-091"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Raquianestesia"
+  },
+  {
+   "id": "anestesia-pediatrica-041",
+   "frente": "O que se costuma evitar misturar ao anestésico local no bloqueio peniano?",
+   "verso": "==Adrenalina==, pelo risco de isquemia.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 21",
+    "pagina": "405"
+   },
+   "questoes": [
+    "me2-2022-tri-03-regular-003"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Caudal, peridural e periféricos"
+  },
+  {
+   "id": "anestesia-pediatrica-042",
+   "frente": "Recém-nascido com hérnia diafragmática e desconforto respiratório: por que não ventilar com máscara?",
+   "verso": "==O ar distende o estômago dentro do tórax e aperta o pulmão.== Prefira intubar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2452"
+   },
+   "questoes": [
+    "me3-2023-tri-03-regular-005"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Hérnia diafragmática congênita"
+  },
+  {
+   "id": "anestesia-pediatrica-043",
+   "frente": "Qual tem mais malformações associadas: onfalocele ou gastrosquise?",
+   "verso": "==Onfalocele, em 40% a 60%.== Na gastrosquise são 10% a 15%.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2451"
+   },
+   "questoes": [
+    "me3-2019-tri-04-regular-007"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Onfalocele e gastrosquise"
+  },
+  {
+   "id": "anestesia-pediatrica-044",
+   "frente": "Que exame pedir antes de operar uma onfalocele, e por quê?",
+   "verso": "==Ecocardiograma.== Cerca de 20% têm cardiopatia congênita.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2451"
+   },
+   "questoes": [
+    "tea-2019-017"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Onfalocele e gastrosquise"
+  },
+  {
+   "id": "anestesia-pediatrica-045",
+   "frente": "Na mielomeningocele, que complicação neurológica costuma exigir derivação?",
+   "verso": "==Hidrocefalia, em 80% a 90%.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1804"
+   },
+   "questoes": [
+    "me3-2023-tri-03-regular-001"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Mielomeningocele"
+  },
+  {
+   "id": "anestesia-pediatrica-046",
+   "frente": "Correção de fístula traqueoesofágica: a ventilação fica difícil e saturação e CO₂ expirado caem. Que problema do tubo suspeitar?",
+   "verso": "==Ele entrou na fístula.== O pulmão afastado pelo cirurgião pode dar o mesmo quadro.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1802"
+   },
+   "questoes": [
+    "nac-2022-me3-029"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Atresia de esôfago com fístula"
+  },
+  {
+   "id": "anestesia-pediatrica-047",
+   "frente": "Lactente vomita em jato por estenose do piloro. Que distúrbio esperar?",
+   "verso": "==Alcalose metabólica com cloro e potássio baixos.== Corrija antes de operar: a urgência é clínica, não cirúrgica.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 42",
+    "pagina": "1808"
+   },
+   "questoes": [
+    "me2-2022-tri-02-substitutiva-003"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Estenose hipertrófica do piloro"
+  },
+  {
+   "id": "anestesia-pediatrica-048",
+   "frente": "Na transfusão feto-fetal, qual gêmeo desenvolve cardiomiopatia hipertrófica?",
+   "verso": "==O receptor==, pela sobrecarga de volume.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 63",
+    "pagina": "2049"
+   },
+   "questoes": [
+    "me3-2026-quad-02-regular-014"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Síndrome de transfusão feto-fetal"
+  },
+  {
+   "id": "anestesia-pediatrica-049",
+   "frente": "O que diferencia delirium do despertar de dor, olhando a criança?",
+   "verso": "==Não faz contato visual e não se consola.== Também existe a forma quieta, com pouca atividade.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2430"
+   },
+   "questoes": [
+    "conc-2025-pm-rj-fgv-061",
+    "me3-2025-tri-03-regular-001"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Delirium do despertar"
+  },
+  {
+   "id": "anestesia-pediatrica-050",
+   "frente": "Qual anestesia dá menos delirium ao despertar: inalatória com sevoflurano ou venosa total?",
+   "verso": "==Venosa total.== Dar propofol antes do despertar também reduz. [[Miller, 9ª ed., cap. 77, p. 2430]]",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 43",
+    "pagina": "1869"
+   },
+   "questoes": [
+    "conc-2023-fhemig-fgv-042"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Delirium do despertar"
+  },
+  {
+   "id": "anestesia-pediatrica-051",
+   "frente": "No laringoespasmo completo, o que aparece no capnógrafo?",
+   "verso": "==Nada: a curva desaparece.== O ar deixou de passar.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 43",
+    "pagina": "1858"
+   },
+   "questoes": [
+    "me3-2025-tri-03-regular-001"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Laringoespasmo"
+  },
+  {
+   "id": "anestesia-pediatrica-052",
+   "frente": "Ex-prematuro nascido com 30 semanas, hoje com 10 semanas de vida. Qual é a idade pós-conceptual?",
+   "verso": "==40 semanas.== Soma-se a idade gestacional ao nascer com as semanas de vida.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 43",
+    "pagina": "1842"
+   },
+   "questoes": [
+    "me2-2022-tri-04-substitutiva-005",
+    "me3-2025-tri-03-regular-001"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Apneia pós-anestésica"
+  },
+  {
+   "id": "anestesia-pediatrica-053",
+   "frente": "Que valor de hematócrito aumenta, sozinho, o risco de apneia pós-operatória no ex-prematuro?",
+   "verso": "==Abaixo de 30%.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 77",
+    "pagina": "2453"
+   },
+   "questoes": [
+    "tea-2019-017"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Apneia pós-anestésica"
+  },
+  {
+   "id": "anestesia-pediatrica-054",
+   "frente": "Que metilxantina trata a apneia da prematuridade?",
+   "verso": "==Cafeína.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 13",
+    "pagina": "1156"
+   },
+   "questoes": [
+    "me3-2024-tri-03-regular-005",
+    "me3-2025-tri-03-regular-001"
+   ],
+   "resumo": "Anestesia em pediatria e neonatologia#Apneia pós-anestésica"
+  }
+ ]
+}

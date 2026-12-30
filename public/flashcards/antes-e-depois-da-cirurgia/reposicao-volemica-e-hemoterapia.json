@@ -1,0 +1,737 @@
+{
+ "area": "Antes e depois da cirurgia",
+ "subtema": "Reposição volêmica e hemoterapia",
+ "cartoes": [
+  {
+   "id": "reposicao-volemica-e-transfusao-001",
+   "frente": "No modelo clássico, quanto do cristaloide isotônico fica dentro dos vasos?",
+   "verso": "==De um quarto a um quinto.== O resto vai para o interstício.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 47",
+    "pagina": "1485"
+   },
+   "questoes": [
+    "conc-2009-jc-12591-039",
+    "conc-2008-gravata-018"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#A conta do cristaloide"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-002",
+   "frente": "Muitos litros de salina a 0,9%: que distúrbio ácido-base aparece?",
+   "verso": "==Acidose metabólica hiperclorêmica, com ânion gap normal.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 47",
+    "pagina": "1491"
+   },
+   "questoes": [
+    "me2-2019-tri-04-regular-004",
+    "tea-2019-029"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Salina e acidose hiperclorêmica"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-003",
+   "frente": "Como o excesso de cloro pode reduzir a filtração do rim?",
+   "verso": "==A mácula densa percebe o cloro e contrai a arteríola aferente.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "455"
+   },
+   "questoes": [
+    "me2-2019-tri-04-regular-004"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Salina e acidose hiperclorêmica"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-004",
+   "frente": "Por que evitar hidroxietilamido no paciente crítico com rim já doente?",
+   "verso": "==Associa-se a lesão renal aguda.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 47",
+    "pagina": "1497"
+   },
+   "questoes": [
+    "tea-2018-009",
+    "me2-2023-tri-02-regular-004"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Amidos"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-005",
+   "frente": "Qual coloide semissintético mais causa anafilaxia e menos atrapalha a coagulação?",
+   "verso": "==Gelatina.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 47",
+    "pagina": "1496"
+   },
+   "questoes": [
+    "tea-2018-009"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Gelatinas e dextranas"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-006",
+   "frente": "O que a dextrana pode fazer com o sangramento e com o rim?",
+   "verso": "==Aumentar o sangramento e lesar o rim.== Também pode causar reação anafilactoide e atrapalhar a prova cruzada.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 47",
+    "pagina": "1497"
+   },
+   "questoes": [
+    "tea-2018-009",
+    "me2-2023-tri-02-substitutiva-004"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Gelatinas e dextranas"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-007",
+   "frente": "Volemia já corrigida e diurese ainda baixa depois da cirurgia. O que pode explicar?",
+   "verso": "==Os hormônios do estresse cirúrgico, como o antidiurético.== Diurese baixa sozinha não prova falta de volume.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 47",
+    "pagina": "1499"
+   },
+   "questoes": [
+    "conc-2008-gravata-018"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Por que a diurese engana"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-008",
+   "frente": "O que o excesso de líquido faz com os tecidos operados?",
+   "verso": "==Edema, menos oxigênio e cicatrização pior.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 47",
+    "pagina": "1500"
+   },
+   "questoes": [
+    "nac-2018-conjunta-060",
+    "me2-2025-tri-04-substitutiva-002"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Pouco e demais"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-009",
+   "frente": "Com medida válida, que variação da pressão de pulso sugere que o paciente responde a volume?",
+   "verso": "==Acima de 13%.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 38",
+    "pagina": "1543"
+   },
+   "questoes": [
+    "tea-2019-029"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Variáveis dinâmicas"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-010",
+   "frente": "Transfusão restritiva e liberal: que limiares de hemoglobina?",
+   "verso": "==Restritiva, 7 a 8 g/dL; liberal, 9 a 10 g/dL.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1555"
+   },
+   "questoes": [
+    "conc-2026-ses-to-fgv-052"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Quando o número sobe"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-011",
+   "frente": "A hemoglobina sozinha decide a transfusão?",
+   "verso": "==Não.== Some perfusão, estabilidade e o sangramento que ainda vem.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1553"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-054",
+    "conc-2010-inca-cespe-099"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Quem está sangrando"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-012",
+   "frente": "Por que o potássio sobe no plasma da bolsa guardada?",
+   "verso": "==O frio inibe a bomba de sódio e potássio da hemácia.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1550"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-042",
+    "me2-2018-tri-02-regular-001"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Lesão de estocagem"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-013",
+   "frente": "Por que o pH da bolsa cai com o tempo?",
+   "verso": "==A hemácia consome glicose e acumula lactato.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1550"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-042"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Lesão de estocagem"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-014",
+   "frente": "O sangue estocado perde 2,3-DPG. A hemoglobina solta mais ou menos oxigênio?",
+   "verso": "==Menos.== A curva vai para a esquerda.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1551"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-061",
+    "me2-2018-tri-02-regular-001"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#A curva da hemoglobina"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-015",
+   "frente": "O que a glicose a 5% em água faz com a hemácia na mesma linha?",
+   "verso": "==Hemólise.== A salina a 0,9% preserva as hemácias.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1553"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-042"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Na linha de infusão"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-016",
+   "frente": "Por que o Ringer lactato na mesma via da bolsa preocupa?",
+   "verso": "==O cálcio dele pode formar microtrombos com o sangue citratado.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "1385"
+   },
+   "questoes": [
+    "conc-2015-ebserh-hdt-uft-042"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Na linha de infusão"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-017",
+   "frente": "Em quanto tempo terminar a infusão de um hemocomponente?",
+   "verso": "==Em até 4 horas==, contadas da saída do banco de sangue.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 24",
+    "pagina": "455"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-061"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Na linha de infusão"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-018",
+   "frente": "Plasma fresco congelado serve só para expandir volume?",
+   "verso": "==Não.== Sem coagulopatia a corrigir, não há indicação.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1955"
+   },
+   "resumo": "Reposição volêmica e hemoterapia#Plasma"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-019",
+   "frente": "Paciente estável, sem sangrar: abaixo de quantas plaquetas transfundir por profilaxia?",
+   "verso": "==10 mil por microlitro.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "671"
+   },
+   "questoes": [
+    "me2-2025-tri-02-substitutiva-004",
+    "me2-2024-tri-02-substitutiva-004"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Onde os livros divergem"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-020",
+   "frente": "Antes de cirurgia de grande porte, fora olho e sistema nervoso central, abaixo de quantas plaquetas o Barash indica transfundir?",
+   "verso": "==50 mil por microlitro.== Para cateter venoso central, ele usa 20 mil.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "671"
+   },
+   "questoes": [
+    "me2-2024-tri-02-substitutiva-004"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Onde os livros divergem"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-021",
+   "frente": "Qual hemocomponente tem mais risco de contaminação por bactéria, e por quê?",
+   "verso": "==Plaquetas, guardadas entre 20 e 24 °C.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "677"
+   },
+   "questoes": [
+    "conc-2025-ebserh-fgv-053",
+    "conc-2018-sesap-rn-039"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#O risco da temperatura ambiente"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-022",
+   "frente": "Febre, hipotensão e taquicardia até 6 horas depois de receber plaquetas. O que investigar primeiro?",
+   "verso": "==Sepse por bolsa contaminada.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1557"
+   },
+   "questoes": [
+    "conc-2018-sesap-rn-039"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#O risco da temperatura ambiente"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-023",
+   "frente": "O que o crioprecipitado concentra?",
+   "verso": "==Fibrinogênio, fator VIII, fator XIII e von Willebrand.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1558"
+   },
+   "questoes": [
+    "me2-2024-tri-02-regular-004",
+    "conc-2013-itajai-009"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Crioprecipitado"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-024",
+   "frente": "Crioprecipitado serve para repor o fator IX?",
+   "verso": "==Não, só tem traços dele.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1558"
+   },
+   "questoes": [
+    "nac-2018-conjunta-061",
+    "conc-2013-itajai-009"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Crioprecipitado"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-025",
+   "frente": "Fibrinogênio muito baixo: por que o crioprecipitado rende mais que o plasma?",
+   "verso": "==Tem cerca de 15 g/L, contra 2,5 g/L.== Repõe mais com menos volume.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "674"
+   },
+   "questoes": [
+    "nac-2018-conjunta-061",
+    "conc-2025-pm-rj-fgv-062"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Crioprecipitado"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-026",
+   "frente": "Quais fatores estão no complexo protrombínico de quatro fatores?",
+   "verso": "==II, VII, IX e X==, os que dependem de vitamina K.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1975"
+   },
+   "questoes": [
+    "nac-2018-conjunta-069"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Concentrados"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-027",
+   "frente": "Usa varfarina e precisa operar de urgência com sangramento. Que concentrado reverte?",
+   "verso": "==Complexo protrombínico de quatro fatores.==",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 28",
+    "pagina": "1975"
+   },
+   "questoes": [
+    "nac-2018-conjunta-069"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Concentrados"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-028",
+   "frente": "Quais são os três itens da tríade letal do trauma?",
+   "verso": "==Hipotermia, acidose e coagulopatia.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 32",
+    "pagina": "615"
+   },
+   "questoes": [
+    "me2-2022-tri-03-regular-001"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Tríade letal"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-029",
+   "frente": "Trauma com hemorragia maciça: que proporção inicial de hemácias, plasma e plaquetas?",
+   "verso": "==Perto de 1:1:1.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 32",
+    "pagina": "615"
+   },
+   "questoes": [
+    "me2-2022-tri-03-regular-001"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Proporções e exames"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-030",
+   "frente": "No trauma que sangra muito, é preciso esperar o exame alterado para dar plasma?",
+   "verso": "==Não.== Ele entra cedo, antes da confirmação do laboratório.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 32",
+    "pagina": "614"
+   },
+   "questoes": [
+    "tea-2018-010",
+    "me2-2022-tri-03-regular-001"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Proporções e exames"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-031",
+   "frente": "Sangramento difuso no meio da transfusão maciça. Que exames pedir já?",
+   "verso": "==Plaquetas, tempo de protrombina, TTPa e fibrinogênio.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1571"
+   },
+   "resumo": "Reposição volêmica e hemoterapia#Proporções e exames"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-032",
+   "frente": "Ácido tranexâmico no trauma: esquema e prazo para começar?",
+   "verso": "==1 g em 10 minutos e mais 1 g em 8 horas, começando em até 3 horas da lesão.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 32",
+    "pagina": "614"
+   },
+   "resumo": "Reposição volêmica e hemoterapia#Ácido tranexâmico"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-033",
+   "frente": "Como o ácido tranexâmico reduz o sangramento?",
+   "verso": "==Parece lisina e impede a ativação do plasminogênio.== O coágulo formado dura mais.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 50",
+    "pagina": "1596"
+   },
+   "resumo": "Reposição volêmica e hemoterapia#Antifibrinolíticos"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-034",
+   "frente": "Transfusão rápida e pressão caindo: que íon o citrato da bolsa derruba?",
+   "verso": "==Cálcio ionizado.== O citrato se liga a ele. Dose também o potássio, que pode subir.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1570"
+   },
+   "questoes": [
+    "me2-2022-tri-03-regular-001",
+    "conc-2013-jc-27266-041"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Citrato: cálcio e magnésio"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-035",
+   "frente": "Qual costuma ser o primeiro sinal de potássio alto no eletrocardiograma?",
+   "verso": "==Onda T apiculada==, por volta de 6 mEq/L.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "1413"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-041"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Potássio"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-036",
+   "frente": "Em quem a hipercalemia da transfusão rápida costuma ter consequência mais grave?",
+   "verso": "==Neonato e paciente com insuficiência renal.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "683"
+   },
+   "questoes": [
+    "me2-2018-tri-02-regular-001",
+    "conc-2010-inca-cespe-062"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Potássio"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-037",
+   "frente": "Depois da transfusão maciça, por que pode surgir alcalose metabólica?",
+   "verso": "==O citrato vira bicarbonato.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1572"
+   },
+   "questoes": [
+    "conc-2008-gravata-017",
+    "conc-2010-inca-cespe-060"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Ácido e base"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-038",
+   "frente": "Paciente anestesiado recebendo sangue: que sinais de hemólise aguda ainda aparecem?",
+   "verso": "==Hipotensão, urina avermelhada e sangramento difuso.== A anestesia esconde as queixas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1572"
+   },
+   "questoes": [
+    "conc-2024-ses-mt-fgv-052"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Hemólise aguda"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-039",
+   "frente": "Suspeita de reação transfusional grave. Qual é o primeiro gesto?",
+   "verso": "==Parar a transfusão.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "680"
+   },
+   "resumo": "Reposição volêmica e hemoterapia#Hemólise aguda"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-040",
+   "frente": "Hemólise tardia: que anticorpos costumam causar?",
+   "verso": "==Contra antígenos Kidd ou Rh.== A destruição costuma ser fora dos vasos.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1573"
+   },
+   "questoes": [
+    "nac-2023-me2-025"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Hemólise tardia"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-041",
+   "frente": "O que reduz a reação febril não hemolítica: lavar ou retirar leucócitos?",
+   "verso": "==Retirar leucócitos.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "678"
+   },
+   "questoes": [
+    "me2-2019-tri-04-regular-004"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Febril e alérgica"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-042",
+   "frente": "Deficiência de IgA e anafilaxia prévia a sangue. Que produto usar?",
+   "verso": "==Hemácias lavadas ou produto sem IgA.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1575"
+   },
+   "resumo": "Reposição volêmica e hemoterapia#Febril e alérgica"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-043",
+   "frente": "Até quantas horas depois da transfusão a hipoxemia nova ainda sugere TRALI?",
+   "verso": "==Até 6 horas.== Há infiltrado nos dois pulmões, sem pressão alta no átrio esquerdo.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1574"
+   },
+   "questoes": [
+    "nac-2018-conjunta-062",
+    "nac-2022-me2-025"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#TRALI e sobrecarga circulatória"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-044",
+   "frente": "Por que o plasma de doadora que teve vários filhos aumenta o risco de TRALI?",
+   "verso": "==Pode ter anticorpos contra leucócitos.== Eles ativam neutrófilos, que lesam o capilar do pulmão. [[Barash, 8ª ed., cap. 17, p. 681]]",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1574"
+   },
+   "questoes": [
+    "nac-2018-conjunta-062",
+    "nac-2022-me2-025"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#TRALI e sobrecarga circulatória"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-045",
+   "frente": "Edema pulmonar após transfusão que melhora logo com diurético: TRALI ou sobrecarga?",
+   "verso": "==Sobrecarga circulatória.== O edema é por excesso de pressão, e não por capilar lesado.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "682"
+   },
+   "resumo": "Reposição volêmica e hemoterapia#TRALI e sobrecarga circulatória"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-046",
+   "frente": "Por que é improvável pegar sífilis de hemácias refrigeradas?",
+   "verso": "==O agente não sobrevive entre 1 e 6 °C.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1550"
+   },
+   "questoes": [
+    "nac-2022-me2-026"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Riscos infecciosos"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-047",
+   "frente": "Que vírus, levado pelos leucócitos, o Barash aponta como o mais transmitido por transfusão?",
+   "verso": "==Citomegalovírus.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "677"
+   },
+   "questoes": [
+    "conc-2013-jc-27266-041",
+    "nac-2022-me2-026"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Riscos infecciosos"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-048",
+   "frente": "Por que a hemoglobina livre dos carreadores contrai os vasos?",
+   "verso": "==Ela captura o óxido nítrico.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1559"
+   },
+   "resumo": "Reposição volêmica e hemoterapia#Carreadores de oxigênio"
+  },
+  {
+   "id": "reposicao-volemica-e-transfusao-049",
+   "frente": "Carreador à base de hemoglobina modificada precisa de prova cruzada?",
+   "verso": "==Não, nem de tipagem.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 49",
+    "pagina": "1559"
+   },
+   "questoes": [
+    "me2-2026-quad-02-regular-008"
+   ],
+   "resumo": "Reposição volêmica e hemoterapia#Carreadores de oxigênio"
+  }
+ ]
+}

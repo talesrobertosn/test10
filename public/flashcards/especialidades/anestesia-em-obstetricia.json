@@ -1,0 +1,785 @@
+{
+ "area": "Especialidades",
+ "subtema": "Anestesia em obstetrícia",
+ "cartoes": [
+  {
+   "id": "anestesia-em-obstetricia-001",
+   "frente": "Na gestação, a resistência vascular sistêmica sobe ou desce?",
+   "verso": "==Desce, cerca de 20%.== A resistência pulmonar cai ainda mais, cerca de 35%.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2007"
+   },
+   "questoes": [
+    "me2-2025-tri-03-substitutiva-003",
+    "me2-2024-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Mais volume, mais débito, menos resistência"
+  },
+  {
+   "id": "anestesia-em-obstetricia-002",
+   "frente": "Na gestação normal, a pressão venosa central aumenta?",
+   "verso": "==Não, fica estável.== Quem sobe é a pressão venosa femoral, porque o útero comprime o retorno das pernas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2007, 2008"
+   },
+   "questoes": [
+    "me2-2024-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Mais volume, mais débito, menos resistência"
+  },
+  {
+   "id": "anestesia-em-obstetricia-003",
+   "frente": "Gestante no fim da gravidez, sem sintomas, com terceira bulha. Já é insuficiência cardíaca?",
+   "verso": "==Não: pode ser fisiológica.== O volume circulante maior explica o som.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2007"
+   },
+   "questoes": [
+    "me2-2025-tri-03-substitutiva-003",
+    "nac-2023-me2-036"
+   ],
+   "resumo": "Anestesia em obstetrícia#Achados que assustam e são normais"
+  },
+  {
+   "id": "anestesia-em-obstetricia-004",
+   "frente": "Gestante a termo deitou de costas, ficou pálida e hipotensa. Qual é a primeira manobra?",
+   "verso": "==Deslocar o útero para a esquerda.== Isso alivia a compressão da cava e da aorta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2009"
+   },
+   "questoes": [
+    "me2-2019-tri-04-regular-007",
+    "tsa-2016-amarela-063"
+   ],
+   "resumo": "Anestesia em obstetrícia#Deitada de costas: a compressão da aorta e da cava"
+  },
+  {
+   "id": "anestesia-em-obstetricia-005",
+   "frente": "Na ressonância, qual inclinação à esquerda aumentou o volume da cava: 15 ou 30 graus?",
+   "verso": "==30 graus.== Com 15 graus não houve diferença significativa em relação a deitar de costas.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2009"
+   },
+   "questoes": [
+    "me2-2025-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Deitada de costas: a compressão da aorta e da cava"
+  },
+  {
+   "id": "anestesia-em-obstetricia-006",
+   "frente": "Por que a gestante normal tem anemia, se produz mais hemácias?",
+   "verso": "==O plasma cresce mais que a massa de hemácias.== É uma anemia por diluição.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2011"
+   },
+   "questoes": [
+    "conc-2013-londrina-017",
+    "tea-2019-034"
+   ],
+   "resumo": "Anestesia em obstetrícia#Anemia e plaquetas por diluição"
+  },
+  {
+   "id": "anestesia-em-obstetricia-007",
+   "frente": "A maioria dos fatores de coagulação sobe na gestação. Quais dois caem?",
+   "verso": "==XI e XIII.== Os fatores II e V costumam ficar estáveis.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2011"
+   },
+   "questoes": [
+    "me2-2023-tri-03-regular-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Acelerador forte, freio fraco"
+  },
+  {
+   "id": "anestesia-em-obstetricia-008",
+   "frente": "Qual volume pulmonar cai na gestante e explica a pouca reserva de oxigênio?",
+   "verso": "==A capacidade residual funcional.== O útero empurra o diafragma para cima.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2010"
+   },
+   "questoes": [
+    "me2-2023-tri-03-substitutiva-004",
+    "tea-2019-034"
+   ],
+   "resumo": "Anestesia em obstetrícia#Os números que a banca repete"
+  },
+  {
+   "id": "anestesia-em-obstetricia-009",
+   "frente": "A capacidade vital da gestante muda?",
+   "verso": "==Não, fica estável.== É a pegadinha clássica: a residual funcional cai, a vital não.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2010"
+   },
+   "questoes": [
+    "me2-2023-tri-03-substitutiva-004",
+    "me2-2026-quad-03-regular-001"
+   ],
+   "resumo": "Anestesia em obstetrícia#Os números que a banca repete"
+  },
+  {
+   "id": "anestesia-em-obstetricia-010",
+   "frente": "A ventilação por minuto aumenta na gestação. Mais por frequência ou por volume corrente?",
+   "verso": "==Por volume corrente.== A gestante respira mais fundo, e não muito mais rápido.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2009"
+   },
+   "questoes": [
+    "me2-2026-quad-03-regular-001",
+    "conc-2013-londrina-019"
+   ],
+   "resumo": "Anestesia em obstetrícia#Os números que a banca repete"
+  },
+  {
+   "id": "anestesia-em-obstetricia-011",
+   "frente": "Que PaCO₂ é a esperada na gestante a termo?",
+   "verso": "==Cerca de 30 mmHg.== Um valor de 40, normal fora da gravidez, está acima do esperado para ela.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2009, 2010"
+   },
+   "questoes": [
+    "me2-2023-tri-03-substitutiva-003",
+    "conc-2010-ministerio-da-saude-cespe-066"
+   ],
+   "resumo": "Anestesia em obstetrícia#A gasometria normal dela parece alterada"
+  },
+  {
+   "id": "anestesia-em-obstetricia-012",
+   "frente": "Por que a gestante dessatura tão rápido na apneia da indução?",
+   "verso": "==Guarda menos oxigênio e gasta mais.== A capacidade residual funcional é menor e o consumo é maior.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2010"
+   },
+   "questoes": [
+    "me2-2023-tri-03-substitutiva-003",
+    "me2-2022-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#O oxigênio acaba depressa"
+  },
+  {
+   "id": "anestesia-em-obstetricia-013",
+   "frente": "Quanto o consumo de oxigênio sobe no primeiro e no segundo estágio do parto?",
+   "verso": "==40% no primeiro e 75% no segundo==, em relação ao valor de antes do trabalho de parto.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2010"
+   },
+   "questoes": [
+    "me2-2023-tri-03-regular-003"
+   ],
+   "resumo": "Anestesia em obstetrícia#O oxigênio acaba depressa"
+  },
+  {
+   "id": "anestesia-em-obstetricia-014",
+   "frente": "Curva da hemoglobina: para que lado fica a da mãe e a do feto?",
+   "verso": "==Mãe à direita, feto à esquerda.== A mãe solta o oxigênio com facilidade e o feto o segura.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2010, 2012"
+   },
+   "questoes": [
+    "me2-2023-tri-03-substitutiva-003",
+    "me2-2025-tri-03-regular-003"
+   ],
+   "resumo": "Anestesia em obstetrícia#A mãe solta o oxigênio, o feto agarra"
+  },
+  {
+   "id": "anestesia-em-obstetricia-015",
+   "frente": "Que diâmetro interno de tubo com balonete é preferido na gestante?",
+   "verso": "==De 6,0 a 7,0 mm.== A mucosa da via aérea fica inchada, às vezes já no primeiro trimestre.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2009"
+   },
+   "questoes": [
+    "me2-2021-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#A via aérea incha"
+  },
+  {
+   "id": "anestesia-em-obstetricia-016",
+   "frente": "A colinesterase cai cerca de 25% a 30% na gestação. A succinilcolina costuma durar muito mais?",
+   "verso": "==Não.== A enzima que sobra dá conta, e o prolongamento raramente é importante.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2010"
+   },
+   "questoes": [
+    "me2-2024-tri-03-regular-003"
+   ],
+   "resumo": "Anestesia em obstetrícia#Colinesterase, fosfatase e outras enzimas"
+  },
+  {
+   "id": "anestesia-em-obstetricia-017",
+   "frente": "Por que a fosfatase alcalina pode dobrar na gestação normal?",
+   "verso": "==A placenta também a produz.== Isolado, o achado não indica doença do fígado.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2010"
+   },
+   "questoes": [
+    "me2-2025-tri-03-regular-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Colinesterase, fosfatase e outras enzimas"
+  },
+  {
+   "id": "anestesia-em-obstetricia-018",
+   "frente": "Em trabalho de parto, com muitas horas de jejum. O estômago está vazio?",
+   "verso": "==Não dá para garantir.== No trabalho de parto, jejum longo não exclui estômago cheio.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2010"
+   },
+   "questoes": [
+    "me2-2021-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#O estômago esvazia mais devagar?"
+  },
+  {
+   "id": "anestesia-em-obstetricia-019",
+   "frente": "Hipotensão após raquianestesia na cesariana: qual vasopressor se associa a menos acidose fetal, efedrina ou fenilefrina?",
+   "verso": "==Fenilefrina.== Ela atravessa menos a placenta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2023"
+   },
+   "questoes": [
+    "nac-2018-conjunta-070"
+   ],
+   "resumo": "Anestesia em obstetrícia#Efedrina ou fenilefrina"
+  },
+  {
+   "id": "anestesia-em-obstetricia-020",
+   "frente": "Por que o relaxante adespolarizante, em dose habitual, quase não paralisa o feto?",
+   "verso": "==Quase não atravessa a placenta.== A molécula é grande e pouco lipossolúvel. [[Stoelting, 6ª ed., cap. 45, p. 2732]]",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2025"
+   },
+   "questoes": [
+    "me2-2024-tri-03-regular-004",
+    "nac-2022-me2-018"
+   ],
+   "resumo": "Anestesia em obstetrícia#Quem passa e quem fica"
+  },
+  {
+   "id": "anestesia-em-obstetricia-021",
+   "frente": "A succinilcolina é pequena. Por que atravessa pouco a placenta?",
+   "verso": "==Porque é muito ionizada.== Ser pequena não basta.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 45",
+    "pagina": "2732"
+   },
+   "questoes": [
+    "nac-2022-me2-018",
+    "tsa-2016-amarela-003"
+   ],
+   "resumo": "Anestesia em obstetrícia#Quem passa e quem fica"
+  },
+  {
+   "id": "anestesia-em-obstetricia-022",
+   "frente": "Feto em acidose e mãe recebendo anestésico local. Por que o fármaco se acumula no feto?",
+   "verso": "==No sangue ácido ele se ioniza e tem dificuldade de voltar.== É a armadilha iônica.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2013"
+   },
+   "questoes": [
+    "me2-2023-tri-03-regular-003",
+    "nac-2018-conjunta-071"
+   ],
+   "resumo": "Anestesia em obstetrícia#A armadilha iônica"
+  },
+  {
+   "id": "anestesia-em-obstetricia-023",
+   "frente": "Dor visceral do primeiro estágio do parto: que segmentos bloquear?",
+   "verso": "==T10 a L1.== Vem da contração e da dilatação do colo. No fim desse estágio, o períneo já pode doer também.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1711"
+   },
+   "questoes": [
+    "me2-2022-tri-03-regular-004",
+    "conc-2025-pm-rj-fgv-080"
+   ],
+   "resumo": "Anestesia em obstetrícia#Primeiro e segundo estágios"
+  },
+  {
+   "id": "anestesia-em-obstetricia-024",
+   "frente": "No segundo estágio surge dor no períneo. Que nervo e que segmentos?",
+   "verso": "==Nervo pudendo, S2 a S4.== O bloqueio precisa descer até o sacro.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1711"
+   },
+   "questoes": [
+    "me2-2023-tri-03-regular-003",
+    "conc-2025-pm-rj-fgv-080"
+   ],
+   "resumo": "Anestesia em obstetrícia#Primeiro e segundo estágios"
+  },
+  {
+   "id": "anestesia-em-obstetricia-025",
+   "frente": "Remifentanil controlado pela parturiente alivia tanto quanto a peridural?",
+   "verso": "==Não, alivia menos.== Exige vigilância da respiração.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2019"
+   },
+   "questoes": [
+    "conc-2026-ebserh-fgv-040",
+    "me2-2022-tri-03-regular-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Opioide na veia: o lugar do remifentanil"
+  },
+  {
+   "id": "anestesia-em-obstetricia-026",
+   "frente": "Por que somar fentanil ao anestésico local na peridural de parto?",
+   "verso": "==Para usar menos anestésico local.== Com solução diluída, o alívio se mantém e o bloqueio motor tende a ser menor.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1713"
+   },
+   "questoes": [
+    "conc-2022-pm-sp-fgv-049"
+   ],
+   "resumo": "Anestesia em obstetrícia#A receita atual"
+  },
+  {
+   "id": "anestesia-em-obstetricia-027",
+   "frente": "Além de contrair vasos, como a adrenalina reforça a peridural de parto?",
+   "verso": "==Provavelmente por ativar receptores alfa-2.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2021"
+   },
+   "questoes": [
+    "me2-2020-tri-02-regular-002"
+   ],
+   "resumo": "Anestesia em obstetrícia#A receita atual"
+  },
+  {
+   "id": "anestesia-em-obstetricia-028",
+   "frente": "A analgesia peridural aumenta o risco de cesariana?",
+   "verso": "==Não.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2019"
+   },
+   "questoes": [
+    "me2-2022-tri-03-regular-004",
+    "me2-2020-tri-02-regular-002"
+   ],
+   "resumo": "Anestesia em obstetrícia#Peridural não leva à cesariana"
+  },
+  {
+   "id": "anestesia-em-obstetricia-029",
+   "frente": "Desaceleração precoce, que acompanha a contração: o que costuma causar?",
+   "verso": "==Compressão da cabeça, com reflexo vagal.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1738"
+   },
+   "questoes": [
+    "conc-2013-londrina-024"
+   ],
+   "resumo": "Anestesia em obstetrícia#Lendo o coração do feto"
+  },
+  {
+   "id": "anestesia-em-obstetricia-030",
+   "frente": "Qual é a complicação mais frequente do bloqueio do neuroeixo em obstetrícia?",
+   "verso": "==Hipotensão, pelo bloqueio simpático.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1713"
+   },
+   "questoes": [
+    "conc-2022-manaus-fgv-065"
+   ],
+   "resumo": "Anestesia em obstetrícia#Raqui: a hipotensão que se espera"
+  },
+  {
+   "id": "anestesia-em-obstetricia-031",
+   "frente": "Cesariana sob anestesia geral e succinilcolina contraindicada. Que dose de rocurônio na sequência rápida?",
+   "verso": "==0,9 a 1,2 mg/kg por via intravenosa.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2025"
+   },
+   "questoes": [
+    "me2-2021-tri-03-substitutiva-004",
+    "conc-2026-ebserh-fgv-041"
+   ],
+   "resumo": "Anestesia em obstetrícia#Quando a escolha é a anestesia geral"
+  },
+  {
+   "id": "anestesia-em-obstetricia-032",
+   "frente": "O relaxante muscular usado na cesariana amolece o útero?",
+   "verso": "==Não diretamente.== O útero é músculo liso. Quem o relaxa é o anestésico inalatório halogenado.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2025, 2026"
+   },
+   "questoes": [
+    "me2-2024-tri-03-regular-004",
+    "me2-2025-tri-03-regular-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Quando a escolha é a anestesia geral"
+  },
+  {
+   "id": "anestesia-em-obstetricia-033",
+   "frente": "Puérpera com cefaleia pós-punção dural confirmada começa a ver duplo, por paralisia de nervo craniano. O que indicar?",
+   "verso": "==Tampão sanguíneo peridural imediato.== Antes, examine e afaste trombose venosa cerebral e hematoma.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2027"
+   },
+   "questoes": [
+    "me2-2024-tri-03-regular-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Depois da cirurgia: dor e cefaleia"
+  },
+  {
+   "id": "anestesia-em-obstetricia-034",
+   "frente": "Na pré-eclâmpsia, o que acontece com tromboxano e prostaciclina?",
+   "verso": "==Tromboxano sobe, prostaciclina cai.== O saldo contrai vasos e agrega plaquetas.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1724"
+   },
+   "questoes": [
+    "me2-2022-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Por que tudo acontece ao mesmo tempo"
+  },
+  {
+   "id": "anestesia-em-obstetricia-035",
+   "frente": "Paciente com pré-eclâmpsia muito inchada: ela tem volume sobrando nos vasos?",
+   "verso": "==Não necessariamente: pode estar hipovolêmica.== O líquido saiu dos vasos e o sangue ficou concentrado.",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1725"
+   },
+   "questoes": [
+    "conc-2013-itajai-007",
+    "conc-2008-gravata-024"
+   ],
+   "resumo": "Anestesia em obstetrícia#Por que tudo acontece ao mesmo tempo"
+  },
+  {
+   "id": "anestesia-em-obstetricia-036",
+   "frente": "Que níveis de pressão, em duas medidas com 4 horas de intervalo, já classificam a pré-eclâmpsia como grave?",
+   "verso": "==Sistólica de 160 mmHg ou mais, ou diastólica de 110 ou mais.== Basta que uma delas, sistólica ou diastólica, esteja nesse nível.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2029"
+   },
+   "questoes": [
+    "tea-2018-031",
+    "nac-2023-me2-030"
+   ],
+   "resumo": "Anestesia em obstetrícia#Diagnóstico, gravidade e nomes"
+  },
+  {
+   "id": "anestesia-em-obstetricia-037",
+   "frente": "Na pré-eclâmpsia, abaixo de que contagem as plaquetas indicam gravidade?",
+   "verso": "==Abaixo de 100 mil por microlitro.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2029"
+   },
+   "questoes": [
+    "tea-2018-031"
+   ],
+   "resumo": "Anestesia em obstetrícia#Diagnóstico, gravidade e nomes"
+  },
+  {
+   "id": "anestesia-em-obstetricia-038",
+   "frente": "O que formam as três partes da sigla HELLP?",
+   "verso": "==Hemólise, enzimas hepáticas elevadas e plaquetas baixas.==",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 31",
+    "pagina": "592"
+   },
+   "questoes": [
+    "tea-2018-031",
+    "conc-2015-jc-50574-047"
+   ],
+   "resumo": "Anestesia em obstetrícia#Diagnóstico, gravidade e nomes"
+  },
+  {
+   "id": "anestesia-em-obstetricia-039",
+   "frente": "O que transforma pré-eclâmpsia em eclâmpsia?",
+   "verso": "==A convulsão==, sem outra causa que a explique.",
+   "fonte": {
+    "livro": "Barash, Fundamentos de Anestesiologia Clínica",
+    "edicao": "2017",
+    "capitulo": "cap. 31",
+    "pagina": "592"
+   },
+   "questoes": [
+    "conc-2008-gravata-024",
+    "nac-2023-me2-030"
+   ],
+   "resumo": "Anestesia em obstetrícia#Diagnóstico, gravidade e nomes"
+  },
+  {
+   "id": "anestesia-em-obstetricia-040",
+   "frente": "Qual é o fármaco de referência para prevenir convulsão na pré-eclâmpsia grave?",
+   "verso": "==Sulfato de magnésio.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1726"
+   },
+   "questoes": [
+    "conc-2008-gravata-024",
+    "tea-2018-031"
+   ],
+   "resumo": "Anestesia em obstetrícia#Magnésio: previne a convulsão e potencializa o relaxante"
+  },
+  {
+   "id": "anestesia-em-obstetricia-041",
+   "frente": "Paciente em uso de magnésio vai receber relaxante adespolarizante. O que muda?",
+   "verso": "==O bloqueio dura mais.== O magnésio reduz a liberação de acetilcolina e a resposta da placa motora. Use o monitor de bloqueio. [[Miller, 9ª ed., cap. 62, p. 2025]]",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1726"
+   },
+   "questoes": [
+    "me2-2022-tri-03-substitutiva-004",
+    "conc-2013-londrina-023"
+   ],
+   "resumo": "Anestesia em obstetrícia#Magnésio: previne a convulsão e potencializa o relaxante"
+  },
+  {
+   "id": "anestesia-em-obstetricia-042",
+   "frente": "Intoxicação grave por magnésio: qual é o antídoto imediato?",
+   "verso": "==Cálcio por via intravenosa.== Junto com suporte da respiração e da circulação.",
+   "fonte": {
+    "livro": "Stoelting's Pharmacology & Physiology in Anesthetic Practice",
+    "edicao": "6ª ed.",
+    "capitulo": "cap. 17",
+    "pagina": "1401"
+   },
+   "questoes": [
+    "conc-2021-funsaude-ce-fgv-065"
+   ],
+   "resumo": "Anestesia em obstetrícia#Magnésio: previne a convulsão e potencializa o relaxante"
+  },
+  {
+   "id": "anestesia-em-obstetricia-043",
+   "frente": "Sangramento vivo e indolor no fim da gestação: em que pensar primeiro?",
+   "verso": "==Placenta prévia.== No descolamento prematuro, o habitual é haver dor.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2033"
+   },
+   "questoes": [
+    "nac-2022-me2-030"
+   ],
+   "resumo": "Anestesia em obstetrícia#Antes do parto: com dor ou sem dor?"
+  },
+  {
+   "id": "anestesia-em-obstetricia-044",
+   "frente": "Que causa de sangramento antes do parto se associa fortemente a coagulopatia?",
+   "verso": "==Descolamento prematuro da placenta.==",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2033"
+   },
+   "questoes": [
+    "conc-2010-inca-cespe-089"
+   ],
+   "resumo": "Anestesia em obstetrícia#Descolamento e coagulação"
+  },
+  {
+   "id": "anestesia-em-obstetricia-045",
+   "frente": "Hemorragia obstétrica com fibrinogênio baixo: que reposição fazer cedo?",
+   "verso": "==Crioprecipitado ou concentrado de fibrinogênio.==",
+   "fonte": {
+    "livro": "Barash, Clinical Anesthesia",
+    "edicao": "8ª ed.",
+    "capitulo": "cap. 41",
+    "pagina": "1729"
+   },
+   "questoes": [
+    "me2-2026-quad-03-regular-003"
+   ],
+   "resumo": "Anestesia em obstetrícia#Descolamento e coagulação"
+  },
+  {
+   "id": "anestesia-em-obstetricia-046",
+   "frente": "Qual é a causa mais frequente de hemorragia grave depois do parto?",
+   "verso": "==Atonia uterina.== O útero mole não aperta os vasos do leito da placenta.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2034"
+   },
+   "questoes": [
+    "me2-2024-tri-03-regular-004",
+    "me2-2021-tri-03-substitutiva-005"
+   ],
+   "resumo": "Anestesia em obstetrícia#Atonia uterina"
+  },
+  {
+   "id": "anestesia-em-obstetricia-047",
+   "frente": "Ocitocina injetada depressa: o que acontece com a pressão e a frequência cardíaca da mãe?",
+   "verso": "==A pressão cai e o coração acelera.== Por isso ela é dada devagar.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2034"
+   },
+   "questoes": [
+    "me2-2019-tri-04-regular-007",
+    "me2-2021-tri-03-substitutiva-005"
+   ],
+   "resumo": "Anestesia em obstetrícia#Atonia uterina"
+  },
+  {
+   "id": "anestesia-em-obstetricia-048",
+   "frente": "Atonia em paciente com pré-eclâmpsia: que uterotônico evitar pelo risco de subir a pressão?",
+   "verso": "==Metilergonovina.== A contraindicação é relativa.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2034"
+   },
+   "questoes": [
+    "me2-2021-tri-03-substitutiva-005",
+    "nac-2018-conjunta-063"
+   ],
+   "resumo": "Anestesia em obstetrícia#Atonia uterina"
+  },
+  {
+   "id": "anestesia-em-obstetricia-049",
+   "frente": "Algum anestésico atual, em dose habitual, se mostrou teratogênico em humanos?",
+   "verso": "==Nenhum demonstrou esse efeito.== O cuidado principal é evitar hipóxia e hipotensão da mãe.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2036"
+   },
+   "questoes": [
+    "me2-2022-tri-01-substitutiva-004",
+    "nac-2018-conjunta-070"
+   ],
+   "resumo": "Anestesia em obstetrícia#O que ameaça a gestação"
+  },
+  {
+   "id": "anestesia-em-obstetricia-050",
+   "frente": "Parada cardíaca no terceiro trimestre: onde puncionar a veia?",
+   "verso": "==Acima do diafragma.== O útero grande comprime a cava. Desloque-o com a mão para a esquerda.",
+   "fonte": {
+    "livro": "Miller's Anesthesia",
+    "edicao": "9ª ed.",
+    "capitulo": "cap. 62",
+    "pagina": "2036"
+   },
+   "questoes": [
+    "me2-2025-tri-03-substitutiva-004"
+   ],
+   "resumo": "Anestesia em obstetrícia#Parada cardíaca"
+  }
+ ]
+}
