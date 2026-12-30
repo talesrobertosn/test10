@@ -35,9 +35,9 @@
 .ped-sessao .ped-cm .ped-cm-alerta p{margin:0;font-size:.95em;line-height:1.6;white-space:normal;max-width:none}
 
 /* Rótulos e títulos de seção */
-.ped-sessao .ped-cm .ped-cm-rotulo{display:flex;align-items:center;gap:.45em;margin:0 0 .7em;font:700 .8em/1.2 var(--fonte-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--ped-marca-forte)}
+.ped-sessao .ped-cm .ped-cm-rotulo{display:flex;align-items:center;gap:.45em;margin:0 0 .7em;font:700 1.08em/1.25 var(--fonte-titulo);color:var(--ped-marca-forte)}
 .ped-sessao .ped-cm .ped-cm-secao{display:flex;align-items:center;gap:.6em;margin:1.7em 0 .8em;font:700 1.12em/1.25 var(--fonte-titulo);color:var(--ped-texto);scroll-margin-top:var(--ped-rolagem,12px)}
-.ped-sessao .ped-cm .ped-cm-secao::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:var(--ped-marca)}
+.ped-sessao .ped-cm .ped-cm-secao::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:var(--ped-sol)}
 .ped-sessao .ped-cm .ped-cm-secao::after{content:"";flex:1;border-top:1px solid var(--ped-traco)}
 .ped-sessao .ped-cm .ped-cm-secao--meio{margin-top:1.1em}
 
@@ -50,7 +50,7 @@
 .ped-cm-alt{padding:.95em 1.15em .9em;border:1px solid var(--ped-traco);border-radius:var(--cm-raio);background:var(--ped-cartao);min-width:0}
 .ped-cm-alt--certa{border-color:var(--cm-certo);background:color-mix(in srgb,var(--cm-certo-veu) 60%,var(--ped-cartao))}
 .ped-cm-alt--marcada{border-color:color-mix(in srgb,var(--cm-erro) 60%,var(--ped-traco));background:var(--cm-erro-veu)}
-.ped-cm-alt--discreta{background:transparent;border-style:dashed}
+.ped-cm-alt--discreta{background:transparent}
 .ped-cm-alt>header{display:flex;flex-wrap:wrap;align-items:center;gap:.5em .7em;margin-bottom:.65em}
 .ped-cm-alt>header>b{display:inline-grid;place-items:center;flex:none;width:2em;height:2em;border-radius:50%;background:var(--ped-cartao-2);font:700 1.05em/1 var(--fonte-titulo)}
 .ped-cm-alt--certa>header>b{background:var(--cm-certo);color:var(--ped-cartao)}
@@ -64,7 +64,7 @@
 .ped-cm-selos i[data-tipo=certa]{background:var(--cm-certo);color:var(--ped-cartao);box-shadow:none}
 .ped-cm-selos i[data-tipo=erro]{background:var(--cm-erro);color:var(--ped-cartao);box-shadow:none}
 .ped-cm-selos i[data-tipo=sua]{background:var(--ped-sol);color:#18242e;box-shadow:none}
-.ped-cm-alt--discreta .texto-editorial{color:var(--ped-texto-2)}
+.ped-cm-alt--discreta :is(.texto-editorial,.te-cita){color:var(--ped-texto-2)}
 
 /* Texto do comentário */
 .ped-sessao .ped-cm .texto-editorial{max-width:none;font-size:1em;line-height:1.72}
