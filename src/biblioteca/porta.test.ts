@@ -6,14 +6,14 @@ import {FRACAO_ABERTA,cortarLivro,peso,previaDe} from "./porta";
 const livros=montar(resumosDeExemplo);
 const soma=(b:Parameters<typeof peso>[0][])=>b.reduce((s,x)=>s+peso(x),0);
 
-test("todo resumo do visitante para em até 35% do texto, e nunca fica vazio",()=>{
-  expect(FRACAO_ABERTA).toBe(.35);
+test("todo resumo do visitante para em até 20% do texto, e nunca fica vazio",()=>{
+  expect(FRACAO_ABERTA).toBe(.2);
   expect(livros.length).toBeGreaterThan(0);
   for(const l of livros){
     const c=cortarLivro(l);
     expect(soma(c.blocos),l.id).toBeLessThanOrEqual(soma(l.blocos)*FRACAO_ABERTA+1);
     expect(c.previa.fracao,l.id).toBeLessThanOrEqual(FRACAO_ABERTA+.001);
-    expect(c.previa.fracao,l.id).toBeGreaterThan(.1);
+    expect(c.previa.fracao,l.id).toBeGreaterThan(.05);
     expect(c.blocos.length,l.id).toBeGreaterThan(0);
   }
 });

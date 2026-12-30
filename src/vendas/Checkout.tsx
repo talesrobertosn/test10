@@ -9,7 +9,7 @@ import {cpfValido,dia,explicar,FalhaCompra,formatarCpf,hora,type Meio} from "./c
 import {IconeCartao,IconePix} from "./IconesPagamento";
 import {cobranca,economia,porMes,reais,type Plano} from "./planos";
 import {servico} from "./servico";
-import {condicoes} from "./termos";
+import {CIENCIA,condicoes} from "./termos";
 import type {Compra} from "./usarCompra";
 import "./checkout.css";
 
@@ -58,7 +58,7 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
   const caixa=useRef<HTMLDialogElement>(null),titulo=useRef<HTMLHeadingElement>(null),vivo=useRef(true);
   const [meio,escolher]=useState<Meio>("pix");
   const [cpf,digitar]=useState("");
-  const [aceite,aceitar]=useState(false);
+  const [aceite,aceitar]=useState(false),[ciente,entender]=useState(false);
   const [ocupado,ocupar]=useState(false);
   const [erro,mostrar]=useState<{texto:string;entrar?:boolean}|null>(null);
   const [copiado,marcar]=useState(false);
@@ -82,7 +82,7 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
   useEffect(()=>{if(primeira.current){primeira.current=false;return}mostrar(null);titulo.current?.focus({preventScroll:true});if(caixa.current) caixa.current.scrollTop=0},[etapa]);
 
   const cpfCheio=cpf.replace(/\D/g,"").length===11,cpfErrado=cpfCheio&&!cpfValido(cpf);
-  const pronto=aceite&&!ocupado&&(meio==="cartao"||cpfValido(cpf));
+  const pronto=aceite&&ciente&&!ocupado&&(meio==="cartao"||cpfValido(cpf));
   const trocar=(m:Meio)=>{escolher(m);aceitar(false);mostrar(null);if(m==="cartao") digitar("")};
   const sair=()=>{if(!ocupado) fechar()};
 
@@ -154,6 +154,10 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
           <input name="ck-cpf" inputMode="numeric" autoComplete="off" maxLength={14} placeholder="000.000.000-00" value={cpf} disabled={ocupado}
             aria-invalid={cpfErrado} aria-describedby="ck-cpf-ajuda" onChange={e=>{digitar(formatarCpf(e.target.value));mostrar(null)}}/>
           <small id="ck-cpf-ajuda" className={cpfErrado?"ck__erro":undefined}>{cpfErrado?"Este CPF não é válido. Confira os números.":`Vai para o Mercado Pago gerar o código. Não fica guardado no ${MARCA.nome}.`}</small></label>}
+        <section className="ck__ciencia" aria-labelledby="ck-ciencia"><h3 id="ck-ciencia">Antes de pagar, leia</h3>
+          <ul>{CIENCIA.map(x=><li key={x}>{x}</li>)}</ul></section>
+        <label className="ck__aceite"><input type="checkbox" checked={ciente} disabled={ocupado} onChange={e=>entender(e.target.checked)}/>
+          <span>Li e entendi os pontos acima. Vou usar o site <strong>só para estudar</strong>, nunca com pacientes.</span></label>
         <label className="ck__aceite"><input type="checkbox" checked={aceite} disabled={ocupado} onChange={e=>aceitar(e.target.checked)}/>
           <span>Li e aceito as <a href="#/condicoes-assinatura" target="_blank" rel="noopener noreferrer">Condições da Assinatura</a> (versão {condicoes.versao}) e os <a href="#/termos" target="_blank" rel="noopener noreferrer">Termos de uso</a>, para este plano e este valor{meio==="cartao"?", com renovação automática":""}.</span></label>
         <button type="submit" className="botao vd-botao-destaque botao--largo ck__cta" disabled={!pronto}>
@@ -183,7 +187,7 @@ export default function Checkout({plano,compra,fechar}:{plano:Plano;compra:Compr
       {(etapa==="expired"||etapa==="rejected"||etapa==="cancelled"||etapa==="refunded")&&<div className="ck__estado">
         <h2 id="ck-titulo" ref={titulo} tabIndex={-1}>{FINAIS[etapa][0]}</h2>
         <p>{FINAIS[etapa][1]}</p>
-        <button type="button" className="botao vd-botao-verde botao--largo" disabled={ocupado} onClick={()=>{mostrar(null);aceitar(false);compra.esquecerPix()}}>Escolher de novo como pagar</button>
+        <button type="button" className="botao vd-botao-verde botao--largo" disabled={ocupado} onClick={()=>{mostrar(null);aceitar(false);entender(false);compra.esquecerPix()}}>Escolher de novo como pagar</button>
         {etapa==="expired"&&<button type="button" className="botao vd-botao-contorno botao--largo" disabled={ocupado} onClick={()=>void conferirPix()}>{ocupado?"Conferindo…":"Já paguei, conferir de novo"}</button>}
       </div>}
       <div role="status">{erro&&<p className="ck__mensagem">{erro.texto} {erro.entrar&&<a href="#/conta" onClick={()=>guardarVoltar({rota:"/planos?plano="+plano.id})}>Entrar de novo</a>}</p>}</div>

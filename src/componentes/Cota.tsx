@@ -12,7 +12,7 @@ import "./convite.css";
 const NOMES:Record<Tipo,[string,string]>={questao:["questão grátis","questões grátis"],flashcard:["flashcard grátis","flashcards grátis"]};
 const VANTAGENS=[
   [CalendarDays,"Cronograma até a prova: a lista de cada dia já vem pronta"],
-  [LibraryBig,"Todos os resumos, até o fim"],
+  [LibraryBig,"Resumos até o fim, flashcards, provas inteiras e caderno de erros"],
   [ListOrdered,"A lista inteira dos temas que mais caem"],
   [Users,"Como a turma respondeu cada questão"]
 ] as const;
@@ -29,7 +29,7 @@ function JanelaCota({tipo,falha,fechar}:{tipo:Tipo;falha:boolean;fechar:()=>void
   </Janela>;
   return <Janela titulo={`Você fez ${tipo==="questao"?"as":"os"} ${n} ${nome}`} fechar={fechar}>
     <div className="cota-topo"><Retrato cena="leitura" src={azul} alt="" width="92" height="92" loading="lazy" decoding="async"/>
-      <p>Bom trabalho! Você ainda pode rever os comentários das questões respondidas, consultar o caderno de erros e acompanhar seu desempenho.</p></div>
+      <p>Bom trabalho! Você ainda pode acompanhar seu desempenho, ler o começo dos resumos e participar do Simulado Nacional.</p></div>
     {saldo?.libera?<RelogioCota libera={saldo.libera}/>:<p>A cota volta em 24 horas.</p>}
     <h3 className="cota-titulo">Quem assina continua sem limite e tem também:</h3>
     <ul className="cota-lista">{VANTAGENS.map(([Icone,texto])=><li key={texto}><Icone aria-hidden="true"/>{texto}</li>)}</ul>

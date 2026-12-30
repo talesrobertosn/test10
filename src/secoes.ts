@@ -30,7 +30,6 @@ export const secoes: Secao[] = [
   { id: "favoritas", nome: "Favoritas", grupo: "Estudar", resumo: "As questões que você marcou para guardar.", pronto: true },
   { id: "erros", nome: "Caderno de erros", grupo: "Acompanhar", resumo: "Volte aos pontos em que teve dificuldade.", pronto: true },
   { id: "temas", nome: "Temas que mais caem", grupo: "Acompanhar", resumo: "Explore os assuntos das questões classificadas.", pronto: true },
-  { id: "emergencia", nome: "Emergência por peso", grupo: "Plantão", resumo: "Folha de emergência com doses por peso.", pronto: false, falta: "As doses brasileiras precisam ser escritas a partir da fonte e revisadas pela equipe médica." },
   { id: "sobre", nome: "Sobre o banco", grupo: "Projeto", resumo: `Como o ${MARCA.nome} ajuda na preparação para a prova de título.`, pronto: true },
   { id: "creditos", nome: "Direitos autorais e fontes", grupo: "Projeto", resumo: "Projetos abertos que servem de base.", pronto: true }
 ];

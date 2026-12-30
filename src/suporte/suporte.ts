@@ -3,7 +3,7 @@
  * A função do servidor (supabase/functions/_shared/suporte.ts) repete os ids e os títulos: mudar aqui exige mudar lá,
  * e suporte.test.ts confere.
  */
-export type IdMotivo="pagar"|"assinatura"|"acesso"|"questao"|"dados"|"outro";
+export type IdMotivo="pagar"|"assinatura"|"acesso"|"questao"|"dados"|"direitos"|"outro";
 export type Motivo={id:IdMotivo;titulo:string;descricao:string;exemplo:string;dicas:readonly string[];pagamento?:true};
 export const MOTIVOS:readonly Motivo[]=[
   {id:"pagar",titulo:"Não consegui assinar ou pagar",descricao:"Erro no Pix, no cartão ou no botão de assinar.",pagamento:true,
@@ -25,15 +25,25 @@ export const MOTIVOS:readonly Motivo[]=[
     exemplo:"Ex.: seria ótimo poder separar os flashcards por tema.",
     dicas:["Pode escrever do seu jeito"]}
 ];
+/**
+ * Pedido de autor, editora ou banca (#/contato?assunto=direitos-autorais). Fica fora de MOTIVOS porque a função do servidor
+ * ainda não tem este id: ela o recebe como "outro", e por isso a mensagem já sai identificada (marcarDireitos).
+ */
+export const DIREITOS:Motivo={id:"direitos",titulo:"Direitos autorais",descricao:"Correção ou retirada de conteúdo de sua titularidade.",
+  exemplo:"Ex.: a figura desta página é da minha obra e peço a retirada.",
+  dicas:["A página ou a questão, e o conteúdo ou a figura","A obra: título, edição, autor ou editora","Se você é titular ou representa quem é","O que você pede: correção, crédito ou retirada"]};
+export const MOTIVOS_DA_TELA:readonly Motivo[]=[...MOTIVOS.slice(0,-1),DIREITOS,MOTIVOS[MOTIVOS.length-1]];
+export const TEXTO_DIREITOS="Página ou questão:\nConteúdo ou figura:\nObra (título, edição, autor ou editora):\nSou titular ou represento:\nO que peço (correção, crédito ou retirada):";
+export const marcarDireitos=(texto:string)=>"[Direitos autorais] Pedido de correção ou retirada\n\n"+texto;
 export const PLANOS_SUPORTE=["Mensal","Semestral","Anual","Não sei"] as const;
 export const MEIOS_SUPORTE=["Pix","Cartão","Não cheguei a escolher"] as const;
-export const motivo=(id:IdMotivo)=>MOTIVOS.find(m=>m.id===id)??MOTIVOS[MOTIVOS.length-1];
+export const motivo=(id:IdMotivo)=>MOTIVOS_DA_TELA.find(m=>m.id===id)??MOTIVOS[MOTIVOS.length-1];
 
 /** O motivo que a página abre, pelo link que trouxe a pessoa (?assunto=… ou ?questao=…). */
 export function motivoInicial(consulta:URLSearchParams):IdMotivo{
   if(consulta.has("questao")) return "questao";
   const assunto=consulta.get("assunto");
-  return assunto==="exclusao-conta"?"dados":assunto==="assinatura"||assunto==="pagar"||assunto==="acesso"?assunto:"outro";
+  return assunto==="exclusao-conta"?"dados":assunto==="direitos-autorais"?"direitos":assunto==="assinatura"||assunto==="pagar"||assunto==="acesso"?assunto:"outro";
 }
 /** Pedido de exclusão: o único caso em que a mensagem já vem escrita. */
 export const TEXTO_EXCLUSAO="Solicito a exclusão da minha conta e dos dados pessoais associados.";

@@ -1,6 +1,7 @@
 import {EsperaDaRota} from "../componentes/EsperaTurma";
 import {guardarVoltar,rotaAtual} from "../treino/passagem";
 import {questoesComConta,usarSituacao} from "../treino/situacaoConta";
+import {GRATIS,LIMITES} from "../treino/cota";
 import {ARQUIVO_ACERVO} from "../marca";
 import {useRef,useState} from "react";
 import {ArrowRight,FolderOpen,LockKeyhole,Trash2} from "lucide-react";
@@ -30,7 +31,7 @@ export function MeuAcervo({embutido=false}:{embutido?:boolean}){
   if(questoesComConta()&&situacao==="visitante")return <section className="meu-acervo">
     <div className="meu-acervo__texto">
       <Titulo>Crie sua conta para abrir as questões</Titulo>
-      <p>As provas da SBA e de concursos ficam disponíveis para quem tem cadastro.</p>
+      <p>{LIMITES?`A conta grátis responde ${GRATIS.questao} questões a cada 24 horas. As provas inteiras fazem parte do plano.`:"As provas da SBA e de concursos ficam disponíveis para quem tem cadastro."}</p>
       <div className="meu-acervo__acoes">
         <a className="mesa-botao" href="#/conta/criar" onClick={()=>guardarVoltar({rota:rotaAtual()})}>Criar conta<ArrowRight size={16} aria-hidden="true"/></a>
         <a className="mesa-link" href="#/conta" onClick={()=>guardarVoltar({rota:rotaAtual()})}>Já tenho conta</a>

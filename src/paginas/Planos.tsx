@@ -127,7 +127,7 @@ export default function Planos(){
     {LIMITES&&<section className="vd-secao" aria-labelledby="vd-compara">
       <Cabeca id="vd-compara" sobre="Conta grátis ou assinatura" titulo={<>O que abre <em>em cada uma.</em></>}>Dá para estudar todos os dias sem pagar. A assinatura tira os limites e abre o cronograma, os resumos inteiros e a lista completa do que mais cai.</Cabeca>
       <Comparacao/>
-      <p className="vd-nota">As {GRATIS.questao} questões e os {GRATIS.flashcard} flashcards voltam 24 horas depois do primeiro. Refazer e revisar também contam.</p>
+      <p className="vd-nota">As {GRATIS.questao} questões voltam 24 horas depois da primeira. Refazer e revisar também contam.</p>
     </section>}
     <Garantia/>
     <Duvidas/>
@@ -325,11 +325,12 @@ function Duvidas(){
     ["Qual é a diferença entre TEA e TSA?",<>{MARCA.titulos} {MARCA.independencia}</>],
     ["Qual plano escolher?",<>Os três liberam os mesmos recursos. O mensal custa {reais(m.centavos)} por mês. O semestral, {reais(s.centavos)} a cada 6 meses, o que dá {reais(porMes(s))} por mês. O anual, {reais(a.centavos)} por ano, o que dá {reais(porMes(a))} por mês. Se você ainda não sabe quanto tempo vai estudar, comece pelo mensal.</>],
     ...(!vendasAbertas?[["Já posso assinar?",<>Ainda não. Esta página mostra os planos e os valores, mas nenhum pagamento é aceito. Enquanto isso, <a href="#/treinar">{LIMITES?"treine com a conta grátis":"treine à vontade"}</a>.</>] as [string,ReactNode]]:[]),
-    ...(LIMITES?[["O que dá para usar sem pagar?",<>Com a conta grátis, você responde {GRATIS.questao} questões e estuda {GRATIS.flashcard} flashcards a cada 24 horas, com revisão, caderno de erros e desempenho. A tabela acima mostra tudo.</>],
+    ...(LIMITES?[["O que dá para usar sem pagar?",<>Com a conta grátis, você responde {GRATIS.questao} questões a cada 24 horas, vê o seu desempenho, entra no ranking e faz o Simulado Nacional quando houver edição aberta. Também lê o começo dos resumos e da lista de temas. Provas inteiras, flashcards, revisão do dia, caderno de erros e cronograma são do plano. A tabela acima mostra tudo.</>],
       ["O que acontece com os meus dados se eu parar de assinar?",<>Suas respostas, revisões e o cronograma que você montou continuam guardados. A conta volta a ser grátis, e o que é do plano reabre se você assinar de novo.</>]] as [string,ReactNode][]:[]),
     ["O plano renova sozinho?",<>No cartão, sim, no fim de cada período, até você cancelar nesta página. No Pix, não: é um pagamento único. Nos 7 dias finais do Pix, dá para pagar o período seguinte ou passar para o cartão, sem perder nenhum dia.</>],
     ["Quais provas posso estudar?",<>ME1, ME2, ME3, TEA, TSA e concursos. Parte das provas não tem gabarito publicado e não entra na nota.</>],
-    ["Todas as questões têm comentário?",<>Não. Quando disponível, o comentário acompanha a questão.</>],
+    ["Quem faz o site?",<>O {MARCA.nome} é um projeto independente, criado e mantido por Tales Roberto, médico e criador também do OrtoQuestões. Ele não é anestesista, e por isso os comentários citam o livro e a página para você conferir. <a href="#/sobre">Conheça o projeto</a>.</>],
+    ["Todas as questões têm comentário?",<>Não. Quando disponível, o comentário acompanha a questão. Ele é feito com inteligência artificial e cita o livro e a página, para você conferir na fonte. Serve só para estudar, nunca para atender pacientes.</>],
     ["Como funcionam os simulados?",<>Você pode treinar com tempo marcado. Questões autorais, quando disponíveis, são identificadas separadamente.</>],
     ["Posso usar junto com um curso?",<>Pode. O {MARCA.nome} não é um curso: é onde você treina com as provas e organiza o que estudar a cada dia.</>],
     ["Funciona no celular?",<>Sim, no celular, no tablet e no computador, sem instalar nada.</>],

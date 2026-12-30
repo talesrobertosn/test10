@@ -11,7 +11,7 @@ import {aoMudarConta,contaAtiva} from "./situacaoConta";
 export const LIMITES=import.meta.env.VITE_LIMITES_HABILITADOS==="true";
 export type Tipo="questao"|"flashcard";
 /** Só para os textos. O número que vale é o do servidor. */
-export const GRATIS:Record<Tipo,number>={questao:20,flashcard:10};
+export const GRATIS:Record<Tipo,number>={questao:10,flashcard:0};
 /** O que a conta grátis dá, para os convites (do Orto, fraseGratis em src/config.ts). */
 export const fraseGratis=LIMITES?GRATIS.questao+" questões a cada 24 horas, sem cartão.":"Sem cartão.";
 /** Contas criadas antes da abertura das vendas: o mesmo prazo está em acesso_config.antigas_ate, no servidor. */

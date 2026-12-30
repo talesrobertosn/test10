@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from "react"
 import {createPortal} from "react-dom"
 import {chaveDados,chaveSessao,gravar,ler,lerDados} from "../../treino/historico"
-import {chaveConquistas,lerGuardado,usarAlbum,NIVEIS,type Item} from "../../treino/conquistas/album"
+import {chaveConquistas,lerAlbum,usarAlbum,NIVEIS,type Item} from "../../treino/conquistas/album"
 import {Medalha} from "../../treino/conquistas/Medalha"
 import type {Dados,Questao} from "../../treino/tipos"
 import {chaveDoDia} from "../../util/dia"
@@ -17,7 +17,7 @@ const chave=()=>chaveDados+":metas:v1"
 const chaveOpcao=()=>chaveDados+":avisar-metas:v1"
 const metasLigadas=()=>ler(chaveOpcao(),true)
 const memoria=()=>limites(ler(chave(),null))
-const fila=()=>lerGuardado(ler(chaveConquistas,null))
+const fila=()=>lerAlbum(ler(chaveConquistas,null))
 function livre(){
   if(document.visibilityState!=="visible"||document.activeElement?.matches("input,textarea,select,[contenteditable=true]")||
     document.querySelector('dialog[open],[role=dialog][aria-modal=true],.aviso-cookies,.ped-simulado'))return false

@@ -154,7 +154,7 @@ test("suporte e cadastro com confirmação PKCE local",async()=>{
   expect((await c.rpc("ped_meu_acesso")).error).toBeTruthy()
 })
 test("Pix local, desistência e cartão sem redirecionamento externo",async()=>{
-  const body={plano:"mensal",aceite_confirmado:true,aceite_termos_versao:"2026-12-27",cpf:"12345678909"}
+  const body={plano:"mensal",aceite_confirmado:true,aceite_termos_versao:"2026-12-30",cpf:"12345678909"}
   const pix=lerPix((await g.functions.invoke("criar-pix",{body})).data)
   const consultar=c=>c.functions.invoke("criar-pix",{body:{pedido_id:pix.pedido}})
   expect((await consultar(s)).error).toBeTruthy()

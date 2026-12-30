@@ -40,7 +40,7 @@ function semente(pasta){
   })
   writeFileSync(join(pasta,"acessos.txt"),linhas.join("\n")+"\n",{flag:"wx",mode:0o600})
   return {contas,sessoes:[],links:[],edicoes:[],provas:[],avisos:[],relatos:[],avaliacoes:[],emails:[],pedidos:[],
-    metas:[],anotacoes:[],visitas:[],fora:[],notas:[],config:{vendas:true,limite:true,questoes:20,flashcards:10,
+    metas:[],anotacoes:[],visitas:[],fora:[],notas:[],config:{vendas:true,limite:true,questoes:10,flashcards:10,
       atualizado:agora(),antigas_antes:null,antigas_ate:null,antigas:0,mudancas:[]}}
 }
 

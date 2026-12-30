@@ -1,4 +1,4 @@
-import {copiaManual,somenteLogin,type configurarConta} from "./configConta";
+import {copiaManual,somenteLogin,vendaLigada,type configurarConta} from "./configConta";
 import type {Questao} from "./tipos";
 
 declare const __CONTA_PED__:ReturnType<typeof configurarConta>;
@@ -6,8 +6,8 @@ declare const __CONTA_PED__:ReturnType<typeof configurarConta>;
 export const autenticacao=()=>typeof __CONTA_PED__==="undefined"?null:__CONTA_PED__;
 /** Ranking, edição, turma, Simulado Nacional e painel: pedem as tabelas no servidor. */
 export const contaPed=()=>copiaManual?null:autenticacao();
-/** O acervo continua exigindo login mesmo quando a cobrança está disponível. */
-export const contaDeVendas=()=>somenteLogin&&import.meta.env.VITE_PAGAMENTOS_HABILITADOS!=="true"?null:autenticacao();
+/** Venda e limites da conta grátis: valem quando a publicação liga uma das chaves de venda. */
+export const contaDeVendas=()=>somenteLogin&&!vendaLigada?null:autenticacao();
 
 /** Bucket público das imagens enviadas pelo administrador (migração edicoes_questoes). */
 export const BUCKET="anestesio-questoes";

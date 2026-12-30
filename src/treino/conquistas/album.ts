@@ -10,17 +10,19 @@ import {calcular,type Emblema,type SessaoLocal} from "./motor";
 
 /** Famílias do armário, na ordem em que aparecem. Cada emblema ilustrado pertence a uma só. */
 export const FAMILIAS=[
-  {id:"passos",titulo:"Primeiros passos",ids:[1,3,13,21,23]},
-  {id:"constancia",titulo:"Constância",ids:[27,2,38,28,63,14,62,36,39,15,16]},
-  {id:"sessoes",titulo:"Questões e sessões",ids:[4,65,25,26,72,48,33,71,41,70,44,67,29,64,11,9,12,69,34,66,22]},
-  {id:"revisao",titulo:"Revisão",ids:[6,40,30,68,46,45,10,17,42,32,61]},
+  {id:"passos",titulo:"Primeiros passos",ids:[1,3,13,21,23,92,94]},
+  {id:"constancia",titulo:"Constância",ids:[27,2,38,28,63,14,62,36,39,15,16,77,78,79]},
+  {id:"sessoes",titulo:"Questões e sessões",ids:[4,65,25,26,72,48,33,71,41,70,44,67,29,64,11,9,12,69,34,66,22,91,90,96,80]},
+  {id:"revisao",titulo:"Revisão",ids:[6,40,30,68,46,45,10,17,42,32,61,93]},
   {id:"areas",titulo:"Áreas do acervo",ids:[37,19,24,43,35,8,20]},
-  {id:"temas",titulo:"Grandes temas",ids:[49,50,51,52,53,54,55,56,57,58]},
-  {id:"biblioteca",titulo:"Biblioteca",ids:[5,7,31,60,18,47,59]}
+  {id:"temas",titulo:"Grandes temas",ids:[49,50,51,52,53,54,55,56,57,58,95]},
+  {id:"biblioteca",titulo:"Biblioteca",ids:[5,7,31,60,18,47,59]},
+  {id:"plantao",titulo:"Plantão",ids:[74,75,76,73]},
+  {id:"provas",titulo:"Provas e bancas",ids:[81,82,83,84,85,86,87,88,89]}
 ] as const;
 export type Nivel="comum"|"raro"|"lendario";
 export const NIVEIS:Record<Nivel,string>={comum:"Comum",raro:"Raro",lendario:"Lendário"};
-const RAROS=new Set([2,4,8,12,14,24,25,29,30,31,33,34,38,41,42,43,44,46,47,49,50,51,52,53,54,55,56,57,58,61,62,65,69,70]),LENDARIOS=new Set([20,26,28,35,36,45,48,59,60,63,64,66,67,68,71,72]);
+const RAROS=new Set([2,4,8,12,14,24,25,29,30,31,33,34,38,41,42,43,44,46,47,49,50,51,52,53,54,55,56,57,58,61,62,65,69,70,73,74,75,76,78,82,84,85,86,87,88,89,90,92,94,95]),LENDARIOS=new Set([20,26,28,35,36,45,48,59,60,63,64,66,67,68,71,72,79,80,83,91,93,96]);
 /** Secretos: só mostram a arte e a regra depois de conquistados. */
 const SECRETOS=new Set([15,16,17,39]);
 export const VITRINE_MAXIMO=3;
@@ -36,12 +38,22 @@ const peso={comum:1,raro:2,lendario:3};
  */
 export const chaveConquistas="anestesio:conquistas:v1";
 export type Guardado={ganhas:Record<string,number>;pendentes:number[];avisos:boolean};
-export function lerGuardado(valor:unknown):Guardado|null{
+export function lerAlbum(valor:unknown):Guardado|null{
   const g=valor as Partial<Guardado>|null;
   if(!g||typeof g.ganhas!=="object"||!g.ganhas||Array.isArray(g.ganhas))return null;
   const ganhas=Object.fromEntries(Object.entries(g.ganhas).filter(([id,em])=>/^\d+$/.test(id)&&Number.isFinite(em)));
   return {ganhas,avisos:g.avisos!==false,
     pendentes:Array.isArray(g.pendentes)?g.pendentes.filter(id=>Number.isInteger(id)&&String(id) in ganhas):[]};
+}
+/**
+ * O ranking (Perfil.tsx) lê por aqui. O servidor só aceita emblemas até este número: os de cima ficam no armário,
+ * mas não vão para o lado do apelido. Subir junto com a migração 20261230130000 e o filtro de ranking/api.ts.
+ */
+export const ULTIMO_NO_RANKING=72;
+export function lerGuardado(valor:unknown):Guardado|null{
+  const g=lerAlbum(valor);
+  return g&&{...g,pendentes:g.pendentes.filter(id=>id<=ULTIMO_NO_RANKING),
+    ganhas:Object.fromEntries(Object.entries(g.ganhas).filter(([id])=>Number(id)<=ULTIMO_NO_RANKING))};
 }
 /** A primeira leitura importa o passado em silêncio. Depois, cada emblema novo entra na fila de avisos uma vez. */
 export function reconciliar(guardado:Guardado|null,ganhos:number[],agora:number):Guardado{
@@ -102,9 +114,9 @@ export function usarAlbum(dados:Dados,questoes:Questao[]){
     ultimo={dados,questoes,dia,marca,valor};
     return valor;
   },[agora,dados,questoes]);
-  const [guardado,guardar]=useState(()=>lerGuardado(ler(chaveConquistas,null)));
+  const [guardado,guardar]=useState(()=>lerAlbum(ler(chaveConquistas,null)));
   useEffect(()=>{
-    const atual=lerGuardado(ler(chaveConquistas,null));
+    const atual=lerAlbum(ler(chaveConquistas,null));
     const novo=reconciliar(atual,base.emblemas.filter(e=>e.ganhou).map(e=>e.id),Date.now());
     if(novo!==atual)gravar(chaveConquistas,novo);
     guardar(novo);
@@ -117,7 +129,7 @@ export function usarAlbum(dados:Dados,questoes:Questao[]){
   }),[base,guardado]);
   return {...base,emblemas,avisos:guardado?.avisos!==false,recarregar:()=>atualizar(Date.now()),
     ligarAvisos(ligado:boolean){
-      const atual=lerGuardado(ler(chaveConquistas,null))??reconciliar(null,[],0);
+      const atual=lerAlbum(ler(chaveConquistas,null))??reconciliar(null,[],0);
       const novo={...atual,avisos:ligado,pendentes:ligado?atual.pendentes:[]};
       gravar(chaveConquistas,novo);guardar(novo);
     }};

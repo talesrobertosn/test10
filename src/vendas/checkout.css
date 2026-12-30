@@ -66,3 +66,6 @@
 }
 @keyframes ck-viva{0%,42%,73%,100%{translate:0 0;rotate:0deg}12%{translate:0 2%;rotate:-3deg}27%{translate:0 -10%;rotate:3deg}56%{translate:0 -4%;rotate:-2deg}}
 @keyframes ck-taca{0%,100%{translate:0 0}24%,50%{translate:0 -13%}40%{translate:0 -7%}}
+.ck__ciencia{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 28%,transparent);border-radius:14px;padding:14px 16px}
+.ck__ciencia h3{margin:0 0 8px;font-size:1rem}
+.ck__ciencia ul{margin:0;list-style:disc;padding-left:1.1em;display:grid;gap:6px;font-size:.92rem;line-height:1.45}

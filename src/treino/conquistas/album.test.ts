@@ -1,5 +1,5 @@
 import {describe,it,expect,beforeEach,vi} from "vitest";
-import {FAMILIAS,emQuestao,lerGuardado,nivelDe,ordenarPendentes,reconciliar} from "./album";
+import {FAMILIAS,emQuestao,lerAlbum,lerGuardado,nivelDe,ordenarPendentes,reconciliar} from "./album";
 import {TEMAS_COM_EMBLEMA,calcular} from "./motor";
 import {ehArea} from "../temas/areas";
 import {normalizarPerfil} from "../minha/perfil";
@@ -12,9 +12,9 @@ const t=(id:string,certa=true,data=agora-1000):Tentativa=>({id,data,modo:"treino
 const dados=(historico:Tentativa[]):Dados=>({historico,notas:{},favoritas:[]});
 
 describe("Armário de emblemas",()=>{
-  it("cada um dos 72 emblemas ilustrados tem regra e pertence a uma só família",()=>{
+  it("cada um dos 96 emblemas ilustrados tem regra e pertence a uma só família",()=>{
     const ids=calcular(dados([]),[],[],agora).emblemas.map(e=>e.id).sort((a,b)=>a-b);
-    expect(ids).toEqual(Array.from({length:72},(_,i)=>i+1));
+    expect(ids).toEqual(Array.from({length:96},(_,i)=>i+1));
     expect(FAMILIAS.flatMap(f=>[...f.ids]).sort((a,b)=>a-b)).toEqual(ids);
   });
   it("cada grande tema da especialidade tem o seu emblema, com 50 questões diferentes",()=>{
@@ -102,6 +102,55 @@ describe("Conquistas guardadas e avisos",()=>{
     expect(nivelDe(20)).toBe("lendario");
     expect(lerGuardado({ganhas:[1]})).toBeNull();
     expect(lerGuardado({ganhas:{1:5,x:2},pendentes:[1,9,"a"]})).toEqual({ganhas:{1:5},pendentes:[1],avisos:true});
+  });
+});
+
+describe("Emblemas de 73 a 96",()=>{
+  const DIA=86400000;
+  const caderno=(id:string,n:number,extra:Partial<Questao["prova"]>={},tema="Farmacologia")=>
+    Array.from({length:n},(_,i):Questao=>({...q(i+1,tema),id:id+":"+(i+1),prova:{...prova,id,...extra}}));
+  const v=(h:Tentativa[],questoes:Questao[],n:number,d:Partial<Dados>={})=>
+    calcular({...dados(h),...d},questoes,[],agora).emblemas.find(e=>e.id===n)!;
+  it("cada um tem arte, nome único e começa bloqueado",()=>{
+    const todos=calcular(dados([]),[],[],agora).emblemas,arte=Object.keys(import.meta.glob("../../arte/emblemas/*.webp"));
+    for(const e of todos)expect(arte,e.nome).toContain(`../../arte/emblemas/${String(e.id).padStart(2,"0")}.webp`);
+    expect(new Set(todos.map(e=>e.nome)).size).toBe(todos.length);
+    expect(todos.filter(e=>e.id>72).every(e=>!e.ganhou&&e.valor===0)).toBe(true);
+  });
+  it("provas inteiras, anos, degraus, bancas e formatos contam questões diferentes",()=>{
+    const a=caderno("a",2),h=a.map(x=>t(x.id));
+    expect(v(h,a,81).ganhou).toBe(true);
+    expect(v(h.slice(1),a,81).ganhou).toBe(false);
+    const anos=Array.from({length:10},(_,i)=>caderno("p"+i,1,{ano:2016+i})[0]);
+    expect(v(anos.map(x=>t(x.id)),anos,84).ganhou).toBe(true);
+    expect(v(anos.map(x=>t(x.id)),anos,82).ganhou).toBe(true);
+    const me=["me1","me2","me3"].flatMap(m=>caderno(m,60,{modalidade:m as "me1"}));
+    expect(v(me.map(x=>t(x.id)),me,85)).toMatchObject({valor:150,ganhou:true});
+    const tea=caderno("tea",100,{modalidade:"tea"}).map(x=>({...x,formato:"vf" as const}));
+    expect(v(tea.map(x=>t(x.id)),tea,86).ganhou).toBe(true);
+    expect(v(tea.map(x=>t(x.id)),tea,89).valor).toBe(100);
+    expect(v(tea.map(x=>t(x.id)),tea,87).valor).toBe(0);
+  });
+  it("horários, fins de semana, meses e dias firmes usam o dia de São Paulo",()=>{
+    const as=(dia:string,hora:string)=>t("p:1",true,Date.parse(dia+"T"+hora+":00:00-03:00"));
+    expect(v([as("2026-12-01","02")],[],73).valor).toBe(1);
+    expect(v([as("2026-12-01","08"),as("2026-12-01","20"),as("2026-12-02","08")],[],76).valor).toBe(1);
+    expect(v([as("2026-12-19","09"),as("2026-12-20","23"),as("2026-12-18","23")],[],77).valor).toBe(2);
+    expect(v([1,2,3,4,5,6].map(m=>as("2026-0"+m+"-10","09")),[],78).ganhou).toBe(true);
+    const firme=Array.from({length:7},(_,d)=>Array.from({length:20},(_,i)=>t("p:"+i,i<14,agora-d*DIA-1000-i))).flat();
+    expect(v(firme,[],90).ganhou).toBe(true);
+    expect(v(firme.slice(1),[],90).valor).toBe(6);
+  });
+  it("confiança, favoritas, notas e acertos diferentes",()=>{
+    expect(v([{...t("p:1"),confianca:"seguro"},{...t("p:2"),confianca:"duvida"}],[],92).valor).toBe(1);
+    expect(v([],[],94,{favoritas:["a","b","a"]}).valor).toBe(2);
+    expect(v([],[],93,{notas:{a:"x",b:" "}}).valor).toBe(1);
+    expect(v([t("p:1"),t("p:1"),t("p:2",false)],[],96).valor).toBe(1);
+  });
+  it("o ranking só recebe o que o servidor aceita, e o armário guarda tudo",()=>{
+    const salvo={ganhas:{5:1,81:2},pendentes:[81],avisos:true};
+    expect(lerAlbum(salvo)).toEqual(salvo);
+    expect(lerGuardado(salvo)).toEqual({ganhas:{5:1},pendentes:[],avisos:true});
   });
 });
 

@@ -5,7 +5,12 @@ import {cabecalho,erro404} from "../sitePublico.ts";
 import type {Fonte} from "../conteudo.ts";
 import {aberturasDosResumos,comTexto,paginasDeBusca,textoDaTela,textoInicial,type PaginaDeBusca} from "../busca/index.ts";
 import {escapar,link,lista,pagina,type Link} from "../busca/pagina.ts";
-import {guias} from "./guias.ts";
+import {artigosDasProvas} from "../busca/guiasDeProva.ts";
+import {artigosDeEstudo} from "./guias.ts";
+import {CATEGORIAS,cartao,paginaDoArtigo} from "./artigos.ts";
+import {ARTE,css,js} from "./casca.ts";
+import {copyFileSync,mkdirSync,readFileSync} from "node:fs";
+import {dirname,join} from "node:path";
 
 type Publicas=ReturnType<typeof paginasPublicas>;
 const blogLink:Link=["blog/","Guias de estudo para o TEA e o TSA"];
@@ -40,18 +45,20 @@ export function gerar(base:string=MARCA.dominio,publicas=paginasPublicas([]),bus
     arquivos.set(p.caminho+"index.html",p.html);
   }
   busca.forEach(emitir);
-  const rota=(g:typeof guias[number])=>"blog/"+g.slug+"/";
-  const outros=(atual?:typeof guias[number])=>guias.filter(g=>g!==atual).map(g=>
-    `<section><h2>${link(base,rota(g),g.titulo)}</h2><p>${escapar(g.resumo)}</p></section>`).join("");
-  const links=lista(menu(publicas,busca).map(([c,n])=>link(base,c,n)));
-  emitir(pagina(base,...blogLink,"Use o banco de questões de anestesiologia para planejar o treino e revisar erros antes da prova de título.",
-    outros()+links,undefined,"Blog",{blogPost:guias.map(g=>({"@type":"BlogPosting",url:base+rota(g),headline:g.titulo}))}));
-  for(const g of guias){
-    const sumario=lista(g.passos.map(([t],i)=>`<a href="#passo-${i}">${escapar(t)}</a>`));
-    const passos=g.passos.map(([t,...ps],i)=>`<h2 id="passo-${i}">${escapar(t)}</h2>`+ps.map(p=>`<p>${escapar(p)}</p>`).join("")).join("");
-    emitir(pagina(base,rota(g),g.titulo,g.resumo,`<article>${sumario}${passos}</article>${outros(g)}${links}`,blogLink,"BlogPosting",
-      {headline:g.titulo,author:{"@type":"Organization",name:MARCA.nome,url:base},isPartOf:{"@type":"Blog",url:base+"blog/"}}));
-  }
+  // Os guias das provas chegam prontos em `busca`: a capa só lista o que foi mesmo publicado.
+  const todos=[...artigosDasProvas(base).filter(a=>caminhos.has(a.caminho)),...artigosDeEstudo];
+  const filtros=["",...CATEGORIAS].map(c=>`<button type="button" data-filtro="${c}" aria-pressed="${!c}">${c||"Todos"}</button>`).join("");
+  emitir(pagina(base,...blogLink,"Artigos sobre as provas, o que estudar e como organizar o treino em anestesiologia.",
+    `<form class="busca" role="search" data-controle hidden onsubmit="return false"><label for="busca">Buscar no blog</label><input id="busca" type="search" autocomplete="off" placeholder="TEA, temas que mais caem, plantão..."></form>
+<div class="filtros" role="group" aria-label="Filtrar por categoria" data-controle hidden>${filtros}</div>
+<p class="meta" id="contagem" role="status">${todos.length} artigos</p><ul class="cartoes">${todos.map(a=>cartao(base,a)).join("")}</ul>
+<p id="vazio" hidden>Nenhum artigo encontrado. Tente outra palavra ou escolha Todos.</p>
+<aside class="convite"><p>Depois da leitura, teste o que ficou.</p>${link(base,"#/treinar","Treinar questões")} ${link(base,"#/conta/criar","Criar conta")}</aside>
+<section><h2>Questões e provas</h2>${lista(menu(publicas,busca).map(([c,n])=>link(base,c,n)))}</section>`,
+    undefined,"Blog",{blogPost:todos.map(a=>({"@type":"BlogPosting",url:base+a.caminho,headline:a.titulo}))},{largo:true}));
+  for(const a of artigosDeEstudo)emitir(paginaDoArtigo(base,a,todos));
+  arquivos.set("blog/estilo.css",css);
+  arquivos.set("blog/pagina.js",js);
   const urls=[...caminhos].map(c=>`<url><loc>${escapar(base+c)}</loc>${datas.get(c)?`<lastmod>${datas.get(c)}</lastmod>`:""}</url>`);
   arquivos.set("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("\n")}</urlset>`);
@@ -93,15 +100,26 @@ export function blog(conteudo:Fonte,base:string,livros:Parameters<typeof paginas
       }
       for(const [fileName,source] of arquivos)this.emitFile({type:"asset",fileName,source});
     },
+    writeBundle(opcoes){
+      if(privado)return;
+      for(const [destino,origem] of Object.entries(ARTE)){
+        const arquivo=join(opcoes.dir!,destino);
+        mkdirSync(dirname(arquivo),{recursive:true});
+        copyFileSync(origem,arquivo);
+      }
+    },
     configureServer(server){
       server.middlewares.use((req,res,next)=>{
         const raiz=new URL(base).pathname;
         const url=req.url?.split("?")[0]??"";
         const caminho=url.slice(url.startsWith(raiz)?raiz.length:1);
         const nome=caminho.endsWith("/")?caminho+"index.html":caminho;
+        const arte=!privado&&ARTE[nome as keyof typeof ARTE];
+        if(arte){res.setHeader("Content-Type","image/webp");return void res.end(readFileSync(arte))}
         const arquivo=arquivos.get(nome);
         if(!arquivo)return next();
-        res.setHeader("Content-Type",(nome.endsWith(".xml")?"application/xml":nome.endsWith(".txt")?"text/plain":"text/html")+"; charset=utf-8");
+        const tipos:Record<string,string>={xml:"application/xml",txt:"text/plain",css:"text/css",js:"text/javascript"};
+        res.setHeader("Content-Type",(tipos[nome.slice(nome.lastIndexOf(".")+1)]??"text/html")+"; charset=utf-8");
         res.end(arquivo);
       });
     }

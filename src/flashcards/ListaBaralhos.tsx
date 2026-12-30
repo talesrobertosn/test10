@@ -7,13 +7,15 @@ import {EmblemaArea} from "../treino/temas/EmblemaArea";
 import {contar,montarFila,noRecorte,porArea,saldoDoDia,type Contagem} from "./fila";
 import {LIMITE_MAXIMO,mudarLimites,useEstudoSemLogin,useProgresso,type Progresso} from "./progresso";
 import {usarAcesso} from "../treino/niveis";
+import {LIMITES} from "../treino/cota";
+import {CorteConta} from "../componentes/ConviteConta";
 import type {ItemIndice} from "./tipos";
 
 /** A entrada: os baralhos por área e subtema, com o que há para hoje em cada um. */
 export function ListaBaralhos({ baralhos }: { baralhos: ItemIndice[] }) {
   const progresso = useProgresso();
   const [busca, buscar] = useState("");
-  const fechado = usarAcesso("flashcards") === "fechado";
+  const fechado = usarAcesso("flashcards") === "fechado", doPlano = fechado && LIMITES;
   const agora = Date.now();
   const saldo = saldoDoDia(progresso, agora);
   const semLogin = useEstudoSemLogin(progresso);
@@ -29,12 +31,12 @@ export function ListaBaralhos({ baralhos }: { baralhos: ItemIndice[] }) {
     <header className="fl-cabeca">
       <div>
         <h1>Flashcards</h1>
-        <p>{!baralhos.length ? "Pergunta na frente, resposta no verso, e cada cartão volta no dia certo."
+        <p>{doPlano || !baralhos.length ? "Pergunta na frente, resposta no verso, e cada cartão volta no dia certo."
           : total ? <>Para hoje, <strong>{total.toLocaleString("pt-BR")} {total === 1 ? "cartão" : "cartões"}</strong> em todos os baralhos.</> : "Tudo em dia. Os próximos cartões voltam na data marcada."}</p>
       </div>
-      {total > 0 && <a className="fl-mostrar" href="#/flashcards/estudar">Estudar tudo</a>}
+      {total > 0 && !doPlano && <a className="fl-mostrar" href="#/flashcards/estudar">Estudar tudo</a>}
     </header>
-    <nav className="fl-atalhos"><BotaoCartao/><a className="fl-link" href="#/flashcards/meus">Meus cartões</a><a className="fl-link" href="#/flashcards/agenda">Agenda de flashcards</a></nav>
+    {doPlano ? <CorteConta motivo="flashcards"/> : <nav className="fl-atalhos"><BotaoCartao/><a className="fl-link" href="#/flashcards/meus">Meus cartões</a><a className="fl-link" href="#/flashcards/agenda">Agenda de flashcards</a></nav>}
     {semLogin && <SemLogin {...semLogin} />}
     {!baralhos.length ? <div className="fl-vazio">
       <h2>Os primeiros baralhos estão chegando</h2>

@@ -1,6 +1,7 @@
 import {ehArea} from "../temas/areas";
+import {categoriaDaQuestao} from "../categorias";
 import {calcularStreak, META_STREAK_DIARIA, proximoMarco} from "../../estado/streak";
-import {chaveDoDia, somarDias, FUSO_DIA} from "../../util/dia";
+import {chaveDoDia, diaDaSemana, somarDias, FUSO_DIA} from "../../util/dia";
 import type {Dados, Questao} from "../tipos";
 import type {Rodada} from "../historico";
 import type {Estado} from "../sessao/motor";
@@ -27,6 +28,9 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
   let seguidos=0,melhorSerie=0,refeitas=0,volta=0,passado=0;
   const esclarecidas=new Set<string>(),fixadas=new Set<string>(),ultimoAcerto=new Map<string,number>(),areasDoDia=new Map<string,Set<string>>();
   const DIA=86400000;
+  let madrugada=0,comConfianca=0;
+  const diasDeManha=new Set<string>(),diasDeNoite=new Set<string>(),fins=new Set<string>(),acertadas=new Set<string>();
+  const notaDoDia=new Map<string,{n:number;certas:number}>();
   for(const q of questoes)if(temaValido(q.tema)){
     areas.add(q.tema);
     const t=porTema.get(q.tema)??{total:0,feitas:0};
@@ -38,7 +42,13 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     if(passado&&t.data-passado>=14*DIA)volta++;
     passado=t.data;
     if(h>=5&&h<12)matinal++;
-    if(h>=18)noite++;
+    if(h>=18){noite++;diasDeNoite.add(dia)}
+    if(h>=5&&h<12)diasDeManha.add(dia);
+    if(h<5)madrugada++;
+    if([0,6].includes(diaDaSemana(dia)))fins.add(dia);
+    if(t.confianca==="duvida"||t.confianca==="chute")comConfianca++;
+    if(t.certa===true)acertadas.add(t.id);
+    if(t.certa!==null){const n=notaDoDia.get(dia)??{n:0,certas:0};n.n++;if(t.certa)n.certas++;notaDoDia.set(dia,n)}
     const tema=indice.get(t.id)?.tema;
     if(t.certa!==null){
       avaliadas++;if(t.certa)certas++;
@@ -64,6 +74,23 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     if(t.certa===true)acertos++;
     anteriores.set(t.id,t);
   }
+  // Provas, anos, bancas e formatos saem das questões diferentes já respondidas: não dependem das sessões guardadas.
+  const porProva=new Map<string,{total:number;feitas:number}>(),anos=new Set<number>(),categorias=new Map<string,number>();
+  let blocosVF=0;
+  for(const q of questoes){
+    const p=porProva.get(q.prova.id)??{total:0,feitas:0};
+    p.total++;porProva.set(q.prova.id,p);
+    if(!anteriores.has(q.id))continue;
+    p.feitas++;
+    if(q.prova.tipo==="simulado")continue;
+    anos.add(q.prova.ano);
+    const c=categoriaDaQuestao(q);
+    if(c)categorias.set(c,(categorias.get(c)??0)+1);
+    if(q.formato==="vf")blocosVF++;
+  }
+  const provasInteiras=[...porProva.values()].filter(p=>p.feitas===p.total).length;
+  const feitasEm=(c:string)=>categorias.get(c)??0;
+  const degraus=["me1","me2","me3"].reduce((n,c)=>n+Math.min(50,feitasEm(c)),0);
   const completos=sessoes.filter(({rodada:r,estado:e})=>e?.fim && r.ids.length &&
     e.assinatura===r.modo+":"+r.ids.join("|") && r.ids.every(id=>e.itens[id]?.valor?.trim()));
   const mistas=completos.filter(({rodada:r})=>new Set(r.ids.map(id=>indice.get(id)?.tema??"").filter(temaValido)).size>1);
@@ -84,6 +111,11 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     const data=somarDias(dia,i-6);
     return {data,n:porDia.get(data)??0};
   });
+  const diaEVolta=[...diasDeManha].filter(d=>diasDeNoite.has(d)).length;
+  const meses=new Set([...porDia.keys()].map(d=>d.slice(0,7))).size;
+  const diasFirmes=[...notaDoDia.values()].filter(n=>n.n>=20&&n.certas/n.n>=.7).length;
+  const maiorTema=Math.max(0,...[...porTema.values()].map(t=>t.feitas));
+  const favoritas=new Set(dados.favoritas).size;
   // Em porcentagem, para o tamanho do banco não aparecer na barra do emblema.
   const parte=(n:number,de:number)=>Math.floor(100*n/de);
   const emblema=(id:number,nome:string,descricao:string,valor:number,meta=1):Emblema=>({id,nome,descricao,valor,meta,ganhou:valor>=meta});
@@ -104,7 +136,7 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     emblema(6,"Primeira revisão de erro","Refaça uma questão que errou.",erros),
     emblema(10,"Revisão de via aérea","Refaça uma questão de Via aérea e ventilação.",emergencia),
     emblema(17,"Dúvida revisada","Refaça uma questão em que marcou dúvida.",duvidas),
-    emblema(23,"Seleção pessoal","Mantenha cinco questões favoritas.",new Set(dados.favoritas).size,5),
+    emblema(23,"Seleção pessoal","Mantenha cinco questões favoritas.",favoritas,5),
     emblema(11,"10 questões seguidas","Complete uma sessão de dez questões ou mais.",Math.max(0,...completos.map(s=>s.rodada.ids.length)),10),
     emblema(9,"Sessão cronometrada","Complete um simulado com limite de tempo.",completos.filter(s=>s.rodada.modo==="simulado"&&s.estado!.limite>0).length),
     emblema(12,"Simulado completo","Entregue um simulado sem deixar questões em branco.",completos.filter(s=>s.rodada.modo==="simulado").length),
@@ -158,7 +190,31 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     emblema(69,"Cinco simulados","Entregue cinco simulados sem deixar questões em branco.",simulados,5),
     emblema(70,"200 respostas na semana","Responda 200 questões em sete dias corridos.",melhorSemana,200),
     emblema(71,"100 respostas no dia","Responda 100 questões em um só dia.",maiorDia,100),
-    emblema(72,"2.000 questões","Responda 2.000 questões diferentes.",anteriores.size,2000)
+    emblema(72,"2.000 questões","Responda 2.000 questões diferentes.",anteriores.size,2000),
+    emblema(73,"Coruja do plantão","Responda 30 questões entre meia-noite e 5h.",madrugada,30),
+    emblema(74,"Visita pré-anestésica","Responda 100 questões entre 5h e meio-dia.",matinal,100),
+    emblema(75,"Troca de plantão","Responda 100 questões entre 18h e meia-noite.",noite,100),
+    emblema(76,"Da indução ao despertar","Responda antes do meio-dia e depois das 18h no mesmo dia, em cinco dias.",diaEVolta,5),
+    emblema(77,"Sobreaviso","Responda em dez sábados ou domingos diferentes.",fins.size,10),
+    emblema(78,"Estado de equilíbrio","Responda em seis meses diferentes.",meses,6),
+    emblema(79,"Infusão contínua","Faça cinco questões por dia por 100 dias seguidos.",sequencia.recorde,100),
+    emblema(80,"Sem intercorrências","Entregue um simulado de 20 questões ou mais com 90% de acerto.",melhorSimulado,90),
+    emblema(81,"Alta da recuperação","Responda todas as questões de uma prova.",provasInteiras),
+    emblema(82,"Mapa cirúrgico cheio","Responda todas as questões de dez provas.",provasInteiras,10),
+    emblema(83,"Arquivo do centro cirúrgico","Responda todas as questões de 30 provas.",provasInteiras,30),
+    emblema(84,"Do éter ao sevoflurano","Responda questões de provas de dez anos diferentes.",anos.size,10),
+    emblema(85,"Degraus da residência","Responda 50 questões diferentes de ME1, 50 de ME2 e 50 de ME3.",degraus,150),
+    emblema(86,"Rumo ao título","Responda 100 questões diferentes de provas do TEA.",feitasEm("tea"),100),
+    emblema(87,"Nível superior","Responda 50 questões diferentes de provas do TSA.",feitasEm("tsa"),50),
+    emblema(88,"Edital aberto","Responda 300 questões diferentes de concursos.",feitasEm("concurso"),300),
+    emblema(89,"Onda quadrada","Responda 200 questões diferentes de verdadeiro ou falso.",blocosVF,200),
+    emblema(90,"Sinais estáveis","Em sete dias, responda 20 questões ou mais com 70% de acerto.",diasFirmes,7),
+    emblema(91,"Trem de quatro","Acerte 40 questões seguidas.",melhorSerie,40),
+    emblema(92,"Titulação fina","Responda 100 questões marcando dúvida ou chute.",comConfianca,100),
+    emblema(93,"Prontuário completo","Escreva em 100 questões.",anotadas,100),
+    emblema(94,"Carrinho de anestesia","Mantenha 50 questões favoritas.",favoritas,50),
+    emblema(95,"Subespecialista","Responda 150 questões diferentes de um mesmo grande tema.",maiorTema,150),
+    emblema(96,"Curva de aprendizado","Acerte 1.000 questões diferentes.",acertadas.size,1000)
   ];
   const numeros={respondidas:anteriores.size,respostas:eventos.length,acerto:avaliadas?Math.round(100*certas/avaliadas):null,
     dias:porDia.size,segundos,maiorDia,temas:praticadas.size,totalTemas:areas.size};

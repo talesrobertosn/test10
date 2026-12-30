@@ -12,8 +12,10 @@ export function configurarConta(url = "", chave = "", local = false) {
 export const somenteLogin=import.meta.env?.VITE_SUPABASE_SOMENTE_LOGIN==="true" && import.meta.env.MODE!=="servidor-local";
 /**
  * O servidor já tem as tabelas de ranking, painel, edição e Simulado Nacional? Ligar só depois de aplicar as migrações.
- * A venda não depende disto: enquanto o site for só com login, ela continua desligada.
+ * A venda não depende disto: ela tem as próprias chaves (vendaLigada, abaixo).
  */
 export const bancoCompleto=import.meta.env?.VITE_SUPABASE_BANCO_COMPLETO==="true";
+/** Limites ou pagamento ligados na publicação: as regras do plano passam a valer e o cadastro fica aberto a todos. */
+export const vendaLigada=import.meta.env?.VITE_LIMITES_HABILITADOS==="true"||import.meta.env?.VITE_PAGAMENTOS_HABILITADOS==="true";
 /** O estudo só vai para a conta quando a pessoa manda. Com o banco completo, vai sozinho. */
 export const copiaManual=somenteLogin&&!bancoCompleto;

@@ -10,7 +10,7 @@ test("visitante: tudo o que pede conta fica fechado; com a conta, tudo abre",()=
 });
 test("com o limite ligado, a conta grátis estuda e o que é do plano fica fechado",()=>{
   const gratis=nivelDe("ativa",true,false);
-  expect(recursos.filter(r=>acessoDe(gratis,r,false)==="fechado").sort()).toEqual(["atlasCompleto","cronograma","demaisCalculadoras","resumoInteiro","temas","turma"]);
+  expect(recursos.filter(r=>acessoDe(gratis,r,false)==="fechado").sort()).toEqual(["atlasCompleto","cronograma","demaisCalculadoras","erros","flashcards","provas","resumoInteiro","revisao","temas","turma"]);
   // Sem saber ainda se assina: o que é da conta abre, o que é do plano espera. Nada pisca fechado para quem paga.
   for(const r of recursos) expect(acessoDe(nivelDe("ativa",true,null),r,null)).toBe(PEDE[r]==="conta"?"livre":"conferindo");
   for(const r of recursos) expect(acessoDe(nivelDe("visitante",true,false),r,false)).toBe("fechado");
