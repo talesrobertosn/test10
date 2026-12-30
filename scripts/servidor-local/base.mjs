@@ -77,6 +77,9 @@ function usuario(u){
     email_confirmed_at:u.confirmado?u.criado:null,confirmed_at:u.confirmado?u.criado:null,
     user_metadata:u.meta,app_metadata:{provider:"email",providers:["email"]},identities:[{id:u.id,provider:"email"}]}
 }
+export function permitida(u,id){
+  return !!u&&!!id&&(u.atual===id||(!u.admin&&u.anterior===id))
+}
 function emitir(b,u,anterior){
   const refresh_token=segredo(),exp=Math.floor(Date.now()/1000)+3600
   const id=anterior?.id??randomUUID()
@@ -86,7 +89,10 @@ function emitir(b,u,anterior){
   b.sessoes=b.sessoes.filter(s=>s!==anterior)
   b.sessoes.push({id,conta:u.id,acesso:digest(access_token),renovar:digest(refresh_token),exp})
   u.ultimo=agora()
-  u.atual=id
+  if(!anterior){
+    u.anterior=u.admin?undefined:u.atual
+    u.atual=id
+  }
   return {access_token,refresh_token,token_type:"bearer",expires_in:3600,expires_at:exp,user:usuario(u)}
 }
 export const emailValido=e=>typeof e==="string"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
@@ -99,7 +105,7 @@ export function auth({b,carta,u,s,p,q,metodo},rota){
     const tipo=q.get("grant_type")
     if(tipo==="refresh_token"){
       const anterior=b.sessoes.find(x=>x.renovar===digest(String(p.refresh_token)))
-      const conta=anterior&&b.contas.find(c=>c.id===anterior.conta&&c.atual===anterior.id)
+      const conta=anterior&&b.contas.find(c=>c.id===anterior.conta&&permitida(c,anterior.id))
       exigir(conta,"refresh_token_not_found",400,"refresh_token_not_found")
       return emitir(b,conta,anterior)
     }
@@ -133,7 +139,7 @@ export function auth({b,carta,u,s,p,q,metodo},rota){
     carta(rota,email,alvo.id,{link:destino.href})
     return rota==="signup"?usuario(alvo):{}
   }
-  exigir(u&&(u.atual===s.id||rota==="logout"&&q.get("scope")==="local"),"sessao",401)
+  exigir(u&&(permitida(u,s.id)||rota==="logout"&&q.get("scope")==="local"),"sessao",401)
   if(rota==="logout"){
     b.sessoes=b.sessoes.filter(x=>x.conta!==u.id||(q.get("scope")==="local"&&x!==s))
     return {}

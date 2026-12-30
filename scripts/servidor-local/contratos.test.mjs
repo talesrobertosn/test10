@@ -187,7 +187,7 @@ test("fontes do painel passam nos validadores do aplicativo",async()=>{
     expect((await g.rpc(f.funcao,f.argumentos)).error.code,nome).toBe("42501")
   }
 })
-test("reinício preserva a semente e os dados, outra sessão revoga a anterior",async()=>{
+test("reinício preserva a semente e os dados, a terceira sessão revoga a mais antiga",async()=>{
   const preferencias=await rpc(g,"ped_preferencias_email",{novas:{novidades:true}})
   const marca=statSync(acesso).mtimeMs
   await fechar()
@@ -196,10 +196,24 @@ test("reinício preserva a semente e os dados, outra sessão revoga a anterior",
   const c=await entrar("gratuito")
   expect(await rpc(c,"ped_preferencias_email")).toEqual(preferencias)
   expect((await c.from("ped_progresso").select("dados").maybeSingle()).data.dados.historico).toHaveLength(5)
+  const segunda=await entrar("gratuito")
+  expect(await rpc(c,"ped_sessao_atual")).toBe(true)
+  expect(await rpc(segunda,"ped_sessao_atual")).toBe(true)
+  expect((await c.auth.refreshSession()).error).toBeNull()
+  expect((await segunda.from("ped_progresso").select("dados").maybeSingle()).data.dados.historico).toHaveLength(5)
   const nova=await entrar("gratuito")
+  expect(await rpc(segunda,"ped_sessao_atual")).toBe(true)
   expect(await rpc(c,"ped_sessao_atual")).toBe(false)
   expect(await rpc(nova,"ped_sessao_atual")).toBe(true)
   expect((await c.from("ped_progresso").select()).error.code).toBe("42501")
   expect((await c.auth.refreshSession()).error).toBeTruthy()
-  expect((await nova.auth.signOut()).error).toBeNull()
+  expect((await nova.auth.signOut({scope:"local"})).error).toBeNull()
+  expect(await rpc(segunda,"ped_sessao_atual")).toBe(true)
+  expect((await segunda.auth.signOut()).error).toBeNull()
+})
+test("a equipe continua com uma sessão por vez",async()=>{
+  const anterior=await entrar("administrador")
+  const atual=await entrar("administrador")
+  expect(await rpc(anterior,"ped_sessao_atual")).toBe(false)
+  expect(await rpc(atual,"ped_sessao_atual")).toBe(true)
 })

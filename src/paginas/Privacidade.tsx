@@ -32,7 +32,7 @@ export default function Privacidade(){
         ["Manter a conta, sincronizar o estudo e calcular desempenho, revisão, cronograma e simulados","Execução do contrato (inciso V)"],
         ["Vender, cobrar, renovar, cancelar e devolver assinaturas","Execução do contrato (inciso V)"],
         ["Guardar aceites, pagamentos, devoluções e avisos","Obrigação legal (inciso II) e exercício regular de direitos (inciso VI)"],
-        ["Segurança, uma sessão por vez, prevenção de fraude e suporte","Execução do contrato (inciso V) e legítimo interesse (inciso IX)"],
+        ["Segurança, controle de sessões simultâneas, prevenção de fraude e suporte","Execução do contrato (inciso V) e legítimo interesse (inciso IX)"],
         ["Enviar cartas de estudo, que você pode desligar","Legítimo interesse (inciso IX)"],
         ["Enviar novidades e convites","Consentimento (inciso I), dado nas preferências de e-mail"],
         ["Acompanhar o interesse nos planos no painel administrativo","Legítimo interesse (inciso IX)"],
