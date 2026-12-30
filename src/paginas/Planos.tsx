@@ -51,6 +51,8 @@ const usarCenario=(nome:string)=>cenarios[`../arte/${nome}-${useTurma().escuro?"
 const voltouDoPagamento=()=>typeof location!=="undefined"&&(new URLSearchParams(location.search).has("preapproval_id")||lerConsulta().has("preapproval_id"));
 type Venda={compra:Compra;escolher:(p:Plano)=>void;rotulo:(p:Plano)=>string;ocupado:boolean;verPix:()=>void};
 const calmo=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** O anual por dia, em reais inteiros arredondados para cima: "menos de R$ 2 por dia". Muda sozinho se o preço mudar. */
+const anual=plano("anual"),porDia="menos de R$\u00a0"+Math.ceil(anual.centavos/36500)+" por dia";
 function irPara(id:string){
   const alvo=document.getElementById(id);
   alvo?.scrollIntoView({block:"start",behavior:calmo()?"auto":"smooth"});
@@ -103,18 +105,19 @@ export default function Planos(){
   return <div className="vd cd-coluna" ref={raiz}>
     <Abertura alvo={topo} nome={nome} venda={venda}/>
     <section className="vd-secao" aria-labelledby="vd-periodos">
-      <Cabeca id="vd-periodos" sobre="Assinatura" titulo="O que vem no plano">Preço baixo, sem adicional noturno. Pelo menos aqui o plantão não encarece depois das dez. Mensal, semestral e anual dão acesso aos mesmos recursos.</Cabeca>
+      <Cabeca id="vd-periodos" sobre="Assinatura" titulo="Uma pizza por mês para estudar com direção">No anual, sai por {reais(porMes(anual))} por mês, {porDia}. A pizza acaba no domingo. O plano continua na segunda, no plantão e na véspera da prova. Mensal, semestral e anual abrem os mesmos recursos.</Cabeca>
       <div className="vd-heroi__planos vd-periodos" id="planos" tabIndex={-1} role="group" aria-label="Planos e preços">
         {(!venda.compra.assinatura?.ativa||venda.compra.assinatura.renovar)&&<CartoesPlanos aberta={vendasAbertas} local="topo" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
         {!vendasAbertas&&<p className="vd-abertura--faixa"><LockKeyhole size={18} aria-hidden="true"/><span><strong>As assinaturas ainda não abriram.</strong> Nada é cobrado hoje, e você pode treinar durante a fase de testes.</span></p>}
         <ul className="vd-confianca" aria-label={vendasAbertas?"Pagamento e garantia":"Como será o pagamento"}>
           <li className="vd-confianca__pix"><IconePix/> <span><strong>Pix</strong>, pagamento único pelo período</span></li>
-          <li className="vd-confianca__cartao"><IconeCartao/> <span><strong>Cartão</strong>, pelo Mercado Pago</span></li>
+          <li className="vd-confianca__cartao"><IconeCartao/> <span><strong>Cartão</strong>, com renovação automática até você cancelar</span></li>
           <li><ShieldCheck size={16} aria-hidden="true"/> <span><strong>7 dias</strong> para desistir e receber de volta</span></li>
         </ul>
         <Rodape/>
       </div>
     </section>
+    <OQueLeva/>
     <Tempo/>
     <Demonstracao nome={nome}/>
     <Cronograma/>
@@ -176,8 +179,9 @@ function Avisos({venda:{compra,verPix}}:{venda:Venda}){
 function Abertura({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Venda}){
   return <header ref={alvo}>
     <Topo id="vd-titulo" cena="planos" icone={ShieldCheck} selo={"Planos do "+MARCA.nome}
-      titulo={(nome?nome+", treine":"Treine")+" para a prova de título em anestesiologia"}>
-      <p className="vd-heroi__lide">Escolha o TEA ou o TSA e treine com {maisDeQuestoes} por tema ou edição. O banco também inclui ME1, ME2, ME3 e concursos.</p>
+      titulo={(nome?nome+", treine":"Treine")+" para a prova de título em anestesiologia, mesmo com a escala cheia"}>
+      <p className="vd-heroi__lide">Quem dá plantão não tem tempo para decidir por onde começar. O cronograma mostra o que estudar hoje, você treina com {maisDeQuestoes} de provas que já caíram e os comentários dizem em que livro e em que página conferir.</p>
+      {!venda.compra.assinatura?.ativa&&<p className="vd-heroi__preco"><strong>{reais(porMes(anual))} por mês no plano anual.</strong> <span>{reais(anual.centavos)} de uma vez, para 12 meses. É uma pizza por mês, e esta não esfria.</span></p>}
       <p className="vd-heroi__lide">{MARCA.independencia}</p>
       <p className="vd-heroi__acoes"><button type="button" className="botao principal" onClick={()=>irPara("planos")}>Ver os 3 planos</button>
         <button type="button" className="vd-link-botao" onClick={()=>irPara("experimentar")}>Experimentar uma questão</button></p>
@@ -193,22 +197,40 @@ function Rodape(){
   </div>;
 }
 
+const leva=[
+  ["Um cronograma até a prova","Você informa a data e os dias de plantão. Ele divide o estudo e refaz a conta quando a semana desanda."],
+  ["Questões sem limite por dia","ME1, ME2, ME3, TEA, TSA e concursos, por tema ou com a prova inteira."],
+  ["Comentários com livro e página","Explicam a resposta e as alternativas, e apontam onde ler mais. Você estuda pela questão e confere na fonte."],
+  ["Resumos inteiros","Os temas da prova organizados por área, para ler antes de treinar ou depois de errar."],
+  ["A lista completa do que mais cai","Todos os assuntos em ordem de frequência, para começar pelo que mais aparece."],
+  ["Revisão e caderno de erros prontos","O que você errou ou acertou com dúvida volta na data certa, sem planilha."],
+  ["Todos os flashcards","Para os minutos entre uma cirurgia e outra."]
+] as const;
+/** Tudo o que só o plano abre. O que é de toda conta (Simulado Nacional, ranking) fica na tabela de comparação. */
+function OQueLeva(){
+  return <section className="vd-secao vd-leva" aria-labelledby="vd-leva">
+    <Cabeca id="vd-leva" sobre="O que vem no plano" titulo="Tudo pronto para você só estudar">Montar cronograma, procurar prova antiga, anotar erro e caçar a página do livro também consome tempo. O plano já traz isso feito.</Cabeca>
+    <ul className="vd-leva__lista">{leva.map(([titulo,texto])=><li key={titulo} data-revelar><Check size={18} aria-hidden="true"/><div><h3>{titulo}</h3><p>{texto}</p></div></li>)}</ul>
+    <p className="vd-nota">Os comentários são feitos com inteligência artificial, podem ter erros e ainda não estão em todas as questões. Servem para estudar, nunca para atender pacientes.</p>
+  </section>;
+}
+
 const momentos=[
-  [plantao,"No descanso do plantão","Escolha um tema e faça uma sessão curta."],
+  [plantao,"No descanso do plantão","Dez minutos livres já rendem uma sessão curta do tema do dia."],
   [corredor,"Entre uma cirurgia e outra","Abre no celular, faz algumas, fecha. O site guarda onde você parou e o plano conta o que já foi feito."],
   [casa,"À noite, em casa","Senta, faz a lista do dia e descansa. O que fica para amanhã já está marcado."]
 ] as const;
 function Tempo(){
   const cenario=usarCenario("casa/resumos");
   return <section className="vd-secao vd-tempo" aria-labelledby="vd-tempo">
-    <Cabeca id="vd-tempo" sobre="Como funciona o banco" titulo="Da escolha da prova à revisão">Escolha uma edição ou um tema. Responda às questões e indique seu grau de certeza. Confira o gabarito e o comentário quando disponíveis.</Cabeca>
+    <Cabeca id="vd-tempo" sobre="Seu tempo" titulo="Um estudo que cabe na sua escala">Você não precisa de uma tarde livre. Precisa saber o que fazer nos minutos que tem: abrir, responder, entender o erro e fechar.</Cabeca>
     <div className="vd-tempo__grade">
       <ul className="vd-momentos">{momentos.map(([arte,quando,texto])=><li key={quando} className="vd-momento" data-revelar>
         <img src={arte} alt="" width={68} height={68} loading="lazy" decoding="async" draggable={false}/><div><h3>{quando}</h3><p>{texto}</p></div></li>)}</ul>
       <div className="vd-promessa" data-revelar>
         <img src={cenario} alt="" width={1254} height={410} loading="lazy" decoding="async" draggable={false}/>
         <Brisa tipo="po"/>
-        <p className="vd-promessa__texto"><strong>Na revisão,</strong> retome os erros e os acertos em que ficou em dúvida.</p>
+        <p className="vd-promessa__texto"><strong>Dez questões por dia são mais de 3.600 em um ano.</strong> É o pouco de cada dia que leva você longe.</p>
       </div>
     </div>
   </section>;
@@ -221,7 +243,7 @@ const passos=[
 ] as const;
 function Cronograma(){
   return <section className="vd-secao vd-cronograma" aria-labelledby="vd-cronograma">
-    <Cabeca id="vd-cronograma" sobre="Cronograma" titulo="Organize o estudo até a prova">Informe a data da prova, seus horários e os dias de folga para distribuir o treino pela semana.</Cabeca>
+    <Cabeca id="vd-cronograma" sobre="Cronograma" titulo="Abra o site já sabendo o que estudar hoje">Você diz quando é a prova e como é a sua escala. O cronograma cuida do resto, dia por dia.</Cabeca>
     <ol className="vd-passos">{passos.map(([titulo,texto,itens],i)=><li key={titulo} className="vd-passo" data-revelar>
       <span className="px-numero" aria-hidden="true">{i+1}</span><h3>{titulo}</h3><p>{texto}</p>
       <ul>{itens.map(x=><li key={x}><Check size={14} aria-hidden="true"/> {x}</li>)}</ul>
@@ -235,7 +257,7 @@ function Temas(){
   if(areasQueCaem.length<3)return null;
   return <section className="vd-secao vd-temas" aria-labelledby="vd-temas">
     <div>
-      <Cabeca id="vd-temas" sobre="Temas que mais caem" titulo="Frequência por tema">Veja quantas vezes cada assunto apareceu no acervo. O histórico não prevê a próxima prova.</Cabeca>
+      <Cabeca id="vd-temas" sobre="Temas que mais caem" titulo="Comece pelo que mais aparece">Com pouco tempo, a ordem importa. Veja quais assuntos mais se repetiram nas provas anteriores. O histórico orienta o estudo, mas não prevê a próxima prova.</Cabeca>
       <ul className="vd-temas__fatos" data-revelar>
         <li><strong>1º lugar</strong><span>é de {areasQueCaem[0].nome.toLowerCase()}, seguida de {areasQueCaem[1].nome.toLowerCase()}.</span></li>
         <li><strong>4 níveis</strong><span>de prioridade em cada área, da máxima à baixa, assunto por assunto.</span></li>
@@ -258,7 +280,7 @@ function Temas(){
 function Provas(){
   return <section className="vd-secao vd-temas vd-provas" aria-labelledby="vd-provas">
     <div>
-      <Cabeca id="vd-provas" sobre="Provas" titulo="Treino por edição ou tema">{MARCA.titulos}</Cabeca>
+      <Cabeca id="vd-provas" sobre="Provas" titulo="Treine com o que já caiu">{MARCA.titulos}</Cabeca>
       <ul className="vd-provas__lista" data-revelar>{objetivos.map(o=><li key={o.id}><a href={o.destino}><strong>{o.nome}</strong><span>{o.titulo}</span><ArrowRight size={16} aria-hidden="true"/></a></li>)}</ul>
     </div>
     <SeletorColecao/>
@@ -275,7 +297,7 @@ function Simulados(){
   return <section className="vd-secao vd-engenharia" aria-labelledby="vd-simulados">
     <div className="vd-engenharia__arte" aria-hidden="true" data-revelar><img src={cenario} alt="" width={900} height={506} loading="lazy" decoding="async" draggable={false}/><Brisa tipo="po"/></div>
     <div>
-      <Cabeca id="vd-simulados" sobre={MARCA.simulados} titulo="Treino com tempo marcado">Monte uma sessão no modo simulado.</Cabeca>
+      <Cabeca id="vd-simulados" sobre={MARCA.simulados} titulo="Treine também o relógio">Saber a matéria e terminar a prova a tempo são coisas diferentes. Monte uma sessão no modo simulado e treine as duas.</Cabeca>
       <ol className="vd-engenharia__passos">{engenharia.map(([titulo,texto],i)=><li key={titulo} data-revelar><span className="px-numero" aria-hidden="true">{i+1}</span><div><h3>{titulo}</h3><p>{texto}</p></div></li>)}</ol>
       <p className="vd-nota" data-revelar>Questões autorais, quando disponíveis, são identificadas na tela. <a href="#/treinar">Abrir os simulados</a></p>
     </div>
@@ -286,7 +308,7 @@ function Flashcards(){
   const cenario=usarCenario("quadros/flashcards");
   return <section className="vd-secao vd-flash" aria-labelledby="vd-flash">
     <div>
-      <Cabeca id="vd-flash" sobre="Revisão e flashcards" titulo="Quando revisar">O intervalo até a próxima revisão depende do resultado e da certeza que você indicou.</Cabeca>
+      <Cabeca id="vd-flash" sobre="Revisão e flashcards" titulo="O que você errou volta na hora de rever">Errar uma vez ensina. Errar a mesma questão no dia da prova dói. O site marca a próxima revisão conforme o seu resultado e a certeza que você indicou.</Cabeca>
       <ul className="vd-lista" data-revelar>{["Revisão marcada sem planilha nem anotação","Caderno de erros montado sozinho","Um flashcard leva segundos: cabe na fila do café"].map(x=><li key={x}><Check size={15} aria-hidden="true"/> {x}</li>)}</ul>
       <a className="vd-link" href="#/flashcards" data-revelar>Conhecer os flashcards <ArrowRight size={14} aria-hidden="true"/></a>
     </div>
@@ -301,7 +323,7 @@ const recursos=[
 ] as const;
 function Recursos(){
   return <section className="vd-secao" aria-labelledby="vd-recursos">
-    <Cabeca id="vd-recursos" sobre="Recursos" titulo="Acompanhe seu estudo">Veja o que você pode consultar depois de treinar.</Cabeca>
+    <Cabeca id="vd-recursos" sobre="Recursos" titulo="Descubra onde vale gastar a próxima hora">Pare de estudar no escuro: veja em que área você vai bem e em qual está perdendo pontos.</Cabeca>
     <div className="vd-recursos">{recursos.map(([arte,titulo,texto,destino,estado])=><a key={titulo} className="vd-recurso" href={"#"+destino} data-revelar>
       <img src={arte} alt="" width={612} height={304} loading="lazy" decoding="async"/><h3>{titulo}{estado&&<small>{estado}</small>}</h3><p>{texto}</p><span className="vd-recurso__ver">Ver como funciona <ArrowRight size={13} aria-hidden="true"/></span></a>)}</div>
   </section>;
@@ -312,7 +334,7 @@ function Garantia(){
     <div className="vd-garantia__selo" aria-hidden="true" data-revelar><strong>7</strong><span>dias de garantia</span></div>
     <div className="vd-garantia__texto">
       <p className="vd-sobre">Para experimentar sem risco</p>
-      <h2 id="vd-garantia">Prazo para desistir da assinatura</h2>
+      <h2 id="vd-garantia">Use por 7 dias. Não gostou, receba tudo de volta</h2>
       <p>{vendasAbertas?"Você tem":"Quando as assinaturas abrirem, você terá"} 7 dias depois da compra para desistir, sem justificar, e receber o valor inteiro de volta, no Pix ou no cartão.</p>
       <p className="vd-nota">Suas respostas, revisões e desempenho continuam guardados. <a href="#/condicoes-assinatura">Ler as Condições da Assinatura</a></p>
     </div>
@@ -345,7 +367,7 @@ function Fim({alvo,nome,venda}:{alvo:RefObject<HTMLElement>;nome:string;venda:Ve
   return <section className="vd-final" ref={alvo} aria-labelledby="vd-final">
     <div className="vd-final__cabeca">
       <div><h2 id="vd-final">{nome?nome+", escolha":"Escolha"} como continuar o treino</h2>
-        <p>{vendasAbertas?"Selecione o período da assinatura ou continue com a conta gratuita.":"As assinaturas ainda não abriram. Você já pode treinar."}</p></div>
+        <p>{vendasAbertas?<>Dá para seguir de graça, com {GRATIS.questao} questões por dia. Ou abrir tudo por {porDia}, no anual, e parar de decidir todo dia o que estudar.</>:"As assinaturas ainda não abriram. Você já pode treinar."}</p></div>
     </div>
     {!venda.compra.assinatura?.ativa&&<CartoesPlanos aberta={vendasAbertas} local="final" aoEscolher={venda.escolher} rotulo={venda.rotulo} ocupado={venda.ocupado}/>}
     <p className="vd-final__gratis">{vendasAbertas?"Ainda não é a hora?":"Nada é cobrado hoje."} <a href="#/treinar">{vendasAbertas?"Comece por um treino":"Comece agora por um treino"}</a>.</p>

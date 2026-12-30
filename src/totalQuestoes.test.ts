@@ -8,5 +8,6 @@ it("o número da propaganda acompanha o acervo publicado",()=>{
   const arredondado=Math.floor(total/100)*100;
   expect(totalQuestoes).toBe(total);
   expect(centenas).toBe(arredondado);
-  expect(maisDeQuestoes).toBe(arredondado?"mais de "+arredondado.toLocaleString("pt-BR")+" questões":"questões");
+  // Sem prova publicada, vale o total do pacote da equipe (equipe-30), arredondado para baixo.
+  expect(maisDeQuestoes).toBe("mais de "+(arredondado||4100).toLocaleString("pt-BR")+" questões");
 });

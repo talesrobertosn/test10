@@ -21,9 +21,9 @@ export function Demonstracao({nome}:{nome:string}){
   const outras=exemplo.opcoes.filter(o=>o.letra!==exemplo.certa).sort((a,b)=>Number(b.letra===marcada)-Number(a.letra===marcada));
   const [antes,pista,depois]=exemplo.enunciado;
   return <section className="vd-secao vd-demo" id="experimentar" tabIndex={-1} aria-labelledby="vd-demo">
-    <header className="vd-cabeca" data-revelar><p className="vd-sobre">Exemplo de treino</p>
-      <h2 id="vd-demo">Como conferir a resposta</h2>
-      <p>Quando há comentário, você pode comparar seu raciocínio com a explicação. {nome?nome+", responda":"Responda"} esta e veja.</p></header>
+    <header className="vd-cabeca" data-revelar><p className="vd-sobre">O comentário</p>
+      <h2 id="vd-demo">Errou? Entenda o porquê e ache a página no livro</h2>
+      <p>O comentário parte da alternativa que você marcou, mostra o detalhe que decide a questão e indica onde ler. {nome?nome+", responda":"Responda"} esta e veja.</p></header>
     <div className="vd-demo__quadro" data-revelar data-respondida={!!marcada}>
       <div className="vd-demo__questao">
         <p className="vd-previa__presente">Exemplo sem conteúdo médico, só para mostrar como funciona</p>
