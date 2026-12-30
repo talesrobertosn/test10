@@ -1,4 +1,4 @@
-import {contaPed} from "../treino/imagens";
+import {contaDeVendas} from "../treino/imagens";
 import {FalhaCompra,lerAssinatura,lerEndereco,lerEstado,lerPix,type Assinatura,type EstadoPix,type Pix} from "./cobranca";
 import {condicoes} from "./termos";
 import type {IdPlano} from "./planos";
@@ -19,7 +19,7 @@ async function noPrazo<T>(p:Promise<T>):Promise<T>{
   finally{clearTimeout(relogio)}
 }
 async function cliente(){
-  const conta=contaPed();
+  const conta=contaDeVendas();
   if(!conta) throw new FalhaCompra("indisponivel");
   const c=(await import("../treino/PainelConta")).iniciar(conta.url,conta.chave);
   if(!(await c.auth.getSession()).data.session) throw new FalhaCompra("sessao");

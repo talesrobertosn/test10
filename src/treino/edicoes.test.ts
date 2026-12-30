@@ -2,6 +2,11 @@ import {afterEach,beforeEach,expect,test,vi} from "vitest";
 import {aplicarEdicao,aplicarNoComentario} from "./edicoes";
 import type {Questao} from "./tipos";
 
+// Quem tem cadastro e entrou: só assim as provas e as correções descem.
+const conta=vi.hoisted(()=>({ativa:true}));
+vi.mock("./situacaoConta",async original=>({...await original<object>(),contaAtiva:()=>conta.ativa,podeAbrirQuestoes:()=>conta.ativa}));
+vi.mock("./PainelConta",()=>({iniciar:()=>({auth:{getSession:async()=>({data:{session:{access_token:"sessao-de-teste"}}})}})}));
+
 const host="https://abcdefghijklmnopqrst.supabase.co";
 const figura={arquivo:"figuras/etica/a.jpeg",legenda:"Fonte: livro, p. 1."};
 const q={id:"tea-2021:001",numero:1,enunciado:"Antigo",alternativas:["a","b","c","d"],gabarito:"B",imagem:"figuras/x.png",tamanhoImagem:[1,1],
@@ -37,6 +42,7 @@ const banco={provas:[{id:"tea-2021"}],itens:[[{numero:1,alternativas:["a","b"],g
 const rede=vi.fn<(url:string|URL|Request,opcoes?:RequestInit)=>Promise<Response>>();
 beforeEach(()=>{
   vi.resetModules();
+  conta.ativa=true;
   vi.stubGlobal("window",Object.assign(new EventTarget(),{setTimeout,clearTimeout}));
   vi.stubGlobal("navigator",{onLine:true});
   vi.stubGlobal("fetch",rede.mockReset());
@@ -81,6 +87,18 @@ test("O comentário editado só é pedido para a questão que tem um",async()=>{
   expect(await edicaoDoComentario("tea-2021:002")).toBeNull();
   expect(await edicaoDoComentario("tea-2021:001")).toEqual({conceito:"Editado"});
   expect(String(rede.mock.calls.at(-1)![0])).toBe(host+"/rest/v1/rpc/ped_edicao_comentario?item=tea-2021%3A001");
+});
+
+test("A correção de uma questão nunca é pedida por visitante, e o pedido leva a sessão",async()=>{
+  vi.stubGlobal("__CONTA_PED__",{url:host,chave:"publica"});
+  servir(()=>Response.json({"tea-2021:001":{gabarito:"B"}}));
+  const {carregarEdicoes}=await import("./edicoes");
+  conta.ativa=false;
+  expect((await carregarEdicoes()).size).toBe(0);
+  expect(rede).not.toHaveBeenCalled();
+  conta.ativa=true;
+  expect((await carregarEdicoes()).size).toBe(1);
+  expect(rede.mock.calls[0][1]!.headers).toMatchObject({Authorization:"Bearer sessao-de-teste"});
 });
 
 test("comentário escrito no editor conta no filtro de comentadas",()=>{

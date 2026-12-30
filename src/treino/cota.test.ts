@@ -5,7 +5,7 @@ const guardado=new Map<string,string>();
 vi.stubGlobal("localStorage",{getItem:(k:string)=>guardado.get(k)??null,setItem:(k:string,v:string)=>{guardado.set(k,v)},removeItem:(k:string)=>{guardado.delete(k)},key:()=>null,length:0});
 let conta:string|null="u-1",assinante=false,ativo=true,falha:unknown=null,gastas:string[]=[],chamadas:string[]=[];
 const saldo=()=>({limite:20,usadas:gastas.length,libera_em:gastas.length?new Date(Date.now()+36e5).toISOString():null});
-vi.mock("./imagens",()=>({contaPed:()=>({url:"https://x.supabase.co",chave:"k"})}));
+vi.mock("./imagens",()=>({contaDeVendas:()=>({url:"https://x.supabase.co",chave:"k"})}));
 vi.mock("./historico",()=>({contaDoEstudo:()=>conta}));
 vi.mock("./PainelConta",()=>({iniciar:()=>({rpc:async(nome:string,corpo?:{itens:{chave:string}[]})=>{
   chamadas.push(nome);

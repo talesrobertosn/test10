@@ -1,5 +1,5 @@
 import {useSyncExternalStore} from "react";
-import {contaPed} from "./imagens";
+import {contaDeVendas} from "./imagens";
 import {contaDoEstudo} from "./historico";
 import {aoMudarConta,contaAtiva} from "./situacaoConta";
 
@@ -70,7 +70,7 @@ function lembrar(conta:string,valor:MeuAcesso){
 }
 type Falha={code?:string};
 async function chamar(nome:string,corpo?:Record<string,unknown>){
-  const conta=contaPed();
+  const conta=contaDeVendas();
   if(!conta) throw new Error("sem servidor");
   let relogio:ReturnType<typeof setTimeout>|undefined;
   try{

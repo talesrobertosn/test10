@@ -1,12 +1,12 @@
 import {useEffect} from "react";
 import {contaDoEstudo} from "../treino/historico";
 import {usarSituacao} from "../treino/situacaoConta";
-import {contaPed} from "../treino/imagens";
+import {contaDeVendas} from "../treino/imagens";
 
 export function usarVisitaPlanos(){
   const situacao=usarSituacao(),id=contaDoEstudo();
   useEffect(()=>{
-    const conta=contaPed();
+    const conta=contaDeVendas();
     if(!conta||!id||situacao!=="ativa")return;
     let ativo=true,enviado=false;
     async function registrar(){

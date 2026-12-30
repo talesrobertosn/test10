@@ -134,6 +134,9 @@ CAPAS="farmacologia anestesia-por-especialidade perioperatorio fisiologia equipa
 OBJETOS="prancheta livros calendario grafico monitor coracao ampola livro balanca soro mascara cerebro relogio pulmao laringo livro".split()
 MENU="relogio grafico livro cartoes lupa caneta coracao ouro livros prancheta lupa cerebro pulmao prancheta relogio cartoes".split()
 EMBLEMAS=A+B[:12]+C
+# Os novos (49 em diante): a moldura (0 a 5) e o objeto de cada um. Os dez primeiros são os grandes temas da especialidade.
+NOVOS=[(2,"frasco"),(3,"porta"),(4,"cama"),(0,"coracao"),(1,"monitor"),(5,"laringo"),(2,"bloqueio"),(3,"balanca"),(4,"chama"),(1,"prancheta"),
+  (0,"cartoes"),(3,"livros"),(1,"livro"),(4,"calendario"),(2,"chama"),(5,"alvo"),(0,"estrela"),(2,"taca"),(3,"relogio"),(1,"lupa"),(4,"ouro"),(0,"grafico"),(3,"xicara"),(5,"taca")]
 QUEM=("azul","verde","ambar")
 POSES=dict(aceno="aceno",festa="festa",pensando="pensa",esconde="biombo",soneca="soneca",leitura="livro",consulta="prancheta",jardim="lupa",estudando="pilha",trofeu="trofeu",caderno="prancheta",retrato="parado",estrela="festa",
     curiosa="pensa",oculos="pilha",orelhas="parado",palmas="festa",bola="soneca",farejo="lupa",passos="aceno",comemora="festa",pensa="pensa",aponta="prancheta",fareja="lupa",lupa="lupa",estetoscopio="prancheta",podio="trofeu")
@@ -164,7 +167,8 @@ def montar(arquivo,w,h,alfa):
         n=nome[5:]; return area(n if n in CAPAS else "outros-temas","dia",w,h).convert("RGBA")
     if pasta=="emblemas":
         if nome=="bau-secreto": return caber(objeto("bau"),w,h)
-        i=int(nome)-1; t=caber(folha_mestra("medalhoes",3,2)[i%6],w,h,.01); o=caber(objeto(EMBLEMAS[i%len(EMBLEMAS)]),round(w*.5),round(h*.5),.02); t.alpha_composite(o,(w//4,h//4)); return t
+        i=int(nome)-1; moldura,peca=NOVOS[i-48] if i>=48 else (i%6,EMBLEMAS[i%len(EMBLEMAS)])
+        t=caber(folha_mestra("medalhoes",3,2)[moldura],w,h,.01); o=caber(objeto(peca),round(w*.5),round(h*.5),.02); t.alpha_composite(o,(w//4,h//4)); return t
     if pasta=="capas": return disco(area(nome,"dia",w,h),w,h)
     if pasta=="estudo" and base!="sala":
         return area(base,luz,w,h) if base in CAPAS else caber(objeto("ouro" if nome=="medalha" else nome),w,h)

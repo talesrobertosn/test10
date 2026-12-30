@@ -1,11 +1,13 @@
-import {somenteLogin,type configurarConta} from "./configConta";
+import {copiaManual,somenteLogin,type configurarConta} from "./configConta";
 import type {Questao} from "./tipos";
 
 declare const __CONTA_PED__:ReturnType<typeof configurarConta>;
 /** A configuração pública do Supabase do aplicativo, ou null no desenvolvimento local sem as variáveis. */
 export const autenticacao=()=>typeof __CONTA_PED__==="undefined"?null:__CONTA_PED__;
-// O login da equipe não usa as tabelas de edição, cobrança e administração.
-export const contaPed=()=>somenteLogin?null:autenticacao();
+/** Ranking, edição, turma, Simulado Nacional e painel: pedem as tabelas no servidor. */
+export const contaPed=()=>copiaManual?null:autenticacao();
+/** Venda, limites da conta grátis e envio do suporte pelo site: desligados enquanto o site é só com login. */
+export const contaDeVendas=()=>somenteLogin?null:autenticacao();
 
 /** Bucket público das imagens enviadas pelo administrador (migração edicoes_questoes). */
 export const BUCKET="anestesio-questoes";

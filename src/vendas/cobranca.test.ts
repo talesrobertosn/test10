@@ -50,7 +50,7 @@ test("a compra não guarda, não registra e não põe o CPF no endereço",()=>{
 });
 
 const invocar=vi.fn(),rpc=vi.fn();let sessao:object|null={};
-vi.mock("../treino/imagens",async original=>({...await original<object>(),contaPed:()=>({url:"https://teste.invalid",chave:"publica"})}));
+vi.mock("../treino/imagens",async original=>({...await original<object>(),contaDeVendas:()=>({url:"https://teste.invalid",chave:"publica"})}));
 vi.mock("../treino/PainelConta",()=>({iniciar:()=>({auth:{getSession:async()=>({data:{session:sessao}})},functions:{invoke:invocar},rpc})}));
 beforeEach(()=>{invocar.mockReset();rpc.mockReset();sessao={}});
 const recusa=(status:number,corpo:unknown)=>({data:null,error:{context:Response.json(corpo,{status})}});

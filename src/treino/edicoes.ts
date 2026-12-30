@@ -1,4 +1,5 @@
 import {contaPed,enderecoDaFigura} from "./imagens";
+import {contaAtiva} from "./situacaoConta";
 import type {Comentario} from "./comentarios";
 import type {FiguraQuestao,Questao} from "./tipos";
 
@@ -49,9 +50,12 @@ export function aplicarNoComentario(c:Comentario|null,e:Partial<Comentario>|null
 
 /** Quanto o site espera pelas edições antes de seguir só com o arquivo, e quando tenta de novo depois de uma falha. */
 const PRAZO=3000, DESCANSO=60000;
+/** A correção traz o texto da questão, que é só para quem tem cadastro: o pedido leva a sessão da pessoa. */
 async function consultar(funcao:string):Promise<unknown>{
   const conta=contaPed()!;
-  const r=await fetch(conta.url+"/rest/v1/rpc/"+funcao,{headers:{apikey:conta.chave},cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(PRAZO)});
+  const {data:{session}}=await (await import("./PainelConta")).iniciar(conta.url,conta.chave).auth.getSession();
+  if(!session) throw Error("sessao");
+  const r=await fetch(conta.url+"/rest/v1/rpc/"+funcao,{headers:{apikey:conta.chave,Authorization:"Bearer "+session.access_token},cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(PRAZO)});
   if(!r.ok) throw Error(funcao);
   return r.json();
 }
@@ -62,7 +66,7 @@ let comentarios=new Map<string,Promise<Partial<Comentario>|null>>();
 let versao=0, falhouEm=0;
 
 export function carregarEdicoes():Promise<Map<string,EdicaoPublica>>{
-  if(!contaPed()||Date.now()-falhouEm<DESCANSO) return Promise.resolve(vazias);
+  if(!contaPed()||!contaAtiva()||Date.now()-falhouEm<DESCANSO) return Promise.resolve(vazias);
   return pedido??=consultar("ped_edicoes").then(d=>new Map(objeto(d)?Object.entries(d) as [string,EdicaoPublica][]:[]))
     // Tabela ainda não criada, servidor fora do ar ou lento: o estudo segue com o arquivo.
     .catch(()=>{pedido=undefined;falhouEm=Date.now();return vazias});

@@ -5,6 +5,9 @@ import type {Dados, Questao} from "../tipos";
 import type {Rodada} from "../historico";
 import type {Estado} from "../sessao/motor";
 
+/** A ordem é a da arte: do emblema 49 ao 58. */
+export const TEMAS_COM_EMBLEMA=["Farmacologia","Anestesia por especialidade","Perioperatório e complicações","Fisiologia",
+  "Física, equipamentos e monitorização","Via aérea e ventilação","Anestesia regional","Ética, segurança e profissão","Dor","Avaliação e risco"];
 export type SessaoLocal={rodada:Rodada; estado:Estado|null};
 /** O que não vem do histórico de respostas: leituras marcadas na biblioteca e o banco do cronograma. */
 export type Extras={lidos?:number; cartoes?:number; banco?:{vistos:number;total:number}};
@@ -86,6 +89,10 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
   const emblema=(id:number,nome:string,descricao:string,valor:number,meta=1):Emblema=>({id,nome,descricao,valor,meta,ganhou:valor>=meta});
   // A área mais adiantada: a que tem a maior parte das questões já respondida.
   const frente=[...porTema.values()].sort((a,b)=>b.feitas/b.total-a.feitas/a.total||a.total-b.total)[0]??{total:1,feitas:0};
+  // Um emblema por grande tema da especialidade: cinquenta questões diferentes dele.
+  const doTema=(id:number,tema:string)=>emblema(id,tema,"Responda 50 questões diferentes de "+tema+".",porTema.get(tema)?.feitas??0,50);
+  const anotadas=Object.values(dados.notas).filter(n=>n.trim()).length;
+  const horas=Math.floor(segundos/3600),simulados=completos.filter(s=>s.rodada.modo==="simulado").length;
   const banco=extras.banco&&extras.banco.total>0?extras.banco:{vistos:0,total:1};
   const total=Math.max(1,areas.size);
   const emblemas=[
@@ -124,7 +131,7 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     emblema(30,"25 erros corrigidos","Volte a 25 questões que errou e acerte.",corrigidas.size,25),
     emblema(35,"Cinco temas firmes","Mantenha 70% de acerto, com 20 respostas ou mais, em cinco grandes temas.",firmes,5),
     emblema(31,"25 leituras","Marque 25 resumos como lidos na biblioteca.",extras.lidos??0,25),
-    emblema(32,"Caderno de anotações","Escreva em dez questões.",Object.values(dados.notas).filter(n=>n.trim()).length,10),
+    emblema(32,"Caderno de anotações","Escreva em dez questões.",anotadas,10),
     emblema(37,"Diversidade de temas","Responda questões de cinco grandes temas no mesmo dia.",variedade,5),
     emblema(38,"Duas semanas de prática","Faça cinco questões por dia por 14 dias seguidos.",sequencia.recorde,14),
     emblema(39,"Retomada","Retome o estudo após uma pausa de pelo menos 14 dias.",volta),
@@ -132,11 +139,26 @@ export function calcular(dados:Dados, questoes:Questao[], sessoes:SessaoLocal[],
     emblema(41,"100 respostas na semana","Responda 100 questões em sete dias corridos.",melhorSemana,100),
     emblema(42,"Dúvida esclarecida","Acerte dez questões em que havia marcado dúvida.",esclarecidas.size,10),
     emblema(43,"Dez áreas praticadas","Responda 20 questões ou mais em dez grandes temas.",percorridas,10),
-    emblema(44,"Dez horas de estudo","Some dez horas respondendo questões.",Math.floor(segundos/3600),10),
+    emblema(44,"Dez horas de estudo","Some dez horas respondendo questões.",horas,10),
     emblema(45,"Revisão após 30 dias","Acerte de novo dez questões, 30 dias ou mais depois do último acerto.",fixadas.size,10),
     emblema(46,"Hora da revisão","Refaça questões já respondidas 100 vezes.",refeitas,100),
     emblema(47,"100 cartões revisados","Responda 100 flashcards diferentes.",extras.cartoes??0,100),
-    emblema(48,"3.000 questões","Responda 3.000 questões diferentes.",anteriores.size,3000)
+    emblema(48,"3.000 questões","Responda 3.000 questões diferentes.",anteriores.size,3000),
+    ...TEMAS_COM_EMBLEMA.map((tema,i)=>doTema(49+i,tema)),
+    emblema(59,"300 cartões revisados","Responda 300 flashcards diferentes.",extras.cartoes??0,300),
+    emblema(60,"50 leituras","Marque 50 resumos como lidos na biblioteca.",extras.lidos??0,50),
+    emblema(61,"Caderno cheio","Escreva em 30 questões.",anotadas,30),
+    emblema(62,"60 dias de estudo","Responda em 60 dias diferentes.",porDia.size,60),
+    emblema(63,"60 dias consecutivos","Faça cinco questões por dia por 60 dias seguidos.",sequencia.recorde,60),
+    emblema(64,"20 acertos consecutivos","Acerte 20 questões seguidas.",melhorSerie,20),
+    emblema(65,"250 questões","Responda 250 questões diferentes.",anteriores.size,250),
+    emblema(66,"Simulado com 80% ou mais","Entregue um simulado de 20 questões ou mais com 80% de acerto.",melhorSimulado,80),
+    emblema(67,"30 horas de estudo","Some 30 horas respondendo questões.",horas,30),
+    emblema(68,"100 erros corrigidos","Volte a 100 questões que errou e acerte.",corrigidas.size,100),
+    emblema(69,"Cinco simulados","Entregue cinco simulados sem deixar questões em branco.",simulados,5),
+    emblema(70,"200 respostas na semana","Responda 200 questões em sete dias corridos.",melhorSemana,200),
+    emblema(71,"100 respostas no dia","Responda 100 questões em um só dia.",maiorDia,100),
+    emblema(72,"2.000 questões","Responda 2.000 questões diferentes.",anteriores.size,2000)
   ];
   const numeros={respondidas:anteriores.size,respostas:eventos.length,acerto:avaliadas?Math.round(100*certas/avaliadas):null,
     dias:porDia.size,segundos,maiorDia,temas:praticadas.size,totalTemas:areas.size};
