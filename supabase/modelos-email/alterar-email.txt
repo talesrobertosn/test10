@@ -10,5 +10,6 @@ Confirmar a troca
 Questões de anestesiologia para o ME, o TEA, o TSA e concursos
 
 Equipe Banco do Anestesista
+Precisa de ajuda? Escreva para talesroberto23@gmail.com.
 
 Você recebeu esta mensagem em {{ .Email }} porque recebemos um pedido de troca de e-mail no Banco do Anestesista. Se não reconhece o pedido, pode ignorar esta mensagem.

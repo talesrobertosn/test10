@@ -10,5 +10,6 @@ Entrar no Banco do Anestesista
 Questões de anestesiologia para o ME, o TEA, o TSA e concursos
 
 Equipe Banco do Anestesista
+Precisa de ajuda? Escreva para talesroberto23@gmail.com.
 
 Você recebeu esta mensagem em {{ .Email }} porque recebemos um pedido de acesso sem senha no Banco do Anestesista. Se não reconhece o pedido, pode ignorar esta mensagem.
