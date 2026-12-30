@@ -2,7 +2,7 @@ import {Esqueleto} from "../componentes/EsperaTurma";
 import {useEffect,useState,type FormEvent} from "react";
 import type {SupabaseClient,User} from "@supabase/supabase-js";
 import {iniciar} from "./PainelConta";
-import {somenteLogin} from "./configConta";
+import {copiaManual} from "./configConta";
 import {autenticacao} from "./imagens";
 import {guardarVoltar} from "./passagem";
 import {FormacaoConta} from "./FormacaoConta";
@@ -130,7 +130,7 @@ function Ajustes({parte,usuario,cliente,concluir}:Parte & {usuario:User;cliente:
       <a href="#/minha-pagina/aparelhos">Ver sincronização e sair deste aparelho</a>
     </form>
   </>;
-  if(somenteLogin&&(parte==="dados"||parte==="termos"))return <p>Para salvar o progresso na conta, abra Aparelhos e sincronização. Para baixar uma cópia, use o backup local.</p>;
+  if(copiaManual&&(parte==="dados"||parte==="termos"))return <p>Para salvar o progresso na conta, abra Aparelhos e sincronização. Para baixar uma cópia, use o backup local.</p>;
   if(parte==="dados")return <form className="institucional-bloco" onSubmit={enviar("dados")}>
       <h2>Meus dados</h2>
       <p>O arquivo JSON separa os dados deste navegador dos salvos na conta. Inclui respostas, anotações, favoritas, metas, formação, progresso dos flashcards e cartões pessoais deste aparelho.</p>

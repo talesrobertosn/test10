@@ -11,15 +11,16 @@ import {calcular,type Emblema,type SessaoLocal} from "./motor";
 /** Famílias do armário, na ordem em que aparecem. Cada emblema ilustrado pertence a uma só. */
 export const FAMILIAS=[
   {id:"passos",titulo:"Primeiros passos",ids:[1,3,13,21,23]},
-  {id:"constancia",titulo:"Constância",ids:[27,2,38,28,14,36,39,15,16]},
-  {id:"sessoes",titulo:"Questões e sessões",ids:[4,25,26,48,33,41,44,29,11,9,12,34,22]},
-  {id:"revisao",titulo:"Revisão",ids:[6,40,30,46,45,10,17,42,32]},
+  {id:"constancia",titulo:"Constância",ids:[27,2,38,28,63,14,62,36,39,15,16]},
+  {id:"sessoes",titulo:"Questões e sessões",ids:[4,65,25,26,72,48,33,71,41,70,44,67,29,64,11,9,12,69,34,66,22]},
+  {id:"revisao",titulo:"Revisão",ids:[6,40,30,68,46,45,10,17,42,32,61]},
   {id:"areas",titulo:"Áreas do acervo",ids:[37,19,24,43,35,8,20]},
-  {id:"biblioteca",titulo:"Biblioteca",ids:[5,7,31,18,47]}
+  {id:"temas",titulo:"Grandes temas",ids:[49,50,51,52,53,54,55,56,57,58]},
+  {id:"biblioteca",titulo:"Biblioteca",ids:[5,7,31,60,18,47,59]}
 ] as const;
 export type Nivel="comum"|"raro"|"lendario";
 export const NIVEIS:Record<Nivel,string>={comum:"Comum",raro:"Raro",lendario:"Lendário"};
-const RAROS=new Set([2,4,8,12,14,24,25,29,30,31,33,34,38,41,42,43,44,46,47]),LENDARIOS=new Set([20,26,28,35,36,45,48]);
+const RAROS=new Set([2,4,8,12,14,24,25,29,30,31,33,34,38,41,42,43,44,46,47,49,50,51,52,53,54,55,56,57,58,61,62,65,69,70]),LENDARIOS=new Set([20,26,28,35,36,45,48,59,60,63,64,66,67,68,71,72]);
 /** Secretos: só mostram a arte e a regra depois de conquistados. */
 const SECRETOS=new Set([15,16,17,39]);
 export const VITRINE_MAXIMO=3;

@@ -48,25 +48,6 @@ export function ReprocessarAviso({id,feito}:{id:string;feito:()=>void}){
     <span role="status">{recado}</span></>;
 }
 
-export function Exclusividade(){
-  const q=usarRpc<{recursos_exclusivos:boolean}[]>("obter_config_premium_admin");
-  const [salvando,ocupar]=useState(false),[erro,avisar]=useState(false);
-  const ativo=q.dados?.[0]?.recursos_exclusivos;
-  async function alterar(){
-    if(typeof ativo!=="boolean"||!window.confirm(ativo?"Liberar os recursos pagos para todas as contas?":"Restringir os recursos pagos aos assinantes?"))return;
-    ocupar(true);avisar(false);
-    try{
-      await chamarRpc("definir_config_premium_admin",{p_exclusivos:!ativo});
-      q.recarregar();
-    }catch{avisar(true)}finally{ocupar(false)}
-  }
-  return <Quadro titulo="Recursos pagos">
-    {q.erro||q.dados&&typeof ativo!=="boolean"?<Indisponivel tentar={q.recarregar}/>:!q.dados?<Carregando/>:
-      <button type="button" className="pn-botao contorno" role="switch" aria-checked={ativo} disabled={salvando} onClick={()=>void alterar()}>Só para assinantes · {ativo?"Sim":"Não"}</button>}
-    {erro&&<Faixa tom="erro">Não foi possível confirmar a alteração.</Faixa>}
-  </Quadro>;
-}
-
 export function DiasCortesia({base,escolher}:{base:string;escolher:(dia:string)=>void}){
   const [dias,mudar]=useState("");
   return <label className="pn-campo">Dias de cortesia

@@ -1,4 +1,4 @@
-import {contaPed} from "../treino/imagens";
+import {contaDeVendas} from "../treino/imagens";
 import {contaAtiva} from "../treino/situacaoConta";
 import {LADO_MAXIMO,medidaReduzida} from "./suporte";
 
@@ -31,7 +31,7 @@ export const contextoDoAparelho=()=>({
 });
 /** Funciona com e sem conta. Com a conta aberta, a sessão vai junto e a equipe vê o nome e a situação da assinatura. */
 export async function enviarSuporte(corpo:Record<string,unknown>){
-  const conta=contaPed();
+  const conta=contaDeVendas();
   if(!conta) throw Error("sem_servidor");
   const token=contaAtiva()?(await (await import("../treino/PainelConta")).iniciar(conta.url,conta.chave).auth.getSession().catch(()=>null))?.data.session?.access_token:undefined;
   const r=await fetch(conta.url+"/functions/v1/suporte",{method:"POST",signal:AbortSignal.timeout(30000),

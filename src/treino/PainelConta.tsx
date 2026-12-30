@@ -1,4 +1,4 @@
-import {somenteLogin} from "./configConta";
+import {copiaManual,somenteLogin} from "./configConta";
 import {MARCA} from "../marca";
 import {iniciarRanking} from "./ranking/cadastro";
 import {refletirConta,refletirMeta} from "./situacaoConta";
@@ -53,7 +53,7 @@ export function iniciar(url:string, chave:string) {
         return;
       }
       if(!usuario){avisarSync("");return}
-      if(somenteLogin){avisarSync("");return}
+      if(copiaManual){avisarSync("");return}
       if(sessao){
         const entrada=token;
         window.setTimeout(()=>void iniciarRanking(atual,sessao.user,()=>entrada===token).catch(()=>{}),0);
@@ -142,7 +142,7 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
     <p role="status">{aviso}</p>
     {conta===undefined || !cliente ? <p>Verificando acesso…</p> : conta ? <>
       <div><strong>{conta.email}</strong><button className="botao" disabled={ocupado} onClick={()=>void sair()}>Sair neste dispositivo</button></div>
-      {!somenteLogin&&!!(props.dados.historico.length||props.dados.favoritas.length||Object.keys(props.dados.notas).length)&&
+      {!copiaManual&&!!(props.dados.historico.length||props.dados.favoritas.length||Object.keys(props.dados.notas).length)&&
         <details key={conta.id} className="pa-visitante" onToggle={e=>{if(!e.currentTarget.open)autorizar(undefined)}}>
           <summary>Sair e remover a cópia de treino deste aparelho</summary>
           <p>Vamos conferir na nuvem todas as respostas, notas e favoritas desta conta antes de remover a cópia local. Ao voltar, use Progresso na nuvem para recuperar notas e favoritas.</p>
@@ -152,11 +152,11 @@ export default function PainelConta({url,chave,...props}:ContaProps & {url:strin
           <button type="button" className="botao" disabled={ocupado||autorizada!==conta.id}
             onClick={()=>void sair(true)}>Conferir, sair e remover</button>
         </details>}
-      {somenteLogin?<p>Use Progresso na nuvem para salvar seu estudo ou trazer a cópia de outro aparelho.</p>:!copiaCompletaAtiva() && <>
+      {copiaManual?<p>Use Progresso na nuvem para salvar seu estudo ou trazer a cópia de outro aparelho.</p>:!copiaCompletaAtiva() && <>
         <p role="status">{sincronizacao}</p>
         <button type="button" className="botao" disabled={ocupado} onClick={()=>window.dispatchEvent(new Event("anestesio:conferir-conta"))}>Sincronizar agora</button>
       </>}
-      {!somenteLogin && saldo && <div className="ped-saldo">
+      {!copiaManual && saldo && <div className="ped-saldo">
         <strong>{saldo.pendentes===0?"Nenhuma resposta aguardando confirmação":
           saldo.pendentes===1?"1 resposta aguardando confirmação":saldo.pendentes+" respostas aguardando confirmação"}</strong>
         <p>{saldo.em ? "Última confirmação da conta neste aparelho em "+new Date(saldo.em).toLocaleString("pt-BR")+"."

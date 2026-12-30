@@ -1,4 +1,4 @@
-import {contaPed} from "./imagens";
+import {contaDeVendas} from "./imagens";
 import {acessoCompleto,usarAcessoCompleto} from "./cota";
 import {contaAtiva,exigeConta,usarSituacao,type Situacao} from "./situacaoConta";
 
@@ -54,9 +54,9 @@ export const acessoDe=(nivel:Nivel|null,recurso:Recurso,completo:boolean|null=tr
 
 /** Para usar no meio de uma ação (clique, tecla). Enquanto a conta é conferida, nada é barrado. */
 export const fechado=(recurso:Recurso)=>
-  acessoDe(nivelDe(contaAtiva()?"ativa":exigeConta()?"visitante":"conferindo",contaPed()!==null,acessoCompleto()),recurso,acessoCompleto())==="fechado";
+  acessoDe(nivelDe(contaAtiva()?"ativa":exigeConta()?"visitante":"conferindo",contaDeVendas()!==null,acessoCompleto()),recurso,acessoCompleto())==="fechado";
 /** Para desenhar a tela. Muda sozinho quando a pessoa entra ou sai. */
 export function usarAcesso(recurso:Recurso):Acesso{
   const situacao=usarSituacao(),completo=usarAcessoCompleto();
-  return acessoDe(nivelDe(situacao,contaPed()!==null,completo),recurso,completo);
+  return acessoDe(nivelDe(situacao,contaDeVendas()!==null,completo),recurso,completo);
 }

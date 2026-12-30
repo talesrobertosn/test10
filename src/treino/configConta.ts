@@ -10,3 +10,10 @@ export function configurarConta(url = "", chave = "", local = false) {
 }
 
 export const somenteLogin=import.meta.env?.VITE_SUPABASE_SOMENTE_LOGIN==="true" && import.meta.env.MODE!=="servidor-local";
+/**
+ * O servidor já tem as tabelas de ranking, painel, edição e Simulado Nacional? Ligar só depois de aplicar as migrações.
+ * A venda não depende disto: enquanto o site for só com login, ela continua desligada.
+ */
+export const bancoCompleto=import.meta.env?.VITE_SUPABASE_BANCO_COMPLETO==="true";
+/** O estudo só vai para a conta quando a pessoa manda. Com o banco completo, vai sozinho. */
+export const copiaManual=somenteLogin&&!bancoCompleto;

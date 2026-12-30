@@ -1,6 +1,7 @@
 import {describe,it,expect,beforeEach,vi} from "vitest";
 import {FAMILIAS,emQuestao,lerGuardado,nivelDe,ordenarPendentes,reconciliar} from "./album";
-import {calcular} from "./motor";
+import {TEMAS_COM_EMBLEMA,calcular} from "./motor";
+import {ehArea} from "../temas/areas";
 import {normalizarPerfil} from "../minha/perfil";
 import type {Dados,Questao,Tentativa} from "../tipos";
 
@@ -11,10 +12,19 @@ const t=(id:string,certa=true,data=agora-1000):Tentativa=>({id,data,modo:"treino
 const dados=(historico:Tentativa[]):Dados=>({historico,notas:{},favoritas:[]});
 
 describe("Armário de emblemas",()=>{
-  it("cada um dos 48 emblemas ilustrados tem regra e pertence a uma só família",()=>{
+  it("cada um dos 72 emblemas ilustrados tem regra e pertence a uma só família",()=>{
     const ids=calcular(dados([]),[],[],agora).emblemas.map(e=>e.id).sort((a,b)=>a-b);
-    expect(ids).toEqual(Array.from({length:48},(_,i)=>i+1));
+    expect(ids).toEqual(Array.from({length:72},(_,i)=>i+1));
     expect(FAMILIAS.flatMap(f=>[...f.ids]).sort((a,b)=>a-b)).toEqual(ids);
+  });
+  it("cada grande tema da especialidade tem o seu emblema, com 50 questões diferentes",()=>{
+    expect(TEMAS_COM_EMBLEMA).toHaveLength(10);
+    expect(TEMAS_COM_EMBLEMA.every(ehArea)).toBe(true);
+    const questoes=Array.from({length:60},(_,i)=>q(i+1,"Dor")),h=questoes.slice(0,50).map(x=>t(x.id));
+    const v=(h:Tentativa[],n:number)=>calcular(dados(h),questoes,[],agora).emblemas.find(e=>e.id===n)!;
+    expect(v(h,57)).toMatchObject({nome:"Dor",ganhou:true});
+    expect(v([...h.slice(0,49),h[0]],57)).toMatchObject({valor:49,ganhou:false});
+    expect(v(h,49).valor).toBe(0);
   });
   it("série de acertos, erros corrigidos e cartões contam o que foi feito",()=>{
     const id=(n:number)=>"p:"+n,questoes=Array.from({length:30},(_,i)=>q(i+1,"Farmacologia"));
