@@ -113,7 +113,7 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
     const retomada=compararRetomada(usuario,remoto.retomada);
     if(!retomada&&mesmaSequencia(remoto.historico,historico)&&!cartoes?.mudaConta){
       if(data)confirmarHistorico(usuario,historico);
-      return;
+      return data?.versao??null;
     }
     const valores={versao:crypto.randomUUID(),dados:{...remoto,historico,...(retomada?{retomada}:{}),...(cartoes?.mudaConta?{flashcards:cartoes.unido}:{}),exportadoEm:new Date().toISOString()}};
     const operacao=data
@@ -124,7 +124,7 @@ export async function sincronizar(cliente:SupabaseClient,usuario:string,ativa:()
     if(retorno.error && retorno.error.code!=="23505")throw retorno.error;
     if(retorno.data?.versao===valores.versao){
       if(ativa() && chaveDados===chave)confirmarCoincidentes(usuario,historico,lerDados().historico);
-      return;
+      return valores.versao;
     }
   }
   if(ativa())throw Error("O histórico mudou");
@@ -135,6 +135,7 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
   let ativo=true, ocupado=false, pendente=true, registrar=true;
   let temporizador=0, alterouDurante=false, proximoSinal=0;
   let pedido:AbortController|undefined;
+  let versaoRecebida:string|null|undefined;
   const ativa=()=>ativo && !completa();
   const aviso="Sincronização pendente. Mantenha o histórico neste aparelho até reconectar.";
   function desconectar(){
@@ -163,9 +164,17 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
         proximoSinal=Date.now()+60000;
         void Promise.resolve().then(()=>cliente.rpc("ped_presenca",{listar:false})).catch(()=>{});
       }
+      // A outra tela pode ter salvo mesmo sem nenhum evento local.
+      // Consultar apenas a versão evita baixar todo o histórico a cada ciclo.
+      if(!pendente&&ativa()&&!document.hidden){
+        const remoto=await cliente.from(tabela).select("versao").eq("usuario",usuario).abortSignal(controle.signal).maybeSingle();
+        if(!ativa())return;
+        if(remoto.error||controle.signal.aborted)throw Error("Falha ao verificar a versão");
+        if((remoto.data?.versao??null)!==versaoRecebida)pendente=true;
+      }
       if(pendente && ativa()){
         pendente=false;
-        await sincronizar(cliente,usuario,ativa,controle.signal);
+        versaoRecebida=await sincronizar(cliente,usuario,ativa,controle.signal);
         if(ativa() && !pendente)status("Desempenho sincronizado com a conta.");
       }
     }catch(erro){
@@ -218,8 +227,8 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
     window.clearTimeout(atraso);
     atraso=window.setTimeout(()=>{if(ativa()&&pendente)void verificar()},350);
   }
-  function aoOcultar(){
-    if(document.hidden&&pendente&&ativa())void verificar();
+  function aoOcultar(e:Event){
+    if((document.hidden||e.type==="pagehide")&&pendente&&ativa())void verificar();
   }
   document.addEventListener("visibilitychange",aoOcultar);
   window.addEventListener("anestesio:retomada",mudouSessao);
@@ -228,6 +237,8 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
   window.addEventListener("offline",desconectar);
   window.addEventListener("online",retomar);
   window.addEventListener("focus",retomar);
+  window.addEventListener("pageshow",retomar);
+  window.addEventListener("pagehide",aoOcultar);
   document.addEventListener("visibilitychange",retomar);
   temporizador=window.setTimeout(verificar,0);
   return ()=>{
@@ -243,6 +254,8 @@ export function acompanharDesempenho(cliente:SupabaseClient, usuario:string, com
     window.removeEventListener("offline",desconectar);
     window.removeEventListener("online",retomar);
     window.removeEventListener("focus",retomar);
+    window.removeEventListener("pageshow",retomar);
+    window.removeEventListener("pagehide",aoOcultar);
     document.removeEventListener("visibilitychange",retomar);
   };
 }
