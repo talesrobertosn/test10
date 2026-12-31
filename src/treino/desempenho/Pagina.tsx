@@ -16,6 +16,8 @@ import type { PainelProps, Questao, Tentativa } from "../tipos";
 import {AVISO_PROVAVEL} from "../sessao/motor";
 import { Estimativa } from "./Estimativa";
 import { chaveDados, registros, rodadas, progresso, type Rodada } from "../historico";
+import "../desempenho.css";
+import {planoDeExemplo} from "../modelo/exemplo";
 import { lerPlano } from "../ritmo";
 import { calcularStreak, META_STREAK_DIARIA } from "../../estado/streak";
 import { escolherQuestaoDoDia } from "../../estado/questaoDoDia";
@@ -53,11 +55,11 @@ const semAcento = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u03
 /** "Hemato-onco" na biblioteca é "Hemato-oncologia" no acervo: casa pelo começo do nome. */
 const mesmaArea = (livro: string, tema: string) => { const a = semAcento(livro), b = semAcento(tema); return a.startsWith(b) || b.startsWith(a); };
 
-export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
+export function PaginaDesempenho({ questoes, dados, iniciar, exemplo=false }: PainelProps & {exemplo?:boolean}) {
   const hoje = usarDiaAtual();
   // Uma hora só por dia e por mudança no histórico: o relógio não refaz a conta do acervo inteiro a cada minuto.
   const agora = useMemo(() => Date.now(), [hoje, dados]);
-  const pessoal = usarAcesso("painel")==="livre";
+  const pessoal = usarAcesso("painel")==="livre"&&!exemplo;
   const mapa = useMemo(() => new Map(questoes.map((q) => [q.id, q])), [questoes]);
   const { itens, tentativas } = useMemo(() => analisar(questoes, dados.historico, registros(dados), agora), [questoes, dados, agora]);
   const fila = useMemo(() => itens.filter((i) => i.devida).sort(ordenarRevisao).map((i) => i.q.id), [itens]);
@@ -71,7 +73,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
   const d = useMemo(() => numeros(eventos, todos, questoes.length, agora), [eventos, todos, questoes.length, agora]);
   // O histórico local é integral: cada resposta conta para a sequência.
   const streak = useMemo(() => calcularStreak(Object.fromEntries(tentativas.map((t, i) => [i, { q: t.data }])), agora), [tentativas, agora]);
-  const {colecao,seletor}=usarColecao(questoes);
+  const {colecao,seletor}=usarColecao(questoes,!exemplo);
   const base=useMemo(()=>edicoesSba(itens,colecao).flatMap(e=>e.contadas.map(i=>i.q)),[itens,colecao]);
   // A coleção muda apenas a referência da prova. O histórico pessoal continua inteiro.
   const linhas = useMemo(() => {
@@ -195,7 +197,7 @@ export function PaginaDesempenho({ questoes, dados, iniciar }: PainelProps) {
         <Corpo {...{ base, questoes, dados, d, eventos, todos, historico, linhas, indicados, mapa, streak, tentativas, hoje, agora, pessoal, comecar, seletor }} />}
       {!vazio && <section className="dp-secao" aria-labelledby="dp-nota-titulo">
         <h2 id="dp-nota-titulo">Nota estimada</h2>
-        <Estimativa questoes={mapa} historico={dados.historico} agora={agora} />
+        <Estimativa persistir={pessoal} questoes={mapa} historico={dados.historico} agora={agora} />
       </section>}
       <footer className="dp-fim">
         <p className="dp-legenda">Seu histórico fica neste navegador e, quando você entra, na sua conta. Os dias seguem o horário de Brasília.</p>
@@ -231,17 +233,17 @@ function Corpo({ base, questoes, d, eventos, todos, historico, linhas, indicados
     return resultado;
   }, [base, banco, pessoal]);
   const chaveMeta = "anestesio:ritmo:semana:" + chaveDados;
-  const plano = useMemo(lerPlano, []);
+  const plano = useMemo(()=>pessoal?lerPlano():planoDeExemplo(agora), [pessoal,agora]);
   const retencao = useMemo(() => contarRetencao(historico), [historico]);
   const certeza = useMemo(() => errosComCerteza(historico), [historico]);
-  const [vistos, verCerteza] = useState(lerVistos);
+  const [vistos, verCerteza] = useState(()=>pessoal?lerVistos():{});
   const novasDeCerteza = certeza.filter((id) => (historico.get(id)?.at(-1)?.em ?? 0) > (vistos[id] ?? 0)).length;
   const porConfianca = useMemo(() => acertoPorConfianca(eventos), [eventos]);
   const temConfianca = porConfianca.seguro.total + porConfianca.duvida.total + porConfianca.chute.total > 0;
   const diasCalendario = useMemo(() => calendario(todos, 364, agora), [todos, agora]);
   const provas = useMemo(() => porProva(questoes, eventos, todos), [questoes, eventos, todos]);
   const ritmo = useMemo(() => constancia(todos, META_STREAK_DIARIA, plano.folgas, agora), [todos, plano, agora]);
-  const sessoes = useMemo(() => rodadas().filter((r) => r.ids.some((id) => mapa.has(id))), [mapa]);
+  const sessoes = useMemo(() => pessoal?rodadas().filter((r) => r.ids.some((id) => mapa.has(id))):[], [mapa,pessoal]);
   const resumoPorTema = useMemo(() => {
     const m = new Map<string, Resumo>();
     for (const l of linhas.temas) { const livro = livros.find((x) => mesmaArea(x.area, l.tema)); if (livro) m.set(l.tema, livro); }
@@ -299,7 +301,7 @@ function Corpo({ base, questoes, d, eventos, todos, historico, linhas, indicados
     <Secao id="erros" rotulo="Erros e retenção" Icone={Target} titulo="O que eu realmente fixei?">
       <div className="dp-par">
         <Retencao conta={retencao.conta} erradas={retencao.erradas} onRevisar={(estado: EstadoRetencao) => comecar(retencao.ids[estado])} />
-        {temConfianca && <ErrosComCerteza ids={certeza} novas={novasDeCerteza} onVistos={() => verCerteza(marcarVistos(historico, certeza))} porConfianca={porConfianca} onRevisar={() => comecar(certeza)} />}
+        {temConfianca && <ErrosComCerteza ids={certeza} novas={novasDeCerteza} onVistos={() => verCerteza(pessoal?marcarVistos(historico, certeza):Object.fromEntries(certeza.map(id=>[id,agora])))} porConfianca={porConfianca} onRevisar={() => comecar(certeza)} />}
       </div>
       <ResumosIndicados lista={indicados} />
     </Secao>

@@ -12,8 +12,8 @@ const NIVEL:Record<Nivel,string>={bom:"Bom",atencao:"Atenção",prioridade:"Prio
 const br=(n:number)=>n.toLocaleString("pt-BR");
 
 /** Nota estimada por prova e diagnóstico. Usa o histórico inteiro, como a retenção e o calendário da página. */
-export function Estimativa({questoes,historico,agora,inicial="tea"}:{questoes:Map<string,Questao>;historico:Tentativa[];agora:number;inicial?:Categoria}){
-  const [alvo,escolher]=useState<Categoria>(()=>{const salva=ler<unknown>(CHAVE,null);return ehCategoria(salva)?salva:inicial});
+export function Estimativa({questoes,historico,agora,inicial="tea",persistir=true}:{persistir?:boolean;questoes:Map<string,Questao>;historico:Tentativa[];agora:number;inicial?:Categoria}){
+  const [alvo,escolher]=useState<Categoria>(()=>{const salva=persistir?ler<unknown>(CHAVE,null):null;return ehCategoria(salva)?salva:inicial});
   const leitura=useMemo(()=>estimarNota(historico,questoes,alvo),[historico,questoes,alvo]);
   const diagnostico=useMemo(()=>{
     if(leitura.estado!=="pronta")return null;
@@ -23,7 +23,7 @@ export function Estimativa({questoes,historico,agora,inicial="tea"}:{questoes:Ma
   },[leitura,historico,questoes,alvo,agora]);
   return <div className="est">
     <label className="est-prova">Estimar para
-      <select value={alvo} onChange={e=>{if(ehCategoria(e.target.value)){escolher(e.target.value);gravar(CHAVE,e.target.value)}}}>
+      <select value={alvo} onChange={e=>{if(ehCategoria(e.target.value)){escolher(e.target.value);if(persistir)gravar(CHAVE,e.target.value)}}}>
         {listaCategorias.map(id=><option key={id} value={id}>{categorias[id].curto}</option>)}
       </select>
     </label>

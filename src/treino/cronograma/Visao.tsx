@@ -26,8 +26,8 @@ const VISOES=[["ritmo","Por dia"],["acerto","Acerto"],["banco","Progresso"]] as 
  * Hoje, na ordem de fazer; a semana; erros, extras e previsão; um gráfico por vez; os temas; os ajustes.
  * A conta é a do roteiro do aplicativo (plano/roteiro.ts e plano/painel.ts).
  */
-export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoPainel,aoMarcar,abrir:iniciar,mini:statusMini,idsMini:mini,aoAjustar,aoMudar,simular,aoOpcoes,aoAbandonar}:{
-  p:Roteiro;plano:Plano;questoes:Questao[];dados:Dados;agora:number;estado:Estado;aoPreferir:(parte:Pick<Estado,"vista"|"tour">)=>void;aoMarcar:(parte:Marca)=>void;mini:EstadoMini;idsMini:string[];
+export function Visao({exemplo,p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoPainel,aoMarcar,abrir:iniciar,mini:statusMini,idsMini:mini,aoAjustar,aoMudar,simular,aoOpcoes,aoAbandonar}:{
+  exemplo?:boolean;p:Roteiro;plano:Plano;questoes:Questao[];dados:Dados;agora:number;estado:Estado;aoPreferir:(parte:Pick<Estado,"vista"|"tour">)=>void;aoMarcar:(parte:Marca)=>void;mini:EstadoMini;idsMini:string[];
   abrir:(ids:string[],modo:Modo,info:Abertura)=>void;aoAjustar:()=>void;aoMudar:(parte:Partial<Plano>)=>void;simular:(opcoes:Opcoes)=>Roteiro;aoOpcoes:(opcoes:Opcoes)=>void;aoAbandonar:()=>void
 }){
   const hoje=p.hoje;
@@ -45,7 +45,7 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
   const [todosTemas,mostrarTemas]=useState(false);
   const sequencia=useMemo(()=>calcularStreak(Object.fromEntries(dados.historico.map((t,i)=>[i,{q:t.data}])),agora),[dados,agora]);
   const resumos=useResumos();
-  const lidos=useMemo(lerLidos,[agora]);
+  const lidos=useMemo(()=>exemplo?[]:lerLidos(),[agora,exemplo]);
   const lista=useMemo(()=>etapas(plano,inicio,hoje,p.inicioPassada),[plano,inicio,hoje,p.inicioPassada]);
 
   const dia=p.dias[0];
@@ -59,7 +59,7 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
   const temasHoje=dia?temasDoDia(dia.temas):[];
   const principal=temasHoje[0]??null;
   const capacidade=p.capacidade;
-  const pendente=sessaoPendente(painel.sessoes,hoje,rodadas(),progresso);
+  const pendente=sessaoPendente(painel.sessoes,hoje,exemplo?[]:rodadas(),progresso);
   const proximo=p.dias.slice(1).find(d=>d.novas.length+d.revisar.length>0);
   const retomarMini=statusMini.estado==="iniciado"&&!!statusMini.chave;
   const miniFeitoHoje=statusMini.estado==="concluido";
@@ -255,7 +255,7 @@ export function Visao({p,plano,questoes,dados,agora,estado:painel,aoPreferir:aoP
 
       {/* 7. Como funciona e os ajustes */}
       <ComoFunciona plano={plano} p={p} capacidade={capacidade}/>
-      <Ajustes plano={plano} p={p} opcoes={painel.opcoes} simular={simular} aoOpcoes={aoOpcoes} agora={agora} aoAjustar={aoAjustar} aoMudar={aoMudar} aoAbandonar={aoAbandonar}/>
+      <Ajustes exemplo={exemplo} plano={plano} p={p} opcoes={painel.opcoes} simular={simular} aoOpcoes={aoOpcoes} agora={agora} aoAjustar={aoAjustar} aoMudar={aoMudar} aoAbandonar={aoAbandonar}/>
     </div>
     <p className="cg-nota cg-rodape">Horário de Brasília. Questões novas: objetivas do acervo com gabarito da banca. As revisões incluem outras provas já respondidas.</p>
   </div>;
@@ -345,7 +345,7 @@ function ComoFunciona({plano,p,capacidade}:{plano:Plano;p:Roteiro;capacidade:num
   </section>;
 }
 
-function Ajustes({plano,p,opcoes,simular,aoOpcoes,agora,aoAjustar,aoMudar,aoAbandonar}:{plano:Plano;p:Roteiro;opcoes:Opcoes;simular:(o:Opcoes)=>Roteiro;aoOpcoes:(o:Opcoes)=>void;agora:number;aoAjustar:()=>void;aoMudar:(parte:Partial<Plano>)=>void;aoAbandonar:()=>void}){
+function Ajustes({exemplo,plano,p,opcoes,simular,aoOpcoes,agora,aoAjustar,aoMudar,aoAbandonar}:{exemplo?:boolean;plano:Plano;p:Roteiro;opcoes:Opcoes;simular:(o:Opcoes)=>Roteiro;aoOpcoes:(o:Opcoes)=>void;agora:number;aoAjustar:()=>void;aoMudar:(parte:Partial<Plano>)=>void;aoAbandonar:()=>void}){
   const [hora,definirHora]=useState(7);
   function baixar(){
     const url=URL.createObjectURL(new Blob([gerarIcs(p,hora,agora)],{type:"text/calendar;charset=utf-8"}));
@@ -369,9 +369,9 @@ function Ajustes({plano,p,opcoes,simular,aoOpcoes,agora,aoAjustar,aoMudar,aoAban
           <span className="cg-linha"><button type="button" className="cg-mini" onClick={()=>{verEfeito(null);aoOpcoes(trocada)}}>Marcar a semana</button><button type="button" className="cg-mini" onClick={()=>verEfeito(null)}>Cancelar</button></span></span></div>}</li>}
       {!!plano.dataProva && p.ate!==null && p.ate>0 && <li><button type="button" role="switch" aria-checked={plano.retaFinal>0} className="cg-ajuste cg-chave" onClick={()=>aoMudar({retaFinal:plano.retaFinal?0:7})}>
         <span><strong>Reta final só de revisão</strong><small>{plano.retaFinal?`os últimos ${plano.retaFinal} dias sem questões novas`:"questões novas até a véspera"}</small></span><i aria-hidden="true"><i/></i></button></li>}
-      {p.dias.some(d=>d.novas.length+d.revisar.length>0) && <li className="cg-ajuste"><span><strong>Levar para o calendário do celular</strong><small>cada dia vira um compromisso com lembrete</small></span>
+      {!exemplo && p.dias.some(d=>d.novas.length+d.revisar.length>0) && <li className="cg-ajuste"><span><strong>Levar para o calendário do celular</strong><small>cada dia vira um compromisso com lembrete</small></span>
         <span className="cg-linha"><select value={hora} aria-label="Horário do lembrete" onChange={e=>definirHora(+e.target.value)}><option value={7}>7h</option><option value={12}>12h</option><option value={19}>19h</option></select><button type="button" className="cg-mini" onClick={baixar}>baixar</button></span></li>}
-      <li className="cg-ajuste"><span><strong>Abandonar o cronograma</strong><small>o plano volta ao começo; as respostas e as revisões continuam salvas</small></span><button type="button" className="cg-mini" onClick={aoAbandonar}>abandonar</button></li>
+      {!exemplo&&<li className="cg-ajuste"><span><strong>Abandonar o cronograma</strong><small>o plano volta ao começo; as respostas e as revisões continuam salvas</small></span><button type="button" className="cg-mini" onClick={aoAbandonar}>abandonar</button></li>}
     </ul>
     <p className="cg-linha cg-linha--sep">
       <button type="button" className="cg-btn" onClick={aoAjustar}><Pencil size={14}/> Data, ritmo e folgas</button>

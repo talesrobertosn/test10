@@ -18,11 +18,11 @@ export type Abertura={tipo:TipoSessao;alvo?:string;reservar?:boolean;extra?:numb
  * O plano base continua em anestesio:ritmo:v1 no formato de sempre. Opções, marcas diárias, reservas e sessões do
  * cronograma ficam em anestesio:cronograma:v2 (cronograma/estado.ts), que também exporta e importa tudo num objeto só.
  */
-export function Cronograma({dados,questoes,iniciar}:PainelProps){
-  const [plano,definir]=useState(lerPlano);
-  const [estado,definirEstado]=useState(lerEstado);
-  const [editando,editar]=useState(()=>!planoMontado());
-  const [criado,criar]=useState(planoMontado);
+export function Cronograma({dados,questoes,iniciar,exemplo}:PainelProps & {exemplo?:{plano:Plano;inicio:string}}){
+  const [plano,definir]=useState(()=>exemplo?.plano??lerPlano());
+  const [estado,definirEstado]=useState(()=>exemplo?normalizarEstado({inicio:exemplo.inicio,vista:"semana",tour:true}):lerEstado());
+  const [editando,editar]=useState(()=>!exemplo&&!planoMontado());
+  const [criado,criar]=useState(()=>!!exemplo||planoMontado());
   const [erro,avisar]=useState(false);
   const [agora,atualizar]=useState(Date.now);
   useEffect(()=>{
@@ -37,13 +37,13 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
   const inicio=estado.inicio && estado.inicio<=hoje?estado.inicio:[...feitos.keys()].sort()[0]??hoje;
   const minutosQuestao=useMemo(()=>minutosPorQuestao(dados),[dados]);
   const idsMini=useMemo(()=>idsMiniSimulado(questoes,dados),[questoes,dados]);
-  const mini=useMemo(()=>estadoMini(estado.sessoes,hoje,rodadas(),progresso,dados,estado.marcas[hoje]),[estado.sessoes,estado.marcas,hoje,dados,agora]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mini=useMemo(()=>estadoMini(estado.sessoes,hoje,exemplo?[]:rodadas(),progresso,dados,estado.marcas[hoje]),[estado.sessoes,estado.marcas,hoje,dados,agora]); // eslint-disable-line react-hooks/exhaustive-deps
   const ajustes:Ajustes=useMemo(()=>({opcoes:estado.opcoes,reservas:estado.reservas,marcas:estado.marcas,inicio,minutosQuestao,planejada:estado.planejada?.novas,
     miniFeitoHoje:mini.estado==="concluido",miniIndisponivelHoje:idsMini.length<TAMANHO_MINI}),[estado.opcoes,estado.reservas,estado.marcas,estado.planejada,inicio,minutosQuestao,mini.estado,idsMini.length]);
   const p=useMemo(()=>roteiro(questoes,dados,plano,agora,ajustes),[questoes,dados,plano,agora,ajustes]);
 
   function guardar(novo:Estado){
-    const salvo=gravarEstado(novo,hoje);
+    const salvo=exemplo?novo:gravarEstado(novo,hoje);
     avisar(!salvo);
     definirEstado(salvo??novo);
   }
@@ -62,7 +62,7 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
   /** A meta de novas por dia que o plano pede agora: vira a referência do teto de recuperação. */
   const planejar=(novo:Plano,opcoes:Opcoes)=>novo.dataProva?{em:hoje,novas:roteiro(questoes,dados,novo,agora,{...ajustes,opcoes,planejada:undefined}).cota}:undefined;
   function salvar(novo:Plano,opcoes:Opcoes=estado.opcoes,fechar=true){
-    if(!gravar(chaveRitmo,novo)){avisar(true);return}
+    if(!exemplo&&!gravar(chaveRitmo,novo)){avisar(true);return}
     definir(novo);
     const {planejada:_antiga,marcas,...resto}=estado;
     const planejada=planejar(novo,opcoes);
@@ -73,6 +73,7 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
     if(fechar){editar(false);window.scrollTo(0,0)}
   }
   function abandonar(){
+    if(exemplo)return;
     if(!window.confirm("Abandonar o seu cronograma?\n\nO plano volta ao começo, onde dá para montar outro quando quiser. Suas respostas, o desempenho e as revisões continuam salvos.")) return;
     const modelo=gavetaDoModelo(chaveRitmo);
     if(modelo)modelo.delete(chaveRitmo);
@@ -85,6 +86,7 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
    * ficam reservadas para aquele dia: o que for feito antes conta para ele, e o resto continua lá.
    */
   function abrir(ids:string[],modo:Modo,info:Abertura){
+    if(exemplo){iniciar(ids,modo);return}
     const antes=rodadas()[0]?.chave;
     iniciar(ids,modo);
     const nova=rodadas()[0];
@@ -101,7 +103,7 @@ export function Cronograma({dados,questoes,iniciar}:PainelProps){
     aoSalvar={(novo,opcoes)=>salvar(novo,opcoes)} aoCancelar={criado?()=>{avisar(false);editar(false)}:undefined}/>;
   return <>
     {erro && <p className="cg-nota cg-nota--erro" role="alert">Não foi possível salvar o ajuste neste navegador.</p>}
-    <Visao p={p} plano={plano} questoes={questoes} dados={dados} agora={agora} estado={estado} mini={mini} idsMini={idsMini}
+    <Visao exemplo={!!exemplo} p={p} plano={plano} questoes={questoes} dados={dados} agora={agora} estado={estado} mini={mini} idsMini={idsMini}
       abrir={abrir} aoAjustar={()=>{editar(true);window.scrollTo(0,0)}}
       aoMudar={parte=>salvar(normalizar({...plano,...parte}),estado.opcoes,false)}
       aoMarcar={parte=>guardar({...estado,marcas:{...estado.marcas,[hoje]:{...estado.marcas[hoje],...parte}}})}

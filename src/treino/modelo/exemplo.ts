@@ -11,6 +11,11 @@ import type {Dados,Questao,Tentativa} from "../tipos";
  */
 const POR_TEMA=20;
 const DIAS=34;
+export const inicioDeExemplo=(agora:number)=>somarDias(chaveDoDia(agora),1-DIAS);
+export function planoDeExemplo(agora:number){
+  const hoje=chaveDoDia(agora);
+  return normalizar({folgas:[0],novas:10,minutos:45,teto:20,dataProva:somarDias(hoje,40),retaFinal:7});
+}
 const FOLGAS=new Set([4,9,16,17,23,30]);
 
 function sorte(texto:string){
@@ -73,7 +78,7 @@ export function dadosDeExemplo(exemplo:Questao[],agora:number):Dados{
 export function gavetaDeExemplo(agora:number):Map<string,unknown>{
   const hoje=chaveDoDia(agora);
   return new Map<string,unknown>([
-    [chaveRitmo,normalizar({folgas:[0],novas:10,minutos:45,teto:20,dataProva:somarDias(hoje,40),retaFinal:7})],
+    [chaveRitmo,planoDeExemplo(agora)],
     ["anestesio:cronograma:v1",{inicio:somarDias(hoje,1-DIAS),vista:"semana",tour:true}],
     ["anestesio:perfil:v1",{nome:"Estudante de exemplo",etapa:"ME2",prova:"TEA"}],
     ["anestesio:livros:lidos",["exemplo-1","exemplo-2","exemplo-3","exemplo-4"]],
