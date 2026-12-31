@@ -15,3 +15,15 @@ it("nada do arquivo pode virar página, código ou sair da pasta das provas",()=
   for(const n of ["index.html","assets/x.js","provas/../index.html","anestesio-offline.js","provas/textos/x.html","/treino.json"])expect(NOME_ACEITO.test(n)).toBe(false);
   expect(()=>lerPacotePrivado(monta([...base,linha("index.html")]))).toThrow("incompleto");
 });
+
+it("lê o pacote em blocos, inclusive no meio de um acento, e valida antes de entregar",async()=>{
+  const {lerFluxoPrivado}=await import("./acervoPrivado");
+  const fluxo=(s:string)=>new ReadableStream<Uint8Array>({start(c){
+    for(const byte of new TextEncoder().encode(s))c.enqueue(Uint8Array.of(byte));
+    c.close();
+  }});
+  const texto=monta(base).replace("[]","[á]")+"\n";
+  expect([...(await lerFluxoPrivado(fluxo(texto))).values()]).toEqual(lerPacotePrivado(texto).linhas);
+  for(const s of [monta(base,{arquivos:3}),monta([...base,base[0]]),monta([...base,linha("index.html")])])
+    await expect(lerFluxoPrivado(fluxo(s))).rejects.toThrow("incompleto");
+});
