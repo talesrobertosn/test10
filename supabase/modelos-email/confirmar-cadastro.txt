@@ -1,13 +1,13 @@
 Banco do Anestesista
 
-Confirme seu e-mail
+Puxe um banco!
 
-Para concluir seu cadastro no Banco do Anestesista, abra o link no mesmo navegador em que começou.
+Que bom ter você por aqui. Confirme seu e-mail para concluir o cadastro e começar seu primeiro treino.
 
 Confirmar meu e-mail
 {{ .ConfirmationURL }}
 
-Questões de anestesiologia para o ME, o TEA, o TSA e concursos
+Abra o link no navegador em que você fez o cadastro.
 
 Equipe Banco do Anestesista
 Precisa de ajuda? Escreva para talesroberto23@gmail.com.

@@ -1,13 +1,13 @@
 Banco do Anestesista
 
-Escolha uma nova senha
+Vamos trocar sua senha?
 
-Recebemos um pedido para redefinir a senha da sua conta no Banco do Anestesista. Abra o link e escolha uma senha que só você conheça.
+Recebemos seu pedido para trocar a senha. Use o botão abaixo para escolher uma nova e voltar ao seu estudo.
 
 Redefinir minha senha
 {{ .ConfirmationURL }}
 
-Questões de anestesiologia para o ME, o TEA, o TSA e concursos
+Não fez esse pedido? Sua senha continua a mesma. Não compartilhe este link.
 
 Equipe Banco do Anestesista
 Precisa de ajuda? Escreva para talesroberto23@gmail.com.
