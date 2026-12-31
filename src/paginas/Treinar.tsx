@@ -93,7 +93,7 @@ const DO_PLANO={
   erros:{titulo:"Caderno de erros",texto:"As questões que você errou, juntas, para refazer até acertar."},
   revisao:{titulo:"Revisão do dia",texto:"A fila de hoje, com o que está na hora de rever."}
 };
-const semEfeito=()=>{},FICHAS=fichasDeExemplo();
+const semEfeito=()=>{};
 /** A página de verdade com um estudo inventado, para quem ainda não entrou. Nada aqui grava. */
 function PaginaModelo({pagina,questoes}:{pagina:keyof typeof MODELOS;questoes:Questao[]}){
   const [agora]=useState(Date.now);
@@ -112,7 +112,7 @@ export function Treinar({rota}:{rota:string[]}) {
   if(questoesComConta()&&situacao!=="ativa"){
     // Quem chega sem conta vê estas páginas funcionando com um estudo inventado; as provas continuam fechadas.
     if(situacao==="visitante"&&!rota[1]&&Object.hasOwn(MODELOS,rota[0]))
-      return <Suspense fallback={<EsperaDaRota rota={rota}/>}><PaginaModelo pagina={rota[0] as keyof typeof MODELOS} questoes={FICHAS}/></Suspense>;
+      return <Suspense fallback={<EsperaDaRota rota={rota}/>}><PaginaModelo pagina={rota[0] as keyof typeof MODELOS} questoes={fichasDeExemplo()}/></Suspense>;
     return <MeuAcervo/>;
   }
   return <TreinoAberto rota={rota}/>;

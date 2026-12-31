@@ -23,6 +23,16 @@ const Planos=lazy(carregadores.planos);
 const Login=lazy(carregadores.conta);
 const Vacinas=lazy(carregadores.vacinas);
 const Biblioteca=lazy(carregadores.resumos);
+import {usarAcesso} from "./treino/niveis";
+const Demonstracao=lazy(()=>import("./treino/modelo/Demonstracao"));
+function PainelEstudo({pagina,rota}:{pagina:"cronograma"|"desempenho";rota:string[]}){
+  const situacao=usarSituacao();
+  const acesso=usarAcesso(pagina==="cronograma"?"cronograma":"painel");
+  if(situacao==="conferindo"||acesso==="conferindo")return <EsperaDaRota rota={rota}/>;
+  if(acesso==="fechado"||(situacao==="visitante"&&questoesComConta()))
+    return <Demonstracao key={pagina} pagina={pagina} conta={situacao==="ativa"}/>;
+  return <Treinar rota={rota}/>;
+}
 const Treinar=lazy(carregadores.treinar);
 // Só em npm run dev: a página em que o Tales guarda livros, provas e planilhas no próprio computador.
 const BibliotecaLocal = import.meta.env.DEV ? lazy(()=>import("./biblioteca/BibliotecaLocal")) : null;
@@ -98,6 +108,7 @@ const pagina = (rota: string[]) => {
   if (primeiro === "vacinas") return <Vacinas />;
   if(primeiro==="resumos") return <Biblioteca id={segundo&&segundo+comConsulta()}/>;
   if (primeiro==="atlas" || primeiro?.startsWith("atlas?")) return <Atlas3D/>;
+  if(!segundo&&(primeiro==="cronograma"||primeiro==="desempenho"))return <PainelEstudo pagina={primeiro} rota={rota}/>;
   if (estudo.includes(primeiro)) {
     const area = <Treinar rota={rota}/>;
     const sobre = primeiro==="minha-pagina" && segundo ? "pagina" : soComConta[primeiro as keyof typeof soComConta];

@@ -22,19 +22,67 @@ export function acervoPrivado():AcervoPrivado|null{
   }catch{return null}
 }
 
-export function lerPacotePrivado(texto:string){
-  const fim=texto.indexOf("\n");
+function lerCabecalho(texto:string){
   let cabeca:Cabecalho;
-  try{cabeca=JSON.parse(texto.slice(0,fim))}catch{throw Error("Este arquivo não é um acervo do "+MARCA.nome+".")}
+  try{cabeca=JSON.parse(texto)}catch{throw Error("Este arquivo não é um acervo do "+MARCA.nome+".")}
   if(cabeca?.formato!=="anestesio-acervo")throw Error("Este arquivo não é um acervo do "+MARCA.nome+".");
   if(cabeca.v!==1)throw Error("Este acervo é de outra versão do aplicativo. Gere o arquivo de novo.");
-  // O acervo já enviado traz o nome antigo do site no título dos simulados.
-  const linhas=texto.slice(fim+1).replaceAll("AnestesioQuestões Simulados · ","Simulado · ").split("\n").filter(Boolean).map(l=>JSON.parse(l) as Linha);
-  const nomes=new Set(linhas.map(l=>l.n));
-  if(linhas.length!==cabeca.arquivos||nomes.size!==linhas.length||!nomes.has("provas/indicadores.json")||!nomes.has("treino.json")||
-    linhas.some(l=>typeof l.n!=="string"||typeof l.d!=="string"||!NOME_ACEITO.test(l.n)||l.n.endsWith("webp")!==(l.t==="webp")))
+  return cabeca;
+}
+function lerLinha(texto:string){
+  const l=JSON.parse(texto) as Linha;
+  if(typeof l?.n!=="string"||typeof l.d!=="string"||!NOME_ACEITO.test(l.n)||l.n.endsWith("webp")!==(l.t==="webp"))
     throw Error("O arquivo do acervo está incompleto ou foi alterado.");
+  if(l.t==="json")l.d=l.d.replaceAll("AnestesioQuestões Simulados · ","Simulado · ");
+  return l;
+}
+function conferirPacote(cabeca:Cabecalho,linhas:Map<string,Linha>,total:number){
+  if(total!==cabeca.arquivos||linhas.size!==total||!linhas.has("provas/indicadores.json")||!linhas.has("treino.json"))
+    throw Error("O arquivo do acervo está incompleto ou foi alterado.");
+}
+export function lerPacotePrivado(texto:string){
+  const fim=texto.indexOf("\n");
+  const cabeca=lerCabecalho(texto.slice(0,fim));
+  const linhas=texto.slice(fim+1).split("\n").filter(Boolean).map(lerLinha);
+  conferirPacote(cabeca,new Map(linhas.map(l=>[l.n,l])),linhas.length);
   return {cabeca,linhas};
+}
+
+/** Processa cada linha enquanto o restante chega, sem construir outra cópia do pacote inteiro.
+ * Só entrega o mapa depois de conferir todos os arquivos. */
+export async function lerFluxoPrivado(fluxo:ReadableStream<Uint8Array>){
+  const leitor=fluxo.getReader(),decoder=new TextDecoder();
+  const linhas=new Map<string,Linha>();
+  let cabeca:Cabecalho|undefined,total=0;
+  const partes:string[]=[];
+  function receber(texto:string){
+    if(!cabeca){cabeca=lerCabecalho(texto);return}
+    if(!texto)return;
+    const l=lerLinha(texto);
+    linhas.set(l.n,l);
+    total++;
+  }
+  try{
+    for(;;){
+      const bloco=await leitor.read();
+      if(bloco.done)break;
+      const value=decoder.decode(bloco.value,{stream:true});
+      let pos=0;
+      for(let fim=value.indexOf("\n");fim!==-1;fim=value.indexOf("\n",pos)){
+        partes.push(value.slice(pos,fim));
+        receber(partes.join(""));
+        partes.length=0;
+        pos=fim+1;
+      }
+      if(pos<value.length)partes.push(value.slice(pos));
+    }
+    const fim=decoder.decode();
+    if(partes.length||fim)receber(partes.join("")+fim);
+    if(!cabeca)throw Error("O arquivo do acervo está incompleto.");
+    conferirPacote(cabeca,linhas,total);
+    return linhas;
+  }catch(e){void leitor.cancel().catch(()=>{});throw e}
+  finally{leitor.releaseLock()}
 }
 const bytes=(base64:string)=>Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
 
@@ -91,8 +139,8 @@ async function equipe(){
       headers:{apikey:config.chave,Authorization:"Bearer "+session.access_token},credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"
     });
     if(!resposta.ok||!resposta.body)throw Error("Não foi possível abrir as provas desta conta. Confira a conexão e entre novamente.");
-    const texto=await new Response(resposta.body.pipeThrough(new DecompressionStream("gzip"))).text();
-    return new Map(lerPacotePrivado(texto).linhas.map(l=>[l.n,l] as const));
+    const fluxo=resposta.body.pipeThrough(new DecompressionStream("gzip"));
+    return lerFluxoPrivado(fluxo);
   })().catch(e=>{pedido=undefined;throw e});
   return pedido;
 }

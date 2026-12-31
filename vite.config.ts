@@ -139,6 +139,8 @@ const PAGINAS:Record<string,string[]>={
   calculadoras:["paginas/Calculadoras.tsx"],"calculadoras/":["paginas/Calculadora.tsx"],
   treinar:["paginas/Treinar.tsx","treino/Filtros.tsx"],provas:["paginas/Treinar.tsx"],"treinar/":["paginas/Treinar.tsx","treino/Sessao.tsx"],
   sessao:["paginas/Treinar.tsx","treino/Sessao.tsx"],questao:["paginas/Treinar.tsx","treino/Sessao.tsx"],
+  demoCronograma:["treino/modelo/Demonstracao.tsx","treino/Cronograma.tsx"],
+  demoDesempenho:["treino/modelo/Demonstracao.tsx","treino/desempenho/Pagina.tsx"],
   cronograma:["paginas/Treinar.tsx","treino/Cronograma.tsx"],"minha-pagina":["paginas/Treinar.tsx","treino/MinhaPagina.tsx"],
   conquistas:["paginas/Treinar.tsx","treino/Conquistas.tsx"],
   ...Object.fromEntries(["desempenho","temas","favoritas","erros","revisao"].map(r=>[r,["paginas/Treinar.tsx","treino/Desempenho.tsx"]])),
@@ -186,8 +188,9 @@ function precargaPorRota(base:string,servidor?:string):Plugin{
       const capa=`if(r===""){var t=${JSON.stringify(capas)}[document.documentElement.dataset.tema],v=/[?&]cenario=(${ciclo.join("|")})(?:&|$)/.exec(location.search),n=v?v[1]:${JSON.stringify(ciclo)}[Math.floor((Date.now()-${marco})/${duracao})%${ciclo.length}],p=document.createElement("link");p.rel="preload";p.as="image";p.fetchPriority="high";if(n==="observatorio"){p.imageSizes=${JSON.stringify(tamanhos)};p.imageSrcset=t.o}else if(n!=="quarto"){p.imageSizes=${JSON.stringify(tamanhosViagem)};p.imageSrcset=t[n]}else p.href=matchMedia("(max-width:600px)").matches?t.c:t.quarto;document.head.appendChild(p)}`;
       // O índice das questões desce junto com o código das telas de estudo, e não depois dele.
       const estudo=["treinar","provas","sessao","questao","cronograma","minha-pagina","conquistas","desempenho","temas","favoritas","erros","revisao"];
-      const dados=`if(${JSON.stringify(estudo)}.indexOf(s[0])>=0){var d=document.createElement("link");d.rel="preload";d.as="fetch";d.crossOrigin="anonymous";d.href=b+"provas/indicadores.json?v=${versaoDoIndice}";document.head.appendChild(d)}`;
-      const script=`<script>(function(){try{var b=${JSON.stringify(base)},l=${JSON.stringify(lista)},m=${JSON.stringify(rotas)};var h=location.hash?location.hash.replace(/^#\\/?/,""):location.pathname.slice(b.length).replace(/(index\\.html|\\/)$/,"");var s=h.split("?")[0].split("/"),r=s[0]||"";if(s[1]&&(r==="calculadoras"||r==="treinar"&&s[1]!=="provas"&&s[1]!=="historico"))r+="/";(m[r]||[]).forEach(function(i){var e=document.createElement("link"),c=/css$/.test(l[i]);e.rel=c?"preload":"modulepreload";if(c)e.as="style";e.crossOrigin="";e.href=b+l[i];document.head.appendChild(e)});${capa}${dados}}catch(e){}})()</script>`;
+      const demo=servidor?`if(r==="cronograma"||r==="desempenho"){try{if(!localStorage.getItem("anestesio:auth:"+${JSON.stringify(new URL(servidor).hostname)}))r=r==="cronograma"?"demoCronograma":"demoDesempenho"}catch(e){}}`:"";
+      const dados=servidor?"":`if(${JSON.stringify(estudo)}.indexOf(s[0])>=0){var d=document.createElement("link");d.rel="preload";d.as="fetch";d.crossOrigin="anonymous";d.href=b+"provas/indicadores.json?v=${versaoDoIndice}";document.head.appendChild(d)}`;
+      const script=`<script>(function(){try{var b=${JSON.stringify(base)},l=${JSON.stringify(lista)},m=${JSON.stringify(rotas)};var h=location.hash?location.hash.replace(/^#\\/?/,""):location.pathname.slice(b.length).replace(/(index\\.html|\\/)$/,"");var s=h.split("?")[0].split("/"),r=s[0]||"";if(s[1]&&(r==="calculadoras"||r==="treinar"&&s[1]!=="provas"&&s[1]!=="historico"))r+="/";${demo}(m[r]||[]).forEach(function(i){var e=document.createElement("link"),c=/css$/.test(l[i]);e.rel=c?"preload":"modulepreload";if(c)e.as="style";e.crossOrigin="";e.href=b+l[i];document.head.appendChild(e)});${capa}${dados}}catch(e){}})()</script>`;
       const fontes=Object.values(bundle).filter(p=>p.type==="asset"&&/archivo-latin-wdth-normal-.*\.woff2$/.test(p.fileName))
         .map(p=>`<link rel="preload" as="font" type="font/woff2" crossorigin href="${base+p.fileName}">`);
       // A conta é consultada logo na abertura: a conexão segura começa junto com o código.
@@ -261,6 +264,7 @@ export default defineConfig(({mode,command}) => {
   build: { outDir: conteudo.modo==="privado"?SAIDA_PRIVADA:"dist", emptyOutDir:true, sourcemap: false,
     // Do Orto: bibliotecas mudam pouco. Em arquivo próprio, continuam no cache a cada publicação do site.
     rollupOptions:{output:{manualChunks(id:string){
+      if(id.includes("/node_modules/lucide-react/"))return "icones";
       if(/node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id))return "react";
       if(/node_modules[\\/]@supabase[\\/]/.test(id))return "supabase";
     }}} }

@@ -1,3 +1,4 @@
+import {exigeConta} from "../treino/situacaoConta";
 import {rotaDoLink} from "../rota";
 /**
  * Do Orto (src/util/preCarga.ts): o código de cada página desce sob demanda. Dedo, ponteiro ou foco chegando num link
@@ -57,6 +58,17 @@ function pedir(chave:string,carregar:()=>Promise<unknown>){
 export function precarregar(hash:string){
   const alvo=alvosDoEndereco(hash);
   if(!alvo)return;
+  if(alvo.pagina==="treinar"&&exigeConta()){
+    if(hash==="#/cronograma"||hash==="#/desempenho"){
+      pedir("demo",()=>import("../treino/modelo/Demonstracao"));
+      if(hash==="#/cronograma")pedir("tela:cronograma",telas.cronograma);
+      else pedir("tela:metricas",()=>import("../treino/desempenho/Pagina"));
+      return;
+    }
+    // Para visitantes a sessão e os filtros não são montados.
+    pedir("treinar",carregadores.treinar);
+    return;
+  }
   pedir(alvo.pagina,carregadores[alvo.pagina]);
   if(alvo.tela)pedir("tela:"+alvo.tela,telas[alvo.tela]);
 }
@@ -89,7 +101,7 @@ export function iniciarPrecarga(){
     window.clearTimeout(timer);
     timer=window.setTimeout(()=>{
       if(document.querySelector("#conteudo :is(.et-espera,.et-esqueleto)")&&Date.now()-inicio<20000)return agendar(inicio);
-      quandoParado(()=>provaveis(location.hash).forEach(precarregar));
+      quandoParado(()=>{if(!document.hidden&&!exigeConta())provaveis(location.hash).forEach(precarregar)});
     },2500);
   }
   if(document.readyState==="complete")agendar();else window.addEventListener("load",()=>agendar(),{once:true});
