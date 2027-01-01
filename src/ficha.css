@@ -513,3 +513,9 @@ main { max-width: 1180px; }
 
 /* Abas do estudo: o esmaecido avisa que a fileira continua. */
 @media (max-width: 1400px) { :root:root .cd-secoes { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); padding-right: 44px; } }
+
+/* A área clicável da referência tem 44 px. Reservar espaço na linha impede
+   que a referência seguinte capture o toque, sem ampliar a etiqueta. */
+@media screen and (max-width: 640px) {
+  .lr .lr-pagina button.te-curta { margin-block: 10px; }
+}
