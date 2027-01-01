@@ -8,7 +8,7 @@ const base=process.argv[2]||"http://localhost:5186"
  for(const width of [390,1440])for(const tema of ["claro","noite"]){
   const p=await browser.newPage({viewport:{width,height:width===390?844:900},deviceScaleFactor:2,hasTouch:width===390,reducedMotion:"reduce",serviceWorkers:"block"})
   await p.addInitScript(t=>{
-    localStorage.setItem("anestesio:tema",t==="noite"?"escuro":"claro")
+    if(!localStorage.getItem("anestesio:tema"))localStorage.setItem("anestesio:tema",t==="noite"?"escuro":"claro")
     localStorage.setItem("anestesio:leitor:visual:v2",JSON.stringify({tema:t}))
   },tema)
   p.setDefaultTimeout(12000)
@@ -50,7 +50,7 @@ const base=process.argv[2]||"http://localhost:5186"
    }
   }
   await p.evaluate(t=>localStorage.setItem("anestesio:tema",t==="claro"?"escuro":"claro"),tema)
-  await p.reload()
+  await p.goto(base+"/resumos/anestesicos-inalatorios/")
   const grifo=p.locator(".lr .te-destaque").first()
   await grifo.waitFor()
   await grifo.evaluate(e=>e.scrollIntoView({block:"center"}))
