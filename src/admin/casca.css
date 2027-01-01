@@ -372,3 +372,5 @@ dialog.pn-pergunta{width:min(480px,calc(100vw - 24px));padding:20px;border-radiu
 @media(max-width:359px){
   .pn-barra a{flex-basis:calc(100% / 3)}
 }
+.pn-porta>a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:46px;padding-inline:6px}
+.pn-porta>a:focus-visible{outline:2px solid var(--ped-marca-forte);outline-offset:3px}
