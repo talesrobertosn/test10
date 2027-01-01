@@ -41,6 +41,14 @@ async function conferir(b,width,tema){
     await fonte.focus()
     await p.keyboard.press("Enter")
     await dialog.waitFor()
+    // Força a reabertura no mesmo turno, antes de close chegar à página.
+    await fonte.evaluate(el=>{
+      const caixa=document.querySelector(".te-referencia[open]")
+      caixa.close()
+      el.click()
+    })
+    await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok()))))
+    assert.equal(await dialog.count(),1)
     await dialog.getByText("Fechar",{exact:true}).click()
     await dialog.waitFor({state:"hidden"})
   }else{
