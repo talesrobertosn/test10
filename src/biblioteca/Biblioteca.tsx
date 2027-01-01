@@ -279,6 +279,21 @@ function BuscaPrincipal({livros,leitura,valor,aoMudar,aoAbrir,aoArea,aoVerResult
   },[livros,nq]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(()=>{ativar(-1)},[q]);
   useEffect(()=>{
+    // O teclado virtual pode reduzir só a área visível, sem redimensionar o documento.
+    const tela=window.visualViewport;
+    const alvo=tela??window;
+    const ajustar=()=>{
+      const el=campo.current;
+      if(!el||document.activeElement!==el)return;
+      const r=el.getBoundingClientRect(),topo=tela?.offsetTop??0,altura=tela?.height??innerHeight;
+      if(altura>0&&(r.top<topo||r.bottom>topo+altura)){
+        window.scrollBy({top:r.top+r.height/2-topo-altura/3,behavior:"instant"});
+      }
+    };
+    alvo.addEventListener("resize",ajustar);
+    return ()=>alvo.removeEventListener("resize",ajustar);
+  },[]);
+  useEffect(()=>{
     const tecla=(e:globalThis.KeyboardEvent)=>{
       const alvo=e.target as HTMLElement|null;
       const emCampo=!!alvo&&(/^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)||alvo.isContentEditable);
