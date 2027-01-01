@@ -228,13 +228,14 @@ function TreinoAberto({rota}:{rota:string[]}) {
   if(!questoes.length) return <EsperaDaRota rota={rota}/>;
   // Com o limite ligado, criar a conta não abre o cronograma: a página modelo prometeria o que não vem.
   if(visitante && Object.hasOwn(MODELOS,pagina) && !(LIMITES&&pagina==="cronograma")) return <PaginaModelo pagina={pagina as keyof typeof MODELOS} questoes={questoes}/>;
-  function salvar(acao:(d:Dados)=>Dados){
+  function salvar(acao:(d:Dados)=>Dados,persistirCopia?:(dados:Dados)=>boolean){
     // Sem conta, nada do estudo é gravado: responder, favoritar e anotar pedem para entrar.
     if(soLer){abrirPortao(true);return false}
     if(!vigente())return false;
     const antes=falhaLocal?dados:lerDados();
     const novo=acao(antes);
-    const ok=gravar(chaveDados,novo);
+    const ok=persistirCopia?persistirCopia(novo):gravar(chaveDados,novo);
+    if(persistirCopia&&!ok)return false;
     avisar(!ok);
     atualizar(novo);
     if(ok)window.dispatchEvent(new CustomEvent("anestesio:alteracao",{detail:{antes,dados:novo}}));
