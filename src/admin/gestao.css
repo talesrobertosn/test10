@@ -365,7 +365,7 @@
 .pn .gx-planos-recentes:hover span{text-decoration:underline}
 
 /* A fila continua legível quando o nome ou o motivo ocupam mais de uma linha. */
-.pn .gx-prioridade select,.pn .gx-expandir button{min-height:44px}
+.pn .pn-campo.gx-prioridade select,.pn .gx-expandir button{min-height:44px}
 .pn .gx-expandir{flex-wrap:wrap}
 .pn .gx-parcial{background:var(--ped-marca-veu);color:var(--ped-texto)}
 .pn .gx-fila a>span:nth-child(2),.pn .gx-linha li>span{min-width:0;overflow-wrap:anywhere}
