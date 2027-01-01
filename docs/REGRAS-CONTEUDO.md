@@ -1,6 +1,6 @@
 # Regras de conteúdo
 
-Questões e resumos são trabalho exclusivo do Claude, com revisão do dono do projeto. Outros agentes não escrevem, editam nem classificam.
+A revisão médica cabe ao dono do projeto. O ciclo vigente de 01/01/2027 orienta o trabalho editorial.
 
 - **Ordem:** do assunto que mais cai para o que menos cai, pela contagem das questões classificadas do acervo (ME1, ME2, ME3, TEA, TSA).
 - **Fonte:** todo comentário e todo trecho de resumo cita livro, edição, capítulo e página, ou diretriz com ano e link oficial. Sem fonte lida, não se publica.
@@ -27,7 +27,7 @@ O que segue vem dos padrões aprovados pelo Tales no Orto e no Ped (`docs/REGRAS
 
 - **Para um ME1:** termo, sigla e epônimo explicados na primeira vez; cada fato com o porquê (mecanismo) e o que muda na sala. Teste: quem nunca viu o assunto consegue explicar de volta?
 - **Sem molde:** cada comentário abre de um jeito. Nada de "Peça 1" nem de parágrafo repetido entre questões.
-- **Tamanho pela importância:** fato seco, 0,8 a 2 mil caracteres; conceito com pegadinha, 2 a 3 mil; mecanismo, 3 a 5 mil; conduta ou questão-chave, 4 a 8 mil.
+- **Tamanho pela importância:** aplicar a referência flexível da seção sobre o ciclo editorial vigente.
 - **`conceito`:** a aula, com subtítulos `### ` em frase natural e tabela só quando compara. Não cita alternativa por letra.
 - **`correta`:** começa com `**X: texto.**`. **`incorretas`:** uma por letra, cada uma com o motivo próprio, quando seria verdadeira e por que o aluno cai nela.
 - **Bloco V ou F:** a aula vale para o bloco; depois, cada item diz se é V ou F, a palavra que decide e a versão corrigida do item falso.
@@ -47,8 +47,20 @@ O que segue vem dos padrões aprovados pelo Tales no Orto e no Ped (`docs/REGRAS
 
 - Abre com "Como ler este resumo": de que livro vem, a ideia que organiza o tema e como a banca cobra.
 - Cada seção ensina como miniaula, com fonte própria. Ao fim de cada ponto cobrado, bloco `!questoes` com `conceito`, `como` e `armadilha`: prova em `relacionadas=`, simulado em `treino=`.
-- Todas as questões do tema ligadas na seção certa. 25 a 45 mil caracteres ou mais, sem enchimento, com texto nosso, nunca traduzido do livro.
+- Todas as questões do tema ligadas na seção certa. extensão proporcional ao tema, sem enchimento, com texto nosso, nunca traduzido do livro.
 
 ## Livros prontos para consulta
 
 `Biblioteca/texto-extraido/livros/`: um texto por livro, com `@@@ pdf N @@@` no início de cada página, e `<livro>-paginas.csv` com a página impressa, que é a que se cita. Página sem número na tabela: conferir no PDF, nunca deduzir.
+
+## Ciclo editorial vigente em 01/01/2027
+
+Por orientação de Tales, o Codex assume a continuidade editorial do Banco do Anestesista. Esta instrução substitui a exclusividade anterior do Claude neste projeto. O material privado permanece fora do Git. Qualquer envio do pacote depende de autorização expressa de Tales.
+
+1. Ordenar os temas pela frequência nas provas ME1, ME2, ME3, TEA e TSA, conforme a classificação oficial. Incluir todos os concursos e itens raros no trabalho de cada tema. Rastrear separadamente os itens fora do programa. Preservar os textos válidos.
+2. Ler os capítulos pertinentes. Nas questões oficiais, nos simulados e nos resumos, comparar mais de um livro sempre que possível. Identificar na prosa a contribuição de cada autor, com edição, capítulo e página conferidos. Explicar em que concordam, divergem ou se completam. Separar a inferência didática da conclusão da fonte. Usar uma só obra quando só ela sustentar o ponto.
+3. Comentar todas as oficiais do tema antes de produzir o simulado. Preservar a chave e sinalizar divergências. Explicar mecanismo, termos e cada alternativa ou linha. A referência é de 4.000 a 8.000 caracteres de conteúdo por miniaula, incluídas as alternativas, nas oficiais e nas autorais. Comparar questões de complexidade semelhante. Evitar enchimento, cortes artificiais e meta de 22 mil.
+4. Conferir o que já existe antes de criar gêmeas. Preservar o fato, o formato, o nível e a extensão da banca. Mudar o ângulo com redação própria. Fechar com “Por que esta questão foi criada”, identificando a prova e o ano conferidos, a cobrança original, a mudança, a utilidade e como se preparar. Só citar recorrência documentada.
+5. Criar ou completar o resumo integral depois das questões. Organizar pelas cobranças e incluir também fundamentos e assuntos ainda não cobrados. A média flexível de 70 a 80 minutos equivale a 14 a 16 mil palavras a 200 palavras por minuto. A extensão acompanha o assunto.
+6. Voltar a cada comentário, indicar a seção exata e conferir os vínculos nos dois sentidos. Registrar separadamente cobertura de questões, revisão de fontes, gêmeas, resumo, vínculos e navegação. Validação de formato não equivale a revisão médica.
+7. Imagens são opcionais. Só incluir quando esclarecerem um ponto, com fonte na legenda e sem dado identificável de paciente.
