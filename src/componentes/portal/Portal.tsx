@@ -130,7 +130,14 @@ export function MenuModal({ buscar, encerrar, caminho }: { buscar: boolean; ence
     return () => {
       window.removeEventListener("hashchange", fechar);
       el.close();
-      anterior?.focus?.({ preventScroll: true });
+      // Ao mudar de faixa, o botão que abriu o portal pode estar oculto.
+      // Preserve a origem do atalho se ela ainda estiver disponível.
+      if (anterior && anterior !== document.body && anterior.getClientRects().length) {
+        anterior.focus({ preventScroll: true });
+      } else if (!document.querySelector('dialog[open]')) {
+        const menus = document.querySelectorAll<HTMLButtonElement>("button.navegacao-mobile__menu, button.nav-link--menu");
+        Array.from(menus).find(botao => botao.getClientRects().length)?.focus({ preventScroll: true });
+      }
     };
   }, [buscar]);
   return createPortal(

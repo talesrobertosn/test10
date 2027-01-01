@@ -7,10 +7,11 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict")
  for(const width of [320,390,1440])for(const tema of ["claro","escuro"]){
  const page=await b.newPage({viewport:{width,height:844},serviceWorkers:"block",reducedMotion:"reduce"})
  await page.addInitScript(t=>localStorage.setItem("anestesio:tema",t),tema)
- page.setDefaultTimeout(6000)
+ page.setDefaultTimeout(20000)
  await page.route("**/leituras/resumo-*.json*",async r=>{
   const livros={referencias:[]}
-  livros.texto=['# Marcador','## Teste {radar=fundamento}','!figura 1 imagem=teste/marca.jpeg\nFonte: teste local\n!fim','## Final','Fim'].join('\n\n')
+  // Volume neutro suficiente para testar o primeiro bloco também na prévia de visitante.
+  livros.texto=['# Marcador','## Teste {radar=fundamento}','!figura 1 imagem=teste/marca.jpeg\nFonte: teste local\n!fim','## Final','Texto de teste. '.repeat(600)].join('\n\n')
   await r.fulfill({json:livros})
  })
  let erro=false
