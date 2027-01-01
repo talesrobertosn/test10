@@ -131,7 +131,7 @@ function PedeAcao({pessoas}:{pessoas:Vista<Pessoa[]>}){
   const itens=fila({pessoas:lida(pessoas),sinais:lida(v.sinais),assinantes:lida(v.assinantes),avisos:lida(v.avisosPagamento),decisoes:lida(v.decisoes),emails:lida(v.emailsHoje),
     relatos:lida(v.relatos)?.filter(pendente).length??0,comentarios:lida(v.notas)?.filter(r=>faixaDaNota(r)==="prioridade").length??0});
   const status=situacaoDasFontes(v),{visiveis,total}=selecionarFila(itens,peso,todos);
-  return <Quadro titulo={itens.length?"Pede ação · "+numero(itens.length):"Pede ação"} descricao="Do mais grave ao menos grave." justo
+  return <Quadro titulo={itens.length?"Pede ação · "+(peso?numero(total)+" de ":"")+numero(itens.length):"Pede ação"} descricao="Do mais grave ao menos grave." justo
     acoes={(itens.length>0||peso!=="")&&<label className="pn-campo gx-prioridade">Prioridade
       <select value={peso} onChange={e=>{filtrar(e.target.value);ver(false)}}>
         <option value="">Todas ({numero(itens.length)})</option>

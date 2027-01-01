@@ -114,6 +114,8 @@ describe("Pendências de Agora",()=>{
   });
   it("abre a vista correta da triagem para cada ação",()=>{
     const itens=fila({...base,relatos:2,comentarios:3});
+    expect(itens[0].nota).toBe("Relatos de estudantes");
+    expect(fila({...base,relatos:1})[0].nota).toBe("Relato de estudante");
     expect(itens.map(i=>filtrosAdmin(new URLSearchParams(destino(i).split("?")[1])).fila)).toEqual(["relatos","notas"]);
   });
   it.each([["decisoes","decisões sobre avisos"],["pessoas","pessoas"],["sinais","sinais de acesso"]])("identifica a falha isolada de %s mesmo durante outra leitura",(id,nome)=>{

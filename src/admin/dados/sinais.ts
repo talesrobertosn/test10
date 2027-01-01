@@ -121,13 +121,13 @@ export function fila({pessoas,sinais,assinantes,avisos,decisoes,emails,relatos,c
     }
     if(s.compra&&!s.plano&&s.compra_meio==="pix"&&agora-Date.parse(s.compra)<7*DIA)itens.push({id:"pix"+s.conta,peso:3,titulo:(nome.get(s.conta)??"Pessoa sem nome")+": gerou um Pix e não pagou",nota:"plano "+(s.compra_plano??"não informado")+", "+haQuanto(s.compra,agora),conta:s.conta});
   }
-  if(relatos)itens.push({id:"relatos",peso:2,titulo:plural(relatos,"erro relatado para conferir","erros relatados para conferir"),nota:"apontados por estudantes",parte:"notas"});
+  if(relatos)itens.push({id:"relatos",peso:2,titulo:plural(relatos,"erro relatado para conferir","erros relatados para conferir"),nota:relatos===1?"Relato de estudante":"Relatos de estudantes",parte:"notas"});
   if(comentarios)itens.push({id:"notas",peso:2,titulo:plural(comentarios,"comentário para reescrever primeiro","comentários para reescrever primeiro"),nota:"pelas notas dos estudantes",parte:"notas"});
   if(pessoas){
     const todas=estudantes(pessoas),vazio:Contexto={acesso:new Map(),sinais:new Map(),online:new Set()};
     const paradas=todas.filter(p=>serve(p,"parados_novos",vazio,agora)).length,semEmail=todas.filter(p=>!p.confirmado).length;
-    if(paradas)itens.push({id:"paradas",peso:3,titulo:plural(paradas,"conta nova parada","contas novas paradas"),nota:"chegaram há até 30 dias e responderam menos de 10 questões",parte:"usuarios",consulta:"parados_novos"});
-    if(semEmail)itens.push({id:"email",peso:3,titulo:plural(semEmail,"conta sem e-mail confirmado","contas sem e-mail confirmado"),nota:"não conseguem entrar",parte:"usuarios",consulta:"pendente"});
+    if(paradas)itens.push({id:"paradas",peso:3,titulo:plural(paradas,"conta nova parada","contas novas paradas"),nota:paradas===1?"chegou há até 30 dias e respondeu menos de 10 questões":"chegaram há até 30 dias e responderam menos de 10 questões",parte:"usuarios",consulta:"parados_novos"});
+    if(semEmail)itens.push({id:"email",peso:3,titulo:plural(semEmail,"conta sem e-mail confirmado","contas sem e-mail confirmado"),nota:semEmail===1?"não consegue entrar":"não conseguem entrar",parte:"usuarios",consulta:"pendente"});
   }
   return itens.sort((a,b)=>a.peso-b.peso);
 }
