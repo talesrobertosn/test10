@@ -34,7 +34,12 @@ p { margin: 0 0 12px; max-width: 72ch; }
 a { color: var(--ped-marca-forte); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--ped-marca-forte); outline-offset: 2px; border-radius: var(--r1); }
 .pular { position: absolute; left: -9999px; }
-.pular:focus { left: 12px; top: 12px; z-index: 10; background: var(--ped-cartao); padding: 8px 12px; }
+.pular:focus {
+  /* O menu lateral fixo ocupa a camada 20. */
+  position: fixed; left: 12px; top: 12px; z-index: 21;
+  display: inline-flex; align-items: center; min-height: 44px; max-width: calc(100% - 24px);
+  background: var(--ped-cartao); color: var(--ped-texto); padding: 8px 12px;
+}
 
 .cabecalho { background: var(--ped-cartao); border-bottom: 2px solid var(--ped-traco); position: sticky; top: 0; z-index: 5; }
 .cabecalho-dentro { max-width: 1120px; margin: 0 auto; padding: 0 20px; min-height: 64px; display: flex; align-items: center; gap: 20px; }
