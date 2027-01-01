@@ -143,3 +143,21 @@ test("com cadastro o serviço não entrega as provas importadas nem as figuras p
     expect(estrategia(pedido(nome))).toBeUndefined();
   expect(estrategia(pedido("biblioteca.json"))).toBe("leitura");
 });
+
+test.each(["","resumos/","resumos/exemplo/"])("sem rede a página acompanha a edição instalada em /%s",async rota=>{
+  const {buscar,caches,fetch}=servico();
+  const prefixo="anestesio-estudo-v1:"+base,cache=prefixo+":atual";
+  const r=pedido(rota,{mode:"navigate"});
+  let ativo=true;
+  caches.match.mockImplementation(async(url:string,op:{cacheName:string})=>{
+    if(ativo&&url===base+"pacote.json"&&op.cacheName===prefixo)return Response.json({cache});
+    if(url!==base+"index.html")return;
+    if(op.cacheName===cache)return new Response("pacote");
+    if(op.cacheName==="anestesio-aplicativo:"+base+":teste")return new Response("automática");
+  });
+  fetch.mockResolvedValueOnce(new Response("rede")).mockRejectedValueOnce(Error())
+    .mockResolvedValueOnce(new Response("",{status:503})).mockRejectedValueOnce(Error());
+  for(const esperado of ["rede","pacote","pacote"])expect(await (await buscar(r,"pagina")).text()).toBe(esperado);
+  ativo=false;
+  expect(await (await buscar(r,"pagina")).text()).toBe("automática");
+});

@@ -67,8 +67,8 @@ async function buscar(r,tipo){
   const copia=()=>caches.match(chave,{cacheName:nome}).catch(()=>undefined);
   const instalado=()=>doPacote(chave).catch(()=>undefined);
   // Uma leitura anterior pode ter sido guardada antes da atualização do pacote.
-  // Sem rede, o índice e os textos devem seguir a edição que a pessoa baixou.
-  const reserva=async()=>tipo==="leitura"
+  // Sem rede, a página, o índice e os textos devem seguir a edição que a pessoa baixou.
+  const reserva=async()=>tipo==="leitura"||tipo==="pagina"
     ?await instalado()||copia()
     :await copia()||instalado();
   if(tipo==="arte"){
