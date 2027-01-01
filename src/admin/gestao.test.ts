@@ -1,3 +1,5 @@
+import {destino,selecionarFila,situacaoDasFontes} from "./dados/pendencias";
+import {filtrosAdmin} from "../orto/admin/rotas";
 import {describe,expect,it} from "vitest";
 import type {Pessoa} from "./pessoas";
 import type {Assinante,AvisoPagamento,Cobranca,Decisao,Sinal} from "./dados/fontes";
@@ -96,5 +98,29 @@ describe("ficha",()=>{
   it("fala português simples",()=>{
     expect(aparelho("Mozilla/5.0 (Windows NT 10.0) Chrome/140 Safari/537")).toBe("Chrome no Windows");
     expect(recadoDe("nao_existe")).toBe(recadoDe("falha"));
+  });
+});
+
+describe("Pendências de Agora",()=>{
+  const base={pessoas:null,sinais:null,assinantes:null,avisos:null,decisoes:null,emails:null,relatos:0,comentarios:0,agora};
+  it("mantém a última de 61 renovações e aplica a prioridade antes de limitar",()=>{
+    const assinantes=Array.from({length:61},(_,i)=>assinante({conta:"c"+i,id:String(i),situacao:"atrasada"}));
+    const itens=fila({...base,assinantes,relatos:1});
+    expect(selecionarFila(itens,"",false).visiveis).toHaveLength(8);
+    const todas=selecionarFila(itens,"",true);
+    expect(todas.visiveis).toHaveLength(62);
+    expect(destino(todas.visiveis[60])).toBe("#/admin/usuarios/c60?parte=assinatura");
+    expect(selecionarFila(itens,"2",false).visiveis.map(i=>i.id)).toEqual(["relatos"]);
+  });
+  it("abre a vista correta da triagem para cada ação",()=>{
+    const itens=fila({...base,relatos:2,comentarios:3});
+    expect(itens.map(i=>filtrosAdmin(new URLSearchParams(destino(i).split("?")[1])).fila)).toEqual(["relatos","notas"]);
+  });
+  it.each([["decisoes","decisões sobre avisos"],["pessoas","pessoas"],["sinais","sinais de acesso"]])("identifica a falha isolada de %s mesmo durante outra leitura",(id,nome)=>{
+    expect(situacaoDasFontes({[id]:{estado:"falha"},notas:{estado:"carregando"},relatos:{estado:"pronto"}})).toEqual({sem:[nome],lendo:true});
+  });
+  it("não reabre avisos sem a consulta de decisões e mantém as demais ações",()=>{
+    const avisos:AvisoPagamento[]=[{id:"payment:1",tipo:"payment",recurso:"1",recebido:iso(agora),processado:null,situacao:"erro",erro:"x",conta:null,nome:null}];
+    expect(fila({...base,avisos,relatos:1}).map(i=>i.id)).toEqual(["relatos"]);
   });
 });

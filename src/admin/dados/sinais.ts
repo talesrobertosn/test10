@@ -104,7 +104,8 @@ export function fila({pessoas,sinais,assinantes,avisos,decisoes,emails,relatos,c
   pessoas:Pessoa[]|null;sinais:Sinal[]|null;assinantes:Assinante[]|null;avisos:AvisoPagamento[]|null;decisoes:Decisao[]|null;emails:EmailEnviado[]|null;relatos:number;comentarios:number;agora?:number;
 }):Pendencia[]{
   const itens:Pendencia[]=[],nome=new Map(pessoas?.map(p=>[p.id,p.nome||p.email||"Pessoa sem nome"])),plural=(n:number,um:string,varios:string)=>n+" "+(n===1?um:varios);
-  const erros=(avisos??[]).filter(a=>pedeDecisao(a,decisoes??[])).length;
+  // Sem as decisões, não sabemos quais erros já foram tratados.
+  const erros=decisoes?(avisos??[]).filter(a=>pedeDecisao(a,decisoes)).length:0;
   if(erros)itens.push({id:"avisos",peso:0,titulo:plural(erros,"aviso do Mercado Pago com erro","avisos do Mercado Pago com erro"),nota:"o site não conseguiu aplicar",parte:"pagamentos"});
   const falhas=(emails??[]).filter(e=>["falhou","devolvido","reclamado"].includes(e.situacao)).length;
   if(falhas)itens.push({id:"emails",peso:1,titulo:plural(falhas,"e-mail de hoje não chegou","e-mails de hoje não chegaram"),nota:"veja o motivo no histórico",parte:"historico"});
