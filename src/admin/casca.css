@@ -363,3 +363,12 @@ dialog.pn-pergunta{width:min(480px,calc(100vw - 24px));padding:20px;border-radiu
 .pn .pa-meses li{display:grid;align-content:start;gap:8px;padding:12px;border:1px dashed var(--ped-texto-2);border-radius:var(--r3)}
 .pn .pa-meses li.pronta{border:1px solid var(--ped-marca-forte);background:var(--ped-marca-veu)}
 .pn .pa-meses b::first-letter{text-transform:uppercase}
+
+/* Mantém os nomes inteiros ao deslizar entre áreas no celular. */
+@media(max-width:520px){
+  .pn-barra{scroll-snap-type:x mandatory}
+  .pn-barra a{flex:0 0 25%;scroll-snap-align:start}
+}
+@media(max-width:359px){
+  .pn-barra a{flex-basis:calc(100% / 3)}
+}
