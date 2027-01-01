@@ -5,7 +5,8 @@ select distinct on (user_id) user_id,id,created_at from auth.sessions
 order by user_id,created_at desc,id desc
 on conflict(usuario) do update set sessao=excluded.sessao,criada=excluded.criada
 where (excluded.criada,excluded.sessao)>(u.criada,u.sessao);
-update ped_acesso.ultima set anterior=sessao,anterior_criada=criada;
+update ped_acesso.ultima set anterior=sessao,anterior_criada=criada
+where anterior is null and anterior_criada is null;
 
 create or replace function ped_acesso.atual() returns boolean
 language sql stable security definer set search_path='' as $$
