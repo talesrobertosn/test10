@@ -178,7 +178,7 @@ export function Movimento({dias}:{dias:Dia[]}){
   const lista=dias.slice(-Number(n)),rotulos=lista.map(d=>curto(d.dia));
   return <>
     <div className="pn-linha"><h2>Dia a dia</h2><Escolha rotulo="Período" valor={n} opcoes={[["7","7 dias"],["14","14 dias"],["30","30 dias"],["90","90 dias"]]} mudar={escolher}/>
-      <button type="button" className="pn-botao contorno" onClick={()=>baixar("movimento",[["Dia","Cadastros","Acessos"],...lista.map(d=>[d.dia,d.cadastros,d.acessos])])}><Download size={16} aria-hidden="true"/>Exportar CSV</button></div>
+      <button type="button" className="pn-botao contorno" disabled={!lista.length} onClick={()=>baixar("movimento",[["Dia","Cadastros","Acessos"],...lista.map(d=>[d.dia,d.cadastros,d.acessos])])}><Download size={16} aria-hidden="true"/>Exportar CSV</button></div>
     <div className="pn-duas">
       <Quadro titulo="Cadastros por dia" descricao="Contas criadas, com a equipe."><Colunas titulo="Cadastros por dia" rotulos={rotulos} parcial series={[{nome:"Cadastros",valores:lista.map(d=>d.cadastros)}]}/></Quadro>
       <Quadro titulo="Acessos por dia" descricao="Contas que fizeram login no dia, com a equipe. Acessos antigos podem faltar depois que a sessão termina."><Colunas titulo="Acessos por dia" rotulos={rotulos} parcial series={[{nome:"Contas",valores:lista.map(d=>d.acessos)}]}/></Quadro>
