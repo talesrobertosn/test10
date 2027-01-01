@@ -3,7 +3,7 @@ import {test,expect} from "vitest";
 import {readFileSync} from "node:fs";
 import {separar} from "../../biblioteca/leitor/texto";
 import {indiceDeResumos} from "../temas/areas";
-import {partesDoResumo,semMarcas,trechoMaisRelevante} from "./trechoDoResumo";
+import {parteQueExplica,partesDoResumo,semMarcas,trechoMaisRelevante} from "./trechoDoResumo";
 
 const texto=`# Exemplo
 
@@ -58,4 +58,18 @@ test("Todo resumo publicado tem trecho para mostrar, e as 20 primeiras do exempl
   const achar=indiceDeResumos(exemplos);
   const comResumo=Array.from({length:20},(_,i)=>temas[idDaQuestao("tea-exemplo",i+1)]?.subtema).filter(s=>s&&achar(s));
   expect(comResumo.length).toBeGreaterThanOrEqual(10);
+});
+
+test("Todas as ligações da Biblioteca chegam à seção e os blocos de treino continuam visíveis",()=>{
+  type Livro={id:string;texto:string;questoes:string[];ligacoes:{secao:string;questoes:string[]}[]};
+  const livros:Livro[]=JSON.parse(readFileSync("public/biblioteca.json","utf8"));
+  for(const livro of livros){
+    const blocos=separar(livro.texto);
+    const partes=partesDoResumo(blocos);
+    const treinos=blocos.filter(b=>b.extra?.tipo==="questoes");
+    expect(treinos.length,livro.id).toBe(livro.texto.match(/^!questoes /gm)?.length??0);
+    for(const id of livro.questoes){
+      expect(parteQueExplica(partes,livro.ligacoes,id),livro.id+" "+id).not.toBeNull();
+    }
+  }
 });
