@@ -10,9 +10,11 @@ export function teto(maximo:number){
 }
 /** Colunas empilhadas. As setas andam de coluna em coluna e o valor é lido em voz alta. */
 export function Colunas({titulo,rotulos,series,formato=numero,parcial}:{titulo:string;rotulos:string[];series:Serie[];formato?:(n:number)=>string;parcial?:boolean}){
-  const [ativa,escolher]=useState(rotulos.length-1);
+  const [ativa,escolher]=useState<number|null>(null);
+  if(!rotulos.length||!series.length)return <p className="pn-mudo" role="status">Sem dados para este período.</p>;
+  if(series.some(s=>rotulos.some((_,i)=>!Number.isFinite(s.valores[i]))))return <p className="pn-mudo" role="status">Dados incompletos para este período.</p>;
   const totais=rotulos.map((_,i)=>series.reduce((t,s)=>t+s.valores[i],0));
-  const alto=teto(Math.max(...totais)),i=Math.min(ativa,rotulos.length-1),salto=Math.ceil(rotulos.length/7);
+  const alto=teto(Math.max(...totais)),i=Math.min(ativa??rotulos.length-1,rotulos.length-1),salto=Math.ceil(rotulos.length/7);
   const ultima=i===rotulos.length-1&&parcial;
   function tecla(e:KeyboardEvent){
     const n={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:rotulos.length-1}[e.key];
