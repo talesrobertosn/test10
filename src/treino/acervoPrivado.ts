@@ -135,7 +135,7 @@ async function equipe(){
     const {iniciar}=await import("./PainelConta");
     const {data:{session}}=await iniciar(config.url,config.chave).auth.getSession();
     if(!session){pedido=undefined;return new Map<string,Linha>()}
-    const resposta=await fetch(config.url+"/storage/v1/object/authenticated/provas-equipe/equipe-32.anestesio",{
+    const resposta=await fetch(config.url+"/storage/v1/object/authenticated/provas-equipe/equipe-33.anestesio",{
       headers:{apikey:config.chave,Authorization:"Bearer "+session.access_token},credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"
     });
     if(!resposta.ok||!resposta.body)throw Error("Não foi possível abrir as provas desta conta. Confira a conexão e entre novamente.");
