@@ -4,6 +4,18 @@ import {radar} from "./blocos.mjs";
 export function conferirSecoes(origem,questoes,temFigura=existeFigura){
   const erros=[];
   const texto=typeof origem?.texto==="string"?origem.texto.replace(/\r/g,""):"";
+  // Um bloco sem !fim pode engolir a seção seguinte e esconder os atalhos de treino.
+  let aberto="";
+  for(const linha of texto.split("\n")){
+    if(/^!(tabela|figura|questoes) /.test(linha)){
+      if(aberto)erros.push("bloco sem !fim: "+aberto);
+      aberto=linha;
+    }else if(/^!fim[ \t]*$/.test(linha)){
+      if(!aberto)erros.push("!fim sem bloco");
+      aberto="";
+    }
+  }
+  if(aberto)erros.push("bloco sem !fim: "+aberto);
   const titulos=[...texto.matchAll(/^#{2,3} (.+)$/gm)];
   const nomes=new Set();
   if(!titulos.length)erros.push("sem seções");
