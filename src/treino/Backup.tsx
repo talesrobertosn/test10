@@ -2,14 +2,17 @@ import {APLICATIVO_DADOS,MARCA} from "../marca";
 import {carregarLivros} from "../biblioteca/arquivos";
 import {compararNotas,unirNotas,type EscolhaNota} from "./notasCopia";
 import {EstudoOffline} from "./EstudoOffline";
-import {descreverRitmo,exportarRitmo,prepararRitmo,unirRitmo,type PreviaRitmo} from "./backupRitmo";
-import {exportarPerfil,validarPerfil,mesclarPerfil,type BackupPerfil} from "./backupPerfil";
-import {exportarPessoais,prepararPessoais,previaAtual,unirPessoais} from "../flashcards/pessoais";
-import {exportarFlashcards,unirNoAparelho,validar as validarFlashcards,type Progresso as Flashcards} from "../flashcards/progresso";
-import {exportarEstudo,validarEstudo,mesclarEstudo} from "./backupEstudo";
+import {descreverRitmo,exportarRitmo,prepararRitmo,combinarRitmo,type PreviaRitmo} from "./backupRitmo";
+import {exportarPerfil,validarPerfil,prepararPerfil,unirPerfil,type BackupPerfil} from "./backupPerfil";
+import {exportarPessoais,prepararPessoais,previaAtual,avisarPessoais} from "../flashcards/pessoais";
+import {exportarFlashcards,unir as unirFlashcards,chaveFlashcards,avisarFlashcards,lerParaCopia,validar as validarFlashcards,type Progresso as Flashcards} from "../flashcards/progresso";
+import {exportarEstudo,validarEstudo,prepararEstudo,chavesDaCopia} from "./backupEstudo";
 type Extras=ReturnType<typeof validarEstudo>;
-import {useState} from "react";
-import {acrescentar,versaoConta,vigiarConta} from "./historico";
+import {useEffect,useRef,useState} from "react";
+
+import {chaveRitmo} from "./ritmo";
+import {gravarCopia,ReversaoIncompleta} from "./gravarCopia";
+import {acrescentar,chaveDados,versaoConta,vigiarConta} from "./historico";
 import type {Dados,Questao,Tentativa} from "./tipos";
 import {corrigirBloco,ehBloco,linhasDoBloco,respondidos} from "./blocos";
 import {discursiva,pontuar} from "./sessao/motor";
@@ -44,7 +47,7 @@ export function importar(texto:string, mapa:Map<string,Questao>):Dados {
   return {historico,notas:b.notas,favoritas:b.favoritas};
 }
 
-type PropsBackup={dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados)=>boolean;aberto?:boolean};
+type PropsBackup={dados:Dados;mapa:Map<string,Questao>;salvar:(acao:(d:Dados)=>Dados,persistirCopia:(dados:Dados)=>boolean)=>boolean;aberto?:boolean};
 
 export function Backup(props:PropsBackup){
   return <><Arquivo key={versaoConta} {...props}/><EstudoOffline/></>;
@@ -64,12 +67,18 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   const [cartoes,receberCartoes]=useState<Flashcards>();
   const [mensagem,informar]=useState("");
   const [abrindo,aguardar]=useState(false);
+  const origem=useRef(new Map<string,string|null>());
+
+  const arquivo=useRef<HTMLInputElement>(null);
+  useEffect(()=>{
+    if(!abrindo&&!previa&&arquivo.current)arquivo.current.value="";
+  },[abrindo,previa]);
   function baixar(){
     if(!vigente())return;
     falha("");informar("");
     let copia:Blob;
     try{
-      copia=new Blob([JSON.stringify({...dados,aplicativo:APLICATIVO_DADOS,versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil(),ritmo:exportarRitmo(),flashcards:exportarFlashcards(),cartoesPessoais:exportarPessoais()})],{type:"application/json"});
+      copia=new Blob([JSON.stringify({...dados,aplicativo:APLICATIVO_DADOS,versao:1,exportadoEm:new Date().toISOString(),estudo:exportarEstudo(),pessoal:exportarPerfil(),ritmo:exportarRitmo(),flashcards:exportarFlashcards(lerParaCopia()),cartoesPessoais:exportarPessoais()})],{type:"application/json"});
     }catch{falha("Não foi possível ler os dados de estudo deste navegador.");return}
     if(copia.size>8*1024*1024){falha("A cópia ultrapassa o limite de 8 MB.");return}
     const url=URL.createObjectURL(copia);
@@ -78,6 +87,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   async function abrir(file?:File){
+    origem.current.clear();
     conferir(undefined);estudo(undefined);preparar(undefined);falha("");informar("");
     comparar(undefined);escolher({});receberCartoes(undefined);receberPessoais(undefined);
     verRitmo(undefined);usarArquivo(false);
@@ -89,6 +99,8 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       if(!vigente())return;
       const base=importar(texto,mapa);
       const {estudo:extra,pessoal:recebido,ritmo:plano,flashcards,cartoesPessoais}=JSON.parse(texto);
+      const chaves=new Set([chaveDados,...prepararPerfil(recebido).keys()]);
+      if(flashcards!==undefined)chaves.add(chaveFlashcards());
       const lista=prepararPessoais(cartoesPessoais);
       receberPessoais(lista);
       if(flashcards!==undefined){
@@ -98,6 +110,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       }
       if(extra!==undefined){
         const validado=validarEstudo(extra);
+        for(const chave of chavesDaCopia(validado))chaves.add(chave);
         const provas=new Set([...mapa.values()].map(q=>q.prova.id));
         if(validado.filtros.some(s=>s.f.provas.some(id=>!provas.has(id))))throw Error();
         const livros=[...validado.lidos,...validado.favoritos,...Object.keys(validado.grifos),...Object.keys(validado.posicoes),...Object.keys(validado.leituras??{})];
@@ -116,6 +129,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       verRitmo(prepararRitmo(plano));
       preparar(validarPerfil(recebido));
       comparar(compararNotas(dados.notas,base.notas));
+      origem.current=new Map(Array.from(chaves,k=>[k,localStorage.getItem(k)]));
       conferir(base);
     }catch{falha("Não foi possível validar esta cópia. Confira o arquivo e o limite de 8 MB.")}finally{aguardar(false)}
   }
@@ -125,42 +139,60 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       conferir(undefined);
       falha("Os cartões pessoais mudaram. Abra a cópia novamente para comparar.");return
     }
-    let gravou=false;
+    // Preparar tudo antes da primeira gravação. Nenhuma notificação sai durante a cópia.
+    let lote:Map<string,unknown>;
     try{
-      gravou=salvar(d=>({
+      for(const [k,valor] of origem.current){
+        if(localStorage.getItem(k)!==valor){
+          conferir(undefined);
+          falha("Os dados deste navegador mudaram desde a comparação. Nenhuma alteração foi aplicada. Abra a cópia de novo para comparar.");return
+        }
+      }
+      lote=extras?prepararEstudo(extras):new Map();
+      if(pessoal?.perfil||pessoal?.conquistas){
+        for(const [k,v] of prepararPerfil(unirPerfil(exportarPerfil(),pessoal)))lote.set(k,v);
+      }
+      if(pessoais?.novos.length)lote.set(pessoais.chave,[...pessoais.novos,...pessoais.local]);
+      if(cartoes){
+        lote.set(chaveFlashcards(),unirFlashcards(lerParaCopia(),cartoes));
+      }
+      if(ritmo){
+        if(JSON.stringify(exportarRitmo())!==JSON.stringify(ritmo.local)){
+          conferir(undefined);
+          falha("O plano mudou. Abra a cópia novamente para comparar.");return
+        }
+        lote.set(chaveRitmo,combinarRitmo(ritmo,preferir));
+      }
+    }catch{
+      falha("Não foi possível conferir os dados deste navegador. A cópia não foi aplicada.");return
+    }
+    try{
+      const gravou=salvar(d=>({
         ...acrescentar({...d,historico:previa.historico},d.historico),
         favoritas:[...new Set([...d.favoritas,...previa.favoritas])],
         notas:unirNotas(notas,d.notas,escolhas)
-      }));
-    }catch{
+      }),novo=>gravarCopia(lote.set(chaveDados,novo)));
+      if(!gravou){
+        falha("Não foi possível salvar a cópia. Confira o espaço disponível e se os dados mudaram em outra aba. Tente novamente.");return
+      }
+    }catch(e){
       conferir(undefined);
-      falha("Uma nota mudou depois da comparação. Importe o arquivo de novo para conferir os textos.");
+      falha(e instanceof ReversaoIncompleta
+        ?"Não foi possível desfazer todas as alterações. Guarde a cópia e confira os dados antes de tentar novamente."
+        :"Uma nota mudou depois da comparação. Importe o arquivo de novo para conferir os textos.");
       return;
     }
-    if(!gravou){falha("Sem espaço para gravar o histórico. Libere espaço e tente novamente.");return}
-    if(extras&&!mesclarEstudo(extras)){
-      falha("O histórico foi salvo, mas a biblioteca ou os filtros não couberam. Guarde o arquivo para tentar novamente.");return
-    }
-    if((pessoal?.perfil||pessoal?.conquistas)&&!mesclarPerfil(pessoal)){
-      falha("O histórico foi salvo, mas não foi possível unir o perfil e as conquistas. Guarde o arquivo para tentar novamente.");return
-    }
-    if(pessoais&&!unirPessoais(pessoais)){
-      falha("O histórico foi salvo, mas os cartões pessoais não foram unidos. Guarde a cópia e abra o arquivo novamente.");return
-    }
-    if(cartoes&&!unirNoAparelho(cartoes)){
-      falha("O histórico foi salvo, mas os flashcards não couberam. Guarde o arquivo para tentar novamente.");return
-    }
-    if(ritmo&&!unirRitmo(ritmo,preferir)){
-      falha("O histórico foi salvo. O plano mudou ou faltou espaço. Confira o cronograma e importe o arquivo de novo.");
-      conferir(undefined);return
-    }
+    if(pessoal?.perfil||pessoal?.conquistas)window.dispatchEvent(new Event("anestesio:perfil-alterado"));
+    if(pessoais?.novos.length)avisarPessoais();
+    if(cartoes)avisarFlashcards();
     falha("");informar(ritmo?"Cópia integrada. Reabra Minha página para ver os dados e o cronograma atualizados.":pessoal?.perfil||pessoal?.conquistas?"Cópia integrada. Reabra Minha página para atualizar o perfil e as conquistas.":"Cópia integrada neste navegador.");conferir(undefined);estudo(undefined);preparar(undefined);
   }
-  return <details className="bloco" open={aberto||undefined}>
+  return <details className="bloco copia-local" open={aberto||undefined}>
     <summary>Levar meu histórico para outro navegador</summary>
     <p>A cópia inclui respostas confirmadas, favoritas, notas, filtros salvos, progresso de leitura, marcadores e grifos dos resumos, perfil, conquistas, ritmo do cronograma, cartões pessoais e progresso dos flashcards. Guarde o arquivo em local privado. Sessões em andamento e grifos de questões ficam neste aparelho.</p>
     <button className="botao" onClick={baixar}>Baixar cópia</button>
-    <p><label>Importar cópia do {MARCA.nome} <input style={{maxWidth:"100%"}} disabled={abrindo} type="file" accept=".json" onChange={e=>{abrir(e.target.files?.[0]);e.target.value=""}}/></label></p>
+    <p><label>Importar cópia do {MARCA.nome} <input ref={arquivo} disabled={abrindo} type="file" accept=".json" onChange={e=>abrir(e.target.files?.[0])}/></label></p>
+    {previa&&<p className="copia-local__nome">{arquivo.current?.files?.[0]?.name}</p>}
     {abrindo && <p role="status">Conferindo a cópia…</p>}
     {erro && <p role="alert">{erro}</p>}
     {mensagem && <p role="status">{mensagem}</p>}
@@ -208,6 +240,6 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       })}
     </section>}
     {previa && <><p>{previa.historico.length} respostas, {previa.favoritas.length} favoritas e {Object.keys(previa.notas).length} notas no arquivo. Nas demais diferenças, os dados locais têm prioridade. São mantidos até 12 filtros salvos.</p>
-    <button className="botao" onClick={unir}>Unir ao meu histórico</button> <button className="botao" onClick={()=>conferir(undefined)}>Cancelar</button></>}
+    <div className="copia-local__acoes"><button className="botao" onClick={unir}>Unir ao meu histórico</button> <button className="botao" onClick={()=>conferir(undefined)}>Cancelar</button></div></>}
   </details>;
 }
