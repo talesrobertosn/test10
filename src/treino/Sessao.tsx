@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Clock, Ellipsi
 import type { Questao, SessaoProps } from "./tipos";
 import { Janela } from "./sessao/Leitura";
 import { Cartao } from "./sessao/Questao";
-import { autoavaliavel, abrir, confirmar, cronometrar, discursiva, estadoItem, formatar, type Avaliacao, type Estado, type Item } from "./sessao/motor";
+import { autoavaliavel, abrir, confirmar, cronometrar, duracaoSessao, discursiva, estadoItem, formatar, type Avaliacao, type Estado, type Item } from "./sessao/motor";
 import { espacos, FONTE, opcoes, usarPreferenciasSessao, usarPomodoro, type Espaco } from "./sessao/preferencias";
 import { correndo, formatarRelogio, restante, RITMOS } from "./sessao/pomodoro";
 import { lembrarPosicao, prepararOrdens, validarOrdem } from "./sessao/ordemAlternativas";
@@ -137,7 +137,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const ordem=naProva?null:guardada;
   const corrigir = fim || !!item.enviada;
   const encerrada = useRef(fim);
-  const duracao = estado.decorrido + (fim || pausada ? 0 : Math.max(0,agora-estado.inicio));
+  const duracao = duracaoSessao(estado,agora);
   const esgotado = !!limite && duracao >= limite;
   const status = (v:Questao) => estadoItem(v,itens[v.id],simulado,fim);
   const pendente=(v:Questao)=>["Em branco","Rascunho"].includes(status(v)) ||
@@ -185,7 +185,11 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     function mudou(){
       const o=oculto.current;
       if(document.visibilityState==="hidden") o.desde??=Date.now();
-      else if(o.desde!==null){o.intervalos.push([o.desde,Date.now()]);o.desde=null}
+      else {
+        const instante=Date.now();
+        if(o.desde!==null){o.intervalos.push([o.desde,instante]);o.desde=null}
+        relogio(instante);
+      }
     }
     document.addEventListener("visibilitychange",mudou);
     return ()=>document.removeEventListener("visibilitychange",mudou);
@@ -205,12 +209,19 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       if(montada.current&&estado===atual.current&&!conferirOutraAba())acao();
     })?.catch(()=>falhou(true));
   }
+  // O prazo pode vencer entre dois pulsos da interface.
+  function venceu(instante=Date.now()){
+    if(!limite||soLer||fim||pausada||duracaoSessao(estado,instante)<limite)return false;
+    relogio(instante);
+    return true;
+  }
   function trocar(parcial:Item) {
+    if("valor" in parcial&&venceu())return;
     gravar({...estado,itens:{...itens,[q.id]:{...item,...parcial}}});
   }
   /** Marcar de novo a mesma alternativa não desmarca (como no Orto). No simulado, marcar já responde. */
   function escolher(letra:string) {
-    if (corrigir || pausada || lembrarAntes || item.valor===letra || esgotado&&!soLer) return;
+    if (corrigir || pausada || lembrarAntes || item.valor===letra || venceu()) return;
     trocar({valor:letra, riscos:item.riscos?.filter(l=>l!==letra)});
     contarNoSimulado();
   }
@@ -222,7 +233,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       if(pode&&!pode.has(q.id)) liberar({acao:"desmarcar",ids:[q.id]});
     });
   }
-  const podeMarcar=()=>!(corrigir||pausada||lembrarAntes||esgotado&&!soLer);
+  const podeMarcar=()=>!(corrigir||pausada||lembrarAntes||venceu());
   /** Uma linha do bloco. O bloco só é respondido no botão (ou na entrega do simulado): uma linha não o fecha. */
   function marcarNoBloco(i:number,marca:MarcaVF|null){
     if(!podeMarcar()||marcaDe(item.valor,i)===marca) return;
@@ -237,7 +248,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     limpar:()=>{if(podeMarcar()){lembrar({id:q.id,nome:"bloco limpo",item:{valor:item.valor,certezas:item.certezas,tempos:item.tempos}});trocar({valor:"",certezas:{},tempos:{}});focarLinha(0)}}};
   const pedidoDe=(id:string)=>({id,semente:armazenamento+"|"+(estado.criada??0)});
   function riscar(letra:string) {
-    if (corrigir || pausada || lembrarAntes) return;
+    if (corrigir || pausada || lembrarAntes || venceu()) return;
     const riscos = item.riscos ?? [];
     lembrar({id:q.id,nome:"alternativa riscada",item:{riscos,valor:item.valor}});
     trocar({riscos:riscos.includes(letra)?riscos.filter(r=>r!==letra):[...riscos,letra],
@@ -353,6 +364,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   }
   function pausar() {
     const agora=Date.now();
+    if(venceu(agora))return;
     gravar({...marcarTempo(agora),inicio:agora,pausada:!pausada});
     relogio(agora); exibir(null);
   }
