@@ -158,17 +158,32 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     if(!vigente())return true;
     const salvo=abrir(armazenamento,questoes,modo,minutos);
     if(!entregaMaisRecente(atual.current,salvo))return false;
+    const agora=Date.now();
+    oculto.current={desde:document.visibilityState==="hidden"?agora:null,
+      intervalos:simulado&&!salvo.pausada?[[salvo.inicio,agora]]:[]};
     atual.current=salvo;
     encerrada.current=salvo.fim;
-    salvar(salvo);exibir(null);revisar(false);
+    salvar(salvo);relogio(agora);exibir(null);revisar(false);falhou(false);
     return true;
   }
   function gravar(novo:Estado) {
     if(estado!==atual.current||conferirOutraAba())return false;
     const mudou=atual.current!==novo;
+    const transicao=simulado&&novo.pausada!==estado.pausada;
+    if(transicao)novo={...novo,revisaoPausa:(estado.revisaoPausa??0)+1};
+    try {
+      localStorage.setItem(armazenamento,JSON.stringify(novo));
+    } catch {
+      falhou(true);
+      // Sem persistência, as demais abas continuariam com o relógio anterior.
+      if(transicao||(simulado&&novo.fim&&!estado.fim))return false;
+      atual.current=novo;
+      salvar(novo);
+      return true;
+    }
     atual.current=novo;
     salvar(novo);
-    try { localStorage.setItem(armazenamento,JSON.stringify(novo)); falhou(false);
+    try { falhou(false);
       if(mudou&&!soLer&&!avulsa)marcarRetomada(chave,novo,titulo||questoes[0].prova.nome); }
     catch { falhou(true); }
     return true;
@@ -186,6 +201,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       const o=oculto.current;
       if(document.visibilityState==="hidden") o.desde??=Date.now();
       else {
+        if(conferirOutraAba())return;
         const instante=Date.now();
         if(o.desde!==null){o.intervalos.push([o.desde,instante]);o.desde=null}
         relogio(instante);
@@ -341,7 +357,9 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   }
   function concluir(){exibir(null);comCota("finalizar",porEntregar)}
   function finalizar(permitidas?:Set<string>) {
-    if (encerrada.current) return;
+    if (encerrada.current||pausada) return;
+    const ausencias=oculto.current;
+    const intervalos=ausencias.intervalos;
     const data=Date.now();
     const novo=marcarTempo(data);
     const pendentes = questoes.filter(v=>novo.itens[v.id]?.valor?.trim() && !novo.itens[v.id].enviada && (!permitidas||permitidas.has(v.id)));
@@ -349,7 +367,10 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     for (const v of pendentes) novo.itens[v.id]={...novo.itens[v.id],enviada:true};
     // O que passou da cota grátis fica em branco no resultado. O texto que a pessoa escreveu na discursiva fica.
     if(permitidas) for(const id of porEntregar) if(!permitidas.has(id)&&!discursiva(questoes.find(v=>v.id===id)!)) novo.itens[id]={...novo.itens[id],valor:""};
-    if(!gravar({...novo,fim:true,pausada:false}))return;
+    if(!gravar({...novo,fim:true,pausada:false})){
+      ausencias.intervalos=intervalos;
+      return;
+    }
     encerrada.current=true;
     if (!simulado) for (const v of pendentes) lembrarPosicao(v,validarOrdem(v,estado.ordens?.[v.id]),data);
     if (lote.length) registrar(lote);
@@ -365,7 +386,12 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   function pausar() {
     const agora=Date.now();
     if(venceu(agora))return;
-    gravar({...marcarTempo(agora),inicio:agora,pausada:!pausada});
+    const ausencias=oculto.current;
+    const intervalos=ausencias.intervalos;
+    if(!gravar({...marcarTempo(agora),inicio:agora,pausada:!pausada})){
+      ausencias.intervalos=intervalos;
+      return;
+    }
     relogio(agora); exibir(null);
   }
 
@@ -565,7 +591,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       <strong role="status">{pomo.aviso}</strong>
     </div>}
     {cota.janela}
-    {erro && <p role="alert">Não foi possível salvar esta sessão neste navegador.</p>}
+    {erro && !pausada && <p role="alert">Não foi possível salvar esta sessão neste navegador. {simulado&&esgotado&&!fim&&<button className="ped-principal" onClick={concluir}>Tentar entregar novamente</button>}</p>}
     <div className={lateral ? "ped-paineis" : undefined}>
       <div className="ped-texto" style={{"--ped-fonte":fonte/100} as CSSProperties}>
         <div className="ped-palco" ref={palco}>
@@ -606,6 +632,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
       // A sessão montada mora no espaço do visitante: depois de entrar, ela abre de novo na conta, nesta questão.
       ...(avulsa||chave.startsWith("prova-")?{}:{rota:"/treinar",rodada:{ids:questoes.map(v=>v.id),modo,titulo,minutos}})}}/>}
     {aberta && aberta!=="Conta" && aberta!=="Fim" && <Janela titulo={aberta} fechar={retomar}>
+      {aberta==="Pausa" && erro && <p role="alert">Não foi possível salvar a sessão. Ela continua pausada. Tente retomar novamente.</p>}
       {aberta==="Pausa" && <button className="ped-principal" onClick={pausar}><Play/>Retomar sessão</button>}
       {aberta==="Mapa" && <>
         <p>{feitas} de {total} respondidas · {marcadas.length} marcadas para rever</p>
