@@ -1,9 +1,10 @@
+import {ReversaoIncompleta} from "./gravarCopia";
 import {usarRelogio} from "./usarRelogio";
 import {useEffect,useMemo,useState} from "react";
 import {chaveDoDia} from "../util/dia";
 import {gavetaDoModelo} from "./modelo/gaveta";
-import {gravar,progresso,rodadas} from "./historico";
-import {chaveRitmo,lerPlano,normalizar,planoMontado,type Plano} from "./ritmo";
+import {progresso,rodadas} from "./historico";
+import {chaveRitmo,lerPlano,normalizar,observarRitmo,planoMontado,type Plano} from "./ritmo";
 import {roteiro,type Ajustes} from "./plano/roteiro";
 import {TAMANHO_MINI,estadoMini,historicoDosDias,idsMiniSimulado,minutosPorQuestao} from "./plano/painel";
 import type {Modo,PainelProps} from "./tipos";
@@ -24,7 +25,23 @@ export function Cronograma({dados,questoes,iniciar,exemplo}:PainelProps & {exemp
   const [estado,definirEstado]=useState(()=>exemplo?normalizarEstado({inicio:exemplo.inicio,vista:"semana",tour:true}):lerEstado());
   const [editando,editar]=useState(()=>!exemplo&&!planoMontado());
   const [criado,criar]=useState(()=>!!exemplo||planoMontado());
-  const [erro,avisar]=useState(false);
+  const [erro,avisar]=useState<boolean|string>(false);
+  const [conflito,alertar]=useState(false);
+  const [versao,reiniciar]=useState(0);
+  function recarregarPlano(){
+    const montado=planoMontado();
+    definir(lerPlano());definirEstado(lerEstado());criar(montado);editar(!montado);
+    avisar(false);alertar(false);reiniciar(v=>v+1);
+  }
+  function conferirPlano(){
+    if(exemplo) return false;
+    const mudou=criado!==planoMontado() || JSON.stringify(plano)!==JSON.stringify(lerPlano())
+      || JSON.stringify(estado.opcoes)!==JSON.stringify(lerEstado().opcoes);
+    if(editando) alertar(mudou);
+    else if(mudou) recarregarPlano();
+    return mudou;
+  }
+  useEffect(()=>observarRitmo(conferirPlano),[plano,criado,editando,estado.opcoes]); // eslint-disable-line react-hooks/exhaustive-deps
   const [agora]=usarRelogio();
   const hoje=chaveDoDia(agora);
   const feitos=useMemo(()=>historicoDosDias(questoes,dados,agora),[questoes,dados,agora]);
@@ -84,13 +101,23 @@ export function Cronograma({dados,questoes,iniciar,exemplo}:PainelProps & {exemp
   /** A meta de novas por dia que o plano pede agora: vira a referência do teto de recuperação. */
   const planejar=(novo:Plano,opcoes:Opcoes)=>novo.dataProva?{em:hoje,novas:roteiro(questoes,dados,novo,agora,{...ajustes,opcoes,planejada:undefined}).cota}:undefined;
   function salvar(novo:Plano,opcoes:Opcoes=estado.opcoes,fechar=true){
-    if(!exemplo&&!gravar(chaveRitmo,novo)){avisar(true);return}
-    definir(novo);
-    const {planejada:_antiga,marcas,...resto}=estado;
+    if(conferirPlano()) return;
+    const {planejada:_antiga,marcas,...resto}=exemplo?estado:lerEstado();
     const planejada=planejar(novo,opcoes);
     // A meta de hoje é registrada de novo com o plano ajustado.
     const {meta:_meta,...marcaHoje}=marcas[hoje]??{};
-    guardar({...resto,opcoes,marcas:{...marcas,[hoje]:marcaHoje},...(planejada?{planejada}:{}),...(!criado && !estado.inicio?{inicio:hoje}:{})});
+    const proximo:Estado={...resto,opcoes,marcas:{...marcas,[hoje]:marcaHoje},...(planejada?{planejada}:{}),...(!criado && !resto.inicio?{inicio:hoje}:{})};
+    let salvo:Estado|null;
+    try{salvo=exemplo?proximo:gravarEstado(proximo,hoje,Date.now(),novo)}
+    catch(e){
+      if(!(e instanceof ReversaoIncompleta)) throw e;
+      if(editando) alertar(true);
+      else recarregarPlano();
+      avisar("O ajuste ficou incompleto. Não foi possível restaurar todo o plano anterior. Confira o ritmo e as opções salvas antes de continuar.");
+      return;
+    }
+    if(!salvo){avisar(true);conferirPlano();return}
+    definir(novo);definirEstado(salvo);avisar(false);
     if(!criado) criar(true);
     if(fechar){editar(false);window.scrollTo(0,0)}
   }
@@ -121,10 +148,10 @@ export function Cronograma({dados,questoes,iniciar,exemplo}:PainelProps & {exemp
       ...(info.tipo==="diagnostico" && !estado.diagnostico?{diagnostico:{em:hoje,ids:nova.ids}}:{}),
       ...(info.extra||info.tipo==="mini"?{marcas:{...estado.marcas,[hoje]:{...marca,...(info.extra?{extra:(marca.extra??0)+info.extra}:{}),...(info.tipo==="mini" && marca.mini!=="concluido"?{mini:"iniciado" as const}:{})}}}:{})});
   }
-  if(editando) return <Formulario questoes={questoes} dados={dados} atual={plano} opcoes={estado.opcoes} ajustes={ajustes} agora={agora} erro={erro}
-    aoSalvar={(novo,opcoes)=>salvar(novo,opcoes)} aoCancelar={criado?()=>{avisar(false);editar(false)}:undefined}/>;
+  if(editando) return <Formulario key={versao} aoRecarregar={conflito?recarregarPlano:undefined} questoes={questoes} dados={dados} atual={plano} opcoes={estado.opcoes} ajustes={ajustes} agora={agora} erro={erro}
+    aoSalvar={(novo,opcoes)=>salvar(novo,opcoes)} aoCancelar={criado?()=>{if(conferirPlano()) recarregarPlano();else{avisar(false);editar(false)}}:undefined}/>;
   return <>
-    {erro && <p className="cg-nota cg-nota--erro" role="alert">Não foi possível salvar o ajuste neste navegador.</p>}
+    {erro && <p className="cg-nota cg-nota--erro" role="alert">{typeof erro==="string"?erro:"Não foi possível salvar o ajuste neste navegador."}</p>}
     <Visao exemplo={!!exemplo} p={p} plano={plano} questoes={questoes} dados={dados} agora={agora} estado={estado} mini={mini} idsMini={idsMini}
       abrir={abrir} aoAjustar={()=>{editar(true);window.scrollTo(0,0)}}
       aoMudar={parte=>salvar(normalizar({...plano,...parte}),estado.opcoes,false)}

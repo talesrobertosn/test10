@@ -5,6 +5,9 @@ const fs=require("node:fs");
 const assert=require("node:assert/strict");
 const meia=Date.parse("2027-02-01T03:00:00Z"),dia=86400000;
 const fonte=`
+import {distribuirRevisoes} from "./src/estado/planoRevisao";
+import {lerPlano} from "./src/treino/ritmo";
+window.distribuicao=()=>[...distribuirRevisoes(Object.fromEntries(Array.from({length:80},(_,i)=>["z"+i,{q:Date.now()-86400000,c:false}])),lerPlano(),30,Date.now()).values()].map(x=>x.length);
 import {createRoot} from "react-dom/client";
 import {Turma} from "./src/componentes/Turma";
 import {lerProgresso} from "./src/flashcards/progresso";
@@ -21,6 +24,7 @@ const props={dados:{historico:[],favoritas:[],notas:{},agenda:{
   z2:{q:meia-dia*2,tentativas:2,proximaRevisao:meia+dia}
 }},questoes:Array.from({length:80},(_,i)=>({id:"z"+i,numero:i+1,tema:"X",assunto:"Y",prova:{id:"p",nome:"P",ano:2026}})),iniciar(){throw Error("sessão inesperada")}};
 if(window.reduzir) delete props.dados.agenda.z2;
+if(window.agendaSintetica) props.dados.agenda=window.agendaSintetica;
 const raiz=createRoot(document.querySelector("#app"));
 window.painel=(comAgenda=true)=>raiz.render(<Turma><Cronograma {...props}/><Desempenho {...props} aba="revisao" dados={comAgenda?props.dados:{...props.dados,agenda:{}}}/></Turma>);
 window.painel(!window.adiar);
@@ -41,6 +45,7 @@ async function pacote(){
       b.onLoad({filter:/treino\/historico\.ts$/},({path})=>({loader:"ts",contents:fs.readFileSync(path,"utf8")
         .replace("export function registros(dados:Dados) {","$& if(dados.agenda) return dados.agenda;")}));
     }}]});
+  require("esbuild").stop();
   return r.outputFiles[0].text;
 }
 async function estado(p){
@@ -182,11 +187,220 @@ async function testarRetratos(contexto,p,url,js,evento){
   console.log(evento,quantidade,"dias conferidos");
 }
 
-(async()=>{
+async function testarSequencia(p,js){
+  const chave="anestesio:revisao:dias-meta";
+  const dias=Array.from({length:800},(_,i)=>new Date(meia-(i+2)*dia).toISOString().slice(0,10));
+  const esperados=[...dias.slice(0,799).reverse(),"2027-01-31"];
+  const medir=async()=>{
+    await estado(p);
+    return p.evaluate(chave=>({
+      datas:JSON.parse(localStorage[chave]),
+      sequencia:document.querySelector("#rv-topo [title] dd strong").textContent.match(/\d+/)[0]
+    }),chave);
+  };
+  const perfis=[dias,[...dias.slice(0,799).reverse(),dias[0],"2027-02-29","x"]];
+  for(const dados of perfis){
+    await p.reload();
+    await p.evaluate(({chave,dados})=>localStorage[chave]=JSON.stringify(dados),{chave,dados});
+    await p.evaluate(js);
+    assert.deepEqual(await medir(),{datas:esperados,sequencia:"800"});
+  }
+  await p.reload();
+  await p.evaluate(js);
+  assert.deepEqual(await medir(),{datas:esperados,sequencia:"800"});
+  console.log("sequência de 800 dias conferida");
+}
+
+async function testarDatas(p,js,evento){
+  const chave="anestesio:revisao:retratos";
+  const registro=(dia,pendentes=4,vencidas=1)=>({dia,pendentes,vencidas});
+  const anteriores=Array.from({length:180},(_,i)=>registro(new Date(meia-(i+2)*dia).toISOString().slice(0,10)));
+  const dados=evento==="relogio"?[registro("2027-01-26"),registro("2027-01-30")]:
+    evento==="invertida"||evento==="cotaOrdem"?anteriores:[
+      registro("2027-01-30"),registro("2027-01-22"),registro("2027-01-30",7),
+      registro("2027-01-22",-1),registro("2027-02-29"),registro("2027-01-23",2.5),
+      registro("2027-01-24",1,2),registro("2027-01-25",null),registro("2027-01-31",3,0)
+    ];
+  await p.evaluate(({chave,dados,evento})=>{
+    localStorage[chave]=JSON.stringify(dados);
+    if(evento==="cotaOrdem"){
+      const gravar=Storage.prototype.setItem;
+      window.recuperar=()=>Storage.prototype.setItem=gravar;
+      Storage.prototype.setItem=function(k,v){
+        if(k===chave) throw new DOMException("Cota","QuotaExceededError");
+        gravar.call(this,k,v);
+      };
+    }
+  },{chave,dados,evento});
+  await p.evaluate(js);
+  await estado(p);
+  const alvo=p.locator('[aria-label^="Retratos da fila"]');
+  if(evento==="relogio"){
+    await alvo.press("ArrowLeft");
+    await p.clock.setSystemTime(meia-3*dia+60000);
+    await p.evaluate(()=>window.dispatchEvent(new Event("focus")));
+    await estado(p);
+  }
+  const medir=()=>p.evaluate(chave=>{
+    const grafico=document.querySelector('[aria-label^="Retratos da fila"]').closest("figure");
+    const dias=Array.from(grafico.querySelectorAll("tbody th"),t=>t.textContent.split("/").reverse().join("-"));
+    return {dias,pontos:grafico.querySelectorAll('g[data-serie="0"] circle').length,
+      selecao:grafico.querySelector("figcaption b").textContent,
+      salvos:JSON.parse(localStorage[chave]),aviso:!!document.querySelector("#rv-aprendizado [role=alert]")};
+  },chave);
+  if(evento==="cotaOrdem"){
+    const recusado=await medir();
+    assert.ok(recusado.aviso);
+    assert.deepEqual(recusado.salvos,dados);
+    assert.deepEqual(recusado.dias,anteriores.map(o=>o.dia).reverse());
+    await p.evaluate(()=>{window.recuperar();window.dispatchEvent(new Event("focus"))});
+    await estado(p);
+  }
+  const tela=await medir();
+  const esperados=evento==="relogio"?["2027-01-26","2027-01-29","2027-01-30","2027-01-31"]:
+    evento==="duplicada"?["2027-01-22","2027-01-30","2027-01-31"]:
+    [...anteriores.slice(0,179).map(o=>o.dia).reverse(),"2027-01-31"];
+  assert.deepEqual(tela.dias,esperados);
+  assert.equal(tela.pontos,esperados.length);
+  assert.deepEqual(tela.salvos.map(o=>o.dia),esperados);
+  assert.equal(tela.aviso,false);
+  if(evento==="duplicada") assert.deepEqual(tela.salvos.map(o=>o.pendentes),[4,7,3]);
+  if(evento==="relogio") assert.equal(tela.selecao,"30/01/2027");
+  await alvo.press("End");
+  await estado(p);
+  const fim=await medir();
+  assert.equal(fim.selecao,"31/01/2027");
+  await p.reload();
+  await p.evaluate(js);
+  await estado(p);
+  assert.deepEqual(await medir(),fim);
+  console.log(evento,esperados.length,"datas conferidas");
+}
+
+async function testarCalendario(p,js){
+  await p.evaluate(js);
+  const verificar=async (dia,atual=false)=>{
+    await estado(p);
+    const marcado=p.locator('.rv-cal__grade button[aria-pressed=true]');
+    assert.equal(await marcado.count(),1);
+    assert.equal(await marcado.isEnabled(),true);
+    assert.equal(await marcado.getAttribute("aria-current"),atual?"date":null);
+    const nome=new Date(dia+"T12:00:00Z").toLocaleDateString("pt-BR",{
+      timeZone:"America/Sao_Paulo",weekday:"long",day:"numeric",month:"long"
+    });
+    assert.ok((await marcado.getAttribute("aria-label")).startsWith(nome));
+    assert.ok((await p.locator(".rv-cal__data").textContent()).toLowerCase().startsWith(nome));
+  };
+  const clicar=seletor=>p.evaluate(s=>document.querySelector(s).click(),seletor);
+  const mes='.rv-cal__nav .cd-segmentos button:last-child';
+  const semana='.rv-cal__nav .cd-segmentos button:first-child';
+  const hoje='.rv-cal__nav span button:nth-child(2)';
+  const anterior='.rv-cal__nav span button:first-child';
+  await verificar("2027-01-31",true);
+  await p.clock.runFor(10400);
+  await verificar("2027-02-01",true);
+  await clicar(mes);
+  // Sexta-feira, com a segunda da mesma semana no ano anterior.
+  const atalho=p.locator(".rv-calor button:nth-last-child(32)");
+  await p.emulateMedia({reducedMotion:"reduce"});
+  for(const tecla of ["Enter","Space"]){
+    await atalho.focus();
+    await p.keyboard.press(tecla);
+    await verificar("2027-01-01");
+    assert.ok(await p.evaluate(()=>document.activeElement.matches('.rv-cal__grade button[aria-pressed=true]')));
+    await p.keyboard.press("ArrowRight");
+    await verificar("2027-01-02");
+  }
+  await atalho.focus();await p.keyboard.press("Enter");await verificar("2027-01-01");
+  await clicar(semana);
+  await verificar("2027-01-01");
+  await clicar(mes);
+  await p.clock.setSystemTime(meia+dia+100);
+  await p.evaluate(()=>window.dispatchEvent(new Event("focus")));
+  await verificar("2027-01-01");
+  await clicar(hoje);
+  await verificar("2027-02-02",true);
+  for(let i=0;i<6;i++) await clicar(anterior);
+  await verificar("2026-08-04");
+  await clicar(semana);
+  await verificar("2026-08-04");
+  assert.ok(await p.locator(anterior).isDisabled());
+  await clicar(hoje);
+  await verificar("2027-02-02",true);
+  await p.clock.setSystemTime(Date.parse("2027-05-02T12:00:00Z"));
+  await p.evaluate(()=>window.dispatchEvent(new Event("focus")));
+  await verificar("2027-05-02",true);
+  await clicar(mes);await estado(p);
+  const sabado=p.locator(".rv-calor button:nth-last-child(2)");
+  await sabado.focus();await p.keyboard.press("Enter");
+  await verificar("2027-05-01");
+  assert.ok(await p.evaluate(()=>document.activeElement.matches('.rv-cal__grade button[aria-pressed=true][tabindex="0"]')));
+  console.log("calendário semanal e mensal, histórico e limite inferior conferidos");
+}
+
+async function testarAjuste(p,js,evento,contexto,url){
+  const ritmo="anestesio:ritmo:v1",estadoPlano="anestesio:cronograma:v2";
+  const inicial={minutos:60,teto:15,folgas:[],novas:10,dataProva:"2027-03-01",retomadaEm:"2027-01-25"};
+  await p.evaluate(({ritmo,inicial})=>localStorage[ritmo]=JSON.stringify(inicial),{ritmo,inicial});
+  await p.evaluate(js);await estado(p);
+  const clicar=async s=>{await p.evaluate(s=>document.querySelector(s).click(),s);await estado(p)};
+  const ler=()=>p.evaluate(k=>JSON.parse(localStorage[k]),ritmo);
+  if(evento==="retomar"){
+    await clicar("#rv-ritmo .rv-acoes .cd-leve");
+    await p.clock.setSystemTime(meia+7*dia+1000);
+    await p.evaluate(()=>window.dispatchEvent(new Event("focus")));await estado(p);
+    await clicar("#rv-ritmo .rv-acoes .cd-botao");
+    assert.equal((await ler()).retomadaEm,"2027-02-08");
+    assert.deepEqual(await p.evaluate(()=>window.distribuicao()),[5,5,5,10,10,10,10,15,10]);
+    await p.clock.setSystemTime(meia+15*dia+1000);
+    await p.evaluate(()=>window.dispatchEvent(new Event("focus")));await estado(p);
+    await clicar(".rv-folgas button");
+    await clicar("#rv-ritmo .rv-acoes .cd-botao");
+    assert.equal((await ler()).retomadaEm,"2027-02-08");
+    assert.deepEqual((await ler()).folgas,[0]);
+  }else{
+    await clicar(".cg-topo__acoes .cg-btn--vidro");
+    const salvar=".cg-form__navegacao .cg-btn--forte";
+    const antes=await p.evaluate(k=>localStorage[k],estadoPlano);
+    if(evento==="ajusteCota"){
+      await clicar('.cg-opcao[aria-checked=false]');
+      await p.evaluate(k=>{
+        const gravar=Storage.prototype.setItem;
+        Storage.prototype.setItem=function(c,v){
+          if(c===k){Storage.prototype.setItem=gravar;throw new DOMException("Cota","QuotaExceededError")}
+          gravar.call(this,c,v);
+        };
+      },estadoPlano);
+      await clicar(salvar);
+      assert.deepEqual(await ler(),inicial);
+      assert.equal(await p.evaluate(k=>localStorage[k],estadoPlano),antes);
+      assert.equal(await p.locator(salvar).count(),1);
+      assert.equal(await p.locator(".cg-nota--erro").count(),1);
+      await clicar(salvar);
+      assert.notEqual((await ler()).minutos,60);
+    }else if(evento==="ajusteAbas"){
+      const outra=await contexto.newPage();await outra.goto(url);
+      await outra.evaluate(k=>localStorage[k]=JSON.stringify({...JSON.parse(localStorage[k]),folgas:[2]}),ritmo);
+      await clicar(salvar);
+      assert.deepEqual((await ler()).folgas,[2]);
+      assert.equal(await p.locator(".cg-nota--erro").count(),1);
+      await outra.close();
+    }else await clicar(salvar);
+    assert.equal((await ler()).retomadaEm,inicial.retomadaEm);
+  }
+  const salvo=await ler();await p.reload();await p.evaluate(js);await estado(p);
+  assert.deepEqual(await ler(),salvo);
+  console.log(evento,"ok");
+}
+
+module.exports={pacote,estado,meia,dia};
+if(require.main===module) (async()=>{
   const js=await pacote();
   const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
   try{
-    for(const evento of process.argv.length>2?process.argv.slice(2):["oitocentos","zero","cotaGrafico","cotaAbas","abas","limite","dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
+    const ajustes=["ajusteCota","ajusteAbas","ajusteIgual","retomar"];
+    const perfis=["relogio","invertida","duplicada","cotaOrdem"];
+    for(const evento of process.argv.length>2?process.argv.slice(2):[...ajustes,"oitocentos","zero","calendario","sequencia",...perfis,"cotaGrafico","cotaAbas","abas","limite","dias","semEspaco","marca","abandono","cota","timer","visibilitychange","focus","pageshow","manual"]){
       const contexto=await b.newContext({timezoneId:evento==="timer"?"America/Sao_Paulo":"Asia/Tokyo",serviceWorkers:"block"});
       const p=await contexto.newPage();
       const erros=[];
@@ -196,6 +410,11 @@ async function testarRetratos(contexto,p,url,js,evento){
       await p.clock.install({time:new Date(meia-60000)});
       await p.clock.pauseAt(new Date(meia-10000));
       await p.goto(url);
+      if(ajustes.includes(evento)){
+        await testarAjuste(p,js,evento,contexto,url);
+        assert.deepEqual(erros,[]);
+        await contexto.close();continue;
+      }
       if(evento==="oitocentos"||evento==="zero"){
         const chave=evento==="zero"?"anestesio:revisao:retratos":"anestesio:revisao:dias-meta";
         const dias=Array.from({length:800},(_,i)=>new Date(meia-(801-i)*dia).toISOString().slice(0,10));
@@ -215,6 +434,14 @@ async function testarRetratos(contexto,p,url,js,evento){
         assert.deepEqual(await ler(),esperado);
         assert.deepEqual(erros,[]);
         console.log(evento,"ok");
+        await contexto.close();
+        continue;
+      }
+      if(evento==="calendario"||evento==="sequencia"||perfis.includes(evento)){
+        if(evento==="calendario") await testarCalendario(p,js);
+        else if(evento==="sequencia") await testarSequencia(p,js);
+        else await testarDatas(p,js,evento);
+        assert.deepEqual(erros,[]);
         await contexto.close();
         continue;
       }
