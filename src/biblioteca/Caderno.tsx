@@ -70,6 +70,33 @@ export function restaurarDestaque({id,marca,posicao}:Remocao){
   return gravar(chaveMarcas(id),lista)?"":falha;
 }
 
+// Apenas notas que o armazenamento principal recusou. Não copiar trechos do resumo.
+type Rascunho={anterior:string;texto:string};
+const chaveRascunhos="anestesio:caderno:pendentes:v1";
+let emMemoria:Map<string,Rascunho>|undefined;
+function recuperarRascunhos(){
+  if(emMemoria)return emMemoria;
+  const notas=new Map<string,Rascunho>();
+  try{
+    const pares=JSON.parse(sessionStorage.getItem(chaveRascunhos)??"[]");
+    if(Array.isArray(pares))for(const par of pares){
+      if(Array.isArray(par)&&typeof par[0]==="string"&&typeof par[1]?.anterior==="string"&&typeof par[1]?.texto==="string")notas.set(par[0],par[1]);
+    }
+  }catch{/* Sem acesso ao armazenamento da aba. */}
+  return notas;
+}
+function preservarRascunhos(notas:Map<string,Rascunho>){
+  try{
+    if(notas.size)sessionStorage.setItem(chaveRascunhos,JSON.stringify([...notas]));
+    else sessionStorage.removeItem(chaveRascunhos);
+    emMemoria=undefined;
+    return true;
+  }catch{
+    emMemoria=notas;
+    return false;
+  }
+}
+
 export function Caderno({livros}:{livros:Livro[]}){
   const est=usarEstante();
   const [versao,atualizar]=useState(0);
@@ -80,6 +107,20 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [ordem,ordenar]=useState<"resumo"|"recentes">("resumo");
   const [selecionado,selecionar]=useState<string|null>(null);
   const [aviso,avisar]=useState("");
+  const [pendentes,definirPendentes]=useState(recuperarRascunhos);
+  const [volatil,marcarVolatil]=useState(()=>!!emMemoria);
+  useEffect(()=>{
+    if(!pendentes.size)return;
+    const avisarAntesDeSair=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=true};
+    window.addEventListener("beforeunload",avisarAntesDeSair);
+    return ()=>window.removeEventListener("beforeunload",avisarAntesDeSair);
+  },[pendentes]);
+  const pendencia=(chave:string,nota?:Rascunho)=>{
+    const proximas=new Map(pendentes);
+    if(nota)proximas.set(chave,nota);else proximas.delete(chave);
+    marcarVolatil(!preservarRascunhos(proximas));
+    definirPendentes(proximas);
+  };
   const [desfazer,guardar]=useState<Remocao|null>(null);
   const versoes=useMemo(()=>livros.flatMap(l=>{
     const longo=l.aprofundamento;
@@ -109,6 +150,15 @@ export function Caderno({livros}:{livros:Livro[]}){
     const r=alterarDestaque(idDeLeitura(i.livro),i.marca,m);
     if(r.remocao)guardar(r.remocao);
     avisar(r.erro);
+    atualizar(v=>v+1);
+  };
+  const editar=(i:Item,texto:string)=>{
+    const chave=identidade(i),rascunho=pendentes.get(chave);
+    const anterior=rascunho?.anterior??i.marca.nota;
+    // Mesmo após um evento storage, a comparação parte do texto no início da falha.
+    const r=texto===i.marca.nota?{erro:""}:alterarDestaque(idDeLeitura(i.livro),{...i.marca,nota:anterior},{nota:texto});
+    if(r.erro||rascunho)pendencia(chave,r.erro?{anterior,texto}:undefined);
+    avisar("");
     atualizar(v=>v+1);
   };
   const restaurar=()=>{
@@ -158,6 +208,13 @@ export function Caderno({livros}:{livros:Livro[]}){
       </a>)}</div>
     </section>}
 
+    {pendentes.size>0&&<p role="alert">A revisão e a exportação usam apenas as notas salvas. {volatil?"Copie seu texto antes de sair. O navegador também recusou o rascunho.":"Os rascunhos ficam nesta aba até você salvar ou descartar."}</p>}
+    {[...pendentes].filter(([k])=>!itens.some(i=>identidade(i)===k)).map(([k,r])=>
+      <div className="bb-nota-item" key={k}>
+        <p>O destaque está fora da lista. Copie o texto antes de descartar ou reveja os filtros.</p>
+        <textarea aria-label="Rascunho fora da lista" value={r.texto} readOnly/>
+        <button className="bb-botao-linha" type="button" onClick={()=>pendencia(k)}>Descartar rascunho</button>
+      </div>)}
     {aviso&&<p role="alert">{aviso}</p>}
     {desfazer&&<p className="bb-achados" role="status"><button type="button" className="bb-botao-linha" onClick={restaurar}>Desfazer a remoção</button></p>}
     {todos.length===0?<div className="bb-vazio">
@@ -182,11 +239,18 @@ export function Caderno({livros}:{livros:Livro[]}){
       <ul className="bb-notas">{itens.map(i=><li key={identidade(i)} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
         <p className="bb-nota-item__onde"><a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
         <blockquote><span>{i.texto}</span></blockquote>
-        <textarea rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>
+        <textarea rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={pendentes.get(identidade(i))?.texto??i.marca.nota} onChange={e=>editar(i,e.target.value)}/>
+        {pendentes.has(identidade(i))&&<div className="bb-nota-item__acoes">
+          <span>Rascunho não salvo</span>
+          {pendentes.get(identidade(i))!.anterior!==i.marca.nota
+            ?<p role="alert">A nota mudou em outra aba. Copie o rascunho antes de descartá-lo para ver a versão salva.</p>
+            :<button type="button" onClick={()=>editar(i,pendentes.get(identidade(i))!.texto)}>Tentar salvar novamente</button>}
+          <button type="button" onClick={()=>pendencia(identidade(i))}>Descartar rascunho</button>
+        </div>}
         <p className="bb-nota-item__acoes">
           <button type="button" aria-pressed={!!i.marca.favorita} onClick={()=>mudar(i,{favorita:!i.marca.favorita})}><Star size={15} fill={i.marca.favorita?"currentColor":"none"}/> {i.marca.favorita?"Favorito":"Favoritar"}</button>
           <a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>Abrir no resumo <ChevronRight size={14}/></a>
-          <button type="button" onClick={()=>mudar(i,null)} aria-label="Remover o destaque"><Trash2 size={15}/> Remover</button>
+          <button type="button" disabled={pendentes.has(identidade(i))} onClick={()=>mudar(i,null)} aria-label="Remover o destaque"><Trash2 size={15}/> Remover</button>
         </p>
       </li>)}</ul>
     </>}
