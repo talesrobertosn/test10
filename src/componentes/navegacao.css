@@ -89,7 +89,7 @@
   /* O fundo continua para baixo da tela: quando a barra de endereço encolhe, a página não aparece por baixo do menu. */
   .navegacao-mobile::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12rem; background: var(--ped-cartao); pointer-events: none; }
   .navegacao-mobile > a, .navegacao-mobile__menu { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    height: var(--altura-nav-mobile); padding: 0 1px; border: 0; background: none; color: var(--ped-texto-2); text-decoration: none; font: inherit; cursor: pointer;
+    height: 3.4rem; padding: 0 1px; border: 0; background: none; color: var(--ped-texto-2); text-decoration: none; font: inherit; cursor: pointer;
     -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; touch-action: manipulation; transition: color 0.2s ease; }
   .navegacao-mobile__rotulo { font-size: clamp(0.56rem, 2.6vw, 0.68rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
   /* A pílula fica sempre atrás do ícone, encolhida e invisível; na página atual ela cresce com mola. */
@@ -260,4 +260,22 @@ html { scroll-padding-top: calc(64px + 0.75rem); }
   .cabecalho__nav-principal .nav-link[href="#/calculadoras"] .nav-link__longo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .cabecalho__nav-principal .nav-link[href="#/calculadoras"] .nav-link__curto{display:inline}
   .cabecalho__nav-principal .nav-link:not(.nav-link--menu){padding-inline:.38rem}
+}
+
+/* A largura disponível em relação à letra decide quando distribuir os sete destinos. */
+@media (max-width:40rem) {
+  .navegacao-mobile { container-type:inline-size; flex-wrap:wrap; }
+  .cabecalho .cabecalho__marca { flex-shrink:1; min-width:0; }
+  .cabecalho .cabecalho__marca img { max-width:100%; }
+  .cabecalho .cabecalho__acoes { flex:none; gap:3px; }
+  .cabecalho .cabecalho__interno { gap:6px; padding-inline:8px; }
+  .cabecalho .cabecalho__planos { padding-inline:min(.65rem,10px); }
+  .rodape { overflow-wrap:anywhere; }
+  @container (max-width:21rem) or (max-width:340px) {
+    body .navegacao-mobile > :is(a,button) {
+      min-width:max(45px,21%); flex-basis:max-content; height:max(48px,2.3rem); padding-inline:3px;
+    }
+    .navegacao-mobile__icone { height:max(26px,1.3rem); }
+    .navegacao-mobile__menu .navegacao-mobile__icone { width:max(26px,1.3rem); }
+  }
 }

@@ -642,8 +642,8 @@ main .ini--vitrine~.ox-sala{display:none}
   .ini-convite h1{font-size:clamp(34px,9vw,46px)}
   .ini-convite .ini-linha{margin:12px 0 16px}
   .ini-convite .botao.principal{width:100%;justify-content:center}
-  .ini--vitrine .ini-heroi button.palco{width:min(52%,200px);justify-self:center;margin:76px 0 14px}
-  .ini-bilhete{left:55%;max-width:96%;font-size:.82rem}
+  .ini--vitrine .ini-heroi button.palco{width:min(52%,200px);justify-self:center;margin:max(76px,calc(3.3rem + 25px)) 0 14px}
+  .ini-bilhete{left:50%;max-width:166%;font-size:.82rem}
 }
 @media(prefers-reduced-motion:no-preference){
   :root[data-pausa=false] .ini-banco:not([data-fora]){
@@ -731,3 +731,7 @@ main .ini--vitrine~.ox-sala{display:none}
 .ini-sobre summary{min-height:44px;padding:14px 0;cursor:pointer;font-weight:650}
 .ini-sobre details p{max-width:76ch;padding-bottom:16px}
 .ini-sobre details a{text-decoration:underline;text-underline-offset:.16em}
+
+@media(max-width:700px){
+  .ini-ficha__texto { overflow-wrap:anywhere; }
+}

@@ -1,7 +1,7 @@
 /* Controles compartilhados pelas páginas públicas, inclusive no acesso direto. */
 .cabecalho .cabecalho__planos,.conheca .movimentos button,.entrada-ped .ep-texto a,.rodape .rodape-coluna a{min-height:44px;display:inline-flex;align-items:center}
 .cabecalho .cabecalho__planos::after{inset:0}
-body .navegacao-mobile>:is(a,button){min-width:44px}
+body .navegacao-mobile>:is(a,button){min-width:45px}
 @media(max-width:500px){
   .pt .pt-atalhos .pt-atalho{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:8px 4px}
   .pt .pt-atalho strong{justify-content:center;overflow-wrap:anywhere}
