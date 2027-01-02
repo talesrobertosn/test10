@@ -166,7 +166,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     salvar(salvo);relogio(agora);exibir(null);revisar(false);falhou(false);
     return true;
   }
-  function gravar(novo:Estado) {
+  function gravar(novo:Estado,exigirPersistencia=false) {
     if(estado!==atual.current||conferirOutraAba())return false;
     const mudou=atual.current!==novo;
     const transicao=simulado&&novo.pausada!==estado.pausada;
@@ -176,7 +176,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     } catch {
       falhou(true);
       // Sem persistência, as demais abas continuariam com o relógio anterior.
-      if(transicao||(simulado&&novo.fim&&!estado.fim))return false;
+      if(exigirPersistencia||transicao||(simulado&&novo.fim&&!estado.fim))return false;
       atual.current=novo;
       salvar(novo);
       return true;
@@ -252,16 +252,29 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const podeMarcar=()=>!(corrigir||pausada||lembrarAntes||venceu());
   /** Uma linha do bloco. O bloco só é respondido no botão (ou na entrega do simulado): uma linha não o fecha. */
   function marcarNoBloco(i:number,marca:MarcaVF|null){
-    if(!podeMarcar()||marcaDe(item.valor,i)===marca) return;
+    if(!podeMarcar()||marcaDe(item.valor,i)===marca) return false;
+    const anteriores=oculto.current.intervalos;
     const novo=marcarTempo(Date.now()),valor=marcarItem(item.valor,linhasDoBloco(q),i,marca);
-    if(!gravar({...novo,itens:{...novo.itens,[q.id]:marcarLinha(q,novo.itens[q.id]??{},i,marca,valor)}})) return;
+    if(!gravar({...novo,itens:{...novo.itens,[q.id]:marcarLinha(q,novo.itens[q.id]??{},i,marca,valor)}},marca===null)){
+      // A tentativa recusada não consumiu o tempo da linha.
+      if(atual.current===estado)oculto.current.intervalos=anteriores;
+      return false;
+    }
     focarLinha(i);
     if(marca) contarNoSimulado();
+    return true;
   }
   const bloco={linha,focar:focarLinha,marcar:marcarNoBloco,
     certeza:(i:number,c:Confianca)=>guardar(()=>trocar({certezas:{...item.certezas,[i]:c}})),
     todas:(c:Confianca)=>guardar(()=>trocar({confianca:c,certezas:{}})),
-    limpar:()=>{if(podeMarcar()){lembrar({id:q.id,nome:"bloco limpo",item:{valor:item.valor,certezas:item.certezas,tempos:item.tempos}});trocar({valor:"",certezas:{},tempos:{}});focarLinha(0)}}};
+    limpar:()=>{
+      if(!podeMarcar())return false;
+      const vazio={...item,valor:"",certezas:{},tempos:{}};
+      if(!gravar({...estado,itens:{...itens,[q.id]:vazio}},true))return false;
+      lembrar({id:q.id,nome:"bloco limpo",item:{valor:item.valor,certezas:item.certezas,tempos:item.tempos}});
+      focarLinha(0);
+      return true;
+    }};
   const pedidoDe=(id:string)=>({id,semente:armazenamento+"|"+(estado.criada??0)});
   function riscar(letra:string) {
     if (corrigir || pausada || lembrarAntes || venceu()) return;
