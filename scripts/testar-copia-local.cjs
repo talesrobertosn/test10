@@ -8,7 +8,7 @@ import {createRoot} from "react-dom/client"
 import {createElement,useState} from "react"
 import {Backup} from "./src/treino/Backup.tsx"
 import {lerDados,gravar,chaveDados} from "./src/treino/historico.ts"
-const mapa=new Map(["x","y"].map(id=>[id,{id,prova:{id:"z"}}]))
+const mapa=new Map(["x","y"].map(id=>[id,{id,numero:1,prova:{id:"z",nome:"Modelo Z"}}]))
 function Painel(){
  const [dados,atualizar]=useState(lerDados)
  function salvar(acao,persistir){
@@ -92,6 +92,65 @@ async function importar(p,texto,valido=true){
   await inicial.getByRole("alert").waitFor()
   assert(!baixou)
   await origem.close()
+  for(const width of [320,390,1440])for(const tema of ["claro","escuro"]){
+    const ctx=await chrome.newContext({serviceWorkers:"block",reducedMotion:"reduce",viewport:{width,height:844}})
+    const p=await abrir(ctx,{"anestesio:estudo:v1":{...dados("x"),notas:{x:"Z"}},"anestesio:ritmo:v1":{teto:15}})
+    await p.evaluate(t=>{
+      document.documentElement.dataset.tema=t
+      document.querySelector("#app").className="cad-backup"
+      document.body.className="cad"
+      document.body.style.maxWidth="720px"
+      document.body.style.margin="auto"
+    },tema)
+    for(const path of ["src/estilo.css","src/treino/minha-pagina.css"])await p.addStyleTag({path})
+    const campo=p.locator("input[type=file]"),caixa=p.locator("input[type=checkbox]")
+    const mesmo={name:"x.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...arquivo,ritmo:{teto:15,retomadaEm:"2027-01-31"}}))}
+    for(const fonte of [16,32]){
+      await p.evaluate(f=>document.body.style.fontSize=document.documentElement.style.fontSize=f+"px",fonte)
+      await campo.setInputFiles(mesmo)
+      await caixa.waitFor()
+      await campo.focus()
+      await p.keyboard.press("Tab")
+      assert.ok(await caixa.evaluate(e=>e===document.activeElement))
+      await p.keyboard.press("Space")
+      assert.ok(await caixa.isChecked())
+      await p.keyboard.press("Tab")
+      assert.ok(await p.evaluate(()=>document.activeElement.matches(".copia-local section details summary")))
+      await p.keyboard.press("Space")
+      await p.keyboard.press("Tab")
+      assert.ok(await p.evaluate(()=>document.activeElement.matches(".copia-local select")))
+      await p.locator(".copia-local select").selectOption("arquivo")
+      assert.equal(await p.locator(".copia-local select").inputValue(),"arquivo")
+      assert.ok(await p.getByText(/1 resposta, 1 favorita e 1 nota/).isVisible())
+      const medidas=await p.evaluate(()=>{
+        const caixa=document.querySelector(".copia-local input[type=checkbox]")
+        caixa.scrollIntoView({block:"center",behavior:"instant"})
+        const r=caixa.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
+        const pontos=Array.from({length:44},(_,i)=>document.elementFromPoint(x,y+i-21.5)?.closest("label")===caixa.closest("label")).filter(Boolean).length
+        const seletor=document.querySelector(".copia-local select")
+        const horizontal=Array.from({length:44},(_,i)=>document.elementFromPoint(x+i-21.5,y)?.closest("label")===caixa.closest("label")).filter(Boolean).length
+        const ctx=document.createElement("canvas").getContext("2d")
+        ctx.font=getComputedStyle(seletor).font
+        const cabem=[...seletor.options].every(o=>ctx.measureText(o.text).width+16<=seletor.clientWidth)
+        return [pontos,horizontal,seletor.offsetHeight,document.documentElement.scrollWidth-innerWidth,cabem]
+      })
+      console.log(width,tema,fonte,medidas)
+      if(process.env.CAPTURAS){
+        await p.locator(".copia-local select").evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}))
+        await p.screenshot({path:process.env.CAPTURAS+"/copia-"+width+"-"+tema+"-"+fonte+".png"})
+      }
+      assert.deepEqual(medidas.slice(0,2),[44,44])
+      assert.ok(medidas[2]>=44)
+      assert.equal(medidas[3],0)
+      assert.ok(medidas[4])
+      await p.keyboard.press("Tab")
+      await p.keyboard.press("Tab")
+      assert.equal(await p.evaluate(()=>document.activeElement.textContent),"Cancelar")
+      await p.keyboard.press("Space")
+      await p.waitForFunction(()=>document.activeElement===document.querySelector("input[type=file]")&&!document.activeElement.value)
+    }
+    await ctx.close()
+  }
   for(const chave of ["anestesio:leitor:v1:x","anestesio:livros:favoritos","anestesio:livros:lidos","anestesio:livros:leituras","anestesio:perfil:v1","anestesio:flashcards:v1"]){
    const c=await chrome.newContext({serviceWorkers:"block"})
    const t=await abrir(c,a),par=await abrir(c)
