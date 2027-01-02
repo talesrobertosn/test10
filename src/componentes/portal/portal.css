@@ -11,6 +11,8 @@ html:has(.pt--janela[open]) { overflow: hidden; }
   position: relative; flex-direction: column; color: var(--pt-tinta); background: var(--pt-papel); border-radius: var(--r3); outline: none;
 }
 .pt--janela {
+  /* O foco inicial do diálogo não deve rolar o documento de fundo. */
+  position: fixed;
   width: min(70rem, calc(100% - clamp(1.5rem, 6vw, 4rem))); max-width: none; height: fit-content; max-height: min(90dvh, 62rem); margin: auto; padding: 0; border: 0; overflow: visible;
   box-shadow: 0 0 0 1px rgba(24, 36, 46, 0.08), 0 24px 70px rgba(24, 36, 46, 0.38);
 }

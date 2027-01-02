@@ -123,6 +123,10 @@ export function MenuModal({ buscar, encerrar, caminho }: { buscar: boolean; ence
   useLayoutEffect(() => {
     const el = caixa.current!;
     const anterior = document.activeElement as HTMLElement | null;
+    // O Chrome pode reposicionar o cursor ao fechar um diálogo sobre a busca.
+    const selecao = anterior instanceof HTMLInputElement && anterior.type === "search"
+      ? { inicio: anterior.selectionStart, fim: anterior.selectionEnd, direcao: anterior.selectionDirection }
+      : null;
     el.showModal();
     if (!buscar) el.focus();
     const fechar = () => el.close();
@@ -134,6 +138,8 @@ export function MenuModal({ buscar, encerrar, caminho }: { buscar: boolean; ence
       // Preserve a origem do atalho se ela ainda estiver disponível.
       if (anterior && anterior !== document.body && anterior.getClientRects().length) {
         anterior.focus({ preventScroll: true });
+        if (selecao && anterior instanceof HTMLInputElement && anterior.type === "search")
+          anterior.setSelectionRange(selecao.inicio, selecao.fim, selecao.direcao ?? undefined);
       } else if (!document.querySelector('dialog[open]')) {
         const menus = document.querySelectorAll<HTMLButtonElement>("button.navegacao-mobile__menu, button.nav-link--menu");
         Array.from(menus).find(botao => botao.getClientRects().length)?.focus({ preventScroll: true });
