@@ -90,6 +90,43 @@ async function conferir(b,width,tema,modo="rolagem"){
   })
   await p.waitForTimeout(1200)
   assert.deepEqual(await ler(),["b75","b75"])
+  // Recusa, outra aba edita outro livro e o leitor tenta de novo.
+  await p.bringToFront()
+  const recusar=async()=>{
+    await p.evaluate(()=>{
+      const set=Storage.prototype.setItem
+      Storage.prototype.setItem=function(k,v){
+        if(k==="anestesio:livros:leituras"){
+          Storage.prototype.setItem=set
+          throw new DOMException("X","QuotaExceededError")
+        }
+        return set.call(this,k,v)
+      }
+    })
+    await p.locator(".lr-rolagem").evaluate(e=>e.scrollBy({top:e.clientHeight,left:e.clientWidth,behavior:"instant"}))
+    await p.waitForSelector(".lr-falha button",{timeout:5000})
+  }
+  const repetir=async()=>{
+    await p.locator(".lr-falha button").click()
+    await p.waitForSelector(".lr-falha",{state:"detached",timeout:3000})
+  }
+  await recusar()
+  await outra.evaluate(()=>{
+    const k="anestesio:livros:leituras"
+    localStorage[k]=JSON.stringify({...JSON.parse(localStorage[k]),x:{bloco:"b25",progresso:25,fracao:0,em:25}})
+  })
+  await repetir()
+  assert.equal(await outra.evaluate(()=>JSON.parse(localStorage["anestesio:livros:leituras"]).x?.bloco),"b25")
+  const [guardado,curto]=await ler()
+  assert.equal(guardado,curto)
+  await recusar()
+  await outra.evaluate(()=>{
+    const k="anestesio:livros:leituras"
+    localStorage[k]=JSON.stringify({...JSON.parse(localStorage[k]),z:{bloco:"b95",progresso:95,fracao:0,em:78}})
+    localStorage["anestesio:leitor:v1:z:pos"]=JSON.stringify("b95")
+  })
+  await repetir()
+  assert.deepEqual(await ler(),["b95","b95"])
   // Uma falha não deve contar como posição já gravada. A saída tenta de novo.
   await p.evaluate(()=>{
     const set=Storage.prototype.setItem
@@ -107,8 +144,8 @@ async function conferir(b,width,tema,modo="rolagem"){
   await p.goto(base+"/fora")
   const [apos,simples]=await ler()
   assert.equal(apos,simples)
-  assert.notEqual(apos,"b75")
-  assert.equal(await outra.evaluate(()=>JSON.parse(localStorage["anestesio:livros:leituras"]).z.progresso),75)
+  assert.notEqual(apos,"b95")
+  assert.equal(await outra.evaluate(()=>JSON.parse(localStorage["anestesio:livros:leituras"]).z.progresso),95)
   console.log(width,tema,modo,novo,apos)
   await ctx.close()
 }

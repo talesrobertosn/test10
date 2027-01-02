@@ -178,9 +178,8 @@ export function Cartao(props:Props) {
       <Comentario q={q} comentario={comentado.comentario} estado={comentado.estado} tentar={comentado.tentar}
         avaliarItem={(i,total)=>{
           const nota=item.notasItens?.[i];
-          if(nota) return <p>{({certa:"Acertei",parcial:"Parcial",errada:"Errei"})[nota]}</p>;
-          if(item.avaliacao) return null;
-          return <Autoavaliacao avaliar={valor=>{
+          if(item.avaliacao&&!nota) return null;
+          return <Autoavaliacao porItem valor={nota} avaliar={valor=>{
             const notas={...item.notasItens,[i]:valor};
             const final=juntarNotas(notas,total);
             if(final) props.avaliar(final,notas);
