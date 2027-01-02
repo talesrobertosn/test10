@@ -136,6 +136,18 @@ export function Caderno({livros}:{livros:Livro[]}){
     return ()=>window.removeEventListener("storage",receber);
   },[versoes]);
   const todos=useMemo(()=>montarCaderno(versoes,lerMarcas),[versoes,versao]);
+  // A outra aba pode ter salvo exatamente o texto que ficou pendente aqui.
+  useEffect(()=>{
+    if(!pendentes.size)return;
+    const restantes=new Map(pendentes);
+    for(const i of todos){
+      const chave=identidade(i);
+      if(restantes.get(chave)?.texto===i.marca.nota)restantes.delete(chave);
+    }
+    if(restantes.size===pendentes.size)return;
+    marcarVolatil(!preservarRascunhos(restantes));
+    definirPendentes(restantes);
+  },[todos,pendentes]);
   useEffect(()=>{
     if(cor&&!todos.some(i=>i.marca.cor===cor))colorir("");
     if(area&&!todos.some(i=>i.livro.area===area))escolher("");

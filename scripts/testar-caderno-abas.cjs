@@ -112,7 +112,14 @@ async function conferir(b,width,tema){
   assert.equal(await a.evaluate(k=>JSON.parse(localStorage[k])[1].nota,chave),"Alteração externa")
   await z.getByLabel("Remover o destaque").nth(1).click()
   assert.equal(await a.getByLabel("Rascunho fora da lista").inputValue(),"Minha alteração!")
-  await a.getByText("Descartar rascunho",{exact:true}).click()
+  await z.getByText("Desfazer a remoção").click()
+  await a.getByText(/A nota mudou em outra aba/).waitFor()
+  assert.equal(await nota.inputValue(),"Minha alteração!")
+  assert.equal(await z.locator("textarea").nth(1).inputValue(),"Alteração externa")
+  await z.locator("textarea").nth(1).fill("Minha alteração!")
+  await a.getByText(/A nota mudou em outra aba/).waitFor({state:"detached",timeout:1800})
+  assert.equal(await nota.inputValue(),"Minha alteração!")
+  assert.equal(await a.getByText("Descartar rascunho",{exact:true}).count(),0)
   assert.equal(await a.getByLabel("Rascunho fora da lista").count(),0)
   // Com as duas áreas de armazenamento recusadas, preservar em memória e alertar.
   await a.evaluate(()=>{
