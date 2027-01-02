@@ -1,5 +1,5 @@
 import {expect,test} from "vitest";
-import {CONFIANCA_PADRAO,SEM_TEXTO,certaDoItem,confirmar,cronometrar,estadoItem,type Estado} from "./motor";
+import {CONFIANCA_PADRAO,SEM_TEXTO,certaDoItem,confirmar,cronometrar,duracaoSessao,estadoItem,type Estado} from "./motor";
 import {confiancaDa} from "../desempenho/calculos";
 import {padrao} from "./preferencias";
 import type {Questao} from "../tipos";
@@ -53,4 +53,11 @@ test("a pausa desloca o prazo sem perder o tempo visível anterior",()=>{
   const final=cronometrar({...antes,inicio:101000},q,180000,[[131000,180000]]);
   expect(final.decorrido).toBe(60000);
   expect(final.itens[q.id].tempo).toBe(45000);
+});
+test("uma pausa no último milissegundo conserva o saldo até a retomada",()=>{
+  const parcial=cronometrar(simulado,q,60999);
+  expect(duracaoSessao({...parcial,pausada:true},98000)).toBe(59999);
+  const voltou={...parcial,inicio:98000};
+  expect(duracaoSessao(voltou,98001)).toBe(60000);
+  expect(duracaoSessao(voltou,98002)).toBeGreaterThan(60000);
 });

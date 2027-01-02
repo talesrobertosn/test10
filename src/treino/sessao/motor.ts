@@ -134,6 +134,10 @@ export function marcarLinha(q:Questao,item:Item,indice:number,marca:"V"|"F"|null
     tempos:marca&&marcaDe(item.valor,indice)!==marca?{...item.tempos,[indice]:(item.tempos?.[indice]??0)+novo}:item.tempos??{}};
 }
 
+export function duracaoSessao(estado:Estado,agora:number){
+  return estado.decorrido+(estado.fim||estado.pausada?0:Math.max(0,agora-estado.inicio));
+}
+
 /** Intervalos ocultos em ordem cronológica. Só descontamos a parte anterior ao prazo. */
 export function cronometrar(estado:Estado, q:Questao, agora:number, ausencias:readonly [number,number][]=[]):Estado {
   if (estado.fim || estado.pausada) return estado;
