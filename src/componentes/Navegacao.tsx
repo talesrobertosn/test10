@@ -78,6 +78,23 @@ export function Navegacao({ celular = false }: { atual?: string; celular?: boole
   }, [celular]);
   const { guia, pausa } = useTurma();
   const caminho = lerCaminho();
+  // A altura da barra também posiciona as ações fixas de Treinar e Revisão.
+  useEffect(() => {
+    const barra = nav.current;
+    if (!celular || !barra || typeof ResizeObserver === "undefined") return;
+    const raiz = document.documentElement;
+    const medir = () => {
+      const altura = barra.clientHeight - parseFloat(getComputedStyle(barra).paddingBottom);
+      if (altura > 0) raiz.style.setProperty("--altura-nav-mobile", Math.ceil(altura) + "px");
+      else raiz.style.removeProperty("--altura-nav-mobile");
+    };
+    const observador = new ResizeObserver(medir);
+    observador.observe(barra);
+    return () => {
+      observador.disconnect();
+      raiz.style.removeProperty("--altura-nav-mobile");
+    };
+  }, [celular]);
   useEffect(() => {
     if (celular) return;
     registrarVisita();
