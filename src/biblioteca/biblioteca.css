@@ -142,6 +142,7 @@
 .bb-achados{margin-left:auto!important;font-size:14px;color:var(--ped-texto-2);display:flex;align-items:center;gap:10px}
 .bb-achados b{color:var(--ped-texto)}
 .bb-achados button,.bb-botao-texto{border:0;background:none;padding:4px 0;font:700 14px var(--fonte-texto)!important;color:var(--ped-marca-forte)!important;text-decoration:underline;text-underline-offset:3px}
+.bb-barra-filtros :is(button,select){min-height:44px}
 .bb-grupos{display:grid;gap:26px}
 .bb-grupo__topo{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px}
 .bb-grupo__marca{width:12px;height:22px;border-radius:var(--r1) var(--r2) var(--r2) var(--r1);background:var(--capa)}

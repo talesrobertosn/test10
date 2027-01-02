@@ -93,7 +93,7 @@ function Salao({livros}:{livros:Livro[]}){
   const [grupo,filtrar]=usarSessao("grupo","Todos");
   const [ordem,ordenar]=usarSessao("ordem","area");
   const [vista,definirVista]=usarGuardado<"estante"|"lista">("vista","estante");
-  const [ficha,abrirFicha]=useState<Livro|null>(null);
+  const [ficha,definirFicha]=useState<Livro|null>(null);
   const [guia,definirGuia]=useState(false);
 
   const leitura=useCallback((l:Livro)=>leituraDe(l,est.leituras,est.lidos),[est.leituras,est.lidos]);
@@ -125,37 +125,59 @@ function Salao({livros}:{livros:Livro[]}){
   },[semGrupo,grupo,ordem,nQuestoes,leitura]); // eslint-disable-line react-hooks/exhaustive-deps
   const contagem=Object.fromEntries(GRUPOS.map(g=>[g,semGrupo.filter(x=>passa(g,x.l,x.grifos)).length]));
   const ativos=!!(busca.trim()||area||grupo!=="Todos");
-  // Ao remover um favorito em outra aba, o navegador perde o foco se o
-  // cartão desaparece. Guardar a posição antes de o React atualizar a lista.
+  // Ao mudar favoritos em outra aba, o foco pode sumir junto com o
+  // cartão ou o botão da lista vazia. Guardar a posição antes da atualização.
   const sala=useRef<HTMLDivElement>(null);
+  // Os dois atalhos são desmontados na troca. Só transferir o foco na
+  // mudança de vista, sem interromper a busca na abertura da Biblioteca.
+  const vistaAnterior=useRef(vista);
+  useEffect(()=>{
+    if(vistaAnterior.current===vista)return;
+    vistaAnterior.current=vista;
+    const seletor=vista==="lista"?".bb-modo button":".bbc-filtro--lista";
+    const botao=sala.current?.querySelector<HTMLButtonElement>(seletor);
+    botao?.focus({preventScroll:true});
+    botao?.scrollIntoView({block:"center",inline:"nearest",behavior:semMovimento()?"auto":"smooth"});
+  },[vista]);
   const focoFavorito=useRef<{alvo:Element;indice:number}|null>(null);
   const itensVisiveis=useCallback(()=>Array.from(sala.current?.querySelectorAll<HTMLElement>(".bbc-cartao,.bb-linha__titulo a")??[]),[]);
+  const guardarFoco=useCallback(()=>{
+    const alvo=document.activeElement;
+    if(!alvo||!sala.current?.contains(alvo))return;
+    const item=alvo.closest(".bbc-cartao,.bb-linha");
+    const indice=item?itensVisiveis().findIndex(el=>item.contains(el)):alvo.matches(".bb-vazio button")?0:-1;
+    if(indice>=0)focoFavorito.current={alvo,indice};
+  },[itensVisiveis]);
+  const abrirFicha=(livro:Livro|null)=>{
+    if(livro&&grupo==="Favoritos")guardarFoco();
+    definirFicha(livro);
+  };
   useEffect(()=>{
-    if(grupo!=="Favoritos")return;
+    if(ficha||grupo!=="Favoritos")return;
     const guardar=(e:StorageEvent)=>{
       if((e.key!==null&&e.key!=="anestesio:livros:favoritos")||e.storageArea!==localStorage)return;
-      const alvo=document.activeElement;
-      const item=alvo?.closest(".bbc-cartao,.bb-linha");
-      if(!alvo||!item||!sala.current?.contains(item))return;
-      const indice=itensVisiveis().findIndex(el=>item.contains(el));
-      if(indice>=0)focoFavorito.current={alvo,indice};
+      guardarFoco();
     };
     window.addEventListener("storage",guardar,true);
     return ()=>window.removeEventListener("storage",guardar,true);
-  },[grupo,itensVisiveis]);
+  },[ficha,grupo,guardarFoco]);
   useEffect(()=>{
+    // Enquanto a ficha estiver aberta, só o diálogo deve controlar o foco.
+    if(ficha)return;
     const foco=focoFavorito.current;
     focoFavorito.current=null;
     if(!foco||grupo!=="Favoritos"||foco.alvo.isConnected||document.activeElement!==document.body)return;
     const itens=itensVisiveis();
     const destino=itens[Math.min(foco.indice,itens.length-1)]??sala.current?.querySelector<HTMLButtonElement>(".bb-vazio button");
     destino?.focus();
-  },[est.favoritos,grupo,itensVisiveis]);
+  },[est.favoritos,ficha,grupo,itensVisiveis]);
 
-  const limpar=()=>{
-    buscar("");escolher("");filtrar("Todos");
+  const manterBusca=()=>{
+    escolher("");filtrar("Todos");
     sala.current?.querySelector<HTMLInputElement>(".bb-busca input")?.focus();
   };
+
+  const limpar=()=>{buscar("");manterBusca()};
 
   // Os resumos dos temas das últimas questões erradas (as 40 mais recentes).
   const erros=useMemo(()=>{
@@ -227,7 +249,7 @@ function Salao({livros}:{livros:Livro[]}){
       {soBusca>0?<>
         <strong>Os filtros escondem {soBusca} {soBusca===1?"resumo":"resumos"} para “{busca.trim()}”.</strong>
         <p>A busca acha, mas a área ou o progresso escolhidos tiram {soBusca===1?"ele":"eles"} da tela.</p>
-        <button type="button" className="bb-botao-ler" onClick={()=>{escolher("");filtrar("Todos")}}>Manter só a busca</button>
+        <button type="button" className="bb-botao-ler" onClick={manterBusca}>Manter só a busca</button>
       </>:!livros.length?<>
         <strong>Os resumos estão em preparo.</strong>
         <p>Cada resumo sai com livro, capítulo e página. Enquanto isso, treine as questões do assunto.</p>
@@ -241,7 +263,7 @@ function Salao({livros}:{livros:Livro[]}){
 
     {vista==="estante"
       ?<Catalogo livros={livros} filtrados={filtrados} ativos={ativos} area={area} busca={busca} leituraDe={leitura} favoritos={est.favoritos}
-          questoes={nQuestoes} erros={erros} aoArea={escolherArea} aoLimpar={limpar} aoLista={()=>{definirVista("lista");window.setTimeout(irResultados,60)}} aoAbrir={abrirFicha}/>
+          questoes={nQuestoes} erros={erros} aoArea={escolherArea} aoLimpar={limpar} aoLista={()=>definirVista("lista")} aoAbrir={abrirFicha}/>
       :filtrados.length>0&&<Lista filtrados={filtrados} agrupar={ordem==="area"&&!palavras.length} leitura={leitura} questoes={nQuestoes} favoritos={est.favoritos}
           grifos={new Map(indexados.map(x=>[x.l.id,x.grifos]))} aoAbrir={abrirFicha}/>}
 
