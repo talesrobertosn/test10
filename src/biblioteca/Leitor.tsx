@@ -79,7 +79,7 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   const todas=usarLigacoes(),ligacoes=previa?null:todas;
   const [visual,definirVisual]=useState(()=>lerVisual(escuro));
   const [marcas,definirMarcas]=useState(()=>previa&&semConta?[]:lerMarcas(chave));
-  const {falha,persistir,tentar}=usarGravacao();
+  const {falha,persistir,tentar,executar}=usarGravacao();
   const [mapa,definirMapa]=useState<Mapa|null>(null);
   const [painel,abrirPainel]=useState<Painel>("");
   const [foco,focar]=useState(false);
@@ -130,8 +130,43 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   useLayoutEffect(()=>{if(artigo.current)definirMapa(mapear(artigo.current))},[livro.id,secoes]);
   useEffect(()=>{if(!aviso)return;const t=window.setTimeout(()=>avisar(null),7000);return ()=>window.clearTimeout(t)},[aviso]);
 
-  const ajustar=(m:Partial<Visual>)=>{const novo={...visual,...m};definirVisual(novo);persistir(CHAVE_VISUAL,novo)};
-  const salvarMarcas=useCallback((lista:Marca[])=>{if(previa&&semConta){abrirPortao(true);return}definirMarcas(lista);persistir(chaveMarcas(chave),lista)},[livro.id]);
+  // Acumule somente os campos tocados enquanto a gravação estiver pendente.
+  const ajustesPendentes=useRef<Partial<Visual>>({});
+  const ajustar=(m:Partial<Visual>)=>{
+    Object.assign(ajustesPendentes.current,m);
+    executar(CHAVE_VISUAL,()=>{
+      const novo={...lerVisual(escuro),...ajustesPendentes.current};
+      definirVisual(novo);
+      if(!gravar(CHAVE_VISUAL,novo))return false;
+      ajustesPendentes.current={};
+      return true;
+    });
+  };
+  const edicoes=useRef(new Map<string,{antes?:Marca;depois?:Marca}>());
+  const salvarMarcas=useCallback((lista:Marca[],base:Marca[])=>{
+    if(previa&&semConta){abrirPortao(true);return}
+    const pendentes=edicoes.current;
+    const antes=new Map(base.map(m=>[m.id,m]));
+    const depois=new Map(lista.map(m=>[m.id,m]));
+    for(const id of new Set([...antes.keys(),...depois.keys()])){
+      if(antes.get(id)===depois.get(id))continue;
+      const origem=pendentes.get(id);
+      pendentes.set(id,{antes:origem?origem.antes:antes.get(id),depois:depois.get(id)});
+    }
+    executar(chaveMarcas(chave),()=>{
+      const atuais=new Map(lerMarcas(chave).map(m=>[m.id,m]));
+      for(const [id,{antes,depois}] of pendentes){
+        // Uma exclusão ou edição posterior na outra aba prevalece.
+        if(JSON.stringify(atuais.get(id))!==JSON.stringify(antes))continue;
+        if(depois)atuais.set(id,depois);else atuais.delete(id);
+      }
+      const novas=[...atuais.values()];
+      definirMarcas(novas);
+      if(!gravar(chaveMarcas(chave),novas))return false;
+      pendentes.clear();
+      return true;
+    });
+  },[previa,semConta,abrirPortao,chave,executar]);
 
   // ── Grifos: âncoras resolvidas e pintadas por cima do texto ──
   const resolvidas=useMemo<Resolvida[]>(()=>mapa?marcas.map(m=>({...m,...resolverAncora(m.ancora,mapa.ordem,mapa.textos)}))
@@ -379,18 +414,20 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
     if(previa&&semConta){window.getSelection()?.removeAllRanges();selecionar(null);abrirPortao(true);return}
     const nova:Marca={id:crypto.randomUUID(),ancora:selecao.ancora,cor,nota:"",criadaEm:Date.now()};
     const antes=marcas;
-    salvarMarcas([...marcas,nova]);
+    const depois=[...marcas,nova];
+    salvarMarcas(depois,antes);
     ultimaCor.current=cor;gravar("anestesio:livros:cor",cor);
     const {x,y}=selecao;
     window.getSelection()?.removeAllRanges();selecionar(null);
     if(comNota)abrirCartao({id:nova.id,x,y});
-    else avisar({texto:"Trecho destacado.",rotulo:"Desfazer",acao:()=>salvarMarcas(antes)});
+    else avisar({texto:"Trecho destacado.",rotulo:"Desfazer",acao:()=>salvarMarcas(antes,depois)});
   };
-  const mudar=(id:string,m:Partial<Marca>)=>salvarMarcas(marcas.map(v=>v.id===id?{...v,...m}:v));
+  const mudar=(id:string,m:Partial<Marca>)=>salvarMarcas(marcas.map(v=>v.id===id?{...v,...m}:v),marcas);
   const remover=(id:string)=>{
     const antes=marcas,era=marcas.find(m=>m.id===id);
-    salvarMarcas(marcas.filter(m=>m.id!==id));abrirCartao(null);
-    avisar({texto:era?.marcador?"Marcador removido.":"Destaque removido.",rotulo:"Desfazer",acao:()=>salvarMarcas(antes)});
+    const depois=marcas.filter(m=>m.id!==id);
+    salvarMarcas(depois,antes);abrirCartao(null);
+    avisar({texto:era?.marcador?"Marcador removido.":"Destaque removido.",rotulo:"Desfazer",acao:()=>salvarMarcas(antes,depois)});
   };
   const marcarPagina=()=>{
     if(previa&&semConta){abrirPortao(true);return}
@@ -401,8 +438,9 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
     const ancora=criarAncora(chave,1,mapa.ordem,mapa.textos,{bloco:pos.bloco,offset:0},{bloco:pos.bloco,offset:Math.min(90,texto.length)});
     if(!ancora)return;
     const antes=marcas;
-    salvarMarcas([...marcas,{id:crypto.randomUUID(),ancora,cor:"amarelo",nota:"",marcador:true,criadaEm:Date.now()}]);
-    avisar({texto:"Página marcada. Ela fica em Notas.",rotulo:"Desfazer",acao:()=>salvarMarcas(antes)});
+    const depois:Marca[]=[...marcas,{id:crypto.randomUUID(),ancora,cor:"amarelo",nota:"",marcador:true,criadaEm:Date.now()}];
+    salvarMarcas(depois,antes);
+    avisar({texto:"Página marcada. Ela fica em Notas.",rotulo:"Desfazer",acao:()=>salvarMarcas(antes,depois)});
   };
 
   // Toque em um grifo abre o cartão dele; no modo de páginas, toque nas bordas vira a página.
