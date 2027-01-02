@@ -125,7 +125,37 @@ function Salao({livros}:{livros:Livro[]}){
   },[semGrupo,grupo,ordem,nQuestoes,leitura]); // eslint-disable-line react-hooks/exhaustive-deps
   const contagem=Object.fromEntries(GRUPOS.map(g=>[g,semGrupo.filter(x=>passa(g,x.l,x.grifos)).length]));
   const ativos=!!(busca.trim()||area||grupo!=="Todos");
-  const limpar=()=>{buscar("");escolher("");filtrar("Todos")};
+  // Ao remover um favorito em outra aba, o navegador perde o foco se o
+  // cartão desaparece. Guardar a posição antes de o React atualizar a lista.
+  const sala=useRef<HTMLDivElement>(null);
+  const focoFavorito=useRef<{alvo:Element;indice:number}|null>(null);
+  const itensVisiveis=useCallback(()=>Array.from(sala.current?.querySelectorAll<HTMLElement>(".bbc-cartao,.bb-linha__titulo a")??[]),[]);
+  useEffect(()=>{
+    if(grupo!=="Favoritos")return;
+    const guardar=(e:StorageEvent)=>{
+      if((e.key!==null&&e.key!=="anestesio:livros:favoritos")||e.storageArea!==localStorage)return;
+      const alvo=document.activeElement;
+      const item=alvo?.closest(".bbc-cartao,.bb-linha");
+      if(!alvo||!item||!sala.current?.contains(item))return;
+      const indice=itensVisiveis().findIndex(el=>item.contains(el));
+      if(indice>=0)focoFavorito.current={alvo,indice};
+    };
+    window.addEventListener("storage",guardar,true);
+    return ()=>window.removeEventListener("storage",guardar,true);
+  },[grupo,itensVisiveis]);
+  useEffect(()=>{
+    const foco=focoFavorito.current;
+    focoFavorito.current=null;
+    if(!foco||grupo!=="Favoritos"||foco.alvo.isConnected||document.activeElement!==document.body)return;
+    const itens=itensVisiveis();
+    const destino=itens[Math.min(foco.indice,itens.length-1)]??sala.current?.querySelector<HTMLButtonElement>(".bb-vazio button");
+    destino?.focus();
+  },[est.favoritos,grupo,itensVisiveis]);
+
+  const limpar=()=>{
+    buscar("");escolher("");filtrar("Todos");
+    sala.current?.querySelector<HTMLInputElement>(".bb-busca input")?.focus();
+  };
 
   // Os resumos dos temas das últimas questões erradas (as 40 mais recentes).
   const erros=useMemo(()=>{
@@ -147,7 +177,7 @@ function Salao({livros}:{livros:Livro[]}){
   const escolherArea=(a:string)=>{escolher(a);if(a)window.setTimeout(irResultados,60)};
   const soBusca=busca.trim()&&!filtrados.length?indexados.filter(x=>palavras.every(p=>x.indice.includes(p))).length:0;
 
-  return <div className={"bb cd-coluna bb--"+vista}>
+  return <div ref={sala} className={"bb cd-coluna bb--"+vista}>
     <Topo id="bb-titulo" selo="Biblioteca de anestesiologia" titulo="Biblioteca de resumos" icone={BookOpen} cena="resumos"
       placas={livros.length>0&&<>
         <Placa icone={BookOpen} nome="Resumos" valor={<ContaSobe ate={livros.length}/>} apoio="para estudar"/>

@@ -86,8 +86,10 @@ export function usarGravacao(){
   const pendentes=useRef(new Map<string,unknown>());
   const [falha,avisar]=useState(false);
   const persistir=useCallback((chave:string,valor:unknown)=>{
-    if(gravar(chave,valor))pendentes.current.delete(chave);else pendentes.current.set(chave,valor);
+    const ok=gravar(chave,valor);
+    if(ok)pendentes.current.delete(chave);else pendentes.current.set(chave,valor);
     avisar(pendentes.current.size>0);
+    return ok;
   },[]);
   const tentar=useCallback(()=>{for(const [chave,valor] of [...pendentes.current])persistir(chave,valor)},[persistir]);
   return {falha,persistir,tentar};
@@ -99,6 +101,14 @@ export function usarEstante(){
   const [lidos,atualizar]=useState(()=>ler<string[]>(CH+"lidos",[]));
   const [leituras,definir]=useState(lerLeituras);
   const {falha,persistir,tentar}=usarGravacao();
+  useEffect(()=>{
+    const atualizarFavoritos=(e:StorageEvent)=>{
+      if(e.storageArea!==localStorage||(e.key!==null&&e.key!==CH+"favoritos"))return;
+      marcar(ler<string[]>(CH+"favoritos",[]));
+    };
+    window.addEventListener("storage",atualizarFavoritos);
+    return ()=>window.removeEventListener("storage",atualizarFavoritos);
+  },[]);
   const alternar=useCallback((tipo:"favoritos"|"lidos",id:string,valor?:boolean)=>{
     const atual=ler<string[]>(CH+tipo,[]);
     const tem=atual.includes(id),quer=valor??!tem;
@@ -113,7 +123,7 @@ export function usarEstante(){
     const base=todas[id]??{bloco:"",fracao:0,progresso:0,em:0};
     const nova={...base,...m,progresso:exato?m.progresso??base.progresso:Math.max(base.progresso,m.progresso??0),em:Date.now()};
     const novo={...todas,[id]:nova};
-    definir(novo);persistir(CH+"leituras",novo);
+    definir(novo);return persistir(CH+"leituras",novo);
   },[]);
   return {favoritos,lidos,leituras,falha,tentar,alternar,salvarLeitura};
 }
