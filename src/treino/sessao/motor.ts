@@ -43,6 +43,8 @@ export type Estado = {
   decorrido:number;
   inicio:number;
   pausada:boolean;
+  /** Conta as transições mesmo quando uma aba suspensa perde a pausa e a retomada. */
+  revisaoPausa?:number;
   assinatura:string;
   /** Quando a sessão começou. Sessões guardadas antes deste campo não o têm. */
   criada?:number;

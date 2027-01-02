@@ -367,3 +367,4 @@ main:has(.ped-sessao[data-espaco=compacto]){padding-top:8px}
  .ped-gestos[data-lateral=false] .ped-seta[data-lado=esquerda]{left:calc(50% - 616px)}
  .ped-gestos[data-lateral=false] .ped-seta[data-lado=direita]{right:calc(50% - 616px);background:var(--ped-marca-forte);color:var(--ped-cartao)}
 }
+.ped-sessao [role="alert"] button.ped-principal,.ped-janela button.ped-principal{min-height:44px}
