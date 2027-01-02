@@ -69,9 +69,14 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
   const [abrindo,aguardar]=useState(false);
   const origem=useRef(new Map<string,string|null>());
 
+  const voltarAoArquivo=useRef(false);
   const arquivo=useRef<HTMLInputElement>(null);
   useEffect(()=>{
-    if(!abrindo&&!previa&&arquivo.current)arquivo.current.value="";
+    if(!abrindo&&!previa&&arquivo.current){
+      arquivo.current.value="";
+      if(voltarAoArquivo.current) arquivo.current.focus();
+      voltarAoArquivo.current=false;
+    }
   },[abrindo,previa]);
   function baixar(){
     if(!vigente())return;
@@ -133,10 +138,14 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       conferir(base);
     }catch{falha("Não foi possível validar esta cópia. Confira o arquivo e o limite de 8 MB.")}finally{aguardar(false)}
   }
+  function fecharPrevia(){
+    voltarAoArquivo.current=true;
+    conferir(undefined);
+  }
   function unir(){
     if(!previa||!notas||!vigente())return;
     if(pessoais&&!previaAtual(pessoais)){
-      conferir(undefined);
+      fecharPrevia();
       falha("Os cartões pessoais mudaram. Abra a cópia novamente para comparar.");return
     }
     // Preparar tudo antes da primeira gravação. Nenhuma notificação sai durante a cópia.
@@ -144,7 +153,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
     try{
       for(const [k,valor] of origem.current){
         if(localStorage.getItem(k)!==valor){
-          conferir(undefined);
+          fecharPrevia();
           falha("Os dados deste navegador mudaram desde a comparação. Nenhuma alteração foi aplicada. Abra a cópia de novo para comparar.");return
         }
       }
@@ -158,7 +167,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
       }
       if(ritmo){
         if(JSON.stringify(exportarRitmo())!==JSON.stringify(ritmo.local)){
-          conferir(undefined);
+          fecharPrevia();
           falha("O plano mudou. Abra a cópia novamente para comparar.");return
         }
         lote.set(chaveRitmo,combinarRitmo(ritmo,preferir));
@@ -176,7 +185,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
         falha("Não foi possível salvar a cópia. Confira o espaço disponível e se os dados mudaram em outra aba. Tente novamente.");return
       }
     }catch(e){
-      conferir(undefined);
+      fecharPrevia();
       falha(e instanceof ReversaoIncompleta
         ?"Não foi possível desfazer todas as alterações. Guarde a cópia e confira os dados antes de tentar novamente."
         :"Uma nota mudou depois da comparação. Importe o arquivo de novo para conferir os textos.");
@@ -185,7 +194,7 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
     if(pessoal?.perfil||pessoal?.conquistas)window.dispatchEvent(new Event("anestesio:perfil-alterado"));
     if(pessoais?.novos.length)avisarPessoais();
     if(cartoes)avisarFlashcards();
-    falha("");informar(ritmo?"Cópia integrada. Reabra Minha página para ver os dados e o cronograma atualizados.":pessoal?.perfil||pessoal?.conquistas?"Cópia integrada. Reabra Minha página para atualizar o perfil e as conquistas.":"Cópia integrada neste navegador.");conferir(undefined);estudo(undefined);preparar(undefined);
+    falha("");informar(ritmo?"Cópia integrada. Reabra Minha página para ver os dados e o cronograma atualizados.":pessoal?.perfil||pessoal?.conquistas?"Cópia integrada. Reabra Minha página para atualizar o perfil e as conquistas.":"Cópia integrada neste navegador.");fecharPrevia();estudo(undefined);preparar(undefined);
   }
   return <details className="bloco copia-local" open={aberto||undefined}>
     <summary>Levar meu histórico para outro navegador</summary>
@@ -232,14 +241,14 @@ function Arquivo({dados,mapa,salvar,aberto=false}:PropsBackup){
             <div><strong>No arquivo</strong><p>{notas.arquivo[id]||"Nota vazia"}</p></div>
           </div>
           <label>Qual texto guardar? <select value={escolha} style={{maxWidth:"100%"}} onChange={e=>escolher({...escolhas,[id]:e.target.value as EscolhaNota})}>
-            <option value="ambas">Os dois textos</option>
-            <option value="local">Só o deste navegador</option>
-            <option value="arquivo">Só o do arquivo</option>
+            <option value="ambas">Ambos</option>
+            <option value="local">Só local</option>
+            <option value="arquivo">Só arquivo</option>
           </select></label>
         </details>;
       })}
     </section>}
-    {previa && <><p>{previa.historico.length} respostas, {previa.favoritas.length} favoritas e {Object.keys(previa.notas).length} notas no arquivo. Nas demais diferenças, os dados locais têm prioridade. São mantidos até 12 filtros salvos.</p>
-    <div className="copia-local__acoes"><button className="botao" onClick={unir}>Unir ao meu histórico</button> <button className="botao" onClick={()=>conferir(undefined)}>Cancelar</button></div></>}
+    {previa && <><p>{previa.historico.length} {previa.historico.length===1?"resposta":"respostas"}, {previa.favoritas.length} {previa.favoritas.length===1?"favorita":"favoritas"} e {Object.keys(previa.notas).length} {Object.keys(previa.notas).length===1?"nota":"notas"} no arquivo. Nas demais diferenças, os dados locais têm prioridade. São mantidos até 12 filtros salvos.</p>
+    <div className="copia-local__acoes"><button className="botao" onClick={unir}>Unir ao meu histórico</button> <button className="botao" onClick={fecharPrevia}>Cancelar</button></div></>}
   </details>;
 }
