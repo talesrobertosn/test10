@@ -28,7 +28,7 @@ type Props = Pick<SessaoProps,"dados"|"anotar"> & {
   ordem:string|null; naProva:boolean; alternarOrdem:()=>void;
   q:Questao; item:Item; trocar:(parcial:Item)=>void; escolher:(letra:string)=>void; riscar:(letra:string)=>void;
   /** Só no bloco V/F: a linha em foco e o que se faz com ela. */
-  bloco:{linha:number;focar:(i:number)=>void;marcar:(i:number,m:MarcaVF|null)=>void;certeza:(i:number,c:Confianca)=>void;limpar:()=>void;todas:(c:Confianca)=>void};
+  bloco:{linha:number;focar:(i:number)=>void;marcar:(i:number,m:MarcaVF|null)=>boolean;certeza:(i:number,c:Confianca)=>void;limpar:()=>boolean;todas:(c:Confianca)=>void};
   favoritar:()=>void; marcar:()=>void; responder:()=>void; avaliar:(v:Avaliacao,notas?:Item["notasItens"])=>void;
   corrigir:boolean; simulado:boolean; etiquetas:boolean; alternarEtiquetas:()=>void; dicasTeclado:boolean;
   leitura:boolean; alternarLeitura:()=>void; lembrar:boolean; revelar:()=>void;

@@ -8,10 +8,15 @@ const NOME={V:"Verdadeira",F:"Falsa"} as const;
 const PROXIMA:Record<Confianca,Confianca>={seguro:"duvida",duvida:"chute",chute:"seguro"};
 const CURTA:Record<Confianca,string>={seguro:"Certeza",duvida:"Dúvida",chute:"Chute"};
 
+// Ao remover o botão ativo, mantenha o teclado no grupo que acabou de ser limpo.
+function voltarParaOpcao(botao:HTMLButtonElement,grupo:string){
+  if(document.activeElement===botao)botao.closest(grupo)?.querySelector<HTMLButtonElement>(".ped-vf:enabled")?.focus();
+}
+
 /** O bloco como está no caderno: todas as linhas à vista, na ordem impressa, com V e F em cada uma. */
 export function BlocoVF({q,item,corrigir,simulado,linha,focar,marcar,certeza,limpar}:{
   q:Questao;item:Item;corrigir:boolean;simulado:boolean;linha:number;focar:(i:number)=>void;
-  marcar:(i:number,m:MarcaVF|null)=>void;certeza:(i:number,c:Confianca)=>void;limpar:()=>void;
+  marcar:(i:number,m:MarcaVF|null)=>boolean;certeza:(i:number,c:Confianca)=>void;limpar:()=>boolean;
 }){
   const bloco=corrigirBloco(q,item.valor),feitas=respondidos(item.valor);
   return <div className="ped-bloco">
@@ -32,7 +37,7 @@ export function BlocoVF({q,item,corrigir,simulado,linha,focar,marcar,certeza,lim
             {!corrigir&&marcada&&<span className="ped-vf-ajustes">
               {!simulado&&<button type="button" className="ped-vf-certeza" data-confianca={conf} title="Trocar a confiança desta linha"
                 aria-label={"Linha "+l.letra+": "+confiancas[conf]+". Trocar"} onClick={()=>certeza(i,PROXIMA[conf])}>{CURTA[conf]}</button>}
-              <button type="button" className="ped-vf-limpar" aria-label={"Limpar a linha "+l.letra} title="Limpar esta linha" onClick={()=>marcar(i,null)}><X aria-hidden="true"/></button>
+              <button type="button" className="ped-vf-limpar" aria-label={"Limpar a linha "+l.letra} title="Limpar esta linha" onClick={e=>{if(marcar(i,null))voltarParaOpcao(e.currentTarget,".ped-linha-vf")}}><X aria-hidden="true"/></button>
             </span>}
             {corrigir&&<em className="ped-vf-retorno">{l.situacao==="certa"?<Check aria-hidden="true"/>:l.situacao==="errada"?<X aria-hidden="true"/>:<Minus aria-hidden="true"/>}
               {FEEDBACK[l.situacao]}{l.chave&&l.situacao!=="certa"?". A banca diz "+NOME[l.chave].toLowerCase():""}
@@ -41,6 +46,6 @@ export function BlocoVF({q,item,corrigir,simulado,linha,focar,marcar,certeza,lim
         </li>;
       })}
     </ol>
-    {!corrigir&&feitas>0&&<button type="button" className="ped-discreto" onClick={limpar}><Eraser aria-hidden="true"/>Limpar o bloco</button>}
+    {!corrigir&&feitas>0&&<button type="button" className="ped-discreto" onClick={e=>{if(limpar())voltarParaOpcao(e.currentTarget,".ped-bloco")}}><Eraser aria-hidden="true"/>Limpar o bloco</button>}
   </div>;
 }
