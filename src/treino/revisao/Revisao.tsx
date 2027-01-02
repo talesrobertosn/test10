@@ -19,7 +19,8 @@ import {Janela} from "../sessao/Leitura";
 import {corDaArea,indiceDeResumos} from "../temas/areas";
 import {montarRanking,recortar} from "../temas/ranking";
 import type {PainelProps,Questao} from "../tipos";
-import {Analise,type Retrato} from "./Analise";
+import {Analise} from "./Analise";
+import {usarRetratos} from "./usarRetratos";
 import {Calendario} from "./Calendario";
 import {atende,DIA_CONTA,eventosDe,FILTRO,motivo,ORDENS,ordenar,porDia,resgatadas,resgate,SEGUNDOS_PADRAO,segundosPorRevisao,sequencia,SITUACOES,TODOS_SIMULADOS,vencida,quantidadeDaSessao,MAXIMO_DA_SESSAO,type Filtro,type Ordem,type Registros,type Situacao} from "./painel";
 import "./revisao.css";
@@ -72,11 +73,11 @@ function Previa({ids,titulo,mapa,registros,niveis,agora,minutos,restantes,fechar
   </div></Janela>;
 }
 
-function Flashcards(){
+function Flashcards({agora}:{agora:number}){
   const p=useProgresso();
   const [escondido,esconder]=useState(()=>ler(CHAVE_FLASH,false));
   const mudar=(v:boolean)=>{gravar(CHAVE_FLASH,v);esconder(v)};
-  const fila=useMemo(()=>contarFila(montarFila(Object.keys(p.cartoes),p)),[p]), hoje=fila.aprender+fila.revisar;
+  const fila=useMemo(()=>contarFila(montarFila(Object.keys(p.cartoes),p,agora)),[p,agora]), hoje=fila.aprender+fila.revisar;
   if(escondido) return <p><button type="button" className="cd-leve" onClick={()=>mudar(false)}><Layers size={16} aria-hidden="true"/> Mostrar os flashcards de hoje</button></p>;
   return <article className="rv-folha rv-flash"><Layers size={24} aria-hidden="true"/><div><h3>Flashcards de hoje</h3>
     <p>{hoje?(hoje===1?"1 cartão pede":milhar(hoje)+" cartões pedem")+" revisão hoje.":"Nenhum cartão para rever hoje."} A fila deles é separada da fila das questões.</p></div>
@@ -84,6 +85,10 @@ function Flashcards(){
     <button type="button" className="rv-fechar" aria-label="Esconder os flashcards desta página" title="Esconder" onClick={()=>mudar(true)}><X size={17}/></button></article>;
 }
 
+function lerMetas(chave:string){
+  const v=ler<unknown>(chave,[]);
+  return Array.isArray(v)?v.filter((x):x is string=>typeof x==="string"):[];
+}
 export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitmo}:PainelProps&{registro:Record<string,RegistroQuestao>;itens:Estado[];agora:number;aoMudarRitmo:()=>void}){
   const hoje=chaveDoDia(agora);
   const mapa=useMemo(()=>new Map(questoes.map(q=>[q.id,q])),[questoes]);
@@ -141,17 +146,36 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   const feitas=revisoesFeitasHoje(registrosDoFiltro,agora);
 
   // O dia em que a fila de hoje acabou conta na sequência, mesmo com menos de dez revisões.
-  const [metas,guardarMetas]=useState<string[]>(()=>{const v=ler<unknown>(daConta("dias-meta"),[]);return Array.isArray(v)?v.filter(x=>typeof x==="string"):[]});
+  const chaveMetas=daConta("dias-meta");
+  const [metas,guardarMetas]=useState(()=>lerMetas(chaveMetas));
+  const [erroMeta,avisarMeta]=useState(false);
   const feitasGerais=revisoesFeitasHoje(todos,agora), zerou=feitasGerais>0&&!planoGeral.get(hoje)?.ids.length;
-  useEffect(()=>{if(zerou&&!metas.includes(hoje)){const novas=[...metas,hoje].slice(-800);gravar(daConta("dias-meta"),novas);guardarMetas(novas)}},[zerou,hoje,metas]);
-  const seq=useMemo(()=>sequencia(porDia(eventosGerais),metas,ritmo.folgas,agora),[eventosGerais,metas,ritmo,hoje]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [retratos,retratar]=useState<Retrato[]>([]);
   useEffect(()=>{
-    const v=ler<unknown>(daConta("retratos"),[]), antes=(Array.isArray(v)?v:[]).filter((o):o is Retrato=>typeof o?.dia==="string"&&Number.isFinite(o.vencidas)&&Number.isFinite(o.pendentes)&&o.dia!==hoje);
-    if(!pendentesGerais.length&&!antes.length) return;
-    const novos=[...antes,{dia:hoje,vencidas:vencidasGerais,pendentes:pendentesGerais.length}].slice(-180);
-    gravar(daConta("retratos"),novos);retratar(novos);
-  },[hoje,vencidasGerais,pendentesGerais.length]);
+    // A aba pode ter ficado aberta enquanto outra completava a fila anterior.
+    const salvas=lerMetas(chaveMetas);
+    if(zerou && !salvas.includes(hoje)){
+      const novas=[...salvas,hoje].slice(-800);
+      if(gravar(chaveMetas,novas)){
+        guardarMetas(novas);avisarMeta(false);
+      }else{
+        guardarMetas(salvas);avisarMeta(true);
+      }
+    }else{
+      guardarMetas(salvas);avisarMeta(false);
+    }
+  },[chaveMetas,zerou,hoje,agora]);
+  useEffect(()=>{
+    function sincronizar(e:StorageEvent){
+      if(e.key!==null && e.key!==chaveMetas) return;
+      const salvas=lerMetas(chaveMetas);
+      guardarMetas(salvas);
+      if(salvas.includes(hoje)) avisarMeta(false);
+    }
+    window.addEventListener("storage",sincronizar);
+    return ()=>window.removeEventListener("storage",sincronizar);
+  },[chaveMetas,hoje]);
+  const seq=useMemo(()=>sequencia(porDia(eventosGerais),metas,ritmo.folgas,agora),[eventosGerais,metas,ritmo,hoje]); // eslint-disable-line react-hooks/exhaustive-deps
+  const {retratos,erro:erroRetratos}=usarRetratos(daConta("retratos"),hoje,vencidasGerais,pendentesGerais.length);
 
   const emAndamento=useMemo(()=>rodadas().map(r=>({r,s:ler<{pos?:number;fim?:unknown}|null>(chaveSessao(r.chave),null)})).find(({r,s})=>r.revisao&&s&&!s.fim),[]);
   const prova=ritmo.dataProva>hoje?ritmo.dataProva:"";
@@ -201,6 +225,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
         :feitas?<>Você já fez <b>{feitas} {feitas===1?"revisão":"revisões"}</b> hoje. Pode encerrar por aqui ou adiantar um pouco.</>
         :pendentes.length?"Nada vence hoje"+(filtrado?" neste recorte":"")+". As próximas já têm dia marcado."
         :"Responda questões e a revisão se organiza sozinha: o que você errou ou acertou na dúvida volta no dia certo."}</p>
+      {erroMeta&&<p role="alert">Não foi possível salvar o dia de hoje na sequência. Confira o espaço disponível neste navegador.</p>}
       <div className="cd-acoes">{idsHoje.length?<>
           <button type="button" className="cd-acao" onClick={()=>ver(idsHoje,leve?"Seu passo leve de hoje":"Revisão de hoje")}><Zap aria-hidden="true"/><span><strong>Começar a revisão</strong><small>{quantas(idsHoje.length)} · cerca de {minutos(idsHoje.length)} min</small></span></button>
           {!leve&&idsHoje.length>curta&&<button type="button" className="cd-leve" onClick={()=>ver(idsHoje.slice(0,curta),"Sessão de cinco minutos")}><Clock3 size={16} aria-hidden="true"/> Só 5 minutos</button>}</>
@@ -264,6 +289,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
       <Calendario {...{mapa,eventos,plano,agora,dia,minutos,curta}} folgas={ritmo.folgas} aoRevisar={ver}/></section>
 
     <section className="rv-secao rv-alvo" id="rv-aprendizado">
+      {erroRetratos&&<p className="rv-folha rv-aviso" role="alert">Não foi possível salvar o histórico da fila de hoje neste navegador.</p>}
       <Analise {...{registros:registrosDoFiltro,eventos,historico,mapa,plano,retratos,agora}} teto={ritmo.limite} aoDia={chave=>{mostrarDia({chave});irA("rv-calendario")}}/></section>
 
     <section className="rv-secao rv-alvo" id="rv-fila">
@@ -283,7 +309,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
         <button type="button" className="cd-leve" disabled={(pagina+1)*POR_PAGINA>=fila.length} onClick={()=>{paginar(pagina+1);irA("rv-fila")}}>Próxima</button></div>}
     </section>
 
-    <section className="rv-secao rv-alvo" id="rv-extras"><Flashcards/>
+    <section className="rv-secao rv-alvo" id="rv-extras"><Flashcards agora={agora}/>
       <article className="rv-folha"><Cabeca titulo="Cada revisão conta" texto="Pequenos passos também constroem uma história."><a className="cd-leve" href="#/conquistas">Ver as conquistas</a></Cabeca>
         <ul className="rv-emblemas">{emblemas.map(e=><li key={e.id}><Medalha id={e.id} tamanho={56} bloqueada={!e.ganhou}/><div><b>{e.nome}</b><small>{e.descricao}</small>{!e.ganhou&&<Barra valor={e.valor} meta={e.meta} rotulo={e.nome}/>}</div></li>)}</ul>
         <p className="rv-nota">Até aqui: {milhar(eventosGerais.length)} {eventosGerais.length===1?"revisão feita":"revisões feitas"}, {milhar(resgatadas(dados.historico))} com atraso resgatadas e {seq.maior} {seq.maior===1?"dia":"dias"} na maior sequência.</p></article></section>
