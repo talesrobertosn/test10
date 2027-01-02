@@ -76,7 +76,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   const comFolha = simulado || chave.startsWith("prova-");
   const {prefs,alternar,ajustar,espacar} = usarPreferenciasSessao();
   const nome = usarNome();
-  const oculto = useRef({desde:document.visibilityState==="hidden"?Date.now():0,ms:0});
+  const oculto = useRef({desde:document.visibilityState==="hidden"?Date.now():null,intervalos:[] as [number,number][]});
   const [estado, salvar] = useState(()=>{
     let salvo=abrir(armazenamento,questoes,modo,minutos);
     if(avulsa&&salvo.itens[questoes[0].id]?.enviada){
@@ -86,7 +86,7 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
     }
     // Com o site fechado ninguém está lendo: no treino o relógio recomeça agora; no simulado ele correu, a questão não.
     if(!salvo.fim&&!salvo.pausada){
-      if(simulado) oculto.current.ms=Math.max(0,Date.now()-salvo.inicio);
+      if(simulado) oculto.current.intervalos=[[salvo.inicio,Date.now()]];
       else salvo={...salvo,inicio:Date.now()};
     }
     // Quem estava nesta questão antes de entrar volta a ela, com a alternativa marcada, ainda por confirmar.
@@ -175,15 +175,17 @@ function Caderno({questoes,dados,chave,modo,registrar,favoritar,anotar,sair,rein
   }
   /** Fecha a conta do tempo até `data`. Aba escondida não conta como tempo na questão. */
   function marcarTempo(data:number){
-    const o=oculto.current,ms=o.ms+(o.desde?data-o.desde:0);
-    o.ms=0;if(o.desde)o.desde=data;
-    return cronometrar(estado,q,data,ms);
+    const o=oculto.current;
+    if(o.desde!==null){o.intervalos.push([o.desde,data]);o.desde=data}
+    const novo=cronometrar(estado,q,data,o.intervalos);
+    o.intervalos=[];
+    return novo;
   }
   useEffect(()=>{
     function mudou(){
       const o=oculto.current;
-      if(document.visibilityState==="hidden") o.desde||=Date.now();
-      else if(o.desde){o.ms+=Date.now()-o.desde;o.desde=0}
+      if(document.visibilityState==="hidden") o.desde??=Date.now();
+      else if(o.desde!==null){o.intervalos.push([o.desde,Date.now()]);o.desde=null}
     }
     document.addEventListener("visibilitychange",mudou);
     return ()=>document.removeEventListener("visibilitychange",mudou);

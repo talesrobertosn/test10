@@ -134,11 +134,17 @@ export function marcarLinha(q:Questao,item:Item,indice:number,marca:"V"|"F"|null
     tempos:marca&&marcaDe(item.valor,indice)!==marca?{...item.tempos,[indice]:(item.tempos?.[indice]??0)+novo}:item.tempos??{}};
 }
 
-/** `oculto`: quanto tempo a aba ficou escondida desde a última marca. O relógio da sessão corre; o da questão não. */
-export function cronometrar(estado:Estado, q:Questao, agora:number, oculto=0):Estado {
+/** Intervalos ocultos em ordem cronológica. Só descontamos a parte anterior ao prazo. */
+export function cronometrar(estado:Estado, q:Questao, agora:number, ausencias:readonly [number,number][]=[]):Estado {
   if (estado.fim || estado.pausada) return estado;
   const restante = estado.limite ? estado.limite - estado.decorrido : Infinity;
   const intervalo = Math.max(0, Math.min(agora - estado.inicio, restante));
+  const fim=estado.inicio+intervalo;
+  let oculto=0, cursor=estado.inicio;
+  for(const [de,ate] of ausencias){
+    oculto+=Math.max(0,Math.min(ate,fim)-Math.max(de,cursor));
+    cursor=Math.max(cursor,ate);
+  }
   const item = estado.itens[q.id] ?? {};
   return {...estado, inicio:agora, decorrido:estado.decorrido + intervalo,
     itens:{...estado.itens,[q.id]:{...item,tempo:(item.tempo ?? 0)+Math.max(0,intervalo-oculto)}}};
