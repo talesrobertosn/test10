@@ -1,3 +1,4 @@
+import {compondoBusca} from "../composicaoBusca";
 import {carregarLivros,usarTextos} from "../../biblioteca/arquivos";
 import {normalizar,indexar,trecho,type Entrada} from "./conteudo";
 import {usarConteudo} from "./usarConteudo";
@@ -176,6 +177,7 @@ export function BuscaPortal({ paginas, aoIr, focar, aoDigitar }: { paginas: Pagi
 
   const ir = (r: Resultado) => { aoIr?.(); location.hash = href(r.destino); };
   const teclas = (e: KeyboardEvent<HTMLInputElement>) => {
+    if(compondoBusca(e))return;
     if (e.key === "Escape" && q) { e.preventDefault(); e.stopPropagation(); definirQ(""); return; }
     if (!resultados.length) return;
     if (e.key === "ArrowDown") { e.preventDefault(); definirAtivo((a) => Math.min(resultados.length - 1, a + 1)); }
