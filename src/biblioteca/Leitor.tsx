@@ -17,7 +17,7 @@ import {Lista,PainelQuestoes,usarQuestoes} from "./leitor/Questoes";
 import {BlocoEditorial} from "./leitor/BlocoEditorial";
 import {criarAncora,resolverAncora,type EstadoAncora,type TrechoAncora} from "./leitor/ancoras";
 import {buscar,cores,mapear,pintar,type Mapa,type Marca} from "./leitor/texto";
-import {AREAS,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,linkResumo,urlResumo,usarEstante,usarLigacoes,type Livro,type FichaLivro} from "./dados";
+import {AREAS,SELO_ANTIGO,novosPrimeiro,chaveMarcas,leituraDe,lerLeituras,lerMarcas,praticar,questoesDoResumo,separarQuestoes,semMovimento,linkResumo,urlResumo,usarEstante,usarLigacoes,type Livro,type FichaLivro} from "./dados";
 import {Guia,type PassoGuia} from "./Guia";
 import {Referencias} from "./Referencias";
 import {previaDe} from "./porta";
@@ -276,7 +276,18 @@ export function Leitor({livro,livros,blocoInicial}:{livro:Livro;livros:FichaLivr
   gravarPos.current=()=>{
     const {bloco,fracao,pct}=posRef.current;
     if(!bloco)return;
-    gravar(chaveMarcas(chave)+":pos",bloco);
+    const chavePosicao=chaveMarcas(chave)+":pos";
+    if(previa){
+      // Outra aba pode ter avançado entre a abertura e o temporizador ou a saída.
+      // O último parágrafo pode estar visível só em parte, com o mesmo id do integral.
+      const salva=lerLeituras()[chave];
+      const anterior=salva?.bloco||ler<string>(chavePosicao,"");
+      if(/^b\d+$/.test(anterior)&&(
+        !livro.blocos.some(b=>b.id===anterior)||
+        (anterior===previa.continuar&&salva?.progresso>Math.round(previa.fracao*100))
+      ))return;
+    }
+    gravar(chavePosicao,bloco);
     est.salvarLeitura(chave,{bloco,fracao,progresso:Math.round(pct)});
   };
   useEffect(()=>{
