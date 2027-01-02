@@ -227,7 +227,14 @@
  .ped-sessao .ped-viva[data-destaque=true]{position:absolute;top:100%;left:0;right:0;justify-content:center;white-space:normal;padding:7px 12px;background:var(--ped-marca-veu)}
  .ped-sessao .ped-tempo svg,.ped-sessao .ped-barra:has(.ped-barra__proxima) .ped-tempo{display:none}
  .ped-sessao .ped-barra__proxima{margin-left:auto}
+ .ped-sessao .ped-acao{container-type:inline-size}
  .ped-sessao .ped-segmentos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ /* Com letra ampliada, mantenha cada palavra inteira e a ordem do teclado. */
+ @container (width < 10rem){
+  .ped-sessao .ped-segmentos{grid-template-columns:1fr}
+  .ped-sessao .ped-segmentos button{min-height:46px}
+  .ped-sessao .ped-segmentos button+button{border-left:0;border-top:1px solid var(--ped-traco)}
+ }
  .ped-sessao .ped-segmentos button{padding:0 4px;text-transform:none}
  .ped-sessao .ped-segmentos__antes{display:none}
  .ped-sessao .ped-segmentos span::first-letter{text-transform:uppercase}
@@ -278,8 +285,8 @@ main:has(.ped-sessao[data-espaco=compacto]){padding-top:8px}
   .ped-barra button{min-height:36px;padding:5px 10px}
   .ped-metadados button{min-height:34px;padding:6px 9px}
   .ped-opcao button{min-height:40px}
-  .ped-segmentos button{min-height:38px;padding:0 14px}
-  button.ped-responder{min-height:42px}
+  .ped-segmentos button{padding:0 14px}
+  button.ped-responder{min-height:44px}
   .ped-acao p{flex-basis:auto}
   /* Enunciado comprido ou com imagem: o botão de responder acompanha a leitura no pé da janela. */
   .ped-acao{position:sticky;bottom:0;z-index:3;margin-inline:-8px;padding:7px 8px;background:var(--ped-cartao)}
