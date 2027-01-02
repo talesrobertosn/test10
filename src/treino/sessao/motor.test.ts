@@ -28,8 +28,29 @@ test("a discursiva vale o que a pessoa disse ao comparar",()=>{
 });
 test("o tempo com a aba escondida não conta na questão, mas conta no relógio",()=>{
   const e:Estado={pos:0,itens:{},limite:0,fim:false,decorrido:0,inicio:1000,pausada:false,assinatura:"x"};
-  const novo=cronometrar(e,q,11000,4000);
+  const novo=cronometrar(e,q,11000,[[2000,6000]]);
   expect(novo.itens[q.id].tempo).toBe(6000);
   expect(novo.decorrido).toBe(10000);
 });
 test("revisão em ordem nova vem ligada",()=>{expect(padrao.embaralhar).toBe(true)});
+
+const simulado:Estado={pos:0,itens:{},limite:60000,fim:false,decorrido:0,inicio:1000,pausada:false,assinatura:"x"};
+test.each([55,60,65,90,120])("aba oculta aos 50 s e fechamento aos %i s",segundos=>{
+  const fim=1000+segundos*1000;
+  const novo=cronometrar(simulado,q,fim,[[51000,fim]]);
+  expect(novo.decorrido).toBe(Math.min(60,segundos)*1000);
+  expect(novo.itens[q.id].tempo).toBe(50000);
+});
+test("ignora ausências posteriores ao prazo e não duplica a reabertura em segundo plano",()=>{
+  const novo=cronometrar(simulado,q,91000,[[1000,11000],[10000,16000],[21000,26000],[66000,91000]]);
+  expect(novo.itens[q.id].tempo).toBe(40000);
+  expect(novo.decorrido).toBe(60000);
+});
+test("a pausa desloca o prazo sem perder o tempo visível anterior",()=>{
+  const antes=cronometrar(simulado,q,21000,[[6000,11000]]);
+  const pausa={...antes,pausada:true};
+  expect(cronometrar(pausa,q,101000,[[21000,101000]])).toBe(pausa);
+  const final=cronometrar({...antes,inicio:101000},q,180000,[[131000,180000]]);
+  expect(final.decorrido).toBe(60000);
+  expect(final.itens[q.id].tempo).toBe(45000);
+});
