@@ -5,7 +5,7 @@ const base="http://localhost:"+(process.env.PORTA||5186)
 const livros=["x","y","z"].map((id,i)=>({id,arquivo:id+".json",titulo:id.toUpperCase(),area:"X",subtemas:[],referencias:[],
   secoes:[{id:"b0",titulo:"X",nivel:2}],abertura:{partes:1,blocos:2},quantidadeBlocos:2,minutos:1,palavras:2,volume:i+1,cor:"#12766C"}))
 async function conferir(b,width,tema,vista){
-  const ctx=await b.newContext({viewport:{width,height:844},reducedMotion:"reduce",serviceWorkers:"block"})
+  const ctx=await b.newContext({viewport:{width,height:width===320?420:844},reducedMotion:"reduce",serviceWorkers:"block"})
   try{
     const p=await ctx.newPage()
     p.setDefaultTimeout(8000)
@@ -28,6 +28,31 @@ async function conferir(b,width,tema,vista){
     await favoritos(["x","y","z"])
     await p.goto(base+"/#/resumos")
     await p.bringToFront()
+    if(vista==="estante"){
+      const favoritosAtivos=p.locator("button.bb-botao-vidro[aria-pressed]")
+      await favoritosAtivos.click()
+      await p.waitForTimeout(350)
+      const lista=p.locator(".bbc-filtro--lista")
+      const estante=p.locator(".bb-modo button").first()
+      for(const [origem,destino] of [[lista,estante],[estante,lista]]){
+        await origem.focus()
+        await p.keyboard.press("Enter")
+        await destino.waitFor()
+        await p.waitForTimeout(350)
+        assert.ok(await destino.evaluate(el=>{
+          const r=el.getBoundingClientRect()
+          return el===document.activeElement&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))&&
+            document.documentElement.scrollWidth<=innerWidth
+        }))
+        if(origem===lista){
+          const alvos=p.locator(".bb-barra-filtros :is(button,select)")
+          await p.locator(".bb-achados button").waitFor()
+          assert.ok(await alvos.evaluateAll(els=>els.length>0&&els.every(el=>el.getBoundingClientRect().height>=44)))
+        }
+      }
+      await favoritosAtivos.click()
+      await p.waitForTimeout(350)
+    }
     const filtro=p.locator("button.bb-botao-vidro[aria-pressed]")
     await filtro.focus()
     await p.keyboard.press("Enter")
@@ -36,6 +61,35 @@ async function conferir(b,width,tema,vista){
     assert.equal(await p.evaluate(()=>document.documentElement.dataset.tema),tema)
     const itens=p.locator(vista==="lista"?".bb-linha__titulo a":".bbc-cartao")
     const campo=p.locator(".bb-busca input")
+    const gatilhos=p.locator(vista==="lista"?"button.bb-linha__acao":".bbc-cartao")
+    const inspecao=p.locator(".bb-inspecao")
+    async function abrir(){
+      await gatilhos.last().focus()
+      await p.keyboard.press("Enter")
+      await inspecao.waitFor()
+    }
+    await abrir()
+    await favoritos(["z"])
+    await p.waitForFunction(()=>document.querySelectorAll(".bbc-cartao,.bb-linha__titulo a").length===1)
+    await p.keyboard.press("Escape")
+    await inspecao.waitFor({state:"hidden"})
+    assert.ok(await gatilhos.last().evaluate(e=>e===document.activeElement))
+    await abrir()
+    await favoritos([])
+    await p.waitForSelector(".bb-vazio button")
+    assert.ok(await inspecao.evaluate(e=>e.contains(document.activeElement)))
+    await p.keyboard.press("Escape")
+    await p.waitForSelector(".bb-vazio button:focus")
+    await favoritos(["x","y","z"])
+    await p.waitForSelector(".bbc-cartao:focus,.bb-linha__titulo a:focus")
+    await abrir()
+    await favoritos(["x","y"])
+    await p.waitForFunction(()=>document.querySelectorAll(".bbc-cartao,.bb-linha__titulo a").length===2)
+    await p.locator(".bb-inspecao__fechar").click()
+    await p.waitForSelector(".bbc-cartao:focus,.bb-linha__titulo a:focus")
+    assert.ok(await itens.last().evaluate(e=>e===document.activeElement))
+    await favoritos(["x","y","z"])
+    await itens.nth(2).waitFor()
     await campo.focus()
     await favoritos(["x","y"])
     await p.waitForFunction(()=>document.querySelectorAll(".bbc-cartao,.bb-linha__titulo a").length===2)
@@ -54,8 +108,47 @@ async function conferir(b,width,tema,vista){
       const r=e.getBoundingClientRect()
       return r.top>=0&&r.bottom<=innerHeight&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
     }))
+    // O botão desaparece quando o primeiro favorito volta em outra aba.
+    await favoritos(["y"])
+    await p.waitForSelector(".bbc-cartao:focus,.bb-linha__titulo a:focus")
+    await campo.fill("Y")
+    await favoritos([])
+    const vazio=p.locator(".bb-vazio button")
+    await vazio.focus()
+    await favoritos(["z"])
+    await p.waitForTimeout(200)
+    assert.ok(await vazio.evaluate(e=>e===document.activeElement))
+    await favoritos(["z","y"])
+    await p.waitForSelector(".bbc-cartao:focus,.bb-linha__titulo a:focus")
+    assert.equal(await campo.inputValue(),"Y")
+    await favoritos([])
+    await p.waitForSelector(".bb-vazio button:focus")
+    // Sem favoritos e com fonte ampliada, Enter troca de vista e Tab
+    // continua no catálogo. Manter só a busca deve preservar o termo.
+    if(vista==="estante"){
+      await p.evaluate(()=>document.documentElement.style.fontSize="32px")
+      const lista=p.locator(".bbc-filtro--lista")
+      const estante=p.locator(".bb-modo button").first()
+      for(const [origem,destino] of [[lista,estante],[estante,lista]]){
+        await origem.focus()
+        await p.keyboard.press("Enter")
+        await destino.waitFor()
+        await p.waitForTimeout(300)
+        assert.ok(await destino.evaluate(el=>{
+          const r=el.getBoundingClientRect()
+          return el===document.activeElement&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+            &&document.documentElement.scrollWidth<=innerWidth
+        }),String(width)+" "+tema)
+        await p.keyboard.press("Tab")
+        assert.ok(await p.evaluate(()=>document.activeElement!==document.body))
+        if(origem===lista)assert.ok(await p.locator(".bb-modo button").last().evaluate(el=>el===document.activeElement))
+      }
+      await p.evaluate(()=>document.documentElement.style.removeProperty("font-size"))
+      await p.locator(".bb-vazio button").focus()
+    }
     await p.keyboard.press("Enter")
     await p.waitForSelector(".bb-busca input:focus")
+    assert.equal(await campo.inputValue(),"Y")
     assert.equal(await filtro.getAttribute("aria-pressed"),"false")
     await itens.first().waitFor()
     console.log(width,tema,vista,"OK")
@@ -64,7 +157,7 @@ async function conferir(b,width,tema,vista){
 ;(async()=>{
  const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"})
  try{
-   for(const width of [390,1440])for(const tema of ["claro","escuro"])for(const vista of ["estante","lista"])
+   for(const width of [320,390,1440])for(const tema of ["claro","escuro"])for(const vista of ["estante","lista"])
      await conferir(b,width,tema,vista)
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
