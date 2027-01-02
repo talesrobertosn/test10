@@ -14,7 +14,7 @@ import {useResumos} from "../cronograma/apoio";
 import {edicoesSba} from "../desempenho/frequencia";
 import type {Estado} from "../desempenho/metricas";
 import {chaveDados,chaveSessao,gravar,lembrarAntes,ler,mudarLembrarAntes,rodadas} from "../historico";
-import {duracao,lerPlano,limites,salvarRitmoRevisao,type Plano} from "../ritmo";
+import {dataValida,duracao,lerPlano,limites,observarRitmo,salvarRitmoRevisao,type Plano} from "../ritmo";
 import {Janela} from "../sessao/Leitura";
 import {corDaArea,indiceDeResumos} from "../temas/areas";
 import {montarRanking,recortar} from "../temas/ranking";
@@ -87,7 +87,7 @@ function Flashcards({agora}:{agora:number}){
 
 function lerMetas(chave:string){
   const v=ler<unknown>(chave,[]);
-  return Array.isArray(v)?v.filter((x):x is string=>typeof x==="string"):[];
+  return Array.isArray(v)?[...new Set(v.filter(dataValida))].sort().slice(-800):[];
 }
 export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitmo}:PainelProps&{registro:Record<string,RegistroQuestao>;itens:Estado[];agora:number;aoMudarRitmo:()=>void}){
   const hoje=chaveDoDia(agora);
@@ -95,7 +95,26 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   const todos=useMemo(()=>Object.fromEntries(Object.entries(registro).filter(([id])=>mapa.has(id))) as Registros,[registro,mapa]);
   const [ritmo,mudarRitmo]=useState(lerPlano);
   const [rascunho,rascunhar]=useState<Plano>(ritmo);
-  const [falhou,falhar]=useState(false);
+  const [falhou,falhar]=useState<"modo"|"simulacao"|null>(null);
+  const [recalculado,avisarMudanca]=useState(false);
+  function conferirRitmo(){
+    const salvo=lerPlano();
+    if(JSON.stringify(salvo)===JSON.stringify(ritmo)) return false;
+    const mudouTeto=ritmo.teto!==rascunho.teto || ritmo.retomadaEm!==rascunho.retomadaEm;
+    // Cada dia é uma escolha independente. Não desfazer na outra aba uma folga
+    // que o rascunho desta aba não chegou a alterar.
+    const folgas=DIAS.map((_,i)=>i).filter(i=>{
+      const escolhido=rascunho.folgas.includes(i);
+      return escolhido===ritmo.folgas.includes(i)?salvo.folgas.includes(i):escolhido;
+    });
+    mudarRitmo(salvo);
+    rascunhar({...salvo,folgas,
+      ...(mudouTeto?{teto:rascunho.teto,modo:rascunho.modo,retomadaEm:rascunho.retomadaEm}:{})});
+    avisarMudanca(true);
+    falhar(null);
+    return true;
+  }
+  useEffect(()=>observarRitmo(conferirRitmo),[ritmo,rascunho]); // eslint-disable-line react-hooks/exhaustive-deps
   const [compacto,compactar]=useState(()=>ler(CHAVE_COMPACTO,false));
   const [filtro,filtrar]=useState<Filtro>(()=>{
     const pedida=lerConsulta().get("area"), salvas=ler<unknown>(CHAVE_AREAS,[]);
@@ -153,8 +172,9 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   useEffect(()=>{
     // A aba pode ter ficado aberta enquanto outra completava a fila anterior.
     const salvas=lerMetas(chaveMetas);
-    if(zerou && !salvas.includes(hoje)){
-      const novas=[...salvas,hoje].slice(-800);
+    // Uma data anterior à janela completa não deve expulsar uma mais recente.
+    if(zerou && !salvas.includes(hoje) && (salvas.length<800 || salvas[0]<hoje)){
+      const novas=[...salvas,hoje].sort().slice(-800);
       if(gravar(chaveMetas,novas)){
         guardarMetas(novas);avisarMeta(false);
       }else{
@@ -180,11 +200,14 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
   const emAndamento=useMemo(()=>rodadas().map(r=>({r,s:ler<{pos?:number;fim?:unknown}|null>(chaveSessao(r.chave),null)})).find(({r,s})=>r.revisao&&s&&!s.fim),[]);
   const prova=ritmo.dataProva>hoje?ritmo.dataProva:"";
   const previsao=useMemo(()=>resgate(todos,ritmo,prova,agora),[todos,ritmo,prova,hoje]); // eslint-disable-line react-hooks/exhaustive-deps
-  const ensaio=useMemo(()=>({...rascunho,limite:Math.min(rascunho.teto??Infinity,Math.floor(rascunho.minutos/duracao))}),[rascunho]);
+  // Só uma retomada ainda não aplicada começa hoje. A que já foi salva continua contando os dias.
+  const inicioSimulado=rascunho.retomadaEm && rascunho.retomadaEm!==ritmo.retomadaEm?hoje:rascunho.retomadaEm;
+  const ensaio=useMemo(()=>({...rascunho,retomadaEm:inicioSimulado,limite:Math.min(rascunho.teto??Infinity,Math.floor(rascunho.minutos/duracao))}),[rascunho,inicioSimulado]);
   const simulacao=useMemo(()=>resgate(todos,ensaio,prova,agora),[todos,ensaio,prova,hoje]); // eslint-disable-line react-hooks/exhaustive-deps
-  function aplicar(p:Pick<Plano,"teto"|"folgas"|"modo"|"retomadaEm">){
-    if(!salvarRitmoRevisao(p)){falhar(true);return}
-    falhar(false);const novo=lerPlano();mudarRitmo(novo);rascunhar(novo);aoMudarRitmo();
+  function aplicar(p:Pick<Plano,"teto"|"folgas"|"modo"|"retomadaEm">,origem:"modo"|"simulacao"="modo"){
+    if(conferirRitmo()) return;
+    if(!salvarRitmoRevisao(p)){falhar(origem);return}
+    falhar(null);avisarMudanca(false);const novo=lerPlano();mudarRitmo(novo);rascunhar(novo);aoMudarRitmo();
   }
   const ver=(ids:string[],titulo:string)=>{if(ids.length) prever({ids,titulo})};
 
@@ -209,6 +232,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
 
   const areaUnica=filtro.areas.length===1?" de "+filtro.areas[0]:"";
   const titulo=idsHoje.length?quantas(idsHoje.length)+areaUnica+" para hoje":folga?"Hoje é dia de folga":feitas?"Revisão de hoje em dia":"Tudo em dia por aqui";
+  const semDia=rascunho.folgas.length===7;
   const mesmoRitmo=rascunho.teto===ritmo.teto&&rascunho.retomadaEm===ritmo.retomadaEm&&[...rascunho.folgas].sort().join()===[...ritmo.folgas].sort().join();
 
   const escolha=seletor&&<div className="rv-colecao">{seletor}<small>Usada para calcular a prioridade dos assuntos.</small></div>;
@@ -243,7 +267,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
       <div className="rv-modos">
         <button type="button" aria-pressed={leve} onClick={()=>aplicar({teto:tetoLeve,folgas:ritmo.folgas,modo:"leve"})}><strong>Modo leve</strong><span>Até {tetoLeve} por dia, uns 5 minutos</span></button>
         <button type="button" aria-pressed={!leve} onClick={()=>{if(leve) aplicar({teto:30,folgas:ritmo.folgas})}}><strong>Modo regular</strong><span>{leve?"Até 30 por dia":ritmo.retomadaEm?"Retomada gradual ativa":"Até "+ritmo.limite+" por dia"}</span></button>
-      </div>{falhou&&<p role="alert">Não deu para salvar neste navegador. Confira se ele permite guardar dados e tente de novo.</p>}</section>
+      </div>{falhou==="modo"&&<p role="alert">Não deu para salvar neste navegador. Confira se ele permite guardar dados e tente de novo.</p>}</section>
 
     {pendentesGerais.length>0&&<section className="rv-folha rv-filtros" aria-label="O que você quer revisar?">
       <Cabeca titulo="O que você quer revisar?" texto="O recorte vale para a página toda. Ele não muda o ritmo nem as datas."/>
@@ -290,7 +314,7 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
 
     <section className="rv-secao rv-alvo" id="rv-aprendizado">
       {erroRetratos&&<p className="rv-folha rv-aviso" role="alert">Não foi possível salvar o histórico da fila de hoje neste navegador.</p>}
-      <Analise {...{registros:registrosDoFiltro,eventos,historico,mapa,plano,retratos,agora}} teto={ritmo.limite} aoDia={chave=>{mostrarDia({chave});irA("rv-calendario")}}/></section>
+      <Analise {...{registros:registrosDoFiltro,eventos,historico,mapa,plano,retratos,agora}} teto={ritmo.limite} aoDia={chave=>mostrarDia({chave})}/></section>
 
     <section className="rv-secao rv-alvo" id="rv-fila">
       <Cabeca titulo="Cada pendência, com o motivo" texto="Quando venceu, para quando está planejada e por que vale rever.">
@@ -319,11 +343,14 @@ export function Revisao({questoes,dados,iniciar,registro,itens,agora,aoMudarRitm
           {limites.map(v=><option key={v} value={v}>Até {v}, uns {minutos(v)} min</option>)}<option value="livre">Sem limite próprio</option></select></label>
         <fieldset><legend>Dias de folga</legend><div className="rv-folgas">{DIAS.map((d,i)=>{const sim=rascunho.folgas.includes(i);
           return <button type="button" key={d} aria-pressed={sim} disabled={!sim&&rascunho.folgas.length>=6} onClick={()=>rascunhar({...rascunho,folgas:sim?rascunho.folgas.filter(x=>x!==i):[...rascunho.folgas,i]})}>{d}</button>})}</div></fieldset></div>
-      <p className="rv-alerta" role="status">{simulacao.vencidas?simulacao.foraDaJanela?"Neste ritmo, parte do acumulado passaria de um ano.":"Neste ritmo, o acumulado de hoje acaba em "+(simulacao.fim?dataDe(simulacao.fim):"breve")+".":"Não há revisão vencida para espalhar."}
-        {simulacao.depoisDaProva>0&&" "+quantas(simulacao.depoisDaProva)+(simulacao.depoisDaProva===1?" ficaria":" ficariam")+" para depois da prova."}</p>
-      <div className="rv-acoes"><button type="button" className="cd-botao" disabled={mesmoRitmo} onClick={()=>aplicar({teto:rascunho.teto,folgas:rascunho.folgas,retomadaEm:rascunho.retomadaEm,modo:!rascunho.retomadaEm&&rascunho.teto!==null&&rascunho.teto<=tetoLeve?"leve":undefined})}>Usar este ritmo</button>
+      {recalculado&&!semDia&&!mesmoRitmo&&<p role="status">O ritmo mudou em outra aba. Confira a nova previsão antes de aplicar.</p>}
+      {semDia?<p className="rv-alerta" role="alert">As folgas das duas abas ocupam a semana inteira. Libere pelo menos um dia para estudar.</p>
+        :<p className="rv-alerta" role="status">{simulacao.vencidas?simulacao.foraDaJanela?"Neste ritmo, parte do acumulado passaria de um ano.":"Neste ritmo, o acumulado de hoje acaba em "+(simulacao.fim?dataDe(simulacao.fim):"breve")+".":"Não há revisão vencida para espalhar."}
+        {simulacao.depoisDaProva>0&&" "+quantas(simulacao.depoisDaProva)+(simulacao.depoisDaProva===1?" ficaria":" ficariam")+" para depois da prova."}</p>}
+      <div className="rv-acoes"><button type="button" className="cd-botao" disabled={mesmoRitmo||semDia} onClick={()=>aplicar({teto:rascunho.teto,folgas:rascunho.folgas,retomadaEm:inicioSimulado,modo:!rascunho.retomadaEm&&rascunho.teto!==null&&rascunho.teto<=tetoLeve?"leve":undefined},"simulacao")}>Usar este ritmo</button>
         <button type="button" className="cd-leve" onClick={()=>rascunhar({...rascunho,teto:15,modo:undefined,retomadaEm:hoje})}>Voltar aos poucos</button>
-        {!mesmoRitmo&&<button type="button" className="cd-vinculo" onClick={()=>rascunhar(ritmo)}>Desfazer</button>}</div>
+        {!mesmoRitmo&&<button type="button" className="cd-vinculo" onClick={()=>{rascunhar(ritmo);falhar(null);avisarMudanca(false)}}>Desfazer</button>}</div>
+      {falhou==="simulacao"&&<p role="alert">Não foi possível salvar o ritmo neste navegador. Sua simulação continua disponível para tentar de novo.</p>}
       {rascunho.retomadaEm&&<p className="rv-nota">Voltar aos poucos: até 5 por dia nos três primeiros dias, 10 nos quatro seguintes e 15 depois.</p>}
       <p className="rv-nota">O tempo por dia do <a href="#/cronograma">cronograma</a> também limita as revisões. Folga não quebra a sequência.</p></section>
 
