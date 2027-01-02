@@ -4,9 +4,9 @@ import {Retrato} from "../componentes/Retrato";
 import {usarFocoModal} from "../componentes/usarFocoModal";
 import azulCaderno from "../arte/turma/caderno-azul.webp";
 import ambarLivros from "../arte/turma/biblioteca-vazia-ambar.webp";
-import {useMemo,useState,type CSSProperties} from "react";
+import {useEffect,useMemo,useState,type CSSProperties} from "react";
 import {ChevronLeft,ChevronRight,Download,NotebookPen,Search,Star,Trash2} from "lucide-react";
-import {gravar} from "../treino/historico";
+import {gravar,ler} from "../treino/historico";
 import {cores,type Marca} from "./leitor/texto";
 import {idDeLeitura,urlLongo,AREAS,chaveMarcas,estadoDe,leituraDe,lerMarcas,normal,parouEm,pctDe,linkResumo,urlResumo,usarEstante,type FichaLivro as Livro} from "./dados";
 import {Capa} from "./Estante";
@@ -37,6 +37,39 @@ export function exportarCaderno(itens:Item[]){
   return linhas.join("\n");
 }
 
+type Remocao={id:string;marca:Marca;posicao:number};
+const identidade=(i:Item)=>JSON.stringify([idDeLeitura(i.livro),i.marca.id]);
+const conflito="O destaque mudou em outra aba. Confira a versão atual antes de editar.";
+const falha="Não foi possível salvar no navegador. Tente novamente.";
+function listaAtual(id:string){
+  const lista=ler<Marca[]|null>(chaveMarcas(id),null);
+  return Array.isArray(lista)&&lista.every(m=>m?.ancora?.trechos?.length&&cores.includes(m.cor))?lista:null;
+}
+
+export function alterarDestaque(id:string,base:Marca,m:Pick<Partial<Marca>,"nota"|"favorita">|null):{erro:string;remocao?:Remocao}{
+  const lista=listaAtual(id);
+  if(!lista)return {erro:falha};
+  const posicao=lista.findIndex(x=>x.id===base.id),atual=lista[posicao];
+  if(!atual||JSON.stringify(atual.ancora)!==JSON.stringify(base.ancora))return {erro:conflito};
+  if(m===null){
+    if(JSON.stringify(atual)!==JSON.stringify(base))return {erro:conflito};
+    lista.splice(posicao,1);
+  }else{
+    if(("nota" in m&&atual.nota!==base.nota)||("favorita" in m&&atual.favorita!==base.favorita))return {erro:conflito};
+    lista[posicao]={...atual,...m};
+  }
+  if(!gravar(chaveMarcas(id),lista))return {erro:falha};
+  return {erro:"",remocao:m===null?{id,marca:atual,posicao}:undefined};
+}
+
+export function restaurarDestaque({id,marca,posicao}:Remocao){
+  const lista=listaAtual(id);
+  if(!lista)return falha;
+  if(lista.some(x=>x.id===marca.id))return conflito;
+  lista.splice(posicao,0,marca);
+  return gravar(chaveMarcas(id),lista)?"":falha;
+}
+
 export function Caderno({livros}:{livros:Livro[]}){
   const est=usarEstante();
   const [versao,atualizar]=useState(0);
@@ -45,24 +78,44 @@ export function Caderno({livros}:{livros:Livro[]}){
   const [cor,colorir]=useState("");
   const [so,filtrar]=useState<""|"notas"|"favoritos">("");
   const [ordem,ordenar]=useState<"resumo"|"recentes">("resumo");
-  const [revisao,revisar]=useState(-1);
-  const [desfazer,guardar]=useState<{id:string;lista:Marca[]}|null>(null);
+  const [selecionado,selecionar]=useState<string|null>(null);
+  const [aviso,avisar]=useState("");
+  const [desfazer,guardar]=useState<Remocao|null>(null);
   const versoes=useMemo(()=>livros.flatMap(l=>{
     const longo=l.aprofundamento;
     return longo?[l,longo]:[l];
   }),[livros]);
   const link=(l:Livro,b?:string)=>l.versao||!livros.some(x=>x.id===l.id&&x.aprofundamento)?urlResumo(l.id,b):urlLongo(l.id,b);
-  const todos=useMemo(()=>montarCaderno(versoes,lerMarcas),[livros,versao]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(()=>{
+    const chaves=new Set(versoes.map(l=>chaveMarcas(idDeLeitura(l))));
+    const receber=(e:StorageEvent)=>{
+      if(e.storageArea===localStorage&&(e.key===null||chaves.has(e.key)))atualizar(v=>v+1);
+    };
+    window.addEventListener("storage",receber);
+    return ()=>window.removeEventListener("storage",receber);
+  },[versoes]);
+  const todos=useMemo(()=>montarCaderno(versoes,lerMarcas),[versoes,versao]);
+  useEffect(()=>{
+    if(cor&&!todos.some(i=>i.marca.cor===cor))colorir("");
+    if(area&&!todos.some(i=>i.livro.area===area))escolher("");
+  },[todos,cor,area]);
   const q=normal(busca);
   const itens=useMemo(()=>{
     const l=todos.filter(i=>(!area||i.livro.area===area)&&(!cor||i.marca.cor===cor)&&(so!=="notas"||i.marca.nota.trim())&&(so!=="favoritos"||i.marca.favorita)
       &&(!q||normal(i.texto+" "+i.marca.nota+" "+i.livro.titulo).includes(q)));
     return ordem==="recentes"?[...l].sort((a,b)=>(b.marca.criadaEm??0)-(a.marca.criadaEm??0)):l;
   },[todos,area,cor,so,q,ordem]);
-  const mudar=(i:Item,m:Partial<Marca>|null)=>{
-    const lista=lerMarcas(idDeLeitura(i.livro));
-    if(m===null)guardar({id:idDeLeitura(i.livro),lista});
-    gravar(chaveMarcas(idDeLeitura(i.livro)),m===null?lista.filter(x=>x.id!==i.marca.id):lista.map(x=>x.id===i.marca.id?{...x,...m}:x));
+  const mudar=(i:Item,m:Pick<Partial<Marca>,"nota"|"favorita">|null)=>{
+    const r=alterarDestaque(idDeLeitura(i.livro),i.marca,m);
+    if(r.remocao)guardar(r.remocao);
+    avisar(r.erro);
+    atualizar(v=>v+1);
+  };
+  const restaurar=()=>{
+    if(!desfazer)return;
+    const erro=restaurarDestaque(desfazer);
+    if(erro!==falha)guardar(null);
+    avisar(erro);
     atualizar(v=>v+1);
   };
   const baixar=()=>{
@@ -73,7 +126,12 @@ export function Caderno({livros}:{livros:Livro[]}){
   };
   const andamento=livros.map(l=>({l,r:leituraDe(l,est.leituras,est.lidos)})).filter(x=>estadoDe(x.r)==="andamento").sort((a,b)=>b.r!.em-a.r!.em).slice(0,6);
   const areas=Object.keys(AREAS).filter(a=>todos.some(i=>i.livro.area===a));
-  const atual=revisao>=0?itens[Math.min(revisao,itens.length-1)]:undefined;
+  const revisao=selecionado===null?-1:itens.findIndex(i=>identidade(i)===selecionado);
+  const revisar=(n:number)=>selecionar(itens[n]?identidade(itens[n]):null);
+  const atual=itens[revisao];
+  useEffect(()=>{
+    if(selecionado!==null&&!atual)selecionar(null);
+  },[selecionado,atual]);
   const modal=usarFocoModal(!!atual);
 
   return <section className="bb-caderno">
@@ -100,6 +158,8 @@ export function Caderno({livros}:{livros:Livro[]}){
       </a>)}</div>
     </section>}
 
+    {aviso&&<p role="alert">{aviso}</p>}
+    {desfazer&&<p className="bb-achados" role="status"><button type="button" className="bb-botao-linha" onClick={restaurar}>Desfazer a remoção</button></p>}
     {todos.length===0?<div className="bb-vazio">
       <Retrato cena="descanso" src={ambarLivros} alt="" width={140} height={105} decoding="async" loading="lazy"/>
       <strong>Seu caderno ainda está em branco.</strong>
@@ -117,9 +177,9 @@ export function Caderno({livros}:{livros:Livro[]}){
           {cores.filter(c=>todos.some(i=>i.marca.cor===c)).map(c=><button key={c} type="button" className="bb-cor" data-cor={c} aria-pressed={cor===c} aria-label={NOME_COR[c]} title={NOME_COR[c]} onClick={()=>colorir(cor===c?"":c)}/>)}
         </div>
       </div>
-      <p className="bb-achados" role="status"><b>{itens.length}</b> de {todos.length} {desfazer&&<button type="button" onClick={()=>{gravar(chaveMarcas(desfazer.id),desfazer.lista);guardar(null);atualizar(v=>v+1)}}>Desfazer a remoção</button>}</p>
+      <p className="bb-achados" role="status"><b>{itens.length}</b> de {todos.length} </p>
       {!itens.length&&<p className="bb-caderno__nada">Nenhum destaque com esses filtros.</p>}
-      <ul className="bb-notas">{itens.map(i=><li key={i.marca.id} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
+      <ul className="bb-notas">{itens.map(i=><li key={identidade(i)} className="bb-nota-item" data-cor={i.marca.cor} style={{"--capa":i.livro.cor} as CSSProperties}>
         <p className="bb-nota-item__onde"><a href={link(i.livro,i.marca.ancora.trechos[0].bloco)}>{i.livro.titulo}</a><span>{i.secao}</span></p>
         <blockquote><span>{i.texto}</span></blockquote>
         <textarea rows={i.marca.nota?2:1} aria-label="Nota" placeholder="Escrever uma nota" value={i.marca.nota} onChange={e=>mudar(i,{nota:e.target.value})}/>

@@ -1,6 +1,6 @@
 import {beforeEach,expect,test} from "vitest";
 import {estadoDe,leituraDe,lerMarcas,montar,parouEm,pctDe,slug,AREAS} from "./dados";
-import {exportarCaderno,montarCaderno} from "./Caderno";
+import {alterarDestaque,exportarCaderno,montarCaderno,restaurarDestaque} from "./Caderno";
 
 const guardado=new Map<string,string>();
 beforeEach(()=>{
@@ -54,4 +54,51 @@ test("grifos no formato antigo continuam válidos e entram no caderno; marcadore
   expect(md).toContain("## Asma (Farmacologia)");
   expect(md).toContain("> Um");
   expect(md).toContain("Nota: nota antiga");
+});
+
+const chave="anestesio:leitor:v1:exemplo";
+function destaques(){
+  const ancora={capitulo:"exemplo",versao:1,trechos:[{bloco:"b2",inicio:0,fim:2,exato:"M2"}],prefixo:"",sufixo:""};
+  guardado.set(chave,JSON.stringify([1,2,3].map(i=>({id:"m"+i,nota:"N"+i,cor:"verde",ancora}))));
+  return lerMarcas("exemplo");
+}
+test("desfazer repõe só a marca removida e preserva edições e exclusões posteriores",()=>{
+  const [a,b,c]=destaques();
+  const {remocao}=alterarDestaque("exemplo",a,null);
+  alterarDestaque("exemplo",b,{nota:"Nova"});
+  alterarDestaque("exemplo",c,null);
+  expect(restaurarDestaque(remocao!)).toBe("");
+  expect(lerMarcas("exemplo").map(m=>m.nota)).toEqual(["N1","Nova"]);
+  expect(restaurarDestaque(remocao!)).toContain("mudou");
+  expect(lerMarcas("exemplo")).toHaveLength(2);
+});
+test("campos independentes se combinam, mas edição antiga não apaga nota nem remove o destaque atualizado",()=>{
+  const [a]=destaques();
+  alterarDestaque("exemplo",a,{nota:"Outra aba"});
+  expect(alterarDestaque("exemplo",a,{favorita:true}).erro).toBe("");
+  expect(alterarDestaque("exemplo",a,{nota:"Antiga"}).erro).toContain("mudou");
+  expect(alterarDestaque("exemplo",a,null).erro).toContain("mudou");
+  expect(lerMarcas("exemplo")[0]).toMatchObject({favorita:true,nota:"Outra aba"});
+});
+test("recusa de gravação não anuncia remoção e permite tentar desfazer novamente",()=>{
+  const [a,b]=destaques();
+  const {remocao}=alterarDestaque("exemplo",a,null);
+  const salvar=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error("cota")};
+  try{
+    expect(alterarDestaque("exemplo",b,null).remocao).toBeUndefined();
+    expect(restaurarDestaque(remocao!)).toContain("salvar");
+    expect(lerMarcas("exemplo")).toHaveLength(2);
+  }finally{localStorage.setItem=salvar}
+  expect(restaurarDestaque(remocao!)).toBe("");
+});
+test("não desfaz sobre armazenamento apagado ou ilegível",()=>{
+  const [a]=destaques();
+  const {remocao}=alterarDestaque("exemplo",a,null);
+  guardado.delete(chave);
+  expect(restaurarDestaque(remocao!)).toContain("salvar");
+  expect(guardado.has(chave)).toBe(false);
+  guardado.set(chave,"[");
+  expect(restaurarDestaque(remocao!)).toContain("salvar");
+  expect(guardado.get(chave)).toBe("[");
 });
