@@ -256,9 +256,9 @@
 .bb-nota-item__onde a:hover{text-decoration:underline}
 .bb-nota-item blockquote,.bb-revisao blockquote{margin:0;font-size:16.5px;line-height:1.6}
 .bb-nota-item blockquote span,.bb-revisao blockquote span{padding:1px 0;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--grifo) 60%,transparent) 58%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.bb-nota-item textarea{width:100%;resize:vertical;min-height:40px;padding:9px 11px;border-radius:var(--r3);border:1.5px solid var(--ped-traco);background:var(--ped-fundo);color:var(--ped-texto);font:400 15px/1.45 var(--fonte-texto)}
+.bb-nota-item textarea{width:100%;resize:vertical;min-height:44px;padding:9px 11px;border-radius:var(--r3);border:1.5px solid var(--ped-traco);background:var(--ped-fundo);color:var(--ped-texto);font:400 15px/1.45 var(--fonte-texto)}
 .bb-nota-item__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:14px}
-.bb-nota-item__acoes :is(button,a){display:inline-flex;align-items:center;gap:5px;min-height:36px;border:0;background:none;padding:0;font:650 14px var(--fonte-texto)!important;color:var(--ped-texto-2)!important;text-decoration:none}
+.bb-nota-item__acoes :is(button,a){display:inline-flex;align-items:center;gap:5px;min-height:44px;border:0;background:none;padding:0;font:650 14px var(--fonte-texto)!important;color:var(--ped-texto-2)!important;text-decoration:none}
 .bb-nota-item__acoes :is(button,a):hover{color:var(--ped-marca-forte)!important}
 .bb-nota-item__acoes button[aria-pressed=true]{color:var(--ped-texto)!important}
 .bb-nota-item__acoes button:last-child{margin-left:auto}
