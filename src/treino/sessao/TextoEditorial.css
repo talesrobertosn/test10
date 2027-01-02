@@ -74,6 +74,9 @@
   .te-tabela--cartoes table, .te-tabela--cartoes tbody, .te-tabela--cartoes tr, .te-tabela--cartoes td { display: block; width: 100%; }
   .te-tabela--cartoes table { font-size: 0.95em; }
   .te-tabela--cartoes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Os rótulos de cada cartão não substituem as ações do cabeçalho. */
+  .te-tabela--cartoes thead:has(button,a) { display: block; position: static; width: auto; height: auto; clip: auto; white-space: normal; margin-bottom: .6rem; }
+  .te-tabela--cartoes thead:has(button,a) th { display: block; overflow-wrap: anywhere; }
   .te-tabela--cartoes tr { margin: 0 0 0.6rem; border: 1px solid color-mix(in srgb, var(--verdete) 30%, transparent); border-radius: var(--raio-controle); overflow: hidden; }
   .te-tabela--cartoes tr:last-child { margin-bottom: 0; }
   .te-tabela--cartoes td { padding: 0.5rem 0.75rem; border-bottom: 1px solid color-mix(in srgb, var(--verdete) 14%, transparent); overflow-wrap: anywhere; }

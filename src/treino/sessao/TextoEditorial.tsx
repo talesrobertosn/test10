@@ -254,7 +254,7 @@ function Tabela({ linhas,aoQuestao }: { linhas: string[];aoQuestao?:AoQuestao })
     <div className={'te-tabela' + (cartoes ? ' te-tabela--cartoes' : '')}>
       <table>
         <thead><tr>{cabecalho.map((c, k) => <th key={k}>{formatarLinha(c,false,aoQuestao,buscar)}</th>)}</tr></thead>
-        <tbody>{corpo.map((linha, k) => <tr key={k}>{linha.map((c, m) => <td key={m} data-rotulo={cartoes && m > 0 ? cabecalho[m]?.replace(/\*\*|==/g, '') : undefined} data-grupo={cartoes && m === 0 && grupos[k] ? grupos[k] : undefined}>{formatarLinha(c,false,aoQuestao,buscar)}</td>)}</tr>)}</tbody>
+        <tbody>{corpo.map((linha, k) => <tr key={k}>{linha.map((c, m) => <td key={m} data-rotulo={cartoes && m > 0 ? cabecalho[m]?.replace(/\[\[.*?\]\]|\*\*|==/g, '').trim() : undefined} data-grupo={cartoes && m === 0 && grupos[k] ? grupos[k] : undefined}>{formatarLinha(c,false,aoQuestao,buscar)}</td>)}</tr>)}</tbody>
       </table>
     </div>
   )
