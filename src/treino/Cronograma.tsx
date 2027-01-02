@@ -1,5 +1,6 @@
+import {usarRelogio} from "./usarRelogio";
 import {useEffect,useMemo,useState} from "react";
-import {chaveDoDia,msAteAmanha} from "../util/dia";
+import {chaveDoDia} from "../util/dia";
 import {gavetaDoModelo} from "./modelo/gaveta";
 import {gravar,progresso,rodadas} from "./historico";
 import {chaveRitmo,lerPlano,normalizar,planoMontado,type Plano} from "./ritmo";
@@ -24,14 +25,7 @@ export function Cronograma({dados,questoes,iniciar,exemplo}:PainelProps & {exemp
   const [editando,editar]=useState(()=>!exemplo&&!planoMontado());
   const [criado,criar]=useState(()=>!!exemplo||planoMontado());
   const [erro,avisar]=useState(false);
-  const [agora,atualizar]=useState(Date.now);
-  useEffect(()=>{
-    const recarregar=()=>atualizar(Date.now());
-    const timer=setInterval(recarregar,60000);
-    const virada=setTimeout(recarregar,msAteAmanha()+100);
-    window.addEventListener("focus",recarregar);
-    return ()=>{clearInterval(timer);clearTimeout(virada);window.removeEventListener("focus",recarregar)};
-  },[]);
+  const [agora]=usarRelogio();
   const hoje=chaveDoDia(agora);
   const feitos=useMemo(()=>historicoDosDias(questoes,dados,agora),[questoes,dados,agora]);
   const inicio=estado.inicio && estado.inicio<=hoje?estado.inicio:[...feitos.keys()].sort()[0]??hoje;
@@ -47,6 +41,19 @@ export function Cronograma({dados,questoes,iniciar,exemplo}:PainelProps & {exemp
     avisar(!salvo);
     definirEstado(salvo??novo);
   }
+  function marcar(parte:Marca){
+    if(exemplo){guardar({...estado,marcas:{...estado.marcas,[hoje]:{...estado.marcas[hoje],...parte}}});return}
+    // Aplicar apenas a marca escolhida, preservando as demais mudanças da outra aba.
+    const local=lerEstado(),ritmo=lerPlano();
+    if(!planoMontado()){
+      definirEstado(local);definir(ritmo);criar(false);editar(true);
+      return;
+    }
+    const base=erro && local.atualizadoEm===estado.atualizadoEm?estado:local;
+    const salvo=gravarEstado({...base,marcas:{...base.marcas,[hoje]:{...base.marcas[hoje],...parte}}},hoje);
+    avisar(!salvo);
+    if(salvo){definir(ritmo);definirEstado(salvo)}
+  }
   // A meta do dia fica registrada na primeira vez em que o painel a mostra: é dela que saem o balanço de amanhã e o
   // crédito do que for feito a mais. O mini concluído também fica marcado, para valer depois que a sessão sair da lista.
   useEffect(()=>{
@@ -56,7 +63,22 @@ export function Cronograma({dados,questoes,iniciar,exemplo}:PainelProps & {exemp
     if(!marca.meta) parte.meta=p.metaHoje;
     if(mini.estado==="concluido" && marca.mini!=="concluido") parte.mini="concluido";
     else if(mini.estado==="iniciado" && !marca.mini) parte.mini="iniciado";
-    if(Object.keys(parte).length) guardar({...estado,marcas:{...estado.marcas,[hoje]:{...marca,...parte}}});
+    if(!Object.keys(parte).length) return;
+    if(exemplo){marcar(parte);return}
+    // Outra aba pode ter ajustado ou abandonado o plano enquanto esta dormia.
+    // Recalcular antes de salvar a meta impede que uma cópia antiga apague as marcas novas.
+    const local=lerEstado(),ritmo=lerPlano();
+    if(!planoMontado()){
+      if(erro) return;
+      definirEstado(local);definir(ritmo);criar(false);editar(true);
+      return;
+    }
+    if(local.atualizadoEm!==estado.atualizadoEm || JSON.stringify(ritmo)!==JSON.stringify(plano)){
+      if(erro) return;
+      definirEstado(local);definir(ritmo);
+      return;
+    }
+    guardar({...estado,marcas:{...estado.marcas,[hoje]:{...marca,...parte}}});
   },[criado,editando,hoje,p,mini.estado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** A meta de novas por dia que o plano pede agora: vira a referência do teto de recuperação. */
@@ -106,7 +128,7 @@ export function Cronograma({dados,questoes,iniciar,exemplo}:PainelProps & {exemp
     <Visao exemplo={!!exemplo} p={p} plano={plano} questoes={questoes} dados={dados} agora={agora} estado={estado} mini={mini} idsMini={idsMini}
       abrir={abrir} aoAjustar={()=>{editar(true);window.scrollTo(0,0)}}
       aoMudar={parte=>salvar(normalizar({...plano,...parte}),estado.opcoes,false)}
-      aoMarcar={parte=>guardar({...estado,marcas:{...estado.marcas,[hoje]:{...estado.marcas[hoje],...parte}}})}
+      aoMarcar={marcar}
       simular={opcoes=>roteiro(questoes,dados,plano,agora,{...ajustes,opcoes})} aoOpcoes={opcoes=>salvar(plano,opcoes,false)}
       aoPreferir={parte=>guardar({...estado,...parte})}
       aoAbandonar={abandonar}/>
