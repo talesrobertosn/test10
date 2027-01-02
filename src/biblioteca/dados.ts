@@ -83,16 +83,17 @@ export function parouEm(livro:Livro|FichaLivro,l?:Leitura){
 
 /** Gravação no navegador que lembra o que falhou, chave por chave: o êxito de uma não apaga o aviso da outra. */
 export function usarGravacao(){
-  const pendentes=useRef(new Map<string,unknown>());
+  const pendentes=useRef(new Map<string,()=>boolean>());
   const [falha,avisar]=useState(false);
-  const persistir=useCallback((chave:string,valor:unknown)=>{
-    const ok=gravar(chave,valor);
-    if(ok)pendentes.current.delete(chave);else pendentes.current.set(chave,valor);
+  const executar=useCallback((chave:string,acao:()=>boolean)=>{
+    const ok=acao();
+    if(ok)pendentes.current.delete(chave);else pendentes.current.set(chave,acao);
     avisar(pendentes.current.size>0);
     return ok;
   },[]);
-  const tentar=useCallback(()=>{for(const [chave,valor] of [...pendentes.current])persistir(chave,valor)},[persistir]);
-  return {falha,persistir,tentar};
+  const persistir=useCallback((chave:string,valor:unknown)=>executar(chave,()=>gravar(chave,valor)),[executar]);
+  const tentar=useCallback(()=>{for(const [chave,acao] of [...pendentes.current])executar(chave,acao)},[executar]);
+  return {falha,persistir,tentar,executar};
 }
 
 /** Favoritos, lidos e leituras, com gravação imediata e aviso quando o navegador recusa. */
@@ -100,7 +101,7 @@ export function usarEstante(){
   const [favoritos,marcar]=useState(()=>ler<string[]>(CH+"favoritos",[]));
   const [lidos,atualizar]=useState(()=>ler<string[]>(CH+"lidos",[]));
   const [leituras,definir]=useState(lerLeituras);
-  const {falha,persistir,tentar}=usarGravacao();
+  const {falha,executar,tentar}=usarGravacao();
   useEffect(()=>{
     const atualizarFavoritos=(e:StorageEvent)=>{
       if(e.storageArea!==localStorage||(e.key!==null&&e.key!==CH+"favoritos"))return;
@@ -110,21 +111,34 @@ export function usarEstante(){
     return ()=>window.removeEventListener("storage",atualizarFavoritos);
   },[]);
   const alternar=useCallback((tipo:"favoritos"|"lidos",id:string,valor?:boolean)=>{
-    const atual=ler<string[]>(CH+tipo,[]);
-    const tem=atual.includes(id),quer=valor??!tem;
-    if(tem===quer)return;
-    const novo=quer?[...atual,id]:atual.filter(x=>x!==id);
-    (tipo==="favoritos"?marcar:atualizar)(novo);
-    persistir(CH+tipo,novo);
-  },[]);
-  /** O progresso guardado é o mais longe que a pessoa chegou; `exato` grava o valor dado (ao desmarcar a leitura). */
+    const chave=CH+tipo;
+    const quer=valor??!ler<string[]>(chave,[]).includes(id);
+    executar(chave+":"+id,()=>{
+      const atual=ler<string[]>(chave,[]);
+      const mudou=atual.includes(id)!==quer;
+      const novo=!mudou?atual:quer?[...atual,id]:atual.filter(x=>x!==id);
+      (tipo==="favoritos"?marcar:atualizar)(novo);
+      return !mudou||gravar(chave,novo);
+    });
+  },[executar]);
+  /** Só repetir a alteração deste livro. Se ele próprio mudou em outra aba,
+   * respeitar a nova posição, inclusive quando a pessoa apagou o registro. */
   const salvarLeitura=useCallback((id:string,m:Partial<Leitura>,exato=false)=>{
-    const todas=lerLeituras();
-    const base=todas[id]??{bloco:"",fracao:0,progresso:0,em:0};
+    const chave=CH+"leituras";
+    const anterior=lerLeituras()[id];
+    const base=anterior??{bloco:"",fracao:0,progresso:0,em:0};
     const nova={...base,...m,progresso:exato?m.progresso??base.progresso:Math.max(base.progresso,m.progresso??0),em:Date.now()};
-    const novo={...todas,[id]:nova};
-    definir(novo);return persistir(CH+"leituras",novo);
-  },[]);
+    return executar(chave+":"+id,()=>{
+      const atuais=lerLeituras();
+      if(JSON.stringify(atuais[id])!==JSON.stringify(anterior)){
+        definir(atuais);
+        return true;
+      }
+      const novo={...atuais,[id]:nova};
+      definir(novo);
+      return gravar(chave,novo);
+    });
+  },[executar]);
   return {favoritos,lidos,leituras,falha,tentar,alternar,salvarLeitura};
 }
 

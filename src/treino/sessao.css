@@ -170,6 +170,7 @@
 .ped-sessao .ped-ordem{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.9rem;color:var(--ped-texto-2)}
 .ped-sessao button.ped-discreto{justify-self:start;border-color:transparent;background:none;color:var(--ped-marca-forte)}
 .ped-sessao .ped-lembrar{display:grid;gap:8px;justify-items:start;padding:18px;border:2px dashed var(--ped-marca);border-radius:var(--r3)}
+.ped-sessao .ped-auto button{min-height:44px}
 .ped-sessao .ped-auto{display:grid;gap:10px;padding:16px 18px;border:2px solid var(--ped-marca);border-radius:var(--r3);background:var(--ped-marca-veu)}
 .ped-sessao .ped-enunciado-area{position:relative}
 .ped-sessao button.ped-grifar{position:absolute;z-index:3;transform:translateX(-50%);background:#f3d79b;color:#1a2932;border-color:#1a2932;box-shadow:var(--sombra-2)}
